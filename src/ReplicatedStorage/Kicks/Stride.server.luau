@@ -214,7 +214,7 @@ function onRelease()
 	emitAll(particlePart.ChargePart, false)
 	
 	if charge >= strideTime or supercharge >= strideTime then -- Stride!
-		local mag = slideVel.PlaneVelocity.Magnitude
+		local mag = math.max(slideVel.PlaneVelocity.Magnitude, handler.MomentumController.TempSpeed.Value)
 		local lv = char.PrimaryPart.CFrame.LookVector
 		
 		if supercharge >= strideTime then
