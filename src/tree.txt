@@ -980,16 +980,16 @@ ReplicatedStorage/Particles/StrideKicks/RootPart/FullStride/Shock [Sound]
 ReplicatedStorage/Particles/StrideKicks/RootPart/FullStride/Sparkles [ParticleEmitter]
 ReplicatedStorage/Particles/StrideKicks/RootPart/Loop [Sound]
 ReplicatedStorage/Particles/StrideKicks/RootPart/Ready [Attachment]
-ReplicatedStorage/Particles/StrideKicks/RootPart/Ready/Ping [Sound]
 ReplicatedStorage/Particles/StrideKicks/RootPart/Ready/Ring [ParticleEmitter]
 ReplicatedStorage/Particles/StrideKicks/RootPart/Ready/Sparkles [ParticleEmitter]
 ReplicatedStorage/Particles/StrideKicks/RootPart/ReadySuper [Attachment]
-ReplicatedStorage/Particles/StrideKicks/RootPart/ReadySuper/Ping [Sound]
 ReplicatedStorage/Particles/StrideKicks/RootPart/ReadySuper/Ring [ParticleEmitter]
 ReplicatedStorage/Particles/StrideKicks/RootPart/ReadySuper/Sparkles [ParticleEmitter]
 ReplicatedStorage/Particles/StrideKicks/RootPart/ReadySuper/Super [ParticleEmitter]
+ReplicatedStorage/Particles/StrideKicks/RootPart/Splash [Attachment]
+ReplicatedStorage/Particles/StrideKicks/RootPart/Splash/Water1 [ParticleEmitter]
+ReplicatedStorage/Particles/StrideKicks/RootPart/Splash/water splash [Sound]
 ReplicatedStorage/Particles/StrideKicks/RootPart/Stride [Attachment]
-ReplicatedStorage/Particles/StrideKicks/RootPart/Stride/Launch [Sound]
 ReplicatedStorage/Particles/StrideKicks/RootPart/Stride/Ring [ParticleEmitter]
 ReplicatedStorage/Particles/StrideKicks/RootPart/Stride/Super [ParticleEmitter]
 ReplicatedStorage/Particles/StrideKicks/RootPart/WeldConstraint [WeldConstraint]
@@ -1004,8 +1004,12 @@ ReplicatedStorage/Particles/StrideKicks/Waves/Dots/Beam2 [Beam]
 ReplicatedStorage/Particles/StrideKicks/Waves/Dots/Beam3 [Beam]
 ReplicatedStorage/Particles/StrideKicks/Waves/LeftSparks [Attachment]
 ReplicatedStorage/Particles/StrideKicks/Waves/LeftSparks/ParticleEmitter [ParticleEmitter]
+ReplicatedStorage/Particles/StrideKicks/Waves/LeftSplash [Attachment]
+ReplicatedStorage/Particles/StrideKicks/Waves/LeftSplash/Water [ParticleEmitter]
 ReplicatedStorage/Particles/StrideKicks/Waves/RightSparks [Attachment]
 ReplicatedStorage/Particles/StrideKicks/Waves/RightSparks/ParticleEmitter [ParticleEmitter]
+ReplicatedStorage/Particles/StrideKicks/Waves/RightSplash [Attachment]
+ReplicatedStorage/Particles/StrideKicks/Waves/RightSplash/Water [ParticleEmitter]
 ReplicatedStorage/Particles/StrideKicks/Waves/TrailEnd [Attachment]
 ReplicatedStorage/Particles/StrideKicks/Waves/TrailPart1 [Attachment]
 ReplicatedStorage/Particles/StrideKicks/Waves/TrailPart2 [Attachment]
@@ -3097,7 +3101,19 @@ Workspace/Baseplate [Part] pos(0.00, -8.00, 0.00) rot(0.00, 0.00, 0.00) size(204
 Workspace/Baseplate/Texture [Texture]
 Workspace/Buffers [Folder]
 Workspace/Camera [Camera]
-Workspace/HazardHitbox [Part] pos(-34.00, 2.50, -3.00) rot(0.00, 0.00, 0.00) size(4.00, 5.00, 6.00)
+Workspace/ChamberFloor [Part] pos(0.00, 0.50, 0.00) rot(0.00, -90.00, 0.00) size(165.50, 1.00, 165.50)
+Workspace/ChamberWall [Part] pos(-51.44, 60.00, -51.44) rot(0.00, 180.00, 90.00) size(120.00, 42.62, 42.62)
+Workspace/ChamberWall [Part] pos(-51.44, 60.00, 51.44) rot(0.00, -90.00, 90.00) size(120.00, 42.62, 42.62)
+Workspace/ChamberWall [Part] pos(-55.25, 60.00, 77.75) rot(0.00, -90.00, 0.00) size(10.00, 120.00, 55.00)
+Workspace/ChamberWall [Part] pos(-77.75, 60.00, 0.00) rot(0.00, 0.00, 0.00) size(10.00, 120.00, 145.50)
+Workspace/ChamberWall [Part] pos(0.00, 100.00, 77.75) rot(0.00, -90.00, 0.00) size(10.00, 40.00, 55.50)
+Workspace/ChamberWall [Part] pos(0.00, 25.00, 77.75) rot(0.00, -90.00, 0.00) size(10.00, 50.00, 55.50)
+Workspace/ChamberWall [Part] pos(0.00, 60.00, -77.75) rot(0.00, -90.00, 0.00) size(10.00, 120.00, 165.50)
+Workspace/ChamberWall [Part] pos(51.44, 60.00, -51.44) rot(0.00, 90.00, 90.00) size(120.00, 42.62, 42.62)
+Workspace/ChamberWall [Part] pos(51.44, 60.00, 51.44) rot(0.00, 0.00, 90.00) size(120.00, 42.62, 42.62)
+Workspace/ChamberWall [Part] pos(55.25, 60.00, 77.75) rot(0.00, -90.00, 0.00) size(10.00, 120.00, 55.00)
+Workspace/ChamberWall [Part] pos(77.75, 60.00, 0.00) rot(0.00, 0.00, 0.00) size(10.00, 120.00, 145.50)
+Workspace/HazardHitbox [Part] pos(-101.00, 2.50, -27.00) rot(0.00, 0.00, 0.00) size(4.00, 5.00, 6.00)
 Workspace/HazardHitbox/BillboardGui [BillboardGui]
 Workspace/HazardHitbox/BillboardGui/Active [Frame] pos(0.5, 0, 0.5, 0) size(0.667, -8, 0.667, -8)
 Workspace/HazardHitbox/BillboardGui/Active/Progress [Frame] pos(0, 0, 0, 0) size(0.2, 0, 1, 0)
@@ -3113,6 +3129,123 @@ Workspace/HazardHitbox/BillboardGui/Warning [Frame] pos(0.5, 0, 0.5, 0) size(0.6
 Workspace/HazardHitbox/BillboardGui/Warning/Progress [Frame] pos(0, 0, 0, 0) size(0.2, 0, 1, 0)
 Workspace/HazardHitbox/BillboardGui/Warning/TextLabel [TextLabel] pos(0, 0, 0, 0) size(1, 0, 1, 0)
 Workspace/HazardHitbox/BillboardGui/Warning/UIStroke [UIStroke]
+Workspace/Lasers [Folder]
+Workspace/Lasers/PowerLaser [Model]
+Workspace/Lasers/PowerLaser [Model]
+Workspace/Lasers/PowerLaser [Model]
+Workspace/Lasers/PowerLaser [Model]
+Workspace/Lasers/PowerLaser/Base [Part] pos(-51.27, 60.00, -51.27) rot(0.00, 135.00, 180.00) size(0.50, 5.00, 5.00)
+Workspace/Lasers/PowerLaser/Base [Part] pos(-51.27, 60.00, 51.27) rot(0.00, -135.00, 180.00) size(0.50, 5.00, 5.00)
+Workspace/Lasers/PowerLaser/Base [Part] pos(51.27, 60.00, -51.27) rot(0.00, 45.00, 180.00) size(0.50, 5.00, 5.00)
+Workspace/Lasers/PowerLaser/Base [Part] pos(51.27, 60.00, 51.27) rot(0.00, -45.00, 180.00) size(0.50, 5.00, 5.00)
+Workspace/Lasers/PowerLaser/Bottom [MeshPart] pos(-46.14, 60.00, -46.14) rot(0.00, 135.00, 90.00) size(6.00, 14.00, 6.00)
+Workspace/Lasers/PowerLaser/Bottom [MeshPart] pos(-46.14, 60.00, 46.14) rot(0.00, -135.00, 90.00) size(6.00, 14.00, 6.00)
+Workspace/Lasers/PowerLaser/Bottom [MeshPart] pos(46.14, 60.00, -46.14) rot(0.00, 45.00, 90.00) size(6.00, 14.00, 6.00)
+Workspace/Lasers/PowerLaser/Bottom [MeshPart] pos(46.14, 60.00, 46.14) rot(0.00, -45.00, 90.00) size(6.00, 14.00, 6.00)
+Workspace/Lasers/PowerLaser/Divider [MeshPart] pos(-38.71, 60.00, -38.71) rot(0.00, 135.00, 90.00) size(5.10, 0.25, 5.10)
+Workspace/Lasers/PowerLaser/Divider [MeshPart] pos(-38.71, 60.00, 38.71) rot(0.00, -135.00, 90.00) size(5.10, 0.25, 5.10)
+Workspace/Lasers/PowerLaser/Divider [MeshPart] pos(-44.02, 60.00, -44.02) rot(0.00, 135.00, 90.00) size(6.10, 0.25, 6.10)
+Workspace/Lasers/PowerLaser/Divider [MeshPart] pos(-44.02, 60.00, 44.02) rot(0.00, -135.00, 90.00) size(6.10, 0.25, 6.10)
+Workspace/Lasers/PowerLaser/Divider [MeshPart] pos(-48.26, 60.00, -48.26) rot(0.00, 135.00, 90.00) size(6.10, 0.25, 6.10)
+Workspace/Lasers/PowerLaser/Divider [MeshPart] pos(-48.26, 60.00, 48.26) rot(0.00, -135.00, 90.00) size(6.10, 0.25, 6.10)
+Workspace/Lasers/PowerLaser/Divider [MeshPart] pos(38.71, 60.00, -38.71) rot(0.00, 45.00, 90.00) size(5.10, 0.25, 5.10)
+Workspace/Lasers/PowerLaser/Divider [MeshPart] pos(38.71, 60.00, 38.71) rot(0.00, -45.00, 90.00) size(5.10, 0.25, 5.10)
+Workspace/Lasers/PowerLaser/Divider [MeshPart] pos(44.02, 60.00, -44.02) rot(0.00, 45.00, 90.00) size(6.10, 0.25, 6.10)
+Workspace/Lasers/PowerLaser/Divider [MeshPart] pos(44.02, 60.00, 44.02) rot(0.00, -45.00, 90.00) size(6.10, 0.25, 6.10)
+Workspace/Lasers/PowerLaser/Divider [MeshPart] pos(48.26, 60.00, -48.26) rot(0.00, 45.00, 90.00) size(6.10, 0.25, 6.10)
+Workspace/Lasers/PowerLaser/Divider [MeshPart] pos(48.26, 60.00, 48.26) rot(0.00, -45.00, 90.00) size(6.10, 0.25, 6.10)
+Workspace/Lasers/PowerLaser/Limiter [UnionOperation] pos(-35.44, 60.00, -35.44) rot(0.00, 135.00, 180.00) size(0.25, 3.00, 3.00)
+Workspace/Lasers/PowerLaser/Limiter [UnionOperation] pos(-35.44, 60.00, 35.44) rot(0.00, -135.00, 180.00) size(0.25, 3.00, 3.00)
+Workspace/Lasers/PowerLaser/Limiter [UnionOperation] pos(35.44, 60.00, -35.44) rot(0.00, 45.00, 180.00) size(0.25, 3.00, 3.00)
+Workspace/Lasers/PowerLaser/Limiter [UnionOperation] pos(35.44, 60.00, 35.44) rot(0.00, -45.00, 180.00) size(0.25, 3.00, 3.00)
+Workspace/Lasers/PowerLaser/Mid [MeshPart] pos(-38.71, 60.00, -38.71) rot(0.00, 135.00, 90.00) size(5.00, 7.00, 5.00)
+Workspace/Lasers/PowerLaser/Mid [MeshPart] pos(-38.71, 60.00, 38.71) rot(0.00, -135.00, 90.00) size(5.00, 7.00, 5.00)
+Workspace/Lasers/PowerLaser/Mid [MeshPart] pos(38.71, 60.00, -38.71) rot(0.00, 45.00, 90.00) size(5.00, 7.00, 5.00)
+Workspace/Lasers/PowerLaser/Mid [MeshPart] pos(38.71, 60.00, 38.71) rot(0.00, -45.00, 90.00) size(5.00, 7.00, 5.00)
+Workspace/Lasers/PowerLaser/Power [Part] pos(-35.51, 60.00, -35.51) rot(0.00, 135.00, 180.00) size(0.05, 2.00, 2.00)
+Workspace/Lasers/PowerLaser/Power [Part] pos(-35.51, 60.00, 35.51) rot(0.00, -135.00, 180.00) size(0.05, 2.00, 2.00)
+Workspace/Lasers/PowerLaser/Power [Part] pos(35.51, 60.00, -35.51) rot(0.00, 45.00, 180.00) size(0.05, 2.00, 2.00)
+Workspace/Lasers/PowerLaser/Power [Part] pos(35.51, 60.00, 35.51) rot(0.00, -45.00, 180.00) size(0.05, 2.00, 2.00)
+Workspace/Lasers/PowerLaser/Power/SurfaceLight [SurfaceLight]
+Workspace/Lasers/PowerLaser/Power/SurfaceLight [SurfaceLight]
+Workspace/Lasers/PowerLaser/Power/SurfaceLight [SurfaceLight]
+Workspace/Lasers/PowerLaser/Power/SurfaceLight [SurfaceLight]
+Workspace/Lasers/PowerLaser/Spike [Model]
+Workspace/Lasers/PowerLaser/Spike [Model]
+Workspace/Lasers/PowerLaser/Spike [Model]
+Workspace/Lasers/PowerLaser/Spike [Model]
+Workspace/Lasers/PowerLaser/Spike [Model]
+Workspace/Lasers/PowerLaser/Spike [Model]
+Workspace/Lasers/PowerLaser/Spike [Model]
+Workspace/Lasers/PowerLaser/Spike [Model]
+Workspace/Lasers/PowerLaser/Spike [Model]
+Workspace/Lasers/PowerLaser/Spike [Model]
+Workspace/Lasers/PowerLaser/Spike [Model]
+Workspace/Lasers/PowerLaser/Spike [Model]
+Workspace/Lasers/PowerLaser/Spike [Model]
+Workspace/Lasers/PowerLaser/Spike [Model]
+Workspace/Lasers/PowerLaser/Spike [Model]
+Workspace/Lasers/PowerLaser/Spike [Model]
+Workspace/Lasers/PowerLaser/Spike [Model]
+Workspace/Lasers/PowerLaser/Spike [Model]
+Workspace/Lasers/PowerLaser/Spike [Model]
+Workspace/Lasers/PowerLaser/Spike [Model]
+Workspace/Lasers/PowerLaser/Spike [Model]
+Workspace/Lasers/PowerLaser/Spike [Model]
+Workspace/Lasers/PowerLaser/Spike [Model]
+Workspace/Lasers/PowerLaser/Spike [Model]
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(-33.44, 58.00, -38.34) rot(-60.00, 135.00, 90.00) size(2.00, 0.50, 0.50)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(-33.44, 58.00, 38.34) rot(60.00, -135.00, 90.00) size(2.00, 0.50, 0.50)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(-33.44, 62.00, -38.34) rot(-60.00, -45.00, -90.00) size(2.00, 0.50, 0.50)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(-33.44, 62.00, 38.34) rot(60.00, 45.00, -90.00) size(2.00, 0.50, 0.50)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(-34.20, 58.62, 37.57) rot(60.00, -135.00, 90.00) size(0.50, 0.75, 0.75)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(-34.20, 58.63, -37.57) rot(-60.00, 135.00, 90.00) size(0.50, 0.75, 0.75)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(-34.20, 61.37, 37.57) rot(60.00, 45.00, -90.00) size(0.50, 0.75, 0.75)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(-34.20, 61.38, -37.57) rot(-60.00, -45.00, -90.00) size(0.50, 0.75, 0.75)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(-35.89, 56.00, -35.89) rot(0.00, 135.00, 90.00) size(2.00, 0.50, 0.50)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(-35.89, 56.00, 35.89) rot(0.00, -135.00, 90.00) size(2.00, 0.50, 0.50)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(-35.89, 57.25, -35.89) rot(0.00, 135.00, 90.00) size(0.50, 0.75, 0.75)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(-35.89, 57.25, 35.89) rot(0.00, -135.00, 90.00) size(0.50, 0.75, 0.75)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(-35.89, 62.75, -35.89) rot(0.00, -45.00, -90.00) size(0.50, 0.75, 0.75)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(-35.89, 62.75, 35.89) rot(0.00, 45.00, -90.00) size(0.50, 0.75, 0.75)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(-35.89, 64.00, -35.89) rot(0.00, -45.00, -90.00) size(2.00, 0.50, 0.50)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(-35.89, 64.00, 35.89) rot(0.00, 45.00, -90.00) size(2.00, 0.50, 0.50)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(-37.57, 58.62, -34.20) rot(60.00, 135.00, 90.00) size(0.50, 0.75, 0.75)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(-37.57, 58.63, 34.20) rot(-60.00, -135.00, 90.00) size(0.50, 0.75, 0.75)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(-37.57, 61.37, -34.20) rot(60.00, -45.00, -90.00) size(0.50, 0.75, 0.75)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(-37.57, 61.38, 34.20) rot(-60.00, 45.00, -90.00) size(0.50, 0.75, 0.75)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(-38.34, 58.00, -33.44) rot(60.00, 135.00, 90.00) size(2.00, 0.50, 0.50)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(-38.34, 58.00, 33.44) rot(-60.00, -135.00, 90.00) size(2.00, 0.50, 0.50)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(-38.34, 62.00, -33.44) rot(60.00, -45.00, -90.00) size(2.00, 0.50, 0.50)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(-38.34, 62.00, 33.44) rot(-60.00, 45.00, -90.00) size(2.00, 0.50, 0.50)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(33.44, 58.00, -38.34) rot(60.00, 45.00, 90.00) size(2.00, 0.50, 0.50)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(33.44, 58.00, 38.34) rot(-60.00, -45.00, 90.00) size(2.00, 0.50, 0.50)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(33.44, 62.00, -38.34) rot(60.00, -135.00, -90.00) size(2.00, 0.50, 0.50)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(33.44, 62.00, 38.34) rot(-60.00, 135.00, -90.00) size(2.00, 0.50, 0.50)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(34.20, 58.62, -37.57) rot(60.00, 45.00, 90.00) size(0.50, 0.75, 0.75)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(34.20, 58.63, 37.57) rot(-60.00, -45.00, 90.00) size(0.50, 0.75, 0.75)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(34.20, 61.37, -37.57) rot(60.00, -135.00, -90.00) size(0.50, 0.75, 0.75)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(34.20, 61.38, 37.57) rot(-60.00, 135.00, -90.00) size(0.50, 0.75, 0.75)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(35.89, 56.00, -35.89) rot(0.00, 45.00, 90.00) size(2.00, 0.50, 0.50)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(35.89, 56.00, 35.89) rot(0.00, -45.00, 90.00) size(2.00, 0.50, 0.50)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(35.89, 57.25, -35.89) rot(0.00, 45.00, 90.00) size(0.50, 0.75, 0.75)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(35.89, 57.25, 35.89) rot(0.00, -45.00, 90.00) size(0.50, 0.75, 0.75)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(35.89, 62.75, -35.89) rot(0.00, -135.00, -90.00) size(0.50, 0.75, 0.75)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(35.89, 62.75, 35.89) rot(0.00, 135.00, -90.00) size(0.50, 0.75, 0.75)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(35.89, 64.00, -35.89) rot(0.00, -135.00, -90.00) size(2.00, 0.50, 0.50)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(35.89, 64.00, 35.89) rot(0.00, 135.00, -90.00) size(2.00, 0.50, 0.50)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(37.57, 58.62, 34.20) rot(60.00, -45.00, 90.00) size(0.50, 0.75, 0.75)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(37.57, 58.63, -34.20) rot(-60.00, 45.00, 90.00) size(0.50, 0.75, 0.75)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(37.57, 61.37, 34.20) rot(60.00, 135.00, -90.00) size(0.50, 0.75, 0.75)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(37.57, 61.38, -34.20) rot(-60.00, -135.00, -90.00) size(0.50, 0.75, 0.75)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(38.34, 58.00, -33.44) rot(-60.00, 45.00, 90.00) size(2.00, 0.50, 0.50)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(38.34, 58.00, 33.44) rot(60.00, -45.00, 90.00) size(2.00, 0.50, 0.50)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(38.34, 62.00, -33.44) rot(-60.00, -135.00, -90.00) size(2.00, 0.50, 0.50)
+Workspace/Lasers/PowerLaser/Spike/Part [Part] pos(38.34, 62.00, 33.44) rot(60.00, 135.00, -90.00) size(2.00, 0.50, 0.50)
+Workspace/Lasers/PowerLaser/Top [MeshPart] pos(-35.89, 60.00, -35.89) rot(0.00, 135.00, 90.00) size(5.50, 1.00, 5.50)
+Workspace/Lasers/PowerLaser/Top [MeshPart] pos(-35.89, 60.00, 35.89) rot(0.00, -135.00, 90.00) size(5.50, 1.00, 5.50)
+Workspace/Lasers/PowerLaser/Top [MeshPart] pos(35.89, 60.00, -35.89) rot(0.00, 45.00, 90.00) size(5.50, 1.00, 5.50)
+Workspace/Lasers/PowerLaser/Top [MeshPart] pos(35.89, 60.00, 35.89) rot(0.00, -45.00, 90.00) size(5.50, 1.00, 5.50)
 Workspace/ReactorCore [Model]
 Workspace/ReactorCore/Inner [Part] pos(0.00, 60.00, 0.00) rot(0.00, 0.00, 0.00) size(12.00, 12.00, 12.00)
 Workspace/ReactorCore/Inner/Center [Attachment]
@@ -3182,12 +3315,12 @@ Workspace/Rig/Animate/wave [StringValue]
 Workspace/Rig/Animate/wave/WaveAnim [Animation]
 Workspace/Rig/Body Colors [BodyColors]
 Workspace/Rig/BrownCharmerHair [Accessory]
-Workspace/Rig/BrownCharmerHair/Handle [MeshPart] pos(-68.96, 4.99, -28.38) rot(0.00, 0.00, 0.00) size(1.30, 1.07, 1.59)
+Workspace/Rig/BrownCharmerHair/Handle [MeshPart] pos(-135.96, 4.99, -52.38) rot(0.00, 0.00, 0.00) size(1.30, 1.07, 1.59)
 Workspace/Rig/BrownCharmerHair/Handle/AccessoryRigidConstraint [RigidConstraint]
 Workspace/Rig/BrownCharmerHair/Handle/HairAttachment [Attachment]
 Workspace/Rig/BrownCharmerHair/Handle/HairAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/BrownCharmerHair/Handle/OriginalSize [Vector3Value]
-Workspace/Rig/Head [MeshPart] pos(-68.96, 4.56, -28.33) rot(0.00, 0.00, 0.00) size(1.20, 1.20, 1.20)
+Workspace/Rig/Head [MeshPart] pos(-135.96, 4.56, -52.33) rot(0.00, 0.00, 0.00) size(1.20, 1.20, 1.20)
 Workspace/Rig/Head/AvatarPartScaleType [StringValue]
 Workspace/Rig/Head/FaceCenterAttachment [Attachment]
 Workspace/Rig/Head/FaceCenterAttachment/OriginalPosition [Vector3Value]
@@ -3223,13 +3356,13 @@ Workspace/Rig/Humanoid/HumanoidDescription/BodyPartDescription [BodyPartDescript
 Workspace/Rig/Humanoid/HumanoidDescription/BodyPartDescription [BodyPartDescription]
 Workspace/Rig/Humanoid/HumanoidDescription/BodyPartDescription [BodyPartDescription]
 Workspace/Rig/Humanoid/HumanoidDescription/BodyPartDescription [BodyPartDescription]
-Workspace/Rig/HumanoidRootPart [Part] pos(-68.96, 3.01, -28.33) rot(0.00, 0.00, 0.00) size(2.00, 2.00, 1.00)
+Workspace/Rig/HumanoidRootPart [Part] pos(-135.96, 3.01, -52.33) rot(0.00, 0.00, 0.00) size(2.00, 2.00, 1.00)
 Workspace/Rig/HumanoidRootPart/OriginalSize [Vector3Value]
 Workspace/Rig/HumanoidRootPart/RootAttachment [Attachment]
 Workspace/Rig/HumanoidRootPart/RootAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/HumanoidRootPart/RootRigAttachment [Attachment]
 Workspace/Rig/HumanoidRootPart/RootRigAttachment/OriginalPosition [Vector3Value]
-Workspace/Rig/LeftFoot [MeshPart] pos(-69.41, 0.31, -28.47) rot(0.00, 0.00, 0.00) size(0.84, 0.63, 1.24)
+Workspace/Rig/LeftFoot [MeshPart] pos(-136.41, 0.31, -52.47) rot(0.00, 0.00, 0.00) size(0.84, 0.63, 1.24)
 Workspace/Rig/LeftFoot/AvatarPartScaleType [StringValue]
 Workspace/Rig/LeftFoot/LeftAnkle [AnimationConstraint]
 Workspace/Rig/LeftFoot/LeftAnkleBallSocket [BallSocketConstraint]
@@ -3239,7 +3372,7 @@ Workspace/Rig/LeftFoot/LeftFoot [WrapTarget]
 Workspace/Rig/LeftFoot/LeftFootAttachment [Attachment]
 Workspace/Rig/LeftFoot/LeftFootAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LeftFoot/OriginalSize [Vector3Value]
-Workspace/Rig/LeftHand [MeshPart] pos(-70.34, 2.03, -28.32) rot(0.00, 0.00, 0.00) size(0.69, 1.10, 0.74)
+Workspace/Rig/LeftHand [MeshPart] pos(-137.34, 2.03, -52.32) rot(0.00, 0.00, 0.00) size(0.69, 1.10, 0.74)
 Workspace/Rig/LeftHand/AvatarPartScaleType [StringValue]
 Workspace/Rig/LeftHand/LeftGripAttachment [Attachment]
 Workspace/Rig/LeftHand/LeftGripAttachment/OriginalPosition [Vector3Value]
@@ -3249,7 +3382,7 @@ Workspace/Rig/LeftHand/LeftWristBallSocket [BallSocketConstraint]
 Workspace/Rig/LeftHand/LeftWristRigAttachment [Attachment]
 Workspace/Rig/LeftHand/LeftWristRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LeftHand/OriginalSize [Vector3Value]
-Workspace/Rig/LeftLowerArm [MeshPart] pos(-70.27, 2.73, -28.22) rot(0.00, 0.00, 0.00) size(0.63, 0.95, 0.62)
+Workspace/Rig/LeftLowerArm [MeshPart] pos(-137.27, 2.73, -52.22) rot(0.00, 0.00, 0.00) size(0.63, 0.95, 0.62)
 Workspace/Rig/LeftLowerArm/AvatarPartScaleType [StringValue]
 Workspace/Rig/LeftLowerArm/LeftElbow [AnimationConstraint]
 Workspace/Rig/LeftLowerArm/LeftElbowBallSocket [BallSocketConstraint]
@@ -3259,7 +3392,7 @@ Workspace/Rig/LeftLowerArm/LeftLowerArm [WrapTarget]
 Workspace/Rig/LeftLowerArm/LeftWristRigAttachment [Attachment]
 Workspace/Rig/LeftLowerArm/LeftWristRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LeftLowerArm/OriginalSize [Vector3Value]
-Workspace/Rig/LeftLowerLeg [MeshPart] pos(-69.40, 0.68, -28.28) rot(0.00, 0.00, 0.00) size(0.74, 1.08, 0.82)
+Workspace/Rig/LeftLowerLeg [MeshPart] pos(-136.40, 0.68, -52.28) rot(0.00, 0.00, 0.00) size(0.74, 1.08, 0.82)
 Workspace/Rig/LeftLowerLeg/AvatarPartScaleType [StringValue]
 Workspace/Rig/LeftLowerLeg/LeftAnkleRigAttachment [Attachment]
 Workspace/Rig/LeftLowerLeg/LeftAnkleRigAttachment/OriginalPosition [Vector3Value]
@@ -3269,7 +3402,7 @@ Workspace/Rig/LeftLowerLeg/LeftKneeRigAttachment [Attachment]
 Workspace/Rig/LeftLowerLeg/LeftKneeRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LeftLowerLeg/LeftLowerLeg [WrapTarget]
 Workspace/Rig/LeftLowerLeg/OriginalSize [Vector3Value]
-Workspace/Rig/LeftUpperArm [MeshPart] pos(-70.15, 3.30, -28.31) rot(0.00, 0.00, 0.00) size(0.57, 1.09, 0.78)
+Workspace/Rig/LeftUpperArm [MeshPart] pos(-137.15, 3.30, -52.31) rot(0.00, 0.00, 0.00) size(0.57, 1.09, 0.78)
 Workspace/Rig/LeftUpperArm/AvatarPartScaleType [StringValue]
 Workspace/Rig/LeftUpperArm/LeftElbowRigAttachment [Attachment]
 Workspace/Rig/LeftUpperArm/LeftElbowRigAttachment/OriginalPosition [Vector3Value]
@@ -3284,7 +3417,7 @@ Workspace/Rig/LeftUpperArm/LeftShoulderRigAttachment/JointRotation/OriginalPosit
 Workspace/Rig/LeftUpperArm/LeftShoulderRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LeftUpperArm/LeftUpperArm [WrapTarget]
 Workspace/Rig/LeftUpperArm/OriginalSize [Vector3Value]
-Workspace/Rig/LeftUpperLeg [MeshPart] pos(-69.38, 1.58, -28.38) rot(0.00, 0.00, 0.00) size(0.76, 1.38, 0.77)
+Workspace/Rig/LeftUpperLeg [MeshPart] pos(-136.38, 1.58, -52.38) rot(0.00, 0.00, 0.00) size(0.76, 1.38, 0.77)
 Workspace/Rig/LeftUpperLeg/AvatarPartScaleType [StringValue]
 Workspace/Rig/LeftUpperLeg/LeftFootNoCollision [NoCollisionConstraint]
 Workspace/Rig/LeftUpperLeg/LeftHip [AnimationConstraint]
@@ -3296,7 +3429,7 @@ Workspace/Rig/LeftUpperLeg/LeftKneeRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LeftUpperLeg/LeftUpperLeg [WrapTarget]
 Workspace/Rig/LeftUpperLeg/OriginalSize [Vector3Value]
 Workspace/Rig/LeftUpperLeg/RightUpperLegNoCollision [NoCollisionConstraint]
-Workspace/Rig/LowerTorso [MeshPart] pos(-68.96, 2.29, -28.43) rot(0.00, 0.00, 0.00) size(1.70, 0.57, 0.95)
+Workspace/Rig/LowerTorso [MeshPart] pos(-135.96, 2.29, -52.43) rot(0.00, 0.00, 0.00) size(1.70, 0.57, 0.95)
 Workspace/Rig/LowerTorso/AvatarPartScaleType [StringValue]
 Workspace/Rig/LowerTorso/LeftHipRigAttachment [Attachment]
 Workspace/Rig/LowerTorso/LeftHipRigAttachment/OriginalPosition [Vector3Value]
@@ -3320,7 +3453,7 @@ Workspace/Rig/LowerTorso/WaistFrontAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LowerTorso/WaistRigAttachment [Attachment]
 Workspace/Rig/LowerTorso/WaistRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/Pants [Pants]
-Workspace/Rig/RightFoot [MeshPart] pos(-68.50, 0.31, -28.47) rot(0.00, 0.00, 0.00) size(0.84, 0.63, 1.24)
+Workspace/Rig/RightFoot [MeshPart] pos(-135.50, 0.31, -52.47) rot(0.00, 0.00, 0.00) size(0.84, 0.63, 1.24)
 Workspace/Rig/RightFoot/AvatarPartScaleType [StringValue]
 Workspace/Rig/RightFoot/OriginalSize [Vector3Value]
 Workspace/Rig/RightFoot/RightAnkle [AnimationConstraint]
@@ -3330,7 +3463,7 @@ Workspace/Rig/RightFoot/RightAnkleRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/RightFoot/RightFoot [WrapTarget]
 Workspace/Rig/RightFoot/RightFootAttachment [Attachment]
 Workspace/Rig/RightFoot/RightFootAttachment/OriginalPosition [Vector3Value]
-Workspace/Rig/RightHand [MeshPart] pos(-67.57, 2.03, -28.32) rot(0.00, 0.00, 0.00) size(0.69, 1.10, 0.74)
+Workspace/Rig/RightHand [MeshPart] pos(-134.57, 2.03, -52.32) rot(0.00, 0.00, 0.00) size(0.69, 1.10, 0.74)
 Workspace/Rig/RightHand/AvatarPartScaleType [StringValue]
 Workspace/Rig/RightHand/OriginalSize [Vector3Value]
 Workspace/Rig/RightHand/RightGripAttachment [Attachment]
@@ -3340,7 +3473,7 @@ Workspace/Rig/RightHand/RightWrist [AnimationConstraint]
 Workspace/Rig/RightHand/RightWristBallSocket [BallSocketConstraint]
 Workspace/Rig/RightHand/RightWristRigAttachment [Attachment]
 Workspace/Rig/RightHand/RightWristRigAttachment/OriginalPosition [Vector3Value]
-Workspace/Rig/RightLowerArm [MeshPart] pos(-67.65, 2.73, -28.22) rot(0.00, 0.00, 0.00) size(0.63, 0.95, 0.62)
+Workspace/Rig/RightLowerArm [MeshPart] pos(-134.65, 2.73, -52.22) rot(0.00, 0.00, 0.00) size(0.63, 0.95, 0.62)
 Workspace/Rig/RightLowerArm/AvatarPartScaleType [StringValue]
 Workspace/Rig/RightLowerArm/OriginalSize [Vector3Value]
 Workspace/Rig/RightLowerArm/RightElbow [AnimationConstraint]
@@ -3350,7 +3483,7 @@ Workspace/Rig/RightLowerArm/RightElbowRigAttachment/OriginalPosition [Vector3Val
 Workspace/Rig/RightLowerArm/RightLowerArm [WrapTarget]
 Workspace/Rig/RightLowerArm/RightWristRigAttachment [Attachment]
 Workspace/Rig/RightLowerArm/RightWristRigAttachment/OriginalPosition [Vector3Value]
-Workspace/Rig/RightLowerLeg [MeshPart] pos(-68.51, 0.68, -28.28) rot(0.00, 0.00, 0.00) size(0.74, 1.08, 0.82)
+Workspace/Rig/RightLowerLeg [MeshPart] pos(-135.51, 0.68, -52.28) rot(0.00, 0.00, 0.00) size(0.74, 1.08, 0.82)
 Workspace/Rig/RightLowerLeg/AvatarPartScaleType [StringValue]
 Workspace/Rig/RightLowerLeg/OriginalSize [Vector3Value]
 Workspace/Rig/RightLowerLeg/RightAnkleRigAttachment [Attachment]
@@ -3360,7 +3493,7 @@ Workspace/Rig/RightLowerLeg/RightKneeBallSocket [BallSocketConstraint]
 Workspace/Rig/RightLowerLeg/RightKneeRigAttachment [Attachment]
 Workspace/Rig/RightLowerLeg/RightKneeRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/RightLowerLeg/RightLowerLeg [WrapTarget]
-Workspace/Rig/RightUpperArm [MeshPart] pos(-67.76, 3.30, -28.31) rot(0.00, 0.00, 0.00) size(0.57, 1.09, 0.78)
+Workspace/Rig/RightUpperArm [MeshPart] pos(-134.76, 3.30, -52.31) rot(0.00, 0.00, 0.00) size(0.57, 1.09, 0.78)
 Workspace/Rig/RightUpperArm/AvatarPartScaleType [StringValue]
 Workspace/Rig/RightUpperArm/OriginalSize [Vector3Value]
 Workspace/Rig/RightUpperArm/RightElbowRigAttachment [Attachment]
@@ -3375,7 +3508,7 @@ Workspace/Rig/RightUpperArm/RightShoulderRigAttachment/JointRotation [Attachment
 Workspace/Rig/RightUpperArm/RightShoulderRigAttachment/JointRotation/OriginalPosition [Vector3Value]
 Workspace/Rig/RightUpperArm/RightShoulderRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/RightUpperArm/RightUpperArm [WrapTarget]
-Workspace/Rig/RightUpperLeg [MeshPart] pos(-68.53, 1.58, -28.38) rot(0.00, 0.00, 0.00) size(0.76, 1.38, 0.77)
+Workspace/Rig/RightUpperLeg [MeshPart] pos(-135.53, 1.58, -52.38) rot(0.00, 0.00, 0.00) size(0.76, 1.38, 0.77)
 Workspace/Rig/RightUpperLeg/AvatarPartScaleType [StringValue]
 Workspace/Rig/RightUpperLeg/OriginalSize [Vector3Value]
 Workspace/Rig/RightUpperLeg/RightFootNoCollision [NoCollisionConstraint]
@@ -3387,7 +3520,7 @@ Workspace/Rig/RightUpperLeg/RightKneeRigAttachment [Attachment]
 Workspace/Rig/RightUpperLeg/RightKneeRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/RightUpperLeg/RightUpperLeg [WrapTarget]
 Workspace/Rig/Shirt [Shirt]
-Workspace/Rig/UpperTorso [MeshPart] pos(-68.96, 3.12, -28.37) rot(0.00, 0.00, 0.00) size(1.82, 1.77, 1.11)
+Workspace/Rig/UpperTorso [MeshPart] pos(-135.96, 3.12, -52.37) rot(0.00, 0.00, 0.00) size(1.82, 1.77, 1.11)
 Workspace/Rig/UpperTorso/AvatarPartScaleType [StringValue]
 Workspace/Rig/UpperTorso/BodyBackAttachment [Attachment]
 Workspace/Rig/UpperTorso/BodyBackAttachment/OriginalPosition [Vector3Value]
@@ -3422,6 +3555,38 @@ Workspace/Rig/UpperTorso/Waist [AnimationConstraint]
 Workspace/Rig/UpperTorso/WaistBallSocket [BallSocketConstraint]
 Workspace/Rig/UpperTorso/WaistRigAttachment [Attachment]
 Workspace/Rig/UpperTorso/WaistRigAttachment/OriginalPosition [Vector3Value]
-Workspace/SpawnLocation [SpawnLocation] pos(0.00, 0.50, 0.00) rot(0.00, 0.00, 0.00) size(12.00, 1.00, 12.00)
+Workspace/Scaffolding [Model]
+Workspace/Scaffolding [Model]
+Workspace/Scaffolding [Model]
+Workspace/Scaffolding [Model]
+Workspace/Scaffolding/Floor [Part] pos(-47.91, 56.50, -47.91) rot(0.00, 135.00, 0.00) size(10.00, 1.00, 20.00)
+Workspace/Scaffolding/Floor [Part] pos(-47.91, 56.50, 47.91) rot(0.00, -135.00, 0.00) size(10.00, 1.00, 20.00)
+Workspace/Scaffolding/Floor [Part] pos(47.91, 56.50, -47.91) rot(0.00, 45.00, 0.00) size(10.00, 1.00, 20.00)
+Workspace/Scaffolding/Floor [Part] pos(47.91, 56.50, 47.91) rot(0.00, -45.00, 0.00) size(10.00, 1.00, 20.00)
+Workspace/Scaffolding/Pole [Part] pos(-38.01, 28.50, -51.44) rot(0.00, 135.00, 0.00) size(1.00, 55.00, 1.00)
+Workspace/Scaffolding/Pole [Part] pos(-38.01, 28.50, 51.44) rot(0.00, -135.00, 0.00) size(1.00, 55.00, 1.00)
+Workspace/Scaffolding/Pole [Part] pos(-44.37, 28.50, -57.81) rot(0.00, 135.00, 0.00) size(1.00, 55.00, 1.00)
+Workspace/Scaffolding/Pole [Part] pos(-44.37, 28.50, 57.81) rot(0.00, -135.00, 0.00) size(1.00, 55.00, 1.00)
+Workspace/Scaffolding/Pole [Part] pos(-51.44, 28.50, -38.01) rot(0.00, 135.00, 0.00) size(1.00, 55.00, 1.00)
+Workspace/Scaffolding/Pole [Part] pos(-51.44, 28.50, 38.01) rot(0.00, -135.00, 0.00) size(1.00, 55.00, 1.00)
+Workspace/Scaffolding/Pole [Part] pos(-57.81, 28.50, -44.37) rot(0.00, 135.00, 0.00) size(1.00, 55.00, 1.00)
+Workspace/Scaffolding/Pole [Part] pos(-57.81, 28.50, 44.37) rot(0.00, -135.00, 0.00) size(1.00, 55.00, 1.00)
+Workspace/Scaffolding/Pole [Part] pos(38.01, 28.50, -51.44) rot(0.00, 45.00, 0.00) size(1.00, 55.00, 1.00)
+Workspace/Scaffolding/Pole [Part] pos(38.01, 28.50, 51.44) rot(0.00, -45.00, 0.00) size(1.00, 55.00, 1.00)
+Workspace/Scaffolding/Pole [Part] pos(44.37, 28.50, -57.81) rot(0.00, 45.00, 0.00) size(1.00, 55.00, 1.00)
+Workspace/Scaffolding/Pole [Part] pos(44.37, 28.50, 57.81) rot(0.00, -45.00, 0.00) size(1.00, 55.00, 1.00)
+Workspace/Scaffolding/Pole [Part] pos(51.44, 28.50, -38.01) rot(0.00, 45.00, 0.00) size(1.00, 55.00, 1.00)
+Workspace/Scaffolding/Pole [Part] pos(51.44, 28.50, 38.01) rot(0.00, -45.00, 0.00) size(1.00, 55.00, 1.00)
+Workspace/Scaffolding/Pole [Part] pos(57.81, 28.50, -44.37) rot(0.00, 45.00, 0.00) size(1.00, 55.00, 1.00)
+Workspace/Scaffolding/Pole [Part] pos(57.81, 28.50, 44.37) rot(0.00, -45.00, 0.00) size(1.00, 55.00, 1.00)
+Workspace/Scaffolding/Truss [TrussPart] pos(-40.13, 29.00, -55.68) rot(0.00, -135.00, 0.00) size(2.00, 56.00, 2.00)
+Workspace/Scaffolding/Truss [TrussPart] pos(-40.13, 29.00, 55.68) rot(0.00, -45.00, 0.00) size(2.00, 56.00, 2.00)
+Workspace/Scaffolding/Truss [TrussPart] pos(-55.68, 29.00, -40.13) rot(0.00, -135.00, 0.00) size(2.00, 56.00, 2.00)
+Workspace/Scaffolding/Truss [TrussPart] pos(-55.68, 29.00, 40.13) rot(0.00, -45.00, 0.00) size(2.00, 56.00, 2.00)
+Workspace/Scaffolding/Truss [TrussPart] pos(40.13, 29.00, -55.68) rot(0.00, 135.00, 0.00) size(2.00, 56.00, 2.00)
+Workspace/Scaffolding/Truss [TrussPart] pos(40.13, 29.00, 55.68) rot(0.00, 45.00, 0.00) size(2.00, 56.00, 2.00)
+Workspace/Scaffolding/Truss [TrussPart] pos(55.68, 29.00, -40.13) rot(0.00, 135.00, 0.00) size(2.00, 56.00, 2.00)
+Workspace/Scaffolding/Truss [TrussPart] pos(55.68, 29.00, 40.13) rot(0.00, 45.00, 0.00) size(2.00, 56.00, 2.00)
+Workspace/SpawnLocation [SpawnLocation] pos(0.25, 1.50, -0.75) rot(0.00, 0.00, 0.00) size(12.00, 1.00, 12.00)
 Workspace/SpawnLocation/Decal [Decal]
 Workspace/Terrain [Terrain] pos(0.00, 0.00, 0.00) rot(0.00, 0.00, 0.00) size(2044.00, 252.00, 2044.00)

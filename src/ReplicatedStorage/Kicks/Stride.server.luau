@@ -225,6 +225,7 @@ function onRelease()
 		end
 		mag *= addlMult
 		
+		emitAll(particlePart.RootPart.Splash, true)
 		emitAll(particlePart.RootPart.Stride, true)
 		release:Play(0.1, 2)
 		task.delay(0.25, function()
