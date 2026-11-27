@@ -1442,6 +1442,284 @@ ServerStorage/Eclipse Animator Saves/EclipseRecovery [Folder]
 ServerStorage/Eclipse Animator Saves/EclipseRecovery/LegacySettings [Folder]
 ServerStorage/FetchInStudio [BoolValue]
 ServerStorage/NPCs [Folder]
+ServerStorage/Prefabs [Folder]
+ServerStorage/Prefabs/Hallway [Model]
+ServerStorage/Prefabs/Hallway/Carpet [Part] pos(-21.00, 0.55, -43.50) rot(0.00, 0.00, 0.00) size(30.00, 0.10, 25.00)
+ServerStorage/Prefabs/Hallway/Ceiling [Part] pos(-1.50, 20.00, -43.50) rot(0.00, 0.00, 0.00) size(1.00, 5.00, 25.00)
+ServerStorage/Prefabs/Hallway/Ceiling [Part] pos(-21.00, 23.00, -43.50) rot(0.00, 0.00, 0.00) size(40.00, 1.00, 25.00)
+ServerStorage/Prefabs/Hallway/Ceiling [Part] pos(-3.75, 17.00, -43.50) rot(0.00, 0.00, 0.00) size(5.50, 1.00, 25.00)
+ServerStorage/Prefabs/Hallway/Ceiling [Part] pos(-38.25, 17.00, -43.50) rot(0.00, 0.00, 0.00) size(5.50, 1.00, 25.00)
+ServerStorage/Prefabs/Hallway/Ceiling [Part] pos(-40.50, 20.00, -43.50) rot(0.00, 0.00, 0.00) size(1.00, 5.00, 25.00)
+ServerStorage/Prefabs/Hallway/Floor [Part] pos(-21.00, 0.25, -43.50) rot(0.00, 0.00, 0.00) size(40.00, 0.50, 25.00)
+ServerStorage/Prefabs/Hallway/LeftDetails [Model]
+ServerStorage/Prefabs/Hallway/LeftDetails/Border [Part] pos(-40.45, 2.00, -43.50) rot(0.00, 0.00, 0.00) size(0.10, 3.00, 24.00)
+ServerStorage/Prefabs/Hallway/LeftDetails/Border [Part] pos(-40.45, 3.55, -43.50) rot(0.00, -90.00, 0.00) size(24.00, 0.10, 0.10)
+ServerStorage/Prefabs/Hallway/LeftDetails/Pillar [Model]
+ServerStorage/Prefabs/Hallway/LeftDetails/Pillar [Model]
+ServerStorage/Prefabs/Hallway/LeftDetails/Pillar/CornerWedge [Part] pos(-39.75, 0.75, -31.75) rot(0.00, 180.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway/LeftDetails/Pillar/CornerWedge [Part] pos(-39.75, 0.75, -55.25) rot(0.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway/LeftDetails/Pillar/Pillar [Part] pos(-40.25, 8.50, -31.25) rot(0.00, 0.00, 0.00) size(0.50, 16.00, 0.50)
+ServerStorage/Prefabs/Hallway/LeftDetails/Pillar/Pillar [Part] pos(-40.25, 8.50, -55.75) rot(0.00, -90.00, 0.00) size(0.50, 16.00, 0.50)
+ServerStorage/Prefabs/Hallway/LeftDetails/Pillar/TopWedge [Part] pos(-39.75, 16.25, -31.25) rot(-90.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway/LeftDetails/Pillar/TopWedge [Part] pos(-39.75, 16.25, -55.75) rot(-90.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway/LeftDetails/Pillar/Wedge [Part] pos(-39.75, 0.75, -31.25) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway/LeftDetails/Pillar/Wedge [Part] pos(-39.75, 0.75, -55.75) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway/LeftDetails/Pillar/Wedge [Part] pos(-40.25, 0.75, -31.75) rot(0.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway/LeftDetails/Pillar/Wedge [Part] pos(-40.25, 0.75, -55.25) rot(0.00, 180.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway/LeftDetails/Slice [Part] pos(-40.47, 8.50, -37.50) rot(20.00, 0.00, 0.00) size(0.05, 12.00, 0.20)
+ServerStorage/Prefabs/Hallway/LeftDetails/Slice [Part] pos(-40.47, 8.50, -49.50) rot(-20.00, 0.00, 0.00) size(0.05, 12.00, 0.20)
+ServerStorage/Prefabs/Hallway/LeftDetails/TopBorder [Part] pos(-40.45, 15.00, -43.50) rot(0.00, 0.00, 0.00) size(0.10, 3.00, 24.00)
+ServerStorage/Prefabs/Hallway/LeftDetails/TopRope [Part] pos(-38.43, 15.18, -36.00) rot(35.00, -90.00, 0.00) size(0.25, 0.25, 5.50)
+ServerStorage/Prefabs/Hallway/LeftDetails/TopRope [Part] pos(-38.43, 15.18, -43.50) rot(35.00, -90.00, 0.00) size(0.25, 0.25, 5.50)
+ServerStorage/Prefabs/Hallway/LeftDetails/TopRope [Part] pos(-38.43, 15.18, -51.00) rot(35.00, -90.00, 0.00) size(0.25, 0.25, 5.50)
+ServerStorage/Prefabs/Hallway/LeftDetails/TopWedge [Part] pos(-39.95, 16.05, -43.50) rot(-90.00, -90.00, 0.00) size(24.00, 0.90, 0.90)
+ServerStorage/Prefabs/Hallway/Light [Model]
+ServerStorage/Prefabs/Hallway/Light [Model]
+ServerStorage/Prefabs/Hallway/Light/Base [Part] pos(-11.00, 19.25, -43.50) rot(0.00, 0.00, 0.00) size(4.00, 0.50, 25.00)
+ServerStorage/Prefabs/Hallway/Light/Base [Part] pos(-31.00, 19.25, -43.50) rot(0.00, 0.00, 0.00) size(4.00, 0.50, 25.00)
+ServerStorage/Prefabs/Hallway/Light/Light [Part] pos(-11.00, 18.75, -43.50) rot(0.00, 0.00, 0.00) size(3.00, 0.50, 25.00)
+ServerStorage/Prefabs/Hallway/Light/Light [Part] pos(-31.00, 18.75, -43.50) rot(0.00, 0.00, 0.00) size(3.00, 0.50, 25.00)
+ServerStorage/Prefabs/Hallway/Light/Light/SurfaceLight [SurfaceLight]
+ServerStorage/Prefabs/Hallway/Light/Light/SurfaceLight [SurfaceLight]
+ServerStorage/Prefabs/Hallway/Light/Pole [Part] pos(-12.50, 21.00, -32.25) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/Hallway/Light/Pole [Part] pos(-12.50, 21.00, -54.75) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/Hallway/Light/Pole [Part] pos(-29.50, 21.00, -32.25) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/Hallway/Light/Pole [Part] pos(-29.50, 21.00, -54.75) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/Hallway/Light/Pole [Part] pos(-32.50, 21.00, -32.25) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/Hallway/Light/Pole [Part] pos(-32.50, 21.00, -54.75) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/Hallway/Light/Pole [Part] pos(-9.50, 21.00, -32.25) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/Hallway/Light/Pole [Part] pos(-9.50, 21.00, -54.75) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/Hallway/RightDetails [Model]
+ServerStorage/Prefabs/Hallway/RightDetails/Border [Part] pos(-1.55, 2.00, -43.50) rot(0.00, 180.00, 0.00) size(0.10, 3.00, 24.00)
+ServerStorage/Prefabs/Hallway/RightDetails/Border [Part] pos(-1.55, 3.55, -43.50) rot(0.00, 90.00, 0.00) size(24.00, 0.10, 0.10)
+ServerStorage/Prefabs/Hallway/RightDetails/Pillar [Model]
+ServerStorage/Prefabs/Hallway/RightDetails/Pillar [Model]
+ServerStorage/Prefabs/Hallway/RightDetails/Pillar/CornerWedge [Part] pos(-2.25, 0.75, -31.75) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway/RightDetails/Pillar/CornerWedge [Part] pos(-2.25, 0.75, -55.25) rot(0.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway/RightDetails/Pillar/Pillar [Part] pos(-1.75, 8.50, -31.25) rot(0.00, 90.00, 0.00) size(0.50, 16.00, 0.50)
+ServerStorage/Prefabs/Hallway/RightDetails/Pillar/Pillar [Part] pos(-1.75, 8.50, -55.75) rot(0.00, 180.00, 0.00) size(0.50, 16.00, 0.50)
+ServerStorage/Prefabs/Hallway/RightDetails/Pillar/TopWedge [Part] pos(-2.25, 16.25, -31.25) rot(-90.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway/RightDetails/Pillar/TopWedge [Part] pos(-2.25, 16.25, -55.75) rot(-90.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway/RightDetails/Pillar/Wedge [Part] pos(-1.75, 0.75, -31.75) rot(0.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway/RightDetails/Pillar/Wedge [Part] pos(-1.75, 0.75, -55.25) rot(0.00, 180.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway/RightDetails/Pillar/Wedge [Part] pos(-2.25, 0.75, -31.25) rot(0.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway/RightDetails/Pillar/Wedge [Part] pos(-2.25, 0.75, -55.75) rot(0.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway/RightDetails/Slice [Part] pos(-1.53, 8.50, -37.50) rot(-20.00, 180.00, 0.00) size(0.05, 12.00, 0.20)
+ServerStorage/Prefabs/Hallway/RightDetails/Slice [Part] pos(-1.53, 8.50, -49.50) rot(20.00, 180.00, 0.00) size(0.05, 12.00, 0.20)
+ServerStorage/Prefabs/Hallway/RightDetails/TopBorder [Part] pos(-1.55, 15.00, -43.50) rot(0.00, 180.00, 0.00) size(0.10, 3.00, 24.00)
+ServerStorage/Prefabs/Hallway/RightDetails/TopRope [Part] pos(-3.57, 15.18, -36.00) rot(35.00, 90.00, 0.00) size(0.25, 0.25, 5.50)
+ServerStorage/Prefabs/Hallway/RightDetails/TopRope [Part] pos(-3.57, 15.18, -43.50) rot(35.00, 90.00, 0.00) size(0.25, 0.25, 5.50)
+ServerStorage/Prefabs/Hallway/RightDetails/TopRope [Part] pos(-3.57, 15.18, -51.00) rot(35.00, 90.00, 0.00) size(0.25, 0.25, 5.50)
+ServerStorage/Prefabs/Hallway/RightDetails/TopWedge [Part] pos(-2.05, 16.05, -43.50) rot(-90.00, 90.00, 0.00) size(24.00, 0.90, 0.90)
+ServerStorage/Prefabs/Hallway/Wall [Part] pos(-1.25, 8.50, -43.50) rot(0.00, 180.00, 0.00) size(0.50, 16.00, 25.00)
+ServerStorage/Prefabs/Hallway/Wall [Part] pos(-40.75, 8.50, -43.50) rot(0.00, 0.00, 0.00) size(0.50, 16.00, 25.00)
+ServerStorage/Prefabs/Hallway3Way [Model]
+ServerStorage/Prefabs/Hallway3Way/Carpet [Part] pos(-61.00, 0.55, -58.50) rot(0.00, 0.00, 0.00) size(30.00, 0.10, 5.00)
+ServerStorage/Prefabs/Hallway3Way/Carpet [Part] pos(-61.00, 0.55, -76.00) rot(0.00, 90.00, 0.00) size(30.00, 0.10, 40.00)
+ServerStorage/Prefabs/Hallway3Way/Ceiling [Part] pos(-41.50, 20.00, -56.50) rot(0.00, 90.00, 0.00) size(1.00, 5.00, 1.00)
+ServerStorage/Prefabs/Hallway3Way/Ceiling [Part] pos(-43.75, 17.00, -58.75) rot(0.00, 90.00, 0.00) size(5.50, 1.00, 5.50)
+ServerStorage/Prefabs/Hallway3Way/Ceiling [Part] pos(-61.00, 17.00, -93.25) rot(0.00, 90.00, 0.00) size(5.50, 1.00, 40.00)
+ServerStorage/Prefabs/Hallway3Way/Ceiling [Part] pos(-61.00, 20.00, -95.50) rot(0.00, 90.00, 0.00) size(1.00, 5.00, 40.00)
+ServerStorage/Prefabs/Hallway3Way/Ceiling [Part] pos(-61.00, 23.00, -76.00) rot(0.00, 90.00, 0.00) size(40.00, 1.00, 40.00)
+ServerStorage/Prefabs/Hallway3Way/Ceiling [Part] pos(-78.25, 17.00, -58.75) rot(0.00, 0.00, 0.00) size(5.50, 1.00, 5.50)
+ServerStorage/Prefabs/Hallway3Way/Ceiling [Part] pos(-80.50, 20.00, -56.50) rot(0.00, 0.00, 0.00) size(1.00, 5.00, 1.00)
+ServerStorage/Prefabs/Hallway3Way/Floor [Part] pos(-61.00, 0.25, -76.00) rot(0.00, 90.00, 0.00) size(40.00, 0.50, 40.00)
+ServerStorage/Prefabs/Hallway3Way/FrontDetails [Model]
+ServerStorage/Prefabs/Hallway3Way/FrontDetails/Pillar [Model]
+ServerStorage/Prefabs/Hallway3Way/FrontDetails/Pillar/CornerWedge [Part] pos(-79.75, 0.75, -57.25) rot(0.00, 180.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway3Way/FrontDetails/Pillar/Pillar [Part] pos(-80.50, 8.50, -56.50) rot(0.00, 0.00, 0.00) size(1.00, 16.00, 1.00)
+ServerStorage/Prefabs/Hallway3Way/FrontDetails/Pillar/TopWedge [Part] pos(-79.75, 16.25, -56.25) rot(-90.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway3Way/FrontDetails/Pillar/Wedge [Part] pos(-79.75, 0.75, -56.50) rot(0.00, -90.00, 0.00) size(1.00, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway3Way/FrontDetails/Pillar/Wedge [Part] pos(-80.50, 0.75, -57.25) rot(0.00, 0.00, 0.00) size(1.00, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway3Way/LeftDetails [Model]
+ServerStorage/Prefabs/Hallway3Way/LeftDetails/Pillar [Model]
+ServerStorage/Prefabs/Hallway3Way/LeftDetails/Pillar/CornerWedge [Part] pos(-42.25, 0.75, -57.25) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway3Way/LeftDetails/Pillar/Pillar [Part] pos(-41.50, 8.50, -56.50) rot(0.00, 90.00, 0.00) size(1.00, 16.00, 1.00)
+ServerStorage/Prefabs/Hallway3Way/LeftDetails/Pillar/TopWedge [Part] pos(-41.25, 16.25, -57.25) rot(-90.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway3Way/LeftDetails/Pillar/Wedge [Part] pos(-41.50, 0.75, -57.25) rot(0.00, 0.00, 0.00) size(1.00, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway3Way/LeftDetails/Pillar/Wedge [Part] pos(-42.25, 0.75, -56.50) rot(0.00, 90.00, 0.00) size(1.00, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway3Way/Light [Model]
+ServerStorage/Prefabs/Hallway3Way/Light [Model]
+ServerStorage/Prefabs/Hallway3Way/Light/Base [Part] pos(-61.00, 19.25, -66.00) rot(0.00, 90.00, 0.00) size(4.00, 0.50, 25.00)
+ServerStorage/Prefabs/Hallway3Way/Light/Base [Part] pos(-61.00, 19.25, -86.00) rot(0.00, 90.00, 0.00) size(4.00, 0.50, 25.00)
+ServerStorage/Prefabs/Hallway3Way/Light/Light [Part] pos(-61.00, 18.75, -66.00) rot(0.00, 90.00, 0.00) size(3.00, 0.50, 25.00)
+ServerStorage/Prefabs/Hallway3Way/Light/Light [Part] pos(-61.00, 18.75, -86.00) rot(0.00, 90.00, 0.00) size(3.00, 0.50, 25.00)
+ServerStorage/Prefabs/Hallway3Way/Light/Light/SurfaceLight [SurfaceLight]
+ServerStorage/Prefabs/Hallway3Way/Light/Light/SurfaceLight [SurfaceLight]
+ServerStorage/Prefabs/Hallway3Way/Light/Pole [Part] pos(-49.75, 21.00, -64.50) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/Hallway3Way/Light/Pole [Part] pos(-49.75, 21.00, -67.50) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/Hallway3Way/Light/Pole [Part] pos(-49.75, 21.00, -84.50) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/Hallway3Way/Light/Pole [Part] pos(-49.75, 21.00, -87.50) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/Hallway3Way/Light/Pole [Part] pos(-72.25, 21.00, -64.50) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/Hallway3Way/Light/Pole [Part] pos(-72.25, 21.00, -67.50) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/Hallway3Way/Light/Pole [Part] pos(-72.25, 21.00, -84.50) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/Hallway3Way/Light/Pole [Part] pos(-72.25, 21.00, -87.50) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/Hallway3Way/RightDetails [Model]
+ServerStorage/Prefabs/Hallway3Way/RightDetails/Border [Part] pos(-61.00, 2.00, -95.45) rot(0.00, -90.00, 0.00) size(0.10, 3.00, 39.00)
+ServerStorage/Prefabs/Hallway3Way/RightDetails/Border [Part] pos(-61.00, 3.55, -95.45) rot(0.00, 180.00, 0.00) size(39.00, 0.10, 0.10)
+ServerStorage/Prefabs/Hallway3Way/RightDetails/CornerWedge [Part] pos(-41.75, 0.75, -94.75) rot(0.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway3Way/RightDetails/Pillar [Model]
+ServerStorage/Prefabs/Hallway3Way/RightDetails/Pillar [Model]
+ServerStorage/Prefabs/Hallway3Way/RightDetails/Pillar/Pillar [Part] pos(-41.25, 8.50, -95.25) rot(0.00, 180.00, 0.00) size(0.50, 16.00, 0.50)
+ServerStorage/Prefabs/Hallway3Way/RightDetails/Pillar/Pillar [Part] pos(-80.75, 8.50, -95.25) rot(0.00, -90.00, 0.00) size(0.50, 16.00, 0.50)
+ServerStorage/Prefabs/Hallway3Way/RightDetails/Pillar/TopWedge [Part] pos(-41.25, 16.25, -94.75) rot(-90.00, 180.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway3Way/RightDetails/Pillar/TopWedge [Part] pos(-80.25, 16.25, -95.25) rot(-90.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway3Way/RightDetails/Pillar/Wedge [Part] pos(-41.25, 0.75, -94.75) rot(0.00, 180.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway3Way/RightDetails/Pillar/Wedge [Part] pos(-41.75, 0.75, -95.25) rot(0.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway3Way/RightDetails/Pillar/Wedge [Part] pos(-80.25, 0.75, -95.25) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway3Way/RightDetails/Pillar/Wedge [Part] pos(-80.75, 0.75, -94.75) rot(0.00, 180.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway3Way/RightDetails/Slice [Part] pos(-49.00, 8.50, -95.47) rot(-20.00, -90.00, 0.00) size(0.05, 12.00, 0.20)
+ServerStorage/Prefabs/Hallway3Way/RightDetails/Slice [Part] pos(-61.00, 8.50, -95.47) rot(20.00, -90.00, 0.00) size(0.05, 12.00, 0.20)
+ServerStorage/Prefabs/Hallway3Way/RightDetails/Slice [Part] pos(-73.00, 8.50, -95.47) rot(-20.00, -90.00, 0.00) size(0.05, 12.00, 0.20)
+ServerStorage/Prefabs/Hallway3Way/RightDetails/TopBorder [Part] pos(-61.00, 15.00, -95.45) rot(0.00, -90.00, 0.00) size(0.10, 3.00, 39.00)
+ServerStorage/Prefabs/Hallway3Way/RightDetails/TopRope [Part] pos(-46.00, 15.18, -93.43) rot(35.00, 180.00, 0.00) size(0.25, 0.25, 5.50)
+ServerStorage/Prefabs/Hallway3Way/RightDetails/TopRope [Part] pos(-53.50, 15.18, -93.43) rot(35.00, 180.00, 0.00) size(0.25, 0.25, 5.50)
+ServerStorage/Prefabs/Hallway3Way/RightDetails/TopRope [Part] pos(-61.00, 15.18, -93.43) rot(35.00, 180.00, 0.00) size(0.25, 0.25, 5.50)
+ServerStorage/Prefabs/Hallway3Way/RightDetails/TopRope [Part] pos(-68.50, 15.18, -93.43) rot(35.00, 180.00, 0.00) size(0.25, 0.25, 5.50)
+ServerStorage/Prefabs/Hallway3Way/RightDetails/TopRope [Part] pos(-76.00, 15.18, -93.43) rot(35.00, 180.00, 0.00) size(0.25, 0.25, 5.50)
+ServerStorage/Prefabs/Hallway3Way/RightDetails/TopWedge [Part] pos(-61.00, 16.05, -94.95) rot(-90.00, 180.00, 0.00) size(39.00, 0.90, 0.90)
+ServerStorage/Prefabs/Hallway3Way/Wall [Part] pos(-41.25, 8.50, -56.25) rot(0.00, 90.00, 0.00) size(0.50, 16.00, 0.50)
+ServerStorage/Prefabs/Hallway3Way/Wall [Part] pos(-61.00, 8.50, -95.75) rot(0.00, -90.00, 0.00) size(0.50, 16.00, 40.00)
+ServerStorage/Prefabs/Hallway4Way [Model]
+ServerStorage/Prefabs/Hallway4Way/Carpet [Part] pos(-101.00, 0.55, -58.50) rot(0.00, 0.00, 0.00) size(30.00, 0.10, 5.00)
+ServerStorage/Prefabs/Hallway4Way/Carpet [Part] pos(-101.00, 0.55, -76.00) rot(0.00, 90.00, 0.00) size(30.00, 0.10, 40.00)
+ServerStorage/Prefabs/Hallway4Way/Carpet [Part] pos(-101.00, 0.55, -93.50) rot(0.00, 0.00, 0.00) size(30.00, 0.10, 5.00)
+ServerStorage/Prefabs/Hallway4Way/Ceiling [Part] pos(-101.00, 23.00, -76.00) rot(0.00, 90.00, 0.00) size(40.00, 1.00, 40.00)
+ServerStorage/Prefabs/Hallway4Way/Ceiling [Part] pos(-118.25, 17.00, -58.75) rot(0.00, 0.00, 0.00) size(5.50, 1.00, 5.50)
+ServerStorage/Prefabs/Hallway4Way/Ceiling [Part] pos(-118.25, 17.00, -93.25) rot(0.00, -90.00, 0.00) size(5.50, 1.00, 5.50)
+ServerStorage/Prefabs/Hallway4Way/Ceiling [Part] pos(-120.50, 20.00, -56.50) rot(0.00, 0.00, 0.00) size(1.00, 5.00, 1.00)
+ServerStorage/Prefabs/Hallway4Way/Ceiling [Part] pos(-120.50, 20.00, -95.50) rot(0.00, -90.00, 0.00) size(1.00, 5.00, 1.00)
+ServerStorage/Prefabs/Hallway4Way/Ceiling [Part] pos(-81.50, 20.00, -56.50) rot(0.00, 90.00, 0.00) size(1.00, 5.00, 1.00)
+ServerStorage/Prefabs/Hallway4Way/Ceiling [Part] pos(-81.50, 20.00, -95.50) rot(0.00, 180.00, 0.00) size(1.00, 5.00, 1.00)
+ServerStorage/Prefabs/Hallway4Way/Ceiling [Part] pos(-83.75, 17.00, -58.75) rot(0.00, 90.00, 0.00) size(5.50, 1.00, 5.50)
+ServerStorage/Prefabs/Hallway4Way/Ceiling [Part] pos(-83.75, 17.00, -93.25) rot(0.00, 180.00, 0.00) size(5.50, 1.00, 5.50)
+ServerStorage/Prefabs/Hallway4Way/Floor [Part] pos(-101.00, 0.25, -76.00) rot(0.00, 90.00, 0.00) size(40.00, 0.50, 40.00)
+ServerStorage/Prefabs/Hallway4Way/FrontDetails [Model]
+ServerStorage/Prefabs/Hallway4Way/FrontDetails [Model]
+ServerStorage/Prefabs/Hallway4Way/FrontDetails/Pillar [Model]
+ServerStorage/Prefabs/Hallway4Way/FrontDetails/Pillar [Model]
+ServerStorage/Prefabs/Hallway4Way/FrontDetails/Pillar/CornerWedge [Part] pos(-119.75, 0.75, -57.25) rot(0.00, 180.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway4Way/FrontDetails/Pillar/CornerWedge [Part] pos(-82.25, 0.75, -94.75) rot(0.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway4Way/FrontDetails/Pillar/Pillar [Part] pos(-120.50, 8.50, -56.50) rot(0.00, 0.00, 0.00) size(1.00, 16.00, 1.00)
+ServerStorage/Prefabs/Hallway4Way/FrontDetails/Pillar/Pillar [Part] pos(-81.50, 8.50, -95.50) rot(0.00, 180.00, 0.00) size(1.00, 16.00, 1.00)
+ServerStorage/Prefabs/Hallway4Way/FrontDetails/Pillar/TopWedge [Part] pos(-119.75, 16.25, -56.25) rot(-90.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway4Way/FrontDetails/Pillar/TopWedge [Part] pos(-82.25, 16.25, -95.75) rot(-90.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway4Way/FrontDetails/Pillar/Wedge [Part] pos(-119.75, 0.75, -56.50) rot(0.00, -90.00, 0.00) size(1.00, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway4Way/FrontDetails/Pillar/Wedge [Part] pos(-120.50, 0.75, -57.25) rot(0.00, 0.00, 0.00) size(1.00, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway4Way/FrontDetails/Pillar/Wedge [Part] pos(-81.50, 0.75, -94.75) rot(0.00, 180.00, 0.00) size(1.00, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway4Way/FrontDetails/Pillar/Wedge [Part] pos(-82.25, 0.75, -95.50) rot(0.00, 90.00, 0.00) size(1.00, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway4Way/LeftDetails [Model]
+ServerStorage/Prefabs/Hallway4Way/LeftDetails [Model]
+ServerStorage/Prefabs/Hallway4Way/LeftDetails/Pillar [Model]
+ServerStorage/Prefabs/Hallway4Way/LeftDetails/Pillar [Model]
+ServerStorage/Prefabs/Hallway4Way/LeftDetails/Pillar/CornerWedge [Part] pos(-119.75, 0.75, -94.75) rot(0.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway4Way/LeftDetails/Pillar/CornerWedge [Part] pos(-82.25, 0.75, -57.25) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway4Way/LeftDetails/Pillar/Pillar [Part] pos(-120.50, 8.50, -95.50) rot(0.00, -90.00, 0.00) size(1.00, 16.00, 1.00)
+ServerStorage/Prefabs/Hallway4Way/LeftDetails/Pillar/Pillar [Part] pos(-81.50, 8.50, -56.50) rot(0.00, 90.00, 0.00) size(1.00, 16.00, 1.00)
+ServerStorage/Prefabs/Hallway4Way/LeftDetails/Pillar/TopWedge [Part] pos(-120.75, 16.25, -94.75) rot(-90.00, -180.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway4Way/LeftDetails/Pillar/TopWedge [Part] pos(-81.25, 16.25, -57.25) rot(-90.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway4Way/LeftDetails/Pillar/Wedge [Part] pos(-119.75, 0.75, -95.50) rot(0.00, -90.00, 0.00) size(1.00, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway4Way/LeftDetails/Pillar/Wedge [Part] pos(-120.50, 0.75, -94.75) rot(0.00, 180.00, 0.00) size(1.00, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway4Way/LeftDetails/Pillar/Wedge [Part] pos(-81.50, 0.75, -57.25) rot(0.00, 0.00, 0.00) size(1.00, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway4Way/LeftDetails/Pillar/Wedge [Part] pos(-82.25, 0.75, -56.50) rot(0.00, 90.00, 0.00) size(1.00, 0.50, 0.50)
+ServerStorage/Prefabs/Hallway4Way/Light [Model]
+ServerStorage/Prefabs/Hallway4Way/Light [Model]
+ServerStorage/Prefabs/Hallway4Way/Light/Base [Part] pos(-101.00, 19.25, -66.00) rot(0.00, 90.00, 0.00) size(4.00, 0.50, 25.00)
+ServerStorage/Prefabs/Hallway4Way/Light/Base [Part] pos(-101.00, 19.25, -86.00) rot(0.00, 90.00, 0.00) size(4.00, 0.50, 25.00)
+ServerStorage/Prefabs/Hallway4Way/Light/Light [Part] pos(-101.00, 18.75, -66.00) rot(0.00, 90.00, 0.00) size(3.00, 0.50, 25.00)
+ServerStorage/Prefabs/Hallway4Way/Light/Light [Part] pos(-101.00, 18.75, -86.00) rot(0.00, 90.00, 0.00) size(3.00, 0.50, 25.00)
+ServerStorage/Prefabs/Hallway4Way/Light/Light/SurfaceLight [SurfaceLight]
+ServerStorage/Prefabs/Hallway4Way/Light/Light/SurfaceLight [SurfaceLight]
+ServerStorage/Prefabs/Hallway4Way/Light/Pole [Part] pos(-112.25, 21.00, -64.50) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/Hallway4Way/Light/Pole [Part] pos(-112.25, 21.00, -67.50) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/Hallway4Way/Light/Pole [Part] pos(-112.25, 21.00, -84.50) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/Hallway4Way/Light/Pole [Part] pos(-112.25, 21.00, -87.50) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/Hallway4Way/Light/Pole [Part] pos(-89.75, 21.00, -64.50) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/Hallway4Way/Light/Pole [Part] pos(-89.75, 21.00, -67.50) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/Hallway4Way/Light/Pole [Part] pos(-89.75, 21.00, -84.50) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/Hallway4Way/Light/Pole [Part] pos(-89.75, 21.00, -87.50) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/Hallway4Way/Wall [Part] pos(-81.25, 8.50, -56.25) rot(0.00, 90.00, 0.00) size(0.50, 16.00, 0.50)
+ServerStorage/Prefabs/HallwayCorner [Model]
+ServerStorage/Prefabs/HallwayCorner/Carpet [Part] pos(-21.00, 0.55, -73.50) rot(0.00, 0.00, 0.00) size(30.00, 0.10, 35.00)
+ServerStorage/Prefabs/HallwayCorner/Carpet [Part] pos(-38.50, 0.55, -76.00) rot(0.00, -90.00, 0.00) size(30.00, 0.10, 5.00)
+ServerStorage/Prefabs/HallwayCorner/Ceiling [Part] pos(-1.50, 20.00, -76.00) rot(0.00, 0.00, 0.00) size(1.00, 5.00, 40.00)
+ServerStorage/Prefabs/HallwayCorner/Ceiling [Part] pos(-21.00, 17.00, -93.25) rot(0.00, -90.00, 0.00) size(5.50, 1.00, 40.00)
+ServerStorage/Prefabs/HallwayCorner/Ceiling [Part] pos(-21.00, 23.00, -76.00) rot(0.00, 0.00, 0.00) size(40.00, 1.00, 40.00)
+ServerStorage/Prefabs/HallwayCorner/Ceiling [Part] pos(-21.50, 20.00, -95.50) rot(0.00, -90.00, 0.00) size(1.00, 5.00, 39.00)
+ServerStorage/Prefabs/HallwayCorner/Ceiling [Part] pos(-3.75, 17.00, -76.00) rot(0.00, 0.00, 0.00) size(5.50, 1.00, 40.00)
+ServerStorage/Prefabs/HallwayCorner/Ceiling [Part] pos(-38.25, 17.00, -58.75) rot(0.00, 0.00, 0.00) size(5.50, 1.00, 5.50)
+ServerStorage/Prefabs/HallwayCorner/Ceiling [Part] pos(-40.50, 20.00, -56.50) rot(0.00, 0.00, 0.00) size(1.00, 5.00, 1.00)
+ServerStorage/Prefabs/HallwayCorner/Floor [Part] pos(-21.00, 0.25, -76.00) rot(0.00, 0.00, 0.00) size(40.00, 0.50, 40.00)
+ServerStorage/Prefabs/HallwayCorner/FrontDetails [Model]
+ServerStorage/Prefabs/HallwayCorner/FrontDetails/Border [Part] pos(-21.00, 2.00, -95.45) rot(0.00, -90.00, 0.00) size(0.10, 3.00, 39.00)
+ServerStorage/Prefabs/HallwayCorner/FrontDetails/Border [Part] pos(-21.00, 3.55, -95.45) rot(0.00, 180.00, 0.00) size(39.00, 0.10, 0.10)
+ServerStorage/Prefabs/HallwayCorner/FrontDetails/Pillar [Model]
+ServerStorage/Prefabs/HallwayCorner/FrontDetails/Pillar [Model]
+ServerStorage/Prefabs/HallwayCorner/FrontDetails/Pillar/CornerWedge [Part] pos(-2.25, 0.75, -94.75) rot(0.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/HallwayCorner/FrontDetails/Pillar/CornerWedge [Part] pos(-40.25, 0.75, -94.75) rot(0.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/HallwayCorner/FrontDetails/Pillar/Pillar [Part] pos(-1.75, 8.50, -95.25) rot(0.00, 180.00, 0.00) size(0.50, 16.00, 0.50)
+ServerStorage/Prefabs/HallwayCorner/FrontDetails/Pillar/Pillar [Part] pos(-40.75, 8.50, -95.25) rot(0.00, -90.00, 0.00) size(0.50, 16.00, 0.50)
+ServerStorage/Prefabs/HallwayCorner/FrontDetails/Pillar/TopWedge [Part] pos(-2.25, 16.25, -95.25) rot(-90.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/HallwayCorner/FrontDetails/Pillar/TopWedge [Part] pos(-40.75, 16.25, -94.75) rot(-90.00, 180.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/HallwayCorner/FrontDetails/Pillar/Wedge [Part] pos(-1.75, 0.75, -94.75) rot(0.00, 180.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/HallwayCorner/FrontDetails/Pillar/Wedge [Part] pos(-2.25, 0.75, -95.25) rot(0.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/HallwayCorner/FrontDetails/Pillar/Wedge [Part] pos(-40.25, 0.75, -95.25) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/HallwayCorner/FrontDetails/Pillar/Wedge [Part] pos(-40.75, 0.75, -94.75) rot(0.00, 180.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/HallwayCorner/FrontDetails/Slice [Part] pos(-21.00, 8.50, -95.47) rot(20.00, -90.00, 0.00) size(0.05, 12.00, 0.20)
+ServerStorage/Prefabs/HallwayCorner/FrontDetails/Slice [Part] pos(-33.00, 8.50, -95.47) rot(-20.00, -90.00, 0.00) size(0.05, 12.00, 0.20)
+ServerStorage/Prefabs/HallwayCorner/FrontDetails/Slice [Part] pos(-9.00, 8.50, -95.47) rot(-20.00, -90.00, 0.00) size(0.05, 12.00, 0.20)
+ServerStorage/Prefabs/HallwayCorner/FrontDetails/TopBorder [Part] pos(-21.25, 15.00, -95.45) rot(0.00, -90.00, 0.00) size(0.10, 3.00, 38.50)
+ServerStorage/Prefabs/HallwayCorner/FrontDetails/TopRope [Part] pos(-13.50, 15.18, -93.43) rot(35.00, 180.00, 0.00) size(0.25, 0.25, 5.50)
+ServerStorage/Prefabs/HallwayCorner/FrontDetails/TopRope [Part] pos(-21.00, 15.18, -93.43) rot(35.00, 180.00, 0.00) size(0.25, 0.25, 5.50)
+ServerStorage/Prefabs/HallwayCorner/FrontDetails/TopRope [Part] pos(-28.50, 15.18, -93.43) rot(35.00, 180.00, 0.00) size(0.25, 0.25, 5.50)
+ServerStorage/Prefabs/HallwayCorner/FrontDetails/TopRope [Part] pos(-36.00, 15.18, -93.43) rot(35.00, 180.00, 0.00) size(0.25, 0.25, 5.50)
+ServerStorage/Prefabs/HallwayCorner/FrontDetails/TopRope [Part] pos(-6.00, 15.18, -93.43) rot(35.00, 180.00, 0.00) size(0.25, 0.25, 5.50)
+ServerStorage/Prefabs/HallwayCorner/FrontDetails/TopWedge [Part] pos(-21.00, 16.05, -94.95) rot(-90.00, 180.00, 0.00) size(39.00, 0.90, 0.90)
+ServerStorage/Prefabs/HallwayCorner/LeftDetails [Model]
+ServerStorage/Prefabs/HallwayCorner/LeftDetails/Pillar [Model]
+ServerStorage/Prefabs/HallwayCorner/LeftDetails/Pillar/CornerWedge [Part] pos(-39.75, 0.75, -57.25) rot(0.00, 180.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/HallwayCorner/LeftDetails/Pillar/Pillar [Part] pos(-40.50, 8.50, -56.50) rot(0.00, 0.00, 0.00) size(1.00, 16.00, 1.00)
+ServerStorage/Prefabs/HallwayCorner/LeftDetails/Pillar/TopWedge [Part] pos(-39.75, 16.25, -56.25) rot(-90.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/HallwayCorner/LeftDetails/Pillar/Wedge [Part] pos(-39.75, 0.75, -56.50) rot(0.00, -90.00, 0.00) size(1.00, 0.50, 0.50)
+ServerStorage/Prefabs/HallwayCorner/LeftDetails/Pillar/Wedge [Part] pos(-40.50, 0.75, -57.25) rot(0.00, 0.00, 0.00) size(1.00, 0.50, 0.50)
+ServerStorage/Prefabs/HallwayCorner/Light [Model]
+ServerStorage/Prefabs/HallwayCorner/Light [Model]
+ServerStorage/Prefabs/HallwayCorner/Light/Base [Part] pos(-11.00, 19.25, -76.00) rot(0.00, 0.00, 0.00) size(4.00, 0.50, 25.00)
+ServerStorage/Prefabs/HallwayCorner/Light/Base [Part] pos(-31.00, 19.25, -76.00) rot(0.00, 0.00, 0.00) size(4.00, 0.50, 25.00)
+ServerStorage/Prefabs/HallwayCorner/Light/Light [Part] pos(-11.00, 18.75, -76.00) rot(0.00, 0.00, 0.00) size(3.00, 0.50, 25.00)
+ServerStorage/Prefabs/HallwayCorner/Light/Light [Part] pos(-31.00, 18.75, -76.00) rot(0.00, 0.00, 0.00) size(3.00, 0.50, 25.00)
+ServerStorage/Prefabs/HallwayCorner/Light/Light/SurfaceLight [SurfaceLight]
+ServerStorage/Prefabs/HallwayCorner/Light/Light/SurfaceLight [SurfaceLight]
+ServerStorage/Prefabs/HallwayCorner/Light/Pole [Part] pos(-12.50, 21.00, -64.75) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/HallwayCorner/Light/Pole [Part] pos(-12.50, 21.00, -87.25) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/HallwayCorner/Light/Pole [Part] pos(-29.50, 21.00, -64.75) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/HallwayCorner/Light/Pole [Part] pos(-29.50, 21.00, -87.25) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/HallwayCorner/Light/Pole [Part] pos(-32.50, 21.00, -64.75) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/HallwayCorner/Light/Pole [Part] pos(-32.50, 21.00, -87.25) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/HallwayCorner/Light/Pole [Part] pos(-9.50, 21.00, -64.75) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/HallwayCorner/Light/Pole [Part] pos(-9.50, 21.00, -87.25) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+ServerStorage/Prefabs/HallwayCorner/RightDetails [Model]
+ServerStorage/Prefabs/HallwayCorner/RightDetails/Border [Part] pos(-1.55, 2.00, -76.00) rot(0.00, 180.00, 0.00) size(0.10, 3.00, 39.00)
+ServerStorage/Prefabs/HallwayCorner/RightDetails/Border [Part] pos(-1.55, 3.55, -76.00) rot(0.00, 90.00, 0.00) size(39.00, 0.10, 0.10)
+ServerStorage/Prefabs/HallwayCorner/RightDetails/Pillar [Model]
+ServerStorage/Prefabs/HallwayCorner/RightDetails/Pillar/CornerWedge [Part] pos(-2.25, 0.75, -56.75) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/HallwayCorner/RightDetails/Pillar/Pillar [Part] pos(-1.75, 8.50, -56.25) rot(0.00, 90.00, 0.00) size(0.50, 16.00, 0.50)
+ServerStorage/Prefabs/HallwayCorner/RightDetails/Pillar/TopWedge [Part] pos(-2.25, 16.25, -56.25) rot(-90.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/HallwayCorner/RightDetails/Pillar/Wedge [Part] pos(-1.75, 0.75, -56.75) rot(0.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/HallwayCorner/RightDetails/Pillar/Wedge [Part] pos(-2.25, 0.75, -56.25) rot(0.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/HallwayCorner/RightDetails/Slice [Part] pos(-1.52, 8.50, -64.00) rot(-20.00, -180.00, 0.00) size(0.05, 12.00, 0.20)
+ServerStorage/Prefabs/HallwayCorner/RightDetails/Slice [Part] pos(-1.52, 8.50, -76.00) rot(20.00, -180.00, 0.00) size(0.05, 12.00, 0.20)
+ServerStorage/Prefabs/HallwayCorner/RightDetails/Slice [Part] pos(-1.52, 8.50, -88.00) rot(-20.00, -180.00, 0.00) size(0.05, 12.00, 0.20)
+ServerStorage/Prefabs/HallwayCorner/RightDetails/TopBorder [Part] pos(-1.55, 15.00, -76.00) rot(0.00, 180.00, 0.00) size(0.10, 3.00, 39.00)
+ServerStorage/Prefabs/HallwayCorner/RightDetails/TopRope [Part] pos(-3.57, 15.18, -61.00) rot(35.00, 90.00, 0.00) size(0.25, 0.25, 5.50)
+ServerStorage/Prefabs/HallwayCorner/RightDetails/TopRope [Part] pos(-3.57, 15.18, -68.50) rot(35.00, 90.00, 0.00) size(0.25, 0.25, 5.50)
+ServerStorage/Prefabs/HallwayCorner/RightDetails/TopRope [Part] pos(-3.57, 15.18, -76.00) rot(35.00, 90.00, 0.00) size(0.25, 0.25, 5.50)
+ServerStorage/Prefabs/HallwayCorner/RightDetails/TopRope [Part] pos(-3.57, 15.18, -83.50) rot(35.00, 90.00, 0.00) size(0.25, 0.25, 5.50)
+ServerStorage/Prefabs/HallwayCorner/RightDetails/TopRope [Part] pos(-3.57, 15.18, -91.00) rot(35.00, 90.00, 0.00) size(0.25, 0.25, 5.50)
+ServerStorage/Prefabs/HallwayCorner/RightDetails/TopWedge [Part] pos(-2.05, 16.05, -76.00) rot(-90.00, 90.00, 0.00) size(39.00, 0.90, 0.90)
+ServerStorage/Prefabs/HallwayCorner/Wall [Part] pos(-1.25, 8.50, -76.00) rot(0.00, 180.00, 0.00) size(0.50, 16.00, 40.00)
+ServerStorage/Prefabs/HallwayCorner/Wall [Part] pos(-21.00, 8.50, -95.75) rot(0.00, 90.00, 0.00) size(0.50, 16.00, 40.00)
+ServerStorage/Prefabs/HallwayCorner/Wall [Part] pos(-40.75, 8.50, -56.25) rot(0.00, 0.00, 0.00) size(0.50, 16.00, 0.50)
 ServerStorage/RBX_ANIMSAVES [Model]
 ServerStorage/RBX_ANIMSAVES/Rig [ObjectValue]
 ServerStorage/RBX_ANIMSAVES/Rig [ObjectValue]
@@ -2839,6 +3117,10 @@ Workspace/HazardHitbox/BillboardGui/Warning [Frame] pos(0.5, 0, 0.5, 0) size(0.6
 Workspace/HazardHitbox/BillboardGui/Warning/Progress [Frame] pos(0, 0, 0, 0) size(0.2, 0, 1, 0)
 Workspace/HazardHitbox/BillboardGui/Warning/TextLabel [TextLabel] pos(0, 0, 0, 0) size(1, 0, 1, 0)
 Workspace/HazardHitbox/BillboardGui/Warning/UIStroke [UIStroke]
+Workspace/ReactorCore [Model]
+Workspace/ReactorCore/Inner [Part] pos(0.00, 60.00, 0.00) rot(0.00, 0.00, 0.00) size(12.00, 12.00, 12.00)
+Workspace/ReactorCore/Inner/Center [Attachment]
+Workspace/ReactorCore/Shield [Part] pos(0.00, 60.00, 0.00) rot(0.00, 0.00, 0.00) size(15.00, 15.00, 15.00)
 Workspace/Rig [Model]
 Workspace/Rig/AnimSaves [ObjectValue]
 Workspace/Rig/Animate [LocalScript]
@@ -2904,12 +3186,12 @@ Workspace/Rig/Animate/wave [StringValue]
 Workspace/Rig/Animate/wave/WaveAnim [Animation]
 Workspace/Rig/Body Colors [BodyColors]
 Workspace/Rig/BrownCharmerHair [Accessory]
-Workspace/Rig/BrownCharmerHair/Handle [MeshPart] pos(-22.63, 14.74, -6.47) rot(0.00, 0.00, 0.00) size(1.30, 1.07, 1.59)
+Workspace/Rig/BrownCharmerHair/Handle [MeshPart] pos(-68.96, 4.99, -28.38) rot(0.00, 0.00, 0.00) size(1.30, 1.07, 1.59)
 Workspace/Rig/BrownCharmerHair/Handle/AccessoryRigidConstraint [RigidConstraint]
 Workspace/Rig/BrownCharmerHair/Handle/HairAttachment [Attachment]
 Workspace/Rig/BrownCharmerHair/Handle/HairAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/BrownCharmerHair/Handle/OriginalSize [Vector3Value]
-Workspace/Rig/Head [MeshPart] pos(-22.63, 14.31, -6.42) rot(0.00, 0.00, 0.00) size(1.20, 1.20, 1.20)
+Workspace/Rig/Head [MeshPart] pos(-68.96, 4.56, -28.33) rot(0.00, 0.00, 0.00) size(1.20, 1.20, 1.20)
 Workspace/Rig/Head/AvatarPartScaleType [StringValue]
 Workspace/Rig/Head/FaceCenterAttachment [Attachment]
 Workspace/Rig/Head/FaceCenterAttachment/OriginalPosition [Vector3Value]
@@ -2945,13 +3227,13 @@ Workspace/Rig/Humanoid/HumanoidDescription/BodyPartDescription [BodyPartDescript
 Workspace/Rig/Humanoid/HumanoidDescription/BodyPartDescription [BodyPartDescription]
 Workspace/Rig/Humanoid/HumanoidDescription/BodyPartDescription [BodyPartDescription]
 Workspace/Rig/Humanoid/HumanoidDescription/BodyPartDescription [BodyPartDescription]
-Workspace/Rig/HumanoidRootPart [Part] pos(-22.63, 12.76, -6.42) rot(0.00, 0.00, 0.00) size(2.00, 2.00, 1.00)
+Workspace/Rig/HumanoidRootPart [Part] pos(-68.96, 3.01, -28.33) rot(0.00, 0.00, 0.00) size(2.00, 2.00, 1.00)
 Workspace/Rig/HumanoidRootPart/OriginalSize [Vector3Value]
 Workspace/Rig/HumanoidRootPart/RootAttachment [Attachment]
 Workspace/Rig/HumanoidRootPart/RootAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/HumanoidRootPart/RootRigAttachment [Attachment]
 Workspace/Rig/HumanoidRootPart/RootRigAttachment/OriginalPosition [Vector3Value]
-Workspace/Rig/LeftFoot [MeshPart] pos(-23.09, 10.07, -6.56) rot(0.00, 0.00, 0.00) size(0.84, 0.63, 1.24)
+Workspace/Rig/LeftFoot [MeshPart] pos(-69.41, 0.31, -28.47) rot(0.00, 0.00, 0.00) size(0.84, 0.63, 1.24)
 Workspace/Rig/LeftFoot/AvatarPartScaleType [StringValue]
 Workspace/Rig/LeftFoot/LeftAnkle [AnimationConstraint]
 Workspace/Rig/LeftFoot/LeftAnkleBallSocket [BallSocketConstraint]
@@ -2961,7 +3243,7 @@ Workspace/Rig/LeftFoot/LeftFoot [WrapTarget]
 Workspace/Rig/LeftFoot/LeftFootAttachment [Attachment]
 Workspace/Rig/LeftFoot/LeftFootAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LeftFoot/OriginalSize [Vector3Value]
-Workspace/Rig/LeftHand [MeshPart] pos(-24.02, 11.78, -6.42) rot(0.00, 0.00, 0.00) size(0.69, 1.10, 0.74)
+Workspace/Rig/LeftHand [MeshPart] pos(-70.34, 2.03, -28.32) rot(0.00, 0.00, 0.00) size(0.69, 1.10, 0.74)
 Workspace/Rig/LeftHand/AvatarPartScaleType [StringValue]
 Workspace/Rig/LeftHand/LeftGripAttachment [Attachment]
 Workspace/Rig/LeftHand/LeftGripAttachment/OriginalPosition [Vector3Value]
@@ -2971,7 +3253,7 @@ Workspace/Rig/LeftHand/LeftWristBallSocket [BallSocketConstraint]
 Workspace/Rig/LeftHand/LeftWristRigAttachment [Attachment]
 Workspace/Rig/LeftHand/LeftWristRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LeftHand/OriginalSize [Vector3Value]
-Workspace/Rig/LeftLowerArm [MeshPart] pos(-23.94, 12.48, -6.32) rot(0.00, 0.00, 0.00) size(0.63, 0.95, 0.62)
+Workspace/Rig/LeftLowerArm [MeshPart] pos(-70.27, 2.73, -28.22) rot(0.00, 0.00, 0.00) size(0.63, 0.95, 0.62)
 Workspace/Rig/LeftLowerArm/AvatarPartScaleType [StringValue]
 Workspace/Rig/LeftLowerArm/LeftElbow [AnimationConstraint]
 Workspace/Rig/LeftLowerArm/LeftElbowBallSocket [BallSocketConstraint]
@@ -2981,7 +3263,7 @@ Workspace/Rig/LeftLowerArm/LeftLowerArm [WrapTarget]
 Workspace/Rig/LeftLowerArm/LeftWristRigAttachment [Attachment]
 Workspace/Rig/LeftLowerArm/LeftWristRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LeftLowerArm/OriginalSize [Vector3Value]
-Workspace/Rig/LeftLowerLeg [MeshPart] pos(-23.08, 10.44, -6.38) rot(0.00, 0.00, 0.00) size(0.74, 1.08, 0.82)
+Workspace/Rig/LeftLowerLeg [MeshPart] pos(-69.40, 0.68, -28.28) rot(0.00, 0.00, 0.00) size(0.74, 1.08, 0.82)
 Workspace/Rig/LeftLowerLeg/AvatarPartScaleType [StringValue]
 Workspace/Rig/LeftLowerLeg/LeftAnkleRigAttachment [Attachment]
 Workspace/Rig/LeftLowerLeg/LeftAnkleRigAttachment/OriginalPosition [Vector3Value]
@@ -2991,7 +3273,7 @@ Workspace/Rig/LeftLowerLeg/LeftKneeRigAttachment [Attachment]
 Workspace/Rig/LeftLowerLeg/LeftKneeRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LeftLowerLeg/LeftLowerLeg [WrapTarget]
 Workspace/Rig/LeftLowerLeg/OriginalSize [Vector3Value]
-Workspace/Rig/LeftUpperArm [MeshPart] pos(-23.83, 13.05, -6.40) rot(0.00, 0.00, 0.00) size(0.57, 1.09, 0.78)
+Workspace/Rig/LeftUpperArm [MeshPart] pos(-70.15, 3.30, -28.31) rot(0.00, 0.00, 0.00) size(0.57, 1.09, 0.78)
 Workspace/Rig/LeftUpperArm/AvatarPartScaleType [StringValue]
 Workspace/Rig/LeftUpperArm/LeftElbowRigAttachment [Attachment]
 Workspace/Rig/LeftUpperArm/LeftElbowRigAttachment/OriginalPosition [Vector3Value]
@@ -3006,7 +3288,7 @@ Workspace/Rig/LeftUpperArm/LeftShoulderRigAttachment/JointRotation/OriginalPosit
 Workspace/Rig/LeftUpperArm/LeftShoulderRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LeftUpperArm/LeftUpperArm [WrapTarget]
 Workspace/Rig/LeftUpperArm/OriginalSize [Vector3Value]
-Workspace/Rig/LeftUpperLeg [MeshPart] pos(-23.06, 11.33, -6.48) rot(0.00, 0.00, 0.00) size(0.76, 1.38, 0.77)
+Workspace/Rig/LeftUpperLeg [MeshPart] pos(-69.38, 1.58, -28.38) rot(0.00, 0.00, 0.00) size(0.76, 1.38, 0.77)
 Workspace/Rig/LeftUpperLeg/AvatarPartScaleType [StringValue]
 Workspace/Rig/LeftUpperLeg/LeftFootNoCollision [NoCollisionConstraint]
 Workspace/Rig/LeftUpperLeg/LeftHip [AnimationConstraint]
@@ -3018,7 +3300,7 @@ Workspace/Rig/LeftUpperLeg/LeftKneeRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LeftUpperLeg/LeftUpperLeg [WrapTarget]
 Workspace/Rig/LeftUpperLeg/OriginalSize [Vector3Value]
 Workspace/Rig/LeftUpperLeg/RightUpperLegNoCollision [NoCollisionConstraint]
-Workspace/Rig/LowerTorso [MeshPart] pos(-22.63, 12.04, -6.52) rot(0.00, 0.00, 0.00) size(1.70, 0.57, 0.95)
+Workspace/Rig/LowerTorso [MeshPart] pos(-68.96, 2.29, -28.43) rot(0.00, 0.00, 0.00) size(1.70, 0.57, 0.95)
 Workspace/Rig/LowerTorso/AvatarPartScaleType [StringValue]
 Workspace/Rig/LowerTorso/LeftHipRigAttachment [Attachment]
 Workspace/Rig/LowerTorso/LeftHipRigAttachment/OriginalPosition [Vector3Value]
@@ -3042,7 +3324,7 @@ Workspace/Rig/LowerTorso/WaistFrontAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LowerTorso/WaistRigAttachment [Attachment]
 Workspace/Rig/LowerTorso/WaistRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/Pants [Pants]
-Workspace/Rig/RightFoot [MeshPart] pos(-22.18, 10.07, -6.56) rot(0.00, 0.00, 0.00) size(0.84, 0.63, 1.24)
+Workspace/Rig/RightFoot [MeshPart] pos(-68.50, 0.31, -28.47) rot(0.00, 0.00, 0.00) size(0.84, 0.63, 1.24)
 Workspace/Rig/RightFoot/AvatarPartScaleType [StringValue]
 Workspace/Rig/RightFoot/OriginalSize [Vector3Value]
 Workspace/Rig/RightFoot/RightAnkle [AnimationConstraint]
@@ -3052,7 +3334,7 @@ Workspace/Rig/RightFoot/RightAnkleRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/RightFoot/RightFoot [WrapTarget]
 Workspace/Rig/RightFoot/RightFootAttachment [Attachment]
 Workspace/Rig/RightFoot/RightFootAttachment/OriginalPosition [Vector3Value]
-Workspace/Rig/RightHand [MeshPart] pos(-21.25, 11.78, -6.42) rot(0.00, 0.00, 0.00) size(0.69, 1.10, 0.74)
+Workspace/Rig/RightHand [MeshPart] pos(-67.57, 2.03, -28.32) rot(0.00, 0.00, 0.00) size(0.69, 1.10, 0.74)
 Workspace/Rig/RightHand/AvatarPartScaleType [StringValue]
 Workspace/Rig/RightHand/OriginalSize [Vector3Value]
 Workspace/Rig/RightHand/RightGripAttachment [Attachment]
@@ -3062,7 +3344,7 @@ Workspace/Rig/RightHand/RightWrist [AnimationConstraint]
 Workspace/Rig/RightHand/RightWristBallSocket [BallSocketConstraint]
 Workspace/Rig/RightHand/RightWristRigAttachment [Attachment]
 Workspace/Rig/RightHand/RightWristRigAttachment/OriginalPosition [Vector3Value]
-Workspace/Rig/RightLowerArm [MeshPart] pos(-21.32, 12.48, -6.32) rot(0.00, 0.00, 0.00) size(0.63, 0.95, 0.62)
+Workspace/Rig/RightLowerArm [MeshPart] pos(-67.65, 2.73, -28.22) rot(0.00, 0.00, 0.00) size(0.63, 0.95, 0.62)
 Workspace/Rig/RightLowerArm/AvatarPartScaleType [StringValue]
 Workspace/Rig/RightLowerArm/OriginalSize [Vector3Value]
 Workspace/Rig/RightLowerArm/RightElbow [AnimationConstraint]
@@ -3072,7 +3354,7 @@ Workspace/Rig/RightLowerArm/RightElbowRigAttachment/OriginalPosition [Vector3Val
 Workspace/Rig/RightLowerArm/RightLowerArm [WrapTarget]
 Workspace/Rig/RightLowerArm/RightWristRigAttachment [Attachment]
 Workspace/Rig/RightLowerArm/RightWristRigAttachment/OriginalPosition [Vector3Value]
-Workspace/Rig/RightLowerLeg [MeshPart] pos(-22.19, 10.44, -6.38) rot(0.00, 0.00, 0.00) size(0.74, 1.08, 0.82)
+Workspace/Rig/RightLowerLeg [MeshPart] pos(-68.51, 0.68, -28.28) rot(0.00, 0.00, 0.00) size(0.74, 1.08, 0.82)
 Workspace/Rig/RightLowerLeg/AvatarPartScaleType [StringValue]
 Workspace/Rig/RightLowerLeg/OriginalSize [Vector3Value]
 Workspace/Rig/RightLowerLeg/RightAnkleRigAttachment [Attachment]
@@ -3082,7 +3364,7 @@ Workspace/Rig/RightLowerLeg/RightKneeBallSocket [BallSocketConstraint]
 Workspace/Rig/RightLowerLeg/RightKneeRigAttachment [Attachment]
 Workspace/Rig/RightLowerLeg/RightKneeRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/RightLowerLeg/RightLowerLeg [WrapTarget]
-Workspace/Rig/RightUpperArm [MeshPart] pos(-21.44, 13.05, -6.40) rot(0.00, 0.00, 0.00) size(0.57, 1.09, 0.78)
+Workspace/Rig/RightUpperArm [MeshPart] pos(-67.76, 3.30, -28.31) rot(0.00, 0.00, 0.00) size(0.57, 1.09, 0.78)
 Workspace/Rig/RightUpperArm/AvatarPartScaleType [StringValue]
 Workspace/Rig/RightUpperArm/OriginalSize [Vector3Value]
 Workspace/Rig/RightUpperArm/RightElbowRigAttachment [Attachment]
@@ -3097,7 +3379,7 @@ Workspace/Rig/RightUpperArm/RightShoulderRigAttachment/JointRotation [Attachment
 Workspace/Rig/RightUpperArm/RightShoulderRigAttachment/JointRotation/OriginalPosition [Vector3Value]
 Workspace/Rig/RightUpperArm/RightShoulderRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/RightUpperArm/RightUpperArm [WrapTarget]
-Workspace/Rig/RightUpperLeg [MeshPart] pos(-22.21, 11.33, -6.48) rot(0.00, 0.00, 0.00) size(0.76, 1.38, 0.77)
+Workspace/Rig/RightUpperLeg [MeshPart] pos(-68.53, 1.58, -28.38) rot(0.00, 0.00, 0.00) size(0.76, 1.38, 0.77)
 Workspace/Rig/RightUpperLeg/AvatarPartScaleType [StringValue]
 Workspace/Rig/RightUpperLeg/OriginalSize [Vector3Value]
 Workspace/Rig/RightUpperLeg/RightFootNoCollision [NoCollisionConstraint]
@@ -3109,7 +3391,7 @@ Workspace/Rig/RightUpperLeg/RightKneeRigAttachment [Attachment]
 Workspace/Rig/RightUpperLeg/RightKneeRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/RightUpperLeg/RightUpperLeg [WrapTarget]
 Workspace/Rig/Shirt [Shirt]
-Workspace/Rig/UpperTorso [MeshPart] pos(-22.63, 12.87, -6.47) rot(0.00, 0.00, 0.00) size(1.82, 1.77, 1.11)
+Workspace/Rig/UpperTorso [MeshPart] pos(-68.96, 3.12, -28.37) rot(0.00, 0.00, 0.00) size(1.82, 1.77, 1.11)
 Workspace/Rig/UpperTorso/AvatarPartScaleType [StringValue]
 Workspace/Rig/UpperTorso/BodyBackAttachment [Attachment]
 Workspace/Rig/UpperTorso/BodyBackAttachment/OriginalPosition [Vector3Value]
@@ -3146,4 +3428,15 @@ Workspace/Rig/UpperTorso/WaistRigAttachment [Attachment]
 Workspace/Rig/UpperTorso/WaistRigAttachment/OriginalPosition [Vector3Value]
 Workspace/SpawnLocation [SpawnLocation] pos(0.00, 0.50, 0.00) rot(0.00, 0.00, 0.00) size(12.00, 1.00, 12.00)
 Workspace/SpawnLocation/Decal [Decal]
+Workspace/StrideKicks [Model]
+Workspace/StrideKicks/RootPart [Part] pos(-68.96, 3.01, -28.33) rot(0.00, 0.00, 0.00) size(1.00, 1.00, 1.00)
+Workspace/StrideKicks/RootPart/WeldConstraint [WeldConstraint]
+Workspace/StrideKicks/Waves [Part] pos(-68.96, 0.10, -28.33) rot(0.00, 0.00, 0.00) size(1.00, 1.00, 1.00)
+Workspace/StrideKicks/Waves/Beam [Beam]
+Workspace/StrideKicks/Waves/LeftTrail [Attachment]
+Workspace/StrideKicks/Waves/LeftTrail/DashParticles [ParticleEmitter]
+Workspace/StrideKicks/Waves/RightTrail [Attachment]
+Workspace/StrideKicks/Waves/RightTrail/DashParticles [ParticleEmitter]
+Workspace/StrideKicks/Waves/TrailEnd [Attachment]
+Workspace/StrideKicks/Waves/TrailStart [Attachment]
 Workspace/Terrain [Terrain] pos(0.00, 0.00, 0.00) rot(0.00, 0.00, 0.00) size(2044.00, 252.00, 2044.00)

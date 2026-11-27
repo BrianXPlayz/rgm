@@ -53,7 +53,8 @@ slideVel.SecondaryTangentAxis = Vector3.new(0, 0, 1)
 slideVel.Enabled = false
 slideVel.Parent = char.PrimaryPart
 
-local particlePart = -- placeholder:Clone()
+local particlePart = Instance.new("Model")
+
 
 local weld = Instance.new("WeldConstraint")
 
