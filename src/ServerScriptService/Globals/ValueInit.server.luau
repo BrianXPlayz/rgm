@@ -19,13 +19,14 @@ local DSHandler = require(ReplicatedStorage.DataStoreHandler)
 local initiated = {}
 local initiating = {}
 
+local facilities = {}
+
 --// LOGGER
 local function log(system, msg, plr)
 	print(("[Server:%s] %s -> %s"):format(system, msg, plr and plr.Name or "global"))
 end
 
 --// CONFIG
-
 local initValues = {
 	{Name = "HitTeam", Value = "Players", Type = "StringValue"},
 	{Name = "Flow", Value = 100, Type = "NumberValue"},

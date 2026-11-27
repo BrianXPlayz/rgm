@@ -8,6 +8,8 @@ const sScriptService = game:GetService("ServerScriptService")
 const rService = game:GetService("RunService")
 const Players = game:GetService("Players")
 
+const Gamemodes = sScriptService:WaitForChild("Gamemodes")
+
 -- Modules
 local DSHandler = require(rStorage:WaitForChild("DataStoreHandler"))
 local RunSettings = require(rStorage:WaitForChild("Modules"):WaitForChild("RunSettings"))
@@ -37,6 +39,14 @@ local function deepClone(original)
 	return clone
 end
 
+local function atomic(target, args, finally)
+	local status = pcall(target, args)
+	if finally then
+		finally(status)
+	end
+	return status
+end
+
 -- Main
 function Tracker.new(plr, gamemode, prefs, start)
 	local self = setmetatable({}, Tracker)
@@ -58,6 +68,7 @@ function Tracker.new(plr, gamemode, prefs, start)
 	self.Alive = true
 	self.Gamemode = gamemode
 	self.Info = ModeInfo:GetMode(self.Gamemode)
+	self.Handler = require(Gamemodes[gamemode])
 
 	self.Preferences = RunSettings:GetValues(self.Player)
 	self.QuitCriteria = self.Preferences.AutoCrash
@@ -68,8 +79,10 @@ function Tracker.new(plr, gamemode, prefs, start)
 	self.Sections = self.Info["Sections"]
 	self.TotalTime = 0
 	self.Connections = {}
+	self.Threads = {} -- Waiting operations that MUST be atomic
+	
+	self.Integrity = 100
 	self.RankPoints = 0
-	self.Shutdown = false -- Only toggled when a shutdown works
 	self.CrashReason = nil
 	
 	self.Stats = {}
@@ -155,6 +168,8 @@ function Tracker:Init()
 	table.insert(self.Connections, emergency)
 	-- First update
 	self:UpdateScore()
+	
+	self.Handler.Start(self)
 end
 
 function Tracker:UpdateScore(final) -- Does a full update of the player's score.
@@ -169,7 +184,14 @@ function Tracker:UpdateScore(final) -- Does a full update of the player's score.
 		end
 		self.Rank = rankTable.Value
 	end
-
+	
+	if self.Integrity <= 0 then -- KABOOM
+		
+		self.Alive = false
+		self.Stats[self.Section].Survival = false
+		self:Finalize({})
+	end
+	
 	if final ~= true then
 		self:CheckQuit()
 	end
@@ -180,8 +202,40 @@ function Tracker:Increment(val)
 		return nil
 	end
 	
+	local reqNum = coroutine.running() -- unique id
+	table.insert(self.Threads, reqNum)
+	repeat
+		task.wait()
+	until self.Threads[1] == reqNum
 	
+	local atomicOp = atomic(function()
+		self.RankPoints += val
+	end)
+	if self.Threads[1] == reqNum then
+		table.remove(self.Threads, 1)
+	end
 	
+	self:UpdateScore()
+end
+
+function Tracker:Damage(val)
+	if self.Active == false then -- Prevents post-finish editing
+		return nil
+	end
+
+	local reqNum = coroutine.running() -- unique id
+	table.insert(self.Threads, reqNum)
+	repeat
+		task.wait()
+	until self.Threads[1] == reqNum
+
+	local atomicOp = atomic(function()
+		self.Integrity -= val
+	end)
+	if self.Threads[1] == reqNum then
+		table.remove(self.Threads, 1)
+	end
+
 	self:UpdateScore()
 end
 
@@ -289,6 +343,8 @@ function Tracker:Finalize(options) -- Ends everything and finalizes the player's
 	if options.Advance == true then -- Also finish the current running section, e.g. shutdown
 		self:NextSection(options.Origin, true)
 	end
+	
+	self.Handler.End(self, options)
 
 	self.Active = false -- No changes possible
 	self.Running = false

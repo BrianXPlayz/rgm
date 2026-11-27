@@ -3142,6 +3142,7 @@ Workspace/ChamberWall [Part] pos(57.75, 60.00, 77.75) rot(0.00, -90.00, 0.00) si
 Workspace/ChamberWall [Part] pos(70.25, 60.00, 51.44) rot(0.00, 180.00, 0.00) size(5.00, 120.00, 32.62)
 Workspace/ChamberWall [Part] pos(77.75, 60.00, 0.00) rot(0.00, 0.00, 0.00) size(10.00, 120.00, 145.50)
 Workspace/ChamberWall/Decal [Decal]
+Workspace/Facilities [Folder]
 Workspace/Floor [Part] pos(0.00, 50.50, 143.75) rot(0.00, -90.00, 0.00) size(121.00, 1.00, 200.00)
 Workspace/Floor [Part] pos(0.00, 50.50, 78.50) rot(0.00, -90.00, 0.00) size(9.50, 1.00, 65.50)
 Workspace/Floor [Part] pos(220.00, 51.00, 349.25) rot(0.00, -90.00, 0.00) size(200.00, 1.00, 200.00)
