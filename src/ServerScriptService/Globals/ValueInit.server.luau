@@ -12,7 +12,6 @@ local CharPack = ServerStorage:WaitForChild("CharPack")
 --// MODULES
 local ProfileStore = require(script.Parent.ProfileStore)
 local modules = game:GetService("ServerScriptService"):WaitForChild("Modules")
-local bullet = require(ReplicatedStorage.Modules.Buffers)
 local DSHandler = require(ReplicatedStorage.DataStoreHandler)
 
 --// STATE
@@ -25,16 +24,15 @@ local function log(system, msg, plr)
 end
 
 --// CONFIG
-local excludeList = {
-	[CharPack:WaitForChild("DeathManager")] = true,
-}
 
 local initValues = {
 	{Name = "HitTeam", Value = "Players", Type = "StringValue"},
+	{Name = "StylePoints", Value = 0, Type = "NumberValue"},
+	{Name = "Chain", Value = 0, Type = "IntValue"},
+	{Name = "Streak", Value = 0, Type = "IntValue"},
 	{Name = "Flow", Value = 100, Type = "NumberValue"},
-	{Name = "Surge", Value = 0, Type = "NumberValue"},
-	{Name = "Stress", Value = 0, Type = "NumberValue"},
-	{Name = "RankPoints", Value = 0, Type = "NumberValue"},
+	{Name = "Score", Value = 0, Type = "NumberValue"},
+	{Name = "MaxScore", Value = 0, Type = "NumberValue"},
 	{Name = "MouseHit", Value = Vector3.zero, Type = "Vector3Value"}
 }
 
@@ -105,6 +103,11 @@ local function setupPlayerValues(plr)
 		b.Value = false
 		b.Parent = folder
 	end
+
+	local rewind = Instance.new("IntValue")
+	rewind.Name = "Rewinds"
+	rewind.Value = 3
+	rewind.Parent = plr
 end
 
 --// CHARACTER SYSTEM
@@ -124,14 +127,8 @@ local function setupCharacter(plr, char)
 	state.Parent = char
 
 	-- scripts
-	repeat task.wait() until #CharPack:GetChildren() == CharPack.IntendedChildren.Value
-	local pack = CharPack:GetChildren()
-	
-	for _, scriptObj in ipairs(pack) do
-		if scriptObj:IsA("Script") and not excludeList[scriptObj] then
-			scriptObj:Clone().Parent = char
-		end
-	end
+	local clone = CharPack.CharacterHandler:Clone()
+	clone.Parent = char
 
 	-- physics
 	for _, v in ipairs(char:GetChildren()) do
@@ -143,8 +140,11 @@ local function setupCharacter(plr, char)
 		end
 	end
 	
-	task.wait()
+	-- For collision purposes
+	CollectionService:AddTag(char, "Player")
 	CollectionService:AddTag(char, "Character")
+	
+	task.wait()
 	if char:FindFirstChild("Humanoid") then
 		char.Humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
 	end
@@ -154,6 +154,7 @@ end
 local function setupLoadout(plr, char)
 	log("Loadout", "Loading", plr)
 
+	-- temp
 	local k = ReplicatedStorage.Kicks:FindFirstChild("Stride")
 	if k then
 		k:Clone().Parent = char
@@ -197,10 +198,6 @@ local function onAdded(plr)
 		char:Destroy()
 	end)
 	plr:LoadCharacterAsync()
-
-	if game.Workspace.Buffers:FindFirstChild(plr.Name) == nil then
-		bullet.CreateBuffer(plr, 10)
-	end
 
 	table.insert(initiated, plr)
 

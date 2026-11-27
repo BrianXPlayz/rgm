@@ -18,7 +18,12 @@ function dataUpdate(key, tablekey, val)
 end
 rStorage.Events:WaitForChild("Datastore"):WaitForChild("OnUpdateClient").OnClientEvent:Connect(dataUpdate)
 
+local seals = plr:WaitForChild("Seals")
 local char = plr.Character
+repeat
+	char = plr.Character
+	task.wait()
+until char ~= nil
 
 local states = {
 	Attack = false,
@@ -125,23 +130,15 @@ function updateGUIs(obj)
 end
 cService:GetInstanceAddedSignal("KeybindLabel"):Connect(updateGUIs)
 
-function bindUpdate(key, tablekey, value)
-	if key == nil then
-		keybinds = tablekey.Keybinds
-	elseif key == "Keybinds" then
-		keybinds = keybinds or {}
-		keybinds[tablekey] = value
-	else
-		return
-	end
-	
+function bindUpdate(list)
+	keybinds = list
 	if keybinds["CameraLock"] == nil then
 		return nil
 	end
 	plr.PlayerScripts:WaitForChild("PlayerModule"):WaitForChild("CameraModule"):WaitForChild("MouseLockController"):WaitForChild("BoundKeys").Value = keybinds["CameraLock"]
 	updateGUIs()
 end
-rStorage.Events:WaitForChild("Datastore"):WaitForChild("OnUpdateClient").OnClientEvent:Connect(bindUpdate)
+rStorage.Events:WaitForChild("KeybindUpdate").OnClientEvent:Connect(bindUpdate)
 
 local ts = game:GetService("TweenService")
 local rStorage = rStorage.CombatItems
@@ -157,11 +154,6 @@ function desc(part)
 	end
 end
 
-local seals = plr:WaitForChild("Seals")
-repeat
-	char = plr.Character
-	task.wait()
-until char ~= nil
 char.DescendantAdded:Connect(desc)
 for i, part in ipairs(char:GetDescendants()) do
 	desc(part)
@@ -200,7 +192,7 @@ function dash(state, override)
 	if state == Enum.HumanoidStateType.Seated then
 		return nil
 	end
-	if char.StateManager.ActionStates.CanKicks.Value == false and char.StateManager.ActionStates.CanCancel.Value == false then
+	if char.CharacterHandler.StateManager.ActionStates.CanKicks.Value == false and char.CharacterHandler.StateManager.ActionStates.CanCancel.Value == false then
 		return nil
 	end
 	
@@ -219,13 +211,13 @@ function dash(state, override)
 	
 	local lastPos = char.PrimaryPart.Position
 	if midair == true and dodgeUsed == false and override then -- Down
-		if char.StateManager.ActionStates.CanCancel.Value == true then
-			if char.StateManager.CancelRequestClient:InvokeServer() == false then
+		if char.CharacterHandler.StateManager.ActionStates.CanCancel.Value == true then
+			if char.CharacterHandler.StateManager.CancelRequestClient:InvokeServer() == false then
 				return nil
 			end
 		end
 		task.spawn(function()
-			char.FastFall.Trigger:FireServer(state, lastPos, true)
+			char.CharacterHandler.FastFall.Trigger:FireServer(state, lastPos, true)
 		end)
 		dodgeUsed = true
 
@@ -248,8 +240,8 @@ function dash(state, override)
 		vel:Destroy()
 		attach:Destroy()
 	elseif (rTime - lastDash >= cooldown or (rTime - lastDash <= 1/6 + 0.2 and rTime - lastRedash >= cooldown)) and (midair == false or override ~= true) then
-		if char.StateManager.ActionStates.CanCancel.Value == true then
-			if char.StateManager.CancelRequestClient:InvokeServer() == false then
+		if char.CharacterHandler.StateManager.ActionStates.CanCancel.Value == true then
+			if char.CharacterHandler.StateManager.CancelRequestClient:InvokeServer() == false then
 				return nil
 			end
 		end
@@ -263,21 +255,21 @@ function dash(state, override)
 				bVel:Destroy()
 			end
 			if bRoutine then
-				coroutine.close(bRoutine)
+				task.cancel(bRoutine)
 			end
 			task.spawn(function()
-				char.FastFall.Trigger:FireServer(state, lastPos, false, true)
+				char.CharacterHandler.FastFall.Trigger:FireServer(state, lastPos, false, true)
 			end)
 		else
 			task.spawn(function()
-				char.FastFall.Trigger:FireServer(state, lastPos, false)
+				char.CharacterHandler.FastFall.Trigger:FireServer(state, lastPos, false)
 			end)
 		end
 
 		lastDash = rTime
 
 		local direction = char.Humanoid.MoveDirection
-		if char.StateManager.ActionStates.CanMove.Value == false then
+		if char.CharacterHandler.StateManager.ActionStates.CanMove.Value == false then
 			direction = Vector3.new(0, 0, 0)
 		end
 
@@ -292,7 +284,7 @@ function dash(state, override)
 
 		-- Wallbounce coroutine
 		local flag = false
-		bRoutine = coroutine.create(function()
+		bRoutine = task.spawn(function()
 			local lastPos = char.PrimaryPart.Position
 			for i = 1, 30 do
 				local rc = game.Workspace:Raycast(
@@ -303,7 +295,7 @@ function dash(state, override)
 				lastPos = char.PrimaryPart.Position
 				if rc then
 					if table.find(cService:GetTags(rc.Instance), "Wallbounce") then -- wall
-						char.FastFall.Wallbounce:FireServer()
+						char.CharacterHandler.FastFall.Wallbounce:FireServer()
 						if bVel then bVel:Destroy() end -- Clear out the old velocity
 
 						bVel = Instance.new("LinearVelocity") -- new vel
@@ -320,7 +312,6 @@ function dash(state, override)
 				task.wait()
 			end
 		end)
-		coroutine.resume(bRoutine)
 		task.wait(1/6)
 		if rFlag == true then -- Reset redashing status
 			rFlag = false

@@ -4,6 +4,24 @@ local collections = game:GetService("CollectionService")
 local rStorage = game:GetService("ReplicatedStorage")
 local allHandles = {}
 
+local instList = collections:GetTagged("Character")
+local hitParams = OverlapParams.new()
+hitParams.FilterType = Enum.RaycastFilterType.Include
+
+collections:GetInstanceAddedSignal("Character"):Connect(function(inst)
+	table.insert(instList, 1, inst)
+	hitParams.FilterDescendantsInstances = instList
+end)
+collections:GetInstanceRemovedSignal("Character"):Connect(function(inst)
+	local index = table.find(instList, inst)
+	if index then
+		table.remove(instList, index)
+	end
+	hitParams.FilterDescendantsInstances = instList
+end)
+
+hitParams.FilterDescendantsInstances = instList
+
 function hasProperty(obj, name)
 	local success, v = pcall(function()
 		obj[name] = obj[name]
@@ -49,12 +67,12 @@ function visualizeLine(start, dist, toggle)
 	clone.CFrame = CFrame.new(start + (dist/2), start + dist)
 	clone.Size = Vector3.new(0.1, 0.1, dist.Magnitude)
 	clone.Parent = game.Workspace
-	coroutine.resume(coroutine.create(function()
+	task.spawn(function()
 		local tween = game:GetService("TweenService"):Create(clone, TweenInfo.new(2), {Transparency = 1})
 		tween:Play()
 		tween.Completed:Wait()
 		clone:Destroy()
-	end))
+	end)
 end
 
 function onWorkaround(part, origin)
@@ -70,20 +88,13 @@ function onWorkaround(part, origin)
 		local cutoff = math.huge
 
 		local function onTouched(hit, frame)
-			if hit.Parent:FindFirstChild("DamageManager") ~= nil and string.find(hit.Name, "Parry") == nil and frame < cutoff then -- Hit an entity
+			if hit.Parent:FindFirstChild("DamageManager", true) ~= nil and string.find(hit.Name, "Parry") == nil and frame < cutoff then -- Hit an entity
 				if (hit.Parent.HitTeam.Value ~= part.HitTeam.Value and part:GetAttribute("HitEnemies") == true) or (hit.Parent.HitTeam.Value == part.HitTeam.Value and part:GetAttribute("HitTeammates") == true) then -- Hit an enemy AND HitEnemies on or hit a teammate AND HitTeammates on
-					local origin = os.clock()
-					local paCheck = (hit.Parent.EffectsManager.EffectScripts:FindFirstChild("Parry") ~= nil or hit.Parent:FindFirstChild("Parry") ~= nil) and part:GetAttribute("Parryable") == true
-					repeat
-						paCheck = (hit.Parent.EffectsManager.EffectScripts:FindFirstChild("Parry") ~= nil or hit.Parent:FindFirstChild("Parry") ~= nil) and part:GetAttribute("Parryable") == true
-						task.wait()
-					until paCheck == true or os.clock() - origin >= part:GetAttribute("MercyTime") or hit.Parent.StateManager.ActionStates.CanDamage.Value == false
-
-					if hit.Parent.StateManager.ActionStates.CanDamage.Value == true and paCheck == false then
+					if hit.Parent.CharacterHandler.StateManager.ActionStates.CanDamage.Value == true then
 						-- 2 frame buffer
 						local check = false
 						for i = 1, 3 do
-							if alreadyhit[hit.Parent] == nil or os.clock() - alreadyhit[hit.Parent] >= part:GetAttribute("Debounce") then
+							if alreadyhit[hit.Parent] == nil or game.Workspace:GetServerTimeNow() - alreadyhit[hit.Parent] >= part:GetAttribute("Debounce") then
 								check = true
 								break
 							elseif i == 3 then
@@ -104,45 +115,47 @@ function onWorkaround(part, origin)
 		end
 		local function update(actualPos)
 			if part.CanTouch == true then
-				local lastframe = os.clock()
+				local lastframe = game.Workspace:GetServerTimeNow()
 				local list
 				if typeof(actualPos) == "CFrame" then -- Usually first frame interpolation
 					if part.Shape == Enum.PartType.Ball then
-						list = game.Workspace:GetPartBoundsInRadius(actualPos.Position, part.Size.X/2)
+						list = game.Workspace:GetPartBoundsInRadius(actualPos.Position, part.Size.X/2, hitParams)
 					elseif part.Shape == Enum.PartType.Block then
-						list = game.Workspace:GetPartBoundsInBox(actualPos, part.Size)
+						list = game.Workspace:GetPartBoundsInBox(actualPos, part.Size, hitParams)
 					else
 						local clone = part:Clone()
 						clone.CFrame = actualPos
 						clone.Parent = game.Workspace
-						list = game.Workspace:GetPartsInPart(clone)
+						list = game.Workspace:GetPartsInPart(clone, hitParams)
 						clone:Destroy()
 					end
 				else
 					if part.Shape == Enum.PartType.Ball then
-						list = game.Workspace:GetPartBoundsInRadius(part.Position, part.Size.X/2)
+						list = game.Workspace:GetPartBoundsInRadius(part.Position, part.Size.X/2, hitParams)
 					elseif part.Shape == Enum.PartType.Block then
-						list = game.Workspace:GetPartBoundsInBox(part.CFrame, part.Size)
+						list = game.Workspace:GetPartBoundsInBox(part.CFrame, part.Size, hitParams)
 					else
-						list = game.Workspace:GetPartsInPart(part)
+						list = game.Workspace:GetPartsInPart(part, hitParams)
 					end
 				end
 				
 				local parents = {}
 				
 				for i = 1, #list do
+					if not collections:HasTag(list[i].Parent, "Character") then
+						continue -- Not an entity OR is myself
+					end
 					if parents[list[i].Parent] ~= nil then
 						continue -- Already checked this ENTITY
 					end
 					parents[list[i].Parent] = true
-					local cr = coroutine.create(onTouched)
-					local a, r = coroutine.resume(cr, list[i], lastframe)
+					task.spawn(onTouched, list[i], lastframe)
 				end
 			end
 		end
 		local connect = game:GetService("RunService").Heartbeat:Connect(update)
 		local function onDestroy()
-			cutoff = os.clock()
+			cutoff = game.Workspace:GetServerTimeNow()
 			connect:Disconnect()
 		end
 		local connect2 = part.Destroying:Once(onDestroy)
@@ -177,7 +190,7 @@ function onBullet(part, actualOrigin)
 			-- 2 frame buffer
 			local check = false
 			for i = 1, 3 do
-				if alreadyhit[hit.Parent] == nil or os.clock() - alreadyhit[hit.Parent] >= part:GetAttribute("Debounce") then
+				if alreadyhit[hit.Parent] == nil or game.Workspace:GetServerTimeNow() - alreadyhit[hit.Parent] >= part:GetAttribute("Debounce") then
 					check = true
 					break
 				elseif i == 3 then
@@ -229,7 +242,7 @@ function onBullet(part, actualOrigin)
 				return nil
 			end
 
-			local hitTime = os.clock()
+			local hitTime = game.Workspace:GetServerTimeNow()
 			lastPos = part.Position
 
 			local raycast = nil

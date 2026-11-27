@@ -82,7 +82,7 @@ game:GetService("Workspace").CurrentCamera:GetPropertyChangedSignal("ViewportSiz
 cService:GetInstanceAddedSignal("GuiScaleProperty"):Connect(ScaleApply)
 
 function onUpdate(key, tablekey, value)
-	if key ~= "Settings" and key ~= nil then
+	if key ~= "Settings" and key ~= nil and key ~= "CurrentFile" then
 		return nil
 	end
 	if key == nil then -- First update

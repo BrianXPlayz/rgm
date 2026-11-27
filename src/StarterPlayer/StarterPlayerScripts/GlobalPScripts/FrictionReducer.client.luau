@@ -58,7 +58,7 @@ function update(dt)
 		ta.MaxForce = 0
 		return nil
 	end
-	if plr.Character:FindFirstChild("MomentumController") == nil then
+	if plr.Character:FindFirstChild("MomentumController", true) == nil then
 		vf.MaxForce = 0
 		ta.MaxForce = 0
 		return nil
@@ -75,7 +75,7 @@ function update(dt)
 	local vel = Vector2.new(temp.X, temp.Z)
 	local multiplier = 1
 	
-	if char.StateManager.ActionStates.CanMove.Value == false and char.StateManager.ActionStates.CanKicks.Value == false then
+	if char.CharacterHandler.StateManager.ActionStates.CanMove.Value == false and char.CharacterHandler.StateManager.ActionStates.CanKicks.Value == false then
 		-- Slippery physics
 		ta.MaxForce = 0
 		if vel.Magnitude > cValues.FDeadzone then
@@ -112,11 +112,11 @@ function update(dt)
 		else
 			vf.MaxForce = 0
 		end
-	elseif char.StateManager.ActionStates.CanMove.Value == true then
+	elseif char.CharacterHandler.StateManager.ActionStates.CanMove.Value == true then
 		-- High speed turning assist
 		vf.MaxForce = 0
 		
-		local target = char.Humanoid.MoveDirection * char.MomentumController.TempSpeed.Value
+		local target = char.Humanoid.MoveDirection * char.CharacterHandler.MomentumController.TempSpeed.Value
 		target = Vector2.new(target.X, target.Z)
 		
 		if target.Magnitude > cValues.FDeadzone then

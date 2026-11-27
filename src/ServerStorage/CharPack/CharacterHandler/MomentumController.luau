@@ -5,10 +5,11 @@ local active = true
 local checkSlow = false
 
 local lastVel = nil
-local cValues = require(game:GetService("ReplicatedStorage"):WaitForChild("Modules"):WaitForChild("ValueTables")):GetValue()
+local cValues = require(game:GetService("ReplicatedStorage").Modules.ValueTables):GetValue()
 
 -- Friction handling
-local char = script.Parent
+const loader = script.Parent
+const char = loader.Parent
 local plr = game:GetService("Players"):GetPlayerFromCharacter(char)
 local vf = nil
 if plr == nil then
@@ -41,10 +42,10 @@ function slow(target, duration)
 	-- Physics have replicated
 	last = os.clock()
 	repeat
-		local originalvel = script.Parent.PrimaryPart.AssemblyLinearVelocity
+		local originalvel = char.PrimaryPart.AssemblyLinearVelocity
 		local velnoy = Vector3.new(originalvel.X, 0, originalvel.Z)
-		if script.Parent:FindFirstChild("Humanoid") ~= nil then
-			script.Parent:FindFirstChild("Humanoid").WalkSpeed = target
+		if char:FindFirstChild("Humanoid") ~= nil then
+			char:FindFirstChild("Humanoid").WalkSpeed = target
 		end
 		task.wait()
 	until os.clock() - last > duration or checkSlow == false -- Prevents overlap
@@ -90,7 +91,7 @@ function update(diff)
 		-- Cap the speed
 		script.TempSpeed.Value = math.clamp(script.TempSpeed.Value, script.InitialTopSpeed.Value, cValues.SpeedCap)
 		
-		if char.StateManager.ActionStates.CanMove.Value == false then
+		if loader.StateManager.ActionStates.CanMove.Value == false then
 			script.TempSpeed.Value = 0
 		end
 		
@@ -102,7 +103,7 @@ function update(diff)
 	script.Slowing.Value = not active
 	
 	-- Friction reduction
-	if plr == nil and vf and char.StateManager.ActionStates.CanMove.Value == false then
+	if plr == nil and vf and loader.StateManager.ActionStates.CanMove.Value == false then
 		if char:FindFirstChild("HumanoidRootPart") == nil then
 			vf.MaxForce = 0
 			return nil
@@ -175,4 +176,6 @@ function update(diff)
 	end
 end
 
-game:GetService("RunService").Heartbeat:Connect(update)
+return function()
+	game:GetService("RunService").Heartbeat:Connect(update)
+end

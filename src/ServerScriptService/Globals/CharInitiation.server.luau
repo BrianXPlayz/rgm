@@ -6,6 +6,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local CharPack = ServerStorage:WaitForChild("CharPack")
 local NPCFolder = ServerStorage:WaitForChild("NPCs")
 
+local ATTACK_WARN = ReplicatedStorage:WaitForChild("Particles"):WaitForChild("AttackWarn")
+
 --// LOGGER
 local function log(system, action, inst)
 	print(("[CharacterSystem:%s] %s -> %s"):format(system, action, inst and inst.Name or "nil"))
@@ -22,9 +24,8 @@ local hpValues = {
 }
 
 local excludeList = {
-	[CharPack:WaitForChild("FastFall")] = true,
-	[CharPack:WaitForChild("MomentumController")] = true,
-	[CharPack:WaitForChild("SPManager")] = true,
+	["FastFall"] = true,
+	["SPManager"] = true,
 }
 
 --// TAG INIT
@@ -43,16 +44,6 @@ NPCFolder.Changed:Connect(ensureCharacterTags)
 ensureCharacterTags()
 
 --// HELPERS
-local function waitForCharPackReady()
-	log("CharPack", "WaitingForReady", nil)
-
-	repeat
-		task.wait()
-	until #CharPack:GetChildren() == CharPack:WaitForChild("IntendedChildren").Value
-
-	log("CharPack", "Ready", nil)
-end
-
 local function shouldSkipMomentum(inst)
 	return inst:GetAttribute("Immobile") == true
 		or inst.ClassName ~= "Model"
@@ -64,29 +55,19 @@ end
 local function injectScripts(inst)
 	log("Scripts", "InjectStart", inst)
 
-	for _, src in ipairs(CharPack:GetChildren()) do
-		local existing = inst:FindFirstChild(src.Name)
-
-		if existing and existing:IsA("Script") then
-			continue
-		end
-
-		if src.ClassName ~= "Script" then
-			continue
-		end
-
-		if excludeList[src] and not inst:GetAttribute(src.Name) then
-			continue
+	local cHandler = CharPack.CharacterHandler:Clone()
+	for _, src in ipairs(cHandler:GetChildren()) do
+		if excludeList[src.Name] and not inst:GetAttribute(src.Name) then
+			src:Destroy()
 		end
 
 		if src.Name == "MomentumController" and shouldSkipMomentum(inst) then
 			log("Scripts", "SkipMomentum", inst)
+			src:Destroy()
 			continue
 		end
-
-		src:Clone().Parent = inst
-		log("Scripts", "Injected " .. src.Name, inst)
 	end
+	cHandler.Parent = inst
 end
 
 local function applyStats(inst)
@@ -126,15 +107,38 @@ local function applyPhysicsRules(inst)
 	end
 end
 
+local function addAttackWarn(inst)
+	log("FX", "AttackWarnStart", inst)
+
+	if not inst:FindFirstChild("Head") and not inst.PrimaryPart then
+		log("FX", "SkippedNoRoot", inst)
+		return
+	end
+
+	local warn = ATTACK_WARN:Clone()
+
+	if inst:FindFirstChild("Head") then
+		warn.Parent = inst.Head
+	else
+		warn.Parent = inst.PrimaryPart
+	end
+
+	log("FX", "AttackWarnAdded", inst)
+end
+
 --// PIPELINE
 local function setupCharacter(inst)
+	if CollectionService:HasTag(inst, "Player") then
+		log("Character", "SetupSkipped", inst)
+		return
+	end
+	
 	log("Character", "SetupStart", inst)
-
-	waitForCharPackReady()
 
 	injectScripts(inst)
 	applyStats(inst)
 	applyPhysicsRules(inst)
+	addAttackWarn(inst)
 	
 	if inst:FindFirstChild("Humanoid") then
 		inst.Humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
