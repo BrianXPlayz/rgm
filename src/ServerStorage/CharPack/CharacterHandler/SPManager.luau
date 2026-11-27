@@ -5,7 +5,7 @@ return function()
 	local char = handler.Parent
 	local plr = game:GetService("Players"):GetPlayerFromCharacter(char)
 	local humanoid = char:FindFirstChild("Humanoid")
-	local eManager = char:WaitForChild("EffectsManager")
+	local eManager = handler:WaitForChild("EffectsManager")
 
 	local rStorage = game:GetService("ReplicatedStorage")
 	local cTables = require(rStorage:WaitForChild("Modules"):WaitForChild("ValueTables"))
@@ -107,11 +107,11 @@ return function()
 			end
 
 			-- Surge doesn't decay or passively grow during cutscenes
-			if char.StateManager.ActionStates.CanSurgeGain.Value == false then
+			if handler.StateManager.ActionStates.CanSurgeGain.Value == false then
 				current = 0 -- Reset passive gains
 				flowCurrent = 0
 			end
-			if char.StateManager.ActionStates.CanSurgeDecay.Value == true then
+			if handler.StateManager.ActionStates.CanSurgeDecay.Value == true then
 				-- Passive drain
 				current = current - (plr.Surge.Value * drainRate * diff)
 			end
@@ -168,7 +168,7 @@ return function()
 		humanoid = char:FindFirstChild("Humanoid")
 		if char ~= nil then -- Add based on speed
 			if humanoid ~= nil then -- Check if character is alive
-				if humanoid.Health > 0 and char.StateManager.ActionStates.CanSurgeGain.Value == true and value > 0 then -- Check if character is alive 2
+				if humanoid.Health > 0 and handler.StateManager.ActionStates.CanSurgeGain.Value == true and value > 0 then -- Check if character is alive 2
 					plr.Surge.Value = math.clamp(plr.Surge.Value + value, 0, cValues.SurgeCap)
 					if value > 0 then
 						if plr.Flow.Value + (value * flowBonusMult) > 100 then

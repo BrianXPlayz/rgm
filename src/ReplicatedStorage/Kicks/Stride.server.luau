@@ -23,9 +23,11 @@ You have a few functions available, but mainly:
 const baseSpeed = 45 -- Minimum velocity from entering stance
 const strideAdd = 15 -- Added to your current velocity after a successful Stride
 const fullStride = 20 -- Full Stride does this instead of strideAdd
-const slideDecay = 0.99 -- How much your velocity decays
 const strideTime = 0.5 -- Time to charge a Stride
 const cooldown = 0.5
+
+const slideDecay = 0.99 -- How much your velocity decays
+const brakeDecay = 0.5 -- How much braking decays
 
 -- actual usefulness
 local held = false -- Are you striding
@@ -39,6 +41,7 @@ slideAttach.Parent = char.PrimaryPart
 local slideVel = Instance.new("LinearVelocity")
 slideVel.VelocityConstraintMode = Enum.VelocityConstraintMode.Plane
 slideVel.ForceLimitMode = Enum.ForceLimitMode.Magnitude
+slideVel.MaxForce = 99999
 slideVel.Attachment0 = slideAttach
 slideVel.RelativeTo = Enum.ActuatorRelativeTo.World
 slideVel.PrimaryTangentAxis = Vector3.new(1, 0, 0)
@@ -57,7 +60,6 @@ end
 -- Actual functionality
 function onHold()
 	if held == true then return end -- Debounce
-	if os.clock() - lastRelease < cooldown then return end
 	
 	held = true
 	boosted = false
@@ -74,23 +76,60 @@ function onHold()
 	boostConnect = RunService.Heartbeat:Connect(function(dt)
 		slideVel.PlaneVelocity *= slideDecay ^ dt
 		
-		if char.Humanoid.MoveDirection.Magnitude <= 0.01 then
+		if char.Humanoid.MoveDirection.Magnitude <= 0.01 and charge < strideTime then
 			charge += dt
+			if charge >= strideTime then
+				print("Charged")
+				-- emit
+			end
 		end
 		
 		-- Anti turn assist. Get rotated lol if you're going a different direction, WITHOUT CHANGING MAGNITUDE
 		-- UNLIKE BCEGC, doesn't change magnitude, uses vector math
 		direction = getDirection()
-		local projectedVector = char.PrimaryPart.LookVector:PointToObjectSpace(char.PrimaryPart.Position + mDirection) * Vector3.new(1, 0, 1)
-		local angle = math.atan2(projectedVector.Z, projectedVector.X)
-		angle = math.deg(angle) + 90 -- correct it a bit
+		local projectedVector = CFrame.new(vector.zero, vector.create(slideVel.PlaneVelocity.X, 0, slideVel.PlaneVelocity.Z))
+			:PointToObjectSpace(char.PrimaryPart.Position + direction) * Vector3.new(1, 0, 1)
+		local angle = math.atan2(projectedVector.X, -1 * projectedVector.Z)
+		angle = math.deg(angle) -- correct it a bit
+		local mathyAngle = (90 - angle)
 		
-		print(angle) -- debug later
+		-- Backwards check
+		if boosted == false and (math.abs(angle - 180) <= 15 or math.abs(angle + 180) <= 15) then
+			boosted = true -- Full stride!
+			print("Boosting")
+			charge = 0
+		end
+		
+		if angle > 180 then
+			angle = angle - 360
+		end
+		
+		-- If the angle is between 90 and 270,
+		-- Treat it as if it were flipped over the Y axis
+		-- Apply a slowdown effect based on sin(angle) too as an extra tick of planevel
+		local brake = math.max(0, math.sin(math.rad(mathyAngle)) * -1)
+		
+		slideVel.PlaneVelocity *= (brakeDecay ^ (brake * dt))
+		
+		-- Deadzone 10 deg
+		if math.abs(angle) <= 10 then
+			return
+		end
+		if math.abs(angle) > 90 then
+			angle = (180 - math.abs(angle)) * (angle/math.abs(angle))
+		end
+		angle *= -0.3
+		local unprojectedVector = CFrame.Angles(0, math.rad(angle), 0):VectorToWorldSpace(
+			vector.create(slideVel.PlaneVelocity.X, 0, slideVel.PlaneVelocity.Y)
+		)
+		slideVel.PlaneVelocity = Vector2.new(unprojectedVector.X, unprojectedVector.Z)
 	end)
 end
 
 function onRelease()
 	if held == false then return end -- Debounce
+	
+	held = false
 	
 	if boostConnect then
 		boostConnect:Disconnect()
@@ -98,21 +137,22 @@ function onRelease()
 	
 	lastRelease = os.clock()
 	
+	slideVel.Enabled = false
+	
 	if charge >= strideTime then -- Stride!
 		local original = slideVel.PlaneVelocity.Magnitude
 		local direction = getDirection()
 		
 		if boosted then
+			print("FULL stride")
 			original += fullStride
 		else
+			print("Stride")
 			original += strideAdd
 		end
 		
-		slideVel.PlaneVelocity = Vector2.new(direction.X, direction.Z) * original
-		task.wait(1/30)
+		char.CharacterHandler.MomentumController.TempSpeed.Value = original
 	end
-	
-	slideVel.Enabled = false
 end
 
 script.Trigger.OnServerEvent:Connect(onHold)

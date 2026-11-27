@@ -12,6 +12,7 @@ local CharPack = ServerStorage:WaitForChild("CharPack")
 --// MODULES
 local ProfileStore = require(script.Parent.ProfileStore)
 local modules = game:GetService("ServerScriptService"):WaitForChild("Modules")
+local bullet = require(ReplicatedStorage.Modules.Buffers)
 local DSHandler = require(ReplicatedStorage.DataStoreHandler)
 
 --// STATE
@@ -27,18 +28,15 @@ end
 
 local initValues = {
 	{Name = "HitTeam", Value = "Players", Type = "StringValue"},
-	{Name = "StylePoints", Value = 0, Type = "NumberValue"},
-	{Name = "Chain", Value = 0, Type = "IntValue"},
-	{Name = "Streak", Value = 0, Type = "IntValue"},
 	{Name = "Flow", Value = 100, Type = "NumberValue"},
-	{Name = "Score", Value = 0, Type = "NumberValue"},
-	{Name = "MaxScore", Value = 0, Type = "NumberValue"},
+	{Name = "Surge", Value = 0, Type = "NumberValue"},
+	{Name = "Stress", Value = 0, Type = "NumberValue"},
+	{Name = "RankPoints", Value = 0, Type = "NumberValue"},
 	{Name = "MouseHit", Value = Vector3.zero, Type = "Vector3Value"}
 }
 
 local seals = {
-	"Melee","Ranged","Special",
-	"Dash","Sugarcoater","Kicks",
+	"Dash", "Kicks"
 }
 
 --// COLLISIONS + GLOBAL INIT
@@ -103,11 +101,6 @@ local function setupPlayerValues(plr)
 		b.Value = false
 		b.Parent = folder
 	end
-
-	local rewind = Instance.new("IntValue")
-	rewind.Name = "Rewinds"
-	rewind.Value = 3
-	rewind.Parent = plr
 end
 
 --// CHARACTER SYSTEM
