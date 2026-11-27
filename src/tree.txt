@@ -3102,6 +3102,7 @@ Workspace/Baseplate/Texture [Texture]
 Workspace/Buffers [Folder]
 Workspace/Camera [Camera]
 Workspace/ChamberFloor [Part] pos(0.00, 0.50, 0.00) rot(0.00, -90.00, 0.00) size(165.50, 1.00, 165.50)
+Workspace/ChamberFloor [Part] pos(0.00, 120.50, 0.00) rot(0.00, -90.00, 0.00) size(165.50, 1.00, 165.50)
 Workspace/ChamberWall [Part] pos(-51.44, 60.00, -51.44) rot(0.00, 180.00, 90.00) size(120.00, 42.62, 42.62)
 Workspace/ChamberWall [Part] pos(-51.44, 60.00, 51.44) rot(0.00, -90.00, 90.00) size(120.00, 42.62, 42.62)
 Workspace/ChamberWall [Part] pos(-55.25, 60.00, 77.75) rot(0.00, -90.00, 0.00) size(10.00, 120.00, 55.00)
@@ -3162,6 +3163,10 @@ Workspace/Lasers/PowerLaser/Mid [MeshPart] pos(-38.71, 60.00, -38.71) rot(0.00, 
 Workspace/Lasers/PowerLaser/Mid [MeshPart] pos(-38.71, 60.00, 38.71) rot(0.00, -135.00, 90.00) size(5.00, 7.00, 5.00)
 Workspace/Lasers/PowerLaser/Mid [MeshPart] pos(38.71, 60.00, -38.71) rot(0.00, 45.00, 90.00) size(5.00, 7.00, 5.00)
 Workspace/Lasers/PowerLaser/Mid [MeshPart] pos(38.71, 60.00, 38.71) rot(0.00, -45.00, 90.00) size(5.00, 7.00, 5.00)
+Workspace/Lasers/PowerLaser/Pole [Part] pos(-48.19, 67.65, -48.19) rot(0.00, 135.00, -135.00) size(15.50, 1.00, 1.00)
+Workspace/Lasers/PowerLaser/Pole [Part] pos(-48.19, 67.65, 48.19) rot(0.00, -135.00, -135.00) size(15.50, 1.00, 1.00)
+Workspace/Lasers/PowerLaser/Pole [Part] pos(48.19, 67.65, -48.19) rot(0.00, 45.00, -135.00) size(15.50, 1.00, 1.00)
+Workspace/Lasers/PowerLaser/Pole [Part] pos(48.19, 67.65, 48.19) rot(0.00, -45.00, -135.00) size(15.50, 1.00, 1.00)
 Workspace/Lasers/PowerLaser/Power [Part] pos(-35.51, 60.00, -35.51) rot(0.00, 135.00, 180.00) size(0.05, 2.00, 2.00)
 Workspace/Lasers/PowerLaser/Power [Part] pos(-35.51, 60.00, 35.51) rot(0.00, -135.00, 180.00) size(0.05, 2.00, 2.00)
 Workspace/Lasers/PowerLaser/Power [Part] pos(35.51, 60.00, -35.51) rot(0.00, 45.00, 180.00) size(0.05, 2.00, 2.00)
@@ -3246,9 +3251,59 @@ Workspace/Lasers/PowerLaser/Top [MeshPart] pos(-35.89, 60.00, -35.89) rot(0.00, 
 Workspace/Lasers/PowerLaser/Top [MeshPart] pos(-35.89, 60.00, 35.89) rot(0.00, -135.00, 90.00) size(5.50, 1.00, 5.50)
 Workspace/Lasers/PowerLaser/Top [MeshPart] pos(35.89, 60.00, -35.89) rot(0.00, 45.00, 90.00) size(5.50, 1.00, 5.50)
 Workspace/Lasers/PowerLaser/Top [MeshPart] pos(35.89, 60.00, 35.89) rot(0.00, -45.00, 90.00) size(5.50, 1.00, 5.50)
+Workspace/Light [Model]
+Workspace/Light [Model]
+Workspace/Light [Model]
+Workspace/Light [Model]
+Workspace/Light [Model]
+Workspace/Light [Model]
+Workspace/Light/Bulb [Part] pos(-52.59, 115.46, 0.00) rot(0.00, 0.00, -135.00) size(4.00, 0.25, 4.00)
+Workspace/Light/Bulb [Part] pos(-52.59, 4.54, 0.00) rot(0.00, -180.00, 45.00) size(4.00, 0.25, 4.00)
+Workspace/Light/Bulb [Part] pos(0.00, 4.54, -52.59) rot(0.00, 90.00, 45.00) size(4.00, 0.25, 4.00)
+Workspace/Light/Bulb [Part] pos(0.00, 4.54, 52.59) rot(0.00, -90.00, 45.00) size(4.00, 0.25, 4.00)
+Workspace/Light/Bulb [Part] pos(52.59, 4.54, 0.00) rot(0.00, 0.00, 45.00) size(4.00, 0.25, 4.00)
+Workspace/Light/Bulb [Part] pos(55.46, 112.59, 0.00) rot(0.00, 0.00, 135.00) size(4.00, 0.25, 4.00)
+Workspace/Light/Bulb/SurfaceLight [SurfaceLight]
+Workspace/Light/Bulb/SurfaceLight [SurfaceLight]
+Workspace/Light/Bulb/SurfaceLight [SurfaceLight]
+Workspace/Light/Bulb/SurfaceLight [SurfaceLight]
+Workspace/Light/Bulb/SurfaceLight [SurfaceLight]
+Workspace/Light/Bulb/SurfaceLight [SurfaceLight]
+Workspace/Light/ChamberFloor [Part] pos(-55.33, 1.80, 0.00) rot(0.00, -180.00, 45.00) size(5.00, 7.50, 5.00)
+Workspace/Light/ChamberFloor [Part] pos(-55.33, 118.20, 0.00) rot(0.00, 0.00, -135.00) size(5.00, 7.50, 5.00)
+Workspace/Light/ChamberFloor [Part] pos(0.00, 1.80, -55.33) rot(0.00, 90.00, 45.00) size(5.00, 7.50, 5.00)
+Workspace/Light/ChamberFloor [Part] pos(0.00, 1.80, 55.33) rot(0.00, -90.00, 45.00) size(5.00, 7.50, 5.00)
+Workspace/Light/ChamberFloor [Part] pos(55.33, 1.80, 0.00) rot(0.00, 0.00, 45.00) size(5.00, 7.50, 5.00)
+Workspace/Light/ChamberFloor [Part] pos(58.20, 115.33, 0.00) rot(0.00, 0.00, 135.00) size(5.00, 7.50, 5.00)
+Workspace/MainStructure [Model]
+Workspace/MainStructure/Bottom [Model]
+Workspace/MainStructure/Bottom/Pole [Part] pos(0.00, 21.00, 0.00) rot(0.00, 0.00, 180.00) size(5.00, 40.00, 25.00)
+Workspace/MainStructure/Bottom/Pole [Part] pos(0.00, 21.00, 0.00) rot(0.00, 90.00, 180.00) size(5.00, 40.00, 25.00)
+Workspace/MainStructure/Bottom/Wedge [Part] pos(-7.50, 21.00, -7.50) rot(0.00, 0.00, 90.00) size(40.00, 10.00, 10.00)
+Workspace/MainStructure/Bottom/Wedge [Part] pos(-7.50, 21.00, 7.50) rot(0.00, 90.00, 90.00) size(40.00, 10.00, 10.00)
+Workspace/MainStructure/Bottom/Wedge [Part] pos(7.50, 21.00, -7.50) rot(0.00, -90.00, 90.00) size(40.00, 10.00, 10.00)
+Workspace/MainStructure/Bottom/Wedge [Part] pos(7.50, 21.00, 7.50) rot(0.00, -180.00, 90.00) size(40.00, 10.00, 10.00)
+Workspace/MainStructure/Support [Part] pos(-12.00, 60.50, 0.00) rot(0.00, 90.00, 180.00) size(5.00, 39.00, 1.00)
+Workspace/MainStructure/Support [Part] pos(12.00, 60.50, 0.00) rot(0.00, 90.00, 180.00) size(5.00, 39.00, 1.00)
+Workspace/MainStructure/Top [Model]
+Workspace/MainStructure/Top/Pole [Part] pos(-12.00, 101.00, 0.00) rot(0.00, -90.00, 180.00) size(5.00, 38.00, 1.00)
+Workspace/MainStructure/Top/Pole [Part] pos(0.00, 101.00, -12.00) rot(0.00, 0.00, 180.00) size(5.00, 38.00, 1.00)
+Workspace/MainStructure/Top/Pole [Part] pos(0.00, 101.00, 12.00) rot(0.00, 0.00, 180.00) size(5.00, 38.00, 1.00)
+Workspace/MainStructure/Top/Pole [Part] pos(0.00, 81.00, 0.00) rot(0.00, 0.00, 180.00) size(5.00, 2.00, 25.00)
+Workspace/MainStructure/Top/Pole [Part] pos(0.00, 81.00, 0.00) rot(0.00, 90.00, 180.00) size(5.00, 2.00, 25.00)
+Workspace/MainStructure/Top/Pole [Part] pos(12.00, 101.00, 0.00) rot(0.00, -90.00, 180.00) size(5.00, 38.00, 1.00)
+Workspace/MainStructure/Top/Support [Part] pos(-41.50, 87.00, 0.00) rot(0.00, -90.00, 180.00) size(2.50, 2.00, 58.00)
+Workspace/MainStructure/Top/Support [Part] pos(41.50, 87.00, 0.00) rot(0.00, -90.00, 180.00) size(2.50, 2.00, 58.00)
+Workspace/MainStructure/Top/SupportVert [Part] pos(-23.50, 43.50, 0.00) rot(0.00, -90.00, 180.00) size(2.50, 85.00, 2.00)
+Workspace/MainStructure/Top/SupportVert [Part] pos(23.50, 43.50, 0.00) rot(0.00, -90.00, 180.00) size(2.50, 85.00, 2.00)
+Workspace/MainStructure/Top/Wedge [Part] pos(-7.50, 81.00, -7.50) rot(0.00, 0.00, 90.00) size(2.00, 10.00, 10.00)
+Workspace/MainStructure/Top/Wedge [Part] pos(-7.50, 81.00, 7.50) rot(0.00, 90.00, 90.00) size(2.00, 10.00, 10.00)
+Workspace/MainStructure/Top/Wedge [Part] pos(7.50, 81.00, -7.50) rot(0.00, -90.00, 90.00) size(2.00, 10.00, 10.00)
+Workspace/MainStructure/Top/Wedge [Part] pos(7.50, 81.00, 7.50) rot(0.00, -180.00, 90.00) size(2.00, 10.00, 10.00)
 Workspace/ReactorCore [Model]
 Workspace/ReactorCore/Inner [Part] pos(0.00, 60.00, 0.00) rot(0.00, 0.00, 0.00) size(12.00, 12.00, 12.00)
 Workspace/ReactorCore/Inner/Center [Attachment]
+Workspace/ReactorCore/Inner/PointLight [PointLight]
 Workspace/ReactorCore/Shield [Part] pos(0.00, 60.00, 0.00) rot(0.00, 0.00, 0.00) size(15.00, 15.00, 15.00)
 Workspace/Rig [Model]
 Workspace/Rig/AnimSaves [ObjectValue]
@@ -3587,6 +3642,30 @@ Workspace/Scaffolding/Truss [TrussPart] pos(40.13, 29.00, -55.68) rot(0.00, 135.
 Workspace/Scaffolding/Truss [TrussPart] pos(40.13, 29.00, 55.68) rot(0.00, 45.00, 0.00) size(2.00, 56.00, 2.00)
 Workspace/Scaffolding/Truss [TrussPart] pos(55.68, 29.00, -40.13) rot(0.00, 135.00, 0.00) size(2.00, 56.00, 2.00)
 Workspace/Scaffolding/Truss [TrussPart] pos(55.68, 29.00, 40.13) rot(0.00, 45.00, 0.00) size(2.00, 56.00, 2.00)
-Workspace/SpawnLocation [SpawnLocation] pos(0.25, 1.50, -0.75) rot(0.00, 0.00, 0.00) size(12.00, 1.00, 12.00)
+Workspace/SpawnLocation [SpawnLocation] pos(-3.25, 50.50, 84.00) rot(0.00, 0.00, 0.00) size(12.00, 1.00, 12.00)
 Workspace/SpawnLocation/Decal [Decal]
+Workspace/Support [Model]
+Workspace/Support [Model]
+Workspace/Support/BottomWedge [Part] pos(-63.25, 112.50, 0.00) rot(-90.00, -90.00, 0.00) size(15.00, 15.00, 15.00)
+Workspace/Support/BottomWedge [Part] pos(-63.25, 8.50, 0.00) rot(0.00, -90.00, 0.00) size(15.00, 15.00, 15.00)
+Workspace/Support/BottomWedge [Part] pos(63.25, 112.50, 0.00) rot(-90.00, 90.00, 0.00) size(15.00, 15.00, 15.00)
+Workspace/Support/BottomWedge [Part] pos(63.25, 8.50, 0.00) rot(0.00, 90.00, 0.00) size(15.00, 15.00, 15.00)
+Workspace/Support/Support [Part] pos(-60.75, 60.50, -8.75) rot(0.00, -90.00, 0.00) size(2.50, 119.00, 2.50)
+Workspace/Support/Support [Part] pos(-60.75, 60.50, 8.75) rot(0.00, -90.00, 0.00) size(2.50, 119.00, 2.50)
+Workspace/Support/Support [Part] pos(60.75, 60.50, -8.75) rot(0.00, 90.00, 0.00) size(2.50, 119.00, 2.50)
+Workspace/Support/Support [Part] pos(60.75, 60.50, 8.75) rot(0.00, 90.00, 0.00) size(2.50, 119.00, 2.50)
+Workspace/Support/WallBorder [Part] pos(-71.75, 60.50, -8.75) rot(0.00, -90.00, 0.00) size(2.50, 119.00, 2.00)
+Workspace/Support/WallBorder [Part] pos(-71.75, 60.50, 0.00) rot(0.00, -90.00, 0.00) size(15.00, 119.00, 2.00)
+Workspace/Support/WallBorder [Part] pos(-71.75, 60.50, 8.75) rot(0.00, -90.00, 0.00) size(2.50, 119.00, 2.00)
+Workspace/Support/WallBorder [Part] pos(71.75, 60.50, -8.75) rot(0.00, 90.00, 0.00) size(2.50, 119.00, 2.00)
+Workspace/Support/WallBorder [Part] pos(71.75, 60.50, 0.00) rot(0.00, 90.00, 0.00) size(15.00, 119.00, 2.00)
+Workspace/Support/WallBorder [Part] pos(71.75, 60.50, 8.75) rot(0.00, 90.00, 0.00) size(2.50, 119.00, 2.00)
+Workspace/Support/Wedge [Part] pos(-60.75, 11.00, -8.75) rot(0.00, -90.00, 0.00) size(2.50, 20.00, 20.00)
+Workspace/Support/Wedge [Part] pos(-60.75, 11.00, 8.75) rot(0.00, -90.00, 0.00) size(2.50, 20.00, 20.00)
+Workspace/Support/Wedge [Part] pos(-60.75, 110.00, -8.75) rot(-90.00, -90.00, 0.00) size(2.50, 20.00, 20.00)
+Workspace/Support/Wedge [Part] pos(-60.75, 110.00, 8.75) rot(-90.00, -90.00, 0.00) size(2.50, 20.00, 20.00)
+Workspace/Support/Wedge [Part] pos(60.75, 11.00, -8.75) rot(0.00, 90.00, 0.00) size(2.50, 20.00, 20.00)
+Workspace/Support/Wedge [Part] pos(60.75, 11.00, 8.75) rot(0.00, 90.00, 0.00) size(2.50, 20.00, 20.00)
+Workspace/Support/Wedge [Part] pos(60.75, 110.00, -8.75) rot(-90.00, 90.00, 0.00) size(2.50, 20.00, 20.00)
+Workspace/Support/Wedge [Part] pos(60.75, 110.00, 8.75) rot(-90.00, 90.00, 0.00) size(2.50, 20.00, 20.00)
 Workspace/Terrain [Terrain] pos(0.00, 0.00, 0.00) rot(0.00, 0.00, 0.00) size(2044.00, 252.00, 2044.00)
