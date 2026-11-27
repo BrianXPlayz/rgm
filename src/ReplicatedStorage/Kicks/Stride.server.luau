@@ -1,8 +1,10 @@
 local char = script.Parent
+local handler = char:WaitForChild("CharacterHandler")
 local plr = game:GetService("Players"):GetPlayerFromCharacter(char)
-local kbEvents = game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("Keybinds")
 
 local RunService = game:GetService("RunService")
+local rStorage = game:GetService("ReplicatedStorage")
+local kbEvents = rStorage:WaitForChild("Events"):WaitForChild("Keybinds")
 
 local animator = char:WaitForChild("Humanoid"):FindFirstChild("Animator")
 if not animator then
@@ -24,8 +26,9 @@ You have a few functions available, but mainly:
 
 -- CONFIG
 const baseSpeed = 45 -- Minimum velocity from entering stance
-const strideAdd = 15 -- Added to your current velocity after a successful Stride
-const fullStride = 40 -- Full Stride does this instead of strideAdd
+const strideAdd = 25 -- Added to your current velocity after a successful Stride
+const fullStride = 50 -- Full Stride does this instead of strideAdd
+const addlMult = 1.1 -- Multiplies velocity on Stride
 const strideTime = 0.5 -- Time to charge a Stride
 const cooldown = 0.5
 
@@ -34,6 +37,7 @@ const brakeDecay = 0.5 -- How much braking decays
 
 -- actual usefulness
 local held = false -- Are you striding
+local charging = false -- are you charging a stride
 local boosted = false -- did you press back
 local charge = 0 -- If you wa
 local supercharge = 0
@@ -53,13 +57,34 @@ slideVel.SecondaryTangentAxis = Vector3.new(0, 0, 1)
 slideVel.Enabled = false
 slideVel.Parent = char.PrimaryPart
 
-local particlePart = Instance.new("Model")
-
-
+local particlePart = rStorage:WaitForChild("Particles"):WaitForChild("StrideKicks"):Clone()
+particlePart:PivotTo(char.PrimaryPart.CFrame)
 local weld = Instance.new("WeldConstraint")
-
+weld.Part0 = particlePart.PrimaryPart
+weld.Part1 = char.PrimaryPart
+weld.Parent = particlePart
+particlePart.Parent = char
 
 -- helper
+function emitAll(par: Instance, state: boolean)
+	for _, v in ipairs(par:GetDescendants()) do
+		if v:IsA("ParticleEmitter") then
+			if v.Rate > 0 then
+				v.Enabled = state or false
+			else
+				v:Emit(v:GetAttribute("EmitCount") or 1)
+			end
+		elseif v:IsA("Beam") then
+			v.Enabled = state or false
+		elseif v:IsA("Sound") then
+			if state then
+				v:Play()
+			else
+				v:Stop()
+			end
+		end
+	end
+end
 function getDirection()
 	local dir = char.Humanoid.MoveDirection
 	if dir.Magnitude == 0 then
@@ -69,7 +94,12 @@ function getDirection()
 end
 -- Actual functionality
 function onHold()
-	if held == true then return end -- Debounce
+	if held == true then return end
+	if handler.StateManager.ActionStates.CanKicks.Value == false then
+		return
+	end
+	
+	handler.StateManager.SetState:Fire("Kicks")
 	
 	held = true
 	boosted = false
@@ -81,20 +111,32 @@ function onHold()
 	
 	-- Find out where to start off the planevel
 	local direction = getDirection()
-	local speed = math.max(baseSpeed, char.CharacterHandler.MomentumController.TempSpeed.Value)
+	local speed = math.max(baseSpeed, handler.MomentumController.TempSpeed.Value)
 	slideVel.PlaneVelocity = Vector2.new(direction.X, direction.Z) * speed
 	
 	windup:Play(0.5, 2)
+	particlePart.RootPart.Loop:Play()
+	emitAll(particlePart.Waves, true)
 	
 	boostConnect = RunService.Heartbeat:Connect(function(dt)
 		slideVel.PlaneVelocity *= slideDecay ^ dt
 		
 		if char.Humanoid.MoveDirection.Magnitude <= 0.01 and charge < strideTime then
+			if charging == false then
+				particlePart.ChargePart.ChargeSound:Play()
+				particlePart.ChargePart.Normal.Enabled = true
+			end
+			charging = true
 			charge += dt
 			if charge >= strideTime then
-				print("Charged")
-				-- emit
+				emitAll(particlePart.RootPart.Ready, true)
 			end
+		else
+			if charging == true and charge < strideTime then
+				particlePart.ChargePart.ChargeSound:Pause()
+			end
+			charging = false
+			particlePart.ChargePart.Normal.Enabled = false
 		end
 		
 		-- Anti turn assist. Get rotated lol if you're going a different direction, WITHOUT CHANGING MAGNITUDE
@@ -107,22 +149,27 @@ function onHold()
 		local mathyAngle = (90 - angle)
 		
 		-- Backwards check
-		if supercharge < strideTime and ((math.abs(angle - 180) <= 15 or math.abs(angle + 180) <= 15)) then
+		if angle > 180 then
+			angle = angle - 360
+		end
+		local backFlag = ((math.abs(angle - 180) <= 50 or math.abs(angle + 180) <= 50))
+		if supercharge < strideTime and backFlag then
 			if boosted == false then
-				print("Supercharging")
+				particlePart.ChargePart.Supercharge:Play()
+				particlePart.ChargePart.Super.Enabled = true
 				boosted = true -- Full stride!
 			end
 			charge += dt
 			supercharge += dt
 			if supercharge >= strideTime then
-				print("Supercharged!")
+				emitAll(particlePart.RootPart.ReadySuper, true)
 			end
 		else
+			if boosted == true and supercharge < strideTime then
+				particlePart.ChargePart.Supercharge:Pause()
+			end
+			particlePart.ChargePart.Super.Enabled = false
 			boosted = false
-		end
-		
-		if angle > 180 then
-			angle = angle - 360
 		end
 		
 		-- If the angle is between 90 and 270,
@@ -133,13 +180,16 @@ function onHold()
 		slideVel.PlaneVelocity *= (brakeDecay ^ (brake * dt))
 		
 		-- Deadzone 10 deg
-		if math.abs(angle) <= 10 then
+		if math.abs(angle) <= 10 or (math.abs(angle - 180) <= 20 or math.abs(angle + 180) <= 20) then
 			return
 		end
 		if math.abs(angle) > 90 then -- For example, 110 deg counts as 80 deg for steering
 			angle = (180 - math.abs(angle)) * (angle/math.abs(angle))
 		end
 		angle = (angle * -3) * dt
+		if backFlag then
+			angle *= 0.5
+		end
 		
 		-- Finally, do the actual steering
 		local unprojectedVector = CFrame.Angles(0, math.rad(angle), 0):VectorToWorldSpace(
@@ -152,8 +202,6 @@ end
 function onRelease()
 	if held == false then return end -- Debounce
 	
-	held = false
-	
 	if boostConnect then
 		boostConnect:Disconnect()
 	end
@@ -161,34 +209,42 @@ function onRelease()
 	lastRelease = os.clock()
 	
 	windup:Stop(0.1)
-	release:Play(0.1, 2)
-	task.delay(0.25, function()
-		release:Stop(0.4)
-	end)
+	particlePart.RootPart.Loop:Pause()
+	emitAll(particlePart.Waves, false)
+	emitAll(particlePart.ChargePart, false)
 	
 	if charge >= strideTime or supercharge >= strideTime then -- Stride!
 		local mag = slideVel.PlaneVelocity.Magnitude
 		local lv = char.PrimaryPart.CFrame.LookVector
 		
 		if supercharge >= strideTime then
-			print("FULL stride")
 			mag += fullStride
+			emitAll(particlePart.RootPart.FullStride, true)
 		else
-			print("Stride")
 			mag += strideAdd
 		end
+		mag *= addlMult
 		
-		char.CharacterHandler.MomentumController.TempSpeed.Value = mag
+		emitAll(particlePart.RootPart.Stride, true)
+		release:Play(0.1, 2)
+		task.delay(0.25, function()
+			release:Stop(0.4)
+		end)
+		
+		handler.MomentumController.TempSpeed.Value = mag
 		local count = 0
 		repeat
 			-- You are guaranteed 2 ticks of full speed
 			slideVel.PlaneVelocity = Vector2.new(lv.X, lv.Z) * mag
 			count += 1
 			task.wait()
-		until count >= 2 and char.Humanoid.MoveDirection.Magnitude > 0.01 -- can stop
+		until count >= 2 and (char.Humanoid.MoveDirection.Magnitude > 0.01 or count >= 20) -- can stop
 	end
 	
+	handler.StateManager.SetState:Fire("Idle")
 	slideVel.Enabled = false
+	
+	held = false
 end
 
 script.Trigger.OnServerEvent:Connect(onHold)
