@@ -3101,19 +3101,27 @@ Workspace/Baseplate [Part] pos(0.00, -8.00, 0.00) rot(0.00, 0.00, 0.00) size(204
 Workspace/Baseplate/Texture [Texture]
 Workspace/Buffers [Folder]
 Workspace/Camera [Camera]
+Workspace/Ceiling [Part] pos(0.00, 110.50, 143.25) rot(0.00, -90.00, 0.00) size(120.00, 1.00, 200.00)
 Workspace/ChamberFloor [Part] pos(0.00, 0.50, 0.00) rot(0.00, -90.00, 0.00) size(165.50, 1.00, 165.50)
 Workspace/ChamberFloor [Part] pos(0.00, 120.50, 0.00) rot(0.00, -90.00, 0.00) size(165.50, 1.00, 165.50)
 Workspace/ChamberWall [Part] pos(-51.44, 60.00, -51.44) rot(0.00, 180.00, 90.00) size(120.00, 42.62, 42.62)
-Workspace/ChamberWall [Part] pos(-51.44, 60.00, 51.44) rot(0.00, -90.00, 90.00) size(120.00, 42.62, 42.62)
-Workspace/ChamberWall [Part] pos(-55.25, 60.00, 77.75) rot(0.00, -90.00, 0.00) size(10.00, 120.00, 55.00)
+Workspace/ChamberWall [Part] pos(-51.44, 60.00, 51.44) rot(0.00, -90.00, 90.00) size(120.00, 32.62, 32.62)
+Workspace/ChamberWall [Part] pos(-51.44, 60.00, 70.25) rot(0.00, 90.00, 0.00) size(5.00, 120.00, 32.62)
+Workspace/ChamberWall [Part] pos(-57.75, 60.00, 77.75) rot(0.00, -90.00, 0.00) size(10.00, 120.00, 50.00)
+Workspace/ChamberWall [Part] pos(-70.25, 60.00, 53.94) rot(0.00, 180.00, 0.00) size(5.00, 120.00, 37.62)
 Workspace/ChamberWall [Part] pos(-77.75, 60.00, 0.00) rot(0.00, 0.00, 0.00) size(10.00, 120.00, 145.50)
-Workspace/ChamberWall [Part] pos(0.00, 100.00, 77.75) rot(0.00, -90.00, 0.00) size(10.00, 40.00, 55.50)
-Workspace/ChamberWall [Part] pos(0.00, 25.00, 77.75) rot(0.00, -90.00, 0.00) size(10.00, 50.00, 55.50)
+Workspace/ChamberWall [Part] pos(0.00, 102.50, 77.75) rot(0.00, -90.00, 0.00) size(10.00, 35.00, 65.50)
+Workspace/ChamberWall [Part] pos(0.00, 25.00, 77.75) rot(0.00, -90.00, 0.00) size(10.00, 50.00, 65.50)
 Workspace/ChamberWall [Part] pos(0.00, 60.00, -77.75) rot(0.00, -90.00, 0.00) size(10.00, 120.00, 165.50)
+Workspace/ChamberWall [Part] pos(0.00, 67.50, 73.25) rot(0.00, -90.00, 0.00) size(1.00, 35.00, 65.50)
 Workspace/ChamberWall [Part] pos(51.44, 60.00, -51.44) rot(0.00, 90.00, 90.00) size(120.00, 42.62, 42.62)
-Workspace/ChamberWall [Part] pos(51.44, 60.00, 51.44) rot(0.00, 0.00, 90.00) size(120.00, 42.62, 42.62)
-Workspace/ChamberWall [Part] pos(55.25, 60.00, 77.75) rot(0.00, -90.00, 0.00) size(10.00, 120.00, 55.00)
+Workspace/ChamberWall [Part] pos(51.44, 60.00, 51.44) rot(0.00, 0.00, 90.00) size(120.00, 32.62, 32.62)
+Workspace/ChamberWall [Part] pos(53.94, 60.00, 70.25) rot(0.00, -90.00, 0.00) size(5.00, 120.00, 37.62)
+Workspace/ChamberWall [Part] pos(57.75, 60.00, 77.75) rot(0.00, -90.00, 0.00) size(10.00, 120.00, 50.00)
+Workspace/ChamberWall [Part] pos(70.25, 60.00, 51.44) rot(0.00, 180.00, 0.00) size(5.00, 120.00, 32.62)
 Workspace/ChamberWall [Part] pos(77.75, 60.00, 0.00) rot(0.00, 0.00, 0.00) size(10.00, 120.00, 145.50)
+Workspace/Floor [Part] pos(0.00, 50.50, 143.25) rot(0.00, -90.00, 0.00) size(120.00, 1.00, 200.00)
+Workspace/Floor [Part] pos(0.00, 50.50, 78.50) rot(0.00, -90.00, 0.00) size(9.50, 1.00, 65.50)
 Workspace/HazardHitbox [Part] pos(-101.00, 2.50, -27.00) rot(0.00, 0.00, 0.00) size(4.00, 5.00, 6.00)
 Workspace/HazardHitbox/BillboardGui [BillboardGui]
 Workspace/HazardHitbox/BillboardGui/Active [Frame] pos(0.5, 0, 0.5, 0) size(0.667, -8, 0.667, -8)
@@ -3257,6 +3265,26 @@ Workspace/Light [Model]
 Workspace/Light [Model]
 Workspace/Light [Model]
 Workspace/Light [Model]
+Workspace/Light [Model]
+Workspace/Light [Model]
+Workspace/Light [Model]
+Workspace/Light [Model]
+Workspace/Light [Model]
+Workspace/Light [Model]
+Workspace/Light [Model]
+Workspace/Light [Model]
+Workspace/Light [Model]
+Workspace/Light [Model]
+Workspace/Light/Base [Part] pos(-40.00, 106.75, 118.25) rot(0.00, 0.00, 0.00) size(4.00, 0.50, 25.00)
+Workspace/Light/Base [Part] pos(-40.00, 106.75, 168.25) rot(0.00, 0.00, 0.00) size(4.00, 0.50, 25.00)
+Workspace/Light/Base [Part] pos(-80.00, 106.75, 118.25) rot(0.00, 0.00, 0.00) size(4.00, 0.50, 25.00)
+Workspace/Light/Base [Part] pos(-80.00, 106.75, 168.25) rot(0.00, 0.00, 0.00) size(4.00, 0.50, 25.00)
+Workspace/Light/Base [Part] pos(0.00, 106.75, 118.25) rot(0.00, 0.00, 0.00) size(4.00, 0.50, 25.00)
+Workspace/Light/Base [Part] pos(0.00, 106.75, 168.25) rot(0.00, 0.00, 0.00) size(4.00, 0.50, 25.00)
+Workspace/Light/Base [Part] pos(40.00, 106.75, 118.25) rot(0.00, 0.00, 0.00) size(4.00, 0.50, 25.00)
+Workspace/Light/Base [Part] pos(40.00, 106.75, 168.25) rot(0.00, 0.00, 0.00) size(4.00, 0.50, 25.00)
+Workspace/Light/Base [Part] pos(80.00, 106.75, 118.25) rot(0.00, 0.00, 0.00) size(4.00, 0.50, 25.00)
+Workspace/Light/Base [Part] pos(80.00, 106.75, 168.25) rot(0.00, 0.00, 0.00) size(4.00, 0.50, 25.00)
 Workspace/Light/Bulb [Part] pos(-52.59, 115.46, 0.00) rot(0.00, 0.00, -135.00) size(4.00, 0.25, 4.00)
 Workspace/Light/Bulb [Part] pos(-52.59, 4.54, 0.00) rot(0.00, -180.00, 45.00) size(4.00, 0.25, 4.00)
 Workspace/Light/Bulb [Part] pos(0.00, 4.54, -52.59) rot(0.00, 90.00, 45.00) size(4.00, 0.25, 4.00)
@@ -3275,16 +3303,136 @@ Workspace/Light/ChamberFloor [Part] pos(0.00, 1.80, -55.33) rot(0.00, 90.00, 45.
 Workspace/Light/ChamberFloor [Part] pos(0.00, 1.80, 55.33) rot(0.00, -90.00, 45.00) size(5.00, 7.50, 5.00)
 Workspace/Light/ChamberFloor [Part] pos(55.33, 1.80, 0.00) rot(0.00, 0.00, 45.00) size(5.00, 7.50, 5.00)
 Workspace/Light/ChamberFloor [Part] pos(58.20, 115.33, 0.00) rot(0.00, 0.00, 135.00) size(5.00, 7.50, 5.00)
+Workspace/Light/Light [Part] pos(-40.00, 106.25, 118.25) rot(0.00, 0.00, 0.00) size(3.00, 0.50, 25.00)
+Workspace/Light/Light [Part] pos(-40.00, 106.25, 168.25) rot(0.00, 0.00, 0.00) size(3.00, 0.50, 25.00)
+Workspace/Light/Light [Part] pos(-80.00, 106.25, 118.25) rot(0.00, 0.00, 0.00) size(3.00, 0.50, 25.00)
+Workspace/Light/Light [Part] pos(-80.00, 106.25, 168.25) rot(0.00, 0.00, 0.00) size(3.00, 0.50, 25.00)
+Workspace/Light/Light [Part] pos(0.00, 106.25, 118.25) rot(0.00, 0.00, 0.00) size(3.00, 0.50, 25.00)
+Workspace/Light/Light [Part] pos(0.00, 106.25, 168.25) rot(0.00, 0.00, 0.00) size(3.00, 0.50, 25.00)
+Workspace/Light/Light [Part] pos(40.00, 106.25, 118.25) rot(0.00, 0.00, 0.00) size(3.00, 0.50, 25.00)
+Workspace/Light/Light [Part] pos(40.00, 106.25, 168.25) rot(0.00, 0.00, 0.00) size(3.00, 0.50, 25.00)
+Workspace/Light/Light [Part] pos(80.00, 106.25, 118.25) rot(0.00, 0.00, 0.00) size(3.00, 0.50, 25.00)
+Workspace/Light/Light [Part] pos(80.00, 106.25, 168.25) rot(0.00, 0.00, 0.00) size(3.00, 0.50, 25.00)
+Workspace/Light/Light/SurfaceLight [SurfaceLight]
+Workspace/Light/Light/SurfaceLight [SurfaceLight]
+Workspace/Light/Light/SurfaceLight [SurfaceLight]
+Workspace/Light/Light/SurfaceLight [SurfaceLight]
+Workspace/Light/Light/SurfaceLight [SurfaceLight]
+Workspace/Light/Light/SurfaceLight [SurfaceLight]
+Workspace/Light/Light/SurfaceLight [SurfaceLight]
+Workspace/Light/Light/SurfaceLight [SurfaceLight]
+Workspace/Light/Light/SurfaceLight [SurfaceLight]
+Workspace/Light/Light/SurfaceLight [SurfaceLight]
+Workspace/Light/Pole [Part] pos(-1.50, 108.50, 107.00) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(-1.50, 108.50, 129.50) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(-1.50, 108.50, 157.00) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(-1.50, 108.50, 179.50) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(-38.50, 108.50, 107.00) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(-38.50, 108.50, 129.50) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(-38.50, 108.50, 157.00) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(-38.50, 108.50, 179.50) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(-41.50, 108.50, 107.00) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(-41.50, 108.50, 129.50) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(-41.50, 108.50, 157.00) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(-41.50, 108.50, 179.50) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(-78.50, 108.50, 107.00) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(-78.50, 108.50, 129.50) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(-78.50, 108.50, 157.00) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(-78.50, 108.50, 179.50) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(-81.50, 108.50, 107.00) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(-81.50, 108.50, 129.50) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(-81.50, 108.50, 157.00) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(-81.50, 108.50, 179.50) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(1.50, 108.50, 107.00) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(1.50, 108.50, 129.50) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(1.50, 108.50, 157.00) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(1.50, 108.50, 179.50) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(38.50, 108.50, 107.00) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(38.50, 108.50, 129.50) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(38.50, 108.50, 157.00) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(38.50, 108.50, 179.50) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(41.50, 108.50, 107.00) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(41.50, 108.50, 129.50) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(41.50, 108.50, 157.00) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(41.50, 108.50, 179.50) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(78.50, 108.50, 107.00) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(78.50, 108.50, 129.50) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(78.50, 108.50, 157.00) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(78.50, 108.50, 179.50) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(81.50, 108.50, 107.00) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(81.50, 108.50, 129.50) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(81.50, 108.50, 157.00) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Light/Pole [Part] pos(81.50, 108.50, 179.50) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/MainScreen [Part] pos(0.00, 92.50, 83.50) rot(0.00, -180.00, 0.00) size(70.00, 10.00, 0.50)
+Workspace/MainScreen/SurfaceGui [SurfaceGui]
+Workspace/MainScreen/SurfaceGui/Content [Frame] pos(0.5, 0, 0.5, 0) size(1, -20, 1, -20)
+Workspace/MainScreen/SurfaceGui/Content/Background [ImageLabel] pos(0, 0, 0, 0) size(1, 0, 1, 0)
+Workspace/MainScreen/SurfaceGui/Content/Background/UIGradient [UIGradient]
+Workspace/MainScreen/SurfaceGui/Content/HP [TextLabel] pos(1, -25, 1, -10) size(0.4, -50, 0.8, -30)
+Workspace/MainScreen/SurfaceGui/Content/HP/UIStroke [UIStroke]
+Workspace/MainScreen/SurfaceGui/Content/HPCaption [TextLabel] pos(1, -25, 0, 25) size(0.4, -50, 0.2, 0)
+Workspace/MainScreen/SurfaceGui/Content/HPCaption/UIStroke [UIStroke]
+Workspace/MainScreen/SurfaceGui/Content/IntegBG [Frame] pos(0.6, 0, 0.5, 0) size(0.4, 0, 1, 0)
+Workspace/MainScreen/SurfaceGui/Content/IntegBG/UIGradient [UIGradient]
+Workspace/MainScreen/SurfaceGui/Content/RValue [TextLabel] pos(0.5, 0, 1, -15) size(0.2, 0, 0.2, 0)
+Workspace/MainScreen/SurfaceGui/Content/Rank [TextLabel] pos(0.5, 0, 0, 10) size(0.2, 0, 0.8, -20)
+Workspace/MainScreen/SurfaceGui/Content/RankBG [Frame] pos(0.5, 0, 0.5, 0) size(0.2, 0, 1, 0)
+Workspace/MainScreen/SurfaceGui/Content/Split [TextLabel] pos(0.4, -30, 0.5, 0) size(0.4, -55, 1, 0)
+Workspace/MainScreen/SurfaceGui/Content/StrokeActive [UIStroke]
+Workspace/MainScreen/SurfaceGui/Content/StrokeActive/UIGradient [UIGradient]
+Workspace/MainScreen/SurfaceGui/Content/Time [TextLabel] pos(0, 25, 1, -10) size(0.4, -50, 0.8, -30)
+Workspace/MainScreen/SurfaceGui/Content/Time/UIStroke [UIStroke]
+Workspace/MainScreen/SurfaceGui/Content/TimeCaption [TextLabel] pos(0, 25, 0, 25) size(0.4, -50, 0.2, 0)
+Workspace/MainScreen/SurfaceGui/Content/TimeCaption/UIStroke [UIStroke]
+Workspace/MainScreen/SurfaceGui/Content/UIGradient [UIGradient]
+Workspace/MainScreen/SurfaceGui/Popups [Frame] pos(0.5, 0, 0.5, 0) size(1, -10, 1, -10)
+Workspace/MainScreen/SurfaceGui/Popups/Cool [Frame] pos(1, 0, 0, 0) size(1, 0, 1, 0)
+Workspace/MainScreen/SurfaceGui/Popups/Cool/Heading [TextLabel] pos(0.5, 0, 0.1, 0) size(1, 0, 0.6, 0)
+Workspace/MainScreen/SurfaceGui/Popups/Cool/Time [TextLabel] pos(0.5, 0, 0.65, 0) size(1, 0, 0.25, 0)
+Workspace/MainScreen/SurfaceGui/Popups/End [Frame] pos(0, 0, 0, 0) size(1, 0, 1, 0)
+Workspace/MainScreen/SurfaceGui/Popups/End/Circle [Frame] pos(0.5, 0, 0.5, 0) size(0.7, 0, 0.7, 0)
+Workspace/MainScreen/SurfaceGui/Popups/End/Circle/UICorner [UICorner]
+Workspace/MainScreen/SurfaceGui/Popups/End/Heading [TextLabel] pos(0.5, 0, 0.1, 0) size(1, 0, 0.6, 0)
+Workspace/MainScreen/SurfaceGui/Popups/End/Time [TextLabel] pos(0.5, 0, 0.65, 0) size(1, 0, 0.25, 0)
+Workspace/MainScreen/SurfaceGui/Popups/Go [Frame] pos(0, 0, 0, 0) size(1, 0, 1, 0)
+Workspace/MainScreen/SurfaceGui/Popups/Go/Circle [Frame] pos(0.5, 0, 0.5, 0) size(0.6, 0, 0.6, 0)
+Workspace/MainScreen/SurfaceGui/Popups/Go/Circle/UICorner [UICorner]
+Workspace/MainScreen/SurfaceGui/Popups/Go/Circle/UIGradient [UIGradient]
+Workspace/MainScreen/SurfaceGui/Popups/Go/Circle/UIStroke [UIStroke]
+Workspace/MainScreen/SurfaceGui/Popups/Go/Left [TextLabel] pos(0, 0, 0.55, 0) size(0.5, 0, 1.75, 0)
+Workspace/MainScreen/SurfaceGui/Popups/Go/Right [TextLabel] pos(1, 0, 0.45, 0) size(0.5, 0, 1.75, 0)
+Workspace/MainScreen/SurfaceGui/Popups/Go/UIGradient [UIGradient]
+Workspace/MainScreen/SurfaceGui/Popups/Ready [Frame] pos(0, 0, 0, 0) size(1, 0, 1, 0)
+Workspace/MainScreen/SurfaceGui/Popups/Ready/Circle [Frame] pos(0.5, 0, 0.5, 0) size(0.8, 0, 0.8, 0)
+Workspace/MainScreen/SurfaceGui/Popups/Ready/Circle/Circle [Frame] pos(0.5, 0, 0.5, 0) size(0.8, 0, 0.8, 0)
+Workspace/MainScreen/SurfaceGui/Popups/Ready/Circle/Circle/UICorner [UICorner]
+Workspace/MainScreen/SurfaceGui/Popups/Ready/Circle/Circle/UIGradient [UIGradient]
+Workspace/MainScreen/SurfaceGui/Popups/Ready/Circle/UICorner [UICorner]
+Workspace/MainScreen/SurfaceGui/Popups/Ready/Circle/UIGradient [UIGradient]
+Workspace/MainScreen/SurfaceGui/Popups/Ready/Heading [TextLabel] pos(0.5, 0, 0.1, 0) size(1, 0, 0.8, 0)
+Workspace/MainScreen/SurfaceGui/Popups/Ready/UIGradient [UIGradient]
+Workspace/MainScreen/SurfaceGui/Popups/Stale [Frame] pos(1, 0, 0, 0) size(1, 0, 1, 0)
+Workspace/MainScreen/SurfaceGui/Popups/Stale/Heading [TextLabel] pos(0.5, 0, 0.1, 0) size(1, 0, 0.6, 0)
+Workspace/MainScreen/SurfaceGui/Popups/Stale/Time [TextLabel] pos(0.5, 0, 0.65, 0) size(1, 0, 0.25, 0)
+Workspace/MainScreen/SurfaceGui/UIPadding [UIPadding]
 Workspace/MainStructure [Model]
 Workspace/MainStructure/Bottom [Model]
 Workspace/MainStructure/Bottom/Pole [Part] pos(0.00, 21.00, 0.00) rot(0.00, 0.00, 180.00) size(5.00, 40.00, 25.00)
 Workspace/MainStructure/Bottom/Pole [Part] pos(0.00, 21.00, 0.00) rot(0.00, 90.00, 180.00) size(5.00, 40.00, 25.00)
+Workspace/MainStructure/Bottom/SupportWedge [Part] pos(-15.91, 13.50, -15.91) rot(90.00, -135.00, 0.00) size(5.00, 25.00, 25.00)
+Workspace/MainStructure/Bottom/SupportWedge [Part] pos(-15.91, 13.50, 15.91) rot(90.00, -45.00, 0.00) size(5.00, 25.00, 25.00)
+Workspace/MainStructure/Bottom/SupportWedge [Part] pos(15.91, 13.50, -15.91) rot(90.00, 135.00, 0.00) size(5.00, 25.00, 25.00)
+Workspace/MainStructure/Bottom/SupportWedge [Part] pos(15.91, 13.50, 15.91) rot(90.00, 45.00, 0.00) size(5.00, 25.00, 25.00)
 Workspace/MainStructure/Bottom/Wedge [Part] pos(-7.50, 21.00, -7.50) rot(0.00, 0.00, 90.00) size(40.00, 10.00, 10.00)
 Workspace/MainStructure/Bottom/Wedge [Part] pos(-7.50, 21.00, 7.50) rot(0.00, 90.00, 90.00) size(40.00, 10.00, 10.00)
 Workspace/MainStructure/Bottom/Wedge [Part] pos(7.50, 21.00, -7.50) rot(0.00, -90.00, 90.00) size(40.00, 10.00, 10.00)
 Workspace/MainStructure/Bottom/Wedge [Part] pos(7.50, 21.00, 7.50) rot(0.00, -180.00, 90.00) size(40.00, 10.00, 10.00)
-Workspace/MainStructure/Support [Part] pos(-12.00, 60.50, 0.00) rot(0.00, 90.00, 180.00) size(5.00, 39.00, 1.00)
-Workspace/MainStructure/Support [Part] pos(12.00, 60.50, 0.00) rot(0.00, 90.00, 180.00) size(5.00, 39.00, 1.00)
+Workspace/MainStructure/Support [Part] pos(-12.00, 60.50, 0.00) rot(0.00, 90.00, 180.00) size(4.75, 38.00, 0.75)
+Workspace/MainStructure/Support [Part] pos(12.00, 60.50, 0.00) rot(0.00, 90.00, 180.00) size(4.75, 38.00, 0.75)
+Workspace/MainStructure/SupportHolder [Part] pos(-12.00, 41.25, 0.00) rot(0.00, 90.00, 180.00) size(5.00, 0.50, 1.00)
+Workspace/MainStructure/SupportHolder [Part] pos(-12.00, 79.75, 0.00) rot(0.00, 90.00, 180.00) size(5.00, 0.50, 1.00)
+Workspace/MainStructure/SupportHolder [Part] pos(12.00, 41.25, 0.00) rot(0.00, 90.00, 180.00) size(5.00, 0.50, 1.00)
+Workspace/MainStructure/SupportHolder [Part] pos(12.00, 79.75, 0.00) rot(0.00, 90.00, 180.00) size(5.00, 0.50, 1.00)
 Workspace/MainStructure/Top [Model]
 Workspace/MainStructure/Top/Pole [Part] pos(-12.00, 101.00, 0.00) rot(0.00, -90.00, 180.00) size(5.00, 38.00, 1.00)
 Workspace/MainStructure/Top/Pole [Part] pos(0.00, 101.00, -12.00) rot(0.00, 0.00, 180.00) size(5.00, 38.00, 1.00)
@@ -3300,110 +3448,217 @@ Workspace/MainStructure/Top/Wedge [Part] pos(-7.50, 81.00, -7.50) rot(0.00, 0.00
 Workspace/MainStructure/Top/Wedge [Part] pos(-7.50, 81.00, 7.50) rot(0.00, 90.00, 90.00) size(2.00, 10.00, 10.00)
 Workspace/MainStructure/Top/Wedge [Part] pos(7.50, 81.00, -7.50) rot(0.00, -90.00, 90.00) size(2.00, 10.00, 10.00)
 Workspace/MainStructure/Top/Wedge [Part] pos(7.50, 81.00, 7.50) rot(0.00, -180.00, 90.00) size(2.00, 10.00, 10.00)
+Workspace/OuterWall [Part] pos(-66.50, 60.00, 83.00) rot(0.00, -90.00, 0.00) size(0.50, 120.00, 67.50)
+Workspace/OuterWall [Part] pos(0.00, 102.50, 83.00) rot(0.00, -90.00, 0.00) size(0.50, 35.00, 65.50)
+Workspace/OuterWall [Part] pos(66.50, 60.00, 83.00) rot(0.00, -90.00, 0.00) size(0.50, 120.00, 67.50)
+Workspace/Pillar [Part] pos(-61.12, 53.50, 83.50) rot(0.00, -90.00, 0.00) size(0.50, 5.00, 57.75)
+Workspace/Pillar [Part] pos(-95.00, 80.50, 88.25) rot(0.00, -90.00, 0.00) size(10.00, 59.00, 10.00)
+Workspace/Pillar [Part] pos(0.00, 105.00, 88.25) rot(0.00, 180.00, 0.00) size(180.00, 2.50, 2.50)
+Workspace/Pillar [Part] pos(61.12, 53.50, 83.50) rot(0.00, -90.00, 0.00) size(0.50, 5.00, 57.75)
+Workspace/Pillar [Part] pos(95.00, 80.50, 88.25) rot(0.00, -90.00, 0.00) size(10.00, 59.00, 10.00)
 Workspace/ReactorCore [Model]
 Workspace/ReactorCore/Inner [Part] pos(0.00, 60.00, 0.00) rot(0.00, 0.00, 0.00) size(12.00, 12.00, 12.00)
 Workspace/ReactorCore/Inner/Center [Attachment]
 Workspace/ReactorCore/Inner/PointLight [PointLight]
 Workspace/ReactorCore/Shield [Part] pos(0.00, 60.00, 0.00) rot(0.00, 0.00, 0.00) size(15.00, 15.00, 15.00)
 Workspace/Rig [Model]
+Workspace/Rig [Model]
 Workspace/Rig/AnimSaves [ObjectValue]
 Workspace/Rig/Animate [LocalScript]
+Workspace/Rig/Animate [LocalScript]
+Workspace/Rig/Animate/PlayEmote [BindableFunction]
 Workspace/Rig/Animate/PlayEmote [BindableFunction]
 Workspace/Rig/Animate/ScaleDampeningPercent [NumberValue]
+Workspace/Rig/Animate/ScaleDampeningPercent [NumberValue]
+Workspace/Rig/Animate/cheer [StringValue]
 Workspace/Rig/Animate/cheer [StringValue]
 Workspace/Rig/Animate/cheer/CheerAnim [Animation]
+Workspace/Rig/Animate/cheer/CheerAnim [Animation]
+Workspace/Rig/Animate/climb [StringValue]
 Workspace/Rig/Animate/climb [StringValue]
 Workspace/Rig/Animate/climb/ClimbAnim [Animation]
+Workspace/Rig/Animate/climb/ClimbAnim [Animation]
+Workspace/Rig/Animate/dance [StringValue]
 Workspace/Rig/Animate/dance [StringValue]
 Workspace/Rig/Animate/dance/Animation1 [Animation]
+Workspace/Rig/Animate/dance/Animation1 [Animation]
+Workspace/Rig/Animate/dance/Animation1/Weight [NumberValue]
 Workspace/Rig/Animate/dance/Animation1/Weight [NumberValue]
 Workspace/Rig/Animate/dance/Animation2 [Animation]
+Workspace/Rig/Animate/dance/Animation2 [Animation]
+Workspace/Rig/Animate/dance/Animation2/Weight [NumberValue]
 Workspace/Rig/Animate/dance/Animation2/Weight [NumberValue]
 Workspace/Rig/Animate/dance/Animation3 [Animation]
+Workspace/Rig/Animate/dance/Animation3 [Animation]
+Workspace/Rig/Animate/dance/Animation3/Weight [NumberValue]
 Workspace/Rig/Animate/dance/Animation3/Weight [NumberValue]
 Workspace/Rig/Animate/dance2 [StringValue]
+Workspace/Rig/Animate/dance2 [StringValue]
+Workspace/Rig/Animate/dance2/Animation1 [Animation]
 Workspace/Rig/Animate/dance2/Animation1 [Animation]
 Workspace/Rig/Animate/dance2/Animation1/Weight [NumberValue]
+Workspace/Rig/Animate/dance2/Animation1/Weight [NumberValue]
+Workspace/Rig/Animate/dance2/Animation2 [Animation]
 Workspace/Rig/Animate/dance2/Animation2 [Animation]
 Workspace/Rig/Animate/dance2/Animation2/Weight [NumberValue]
+Workspace/Rig/Animate/dance2/Animation2/Weight [NumberValue]
+Workspace/Rig/Animate/dance2/Animation3 [Animation]
 Workspace/Rig/Animate/dance2/Animation3 [Animation]
 Workspace/Rig/Animate/dance2/Animation3/Weight [NumberValue]
+Workspace/Rig/Animate/dance2/Animation3/Weight [NumberValue]
+Workspace/Rig/Animate/dance3 [StringValue]
 Workspace/Rig/Animate/dance3 [StringValue]
 Workspace/Rig/Animate/dance3/Animation1 [Animation]
+Workspace/Rig/Animate/dance3/Animation1 [Animation]
+Workspace/Rig/Animate/dance3/Animation1/Weight [NumberValue]
 Workspace/Rig/Animate/dance3/Animation1/Weight [NumberValue]
 Workspace/Rig/Animate/dance3/Animation2 [Animation]
+Workspace/Rig/Animate/dance3/Animation2 [Animation]
+Workspace/Rig/Animate/dance3/Animation2/Weight [NumberValue]
 Workspace/Rig/Animate/dance3/Animation2/Weight [NumberValue]
 Workspace/Rig/Animate/dance3/Animation3 [Animation]
+Workspace/Rig/Animate/dance3/Animation3 [Animation]
+Workspace/Rig/Animate/dance3/Animation3/Weight [NumberValue]
 Workspace/Rig/Animate/dance3/Animation3/Weight [NumberValue]
 Workspace/Rig/Animate/fall [StringValue]
+Workspace/Rig/Animate/fall [StringValue]
+Workspace/Rig/Animate/fall/FallAnim [Animation]
 Workspace/Rig/Animate/fall/FallAnim [Animation]
 Workspace/Rig/Animate/idle [StringValue]
+Workspace/Rig/Animate/idle [StringValue]
+Workspace/Rig/Animate/idle/Animation1 [Animation]
 Workspace/Rig/Animate/idle/Animation1 [Animation]
 Workspace/Rig/Animate/idle/Animation1/Weight [NumberValue]
+Workspace/Rig/Animate/idle/Animation1/Weight [NumberValue]
+Workspace/Rig/Animate/idle/Animation2 [Animation]
 Workspace/Rig/Animate/idle/Animation2 [Animation]
 Workspace/Rig/Animate/idle/Animation2/Weight [NumberValue]
+Workspace/Rig/Animate/idle/Animation2/Weight [NumberValue]
+Workspace/Rig/Animate/jump [StringValue]
 Workspace/Rig/Animate/jump [StringValue]
 Workspace/Rig/Animate/jump/JumpAnim [Animation]
+Workspace/Rig/Animate/jump/JumpAnim [Animation]
+Workspace/Rig/Animate/laugh [StringValue]
 Workspace/Rig/Animate/laugh [StringValue]
 Workspace/Rig/Animate/laugh/LaughAnim [Animation]
+Workspace/Rig/Animate/laugh/LaughAnim [Animation]
+Workspace/Rig/Animate/mood [StringValue]
 Workspace/Rig/Animate/mood [StringValue]
 Workspace/Rig/Animate/mood/Animation1 [Animation]
+Workspace/Rig/Animate/mood/Animation1 [Animation]
+Workspace/Rig/Animate/point [StringValue]
 Workspace/Rig/Animate/point [StringValue]
 Workspace/Rig/Animate/point/PointAnim [Animation]
+Workspace/Rig/Animate/point/PointAnim [Animation]
+Workspace/Rig/Animate/run [StringValue]
 Workspace/Rig/Animate/run [StringValue]
 Workspace/Rig/Animate/run/RunAnim [Animation]
+Workspace/Rig/Animate/run/RunAnim [Animation]
+Workspace/Rig/Animate/sit [StringValue]
 Workspace/Rig/Animate/sit [StringValue]
 Workspace/Rig/Animate/sit/SitAnim [Animation]
+Workspace/Rig/Animate/sit/SitAnim [Animation]
+Workspace/Rig/Animate/swim [StringValue]
 Workspace/Rig/Animate/swim [StringValue]
 Workspace/Rig/Animate/swim/Swim [Animation]
+Workspace/Rig/Animate/swim/Swim [Animation]
+Workspace/Rig/Animate/swimidle [StringValue]
 Workspace/Rig/Animate/swimidle [StringValue]
 Workspace/Rig/Animate/swimidle/SwimIdle [Animation]
+Workspace/Rig/Animate/swimidle/SwimIdle [Animation]
+Workspace/Rig/Animate/toollunge [StringValue]
 Workspace/Rig/Animate/toollunge [StringValue]
 Workspace/Rig/Animate/toollunge/ToolLungeAnim [Animation]
+Workspace/Rig/Animate/toollunge/ToolLungeAnim [Animation]
+Workspace/Rig/Animate/toolnone [StringValue]
 Workspace/Rig/Animate/toolnone [StringValue]
 Workspace/Rig/Animate/toolnone/ToolNoneAnim [Animation]
+Workspace/Rig/Animate/toolnone/ToolNoneAnim [Animation]
+Workspace/Rig/Animate/toolslash [StringValue]
 Workspace/Rig/Animate/toolslash [StringValue]
 Workspace/Rig/Animate/toolslash/ToolSlashAnim [Animation]
+Workspace/Rig/Animate/toolslash/ToolSlashAnim [Animation]
+Workspace/Rig/Animate/walk [StringValue]
 Workspace/Rig/Animate/walk [StringValue]
 Workspace/Rig/Animate/walk/WalkAnim [Animation]
+Workspace/Rig/Animate/walk/WalkAnim [Animation]
+Workspace/Rig/Animate/wave [StringValue]
 Workspace/Rig/Animate/wave [StringValue]
 Workspace/Rig/Animate/wave/WaveAnim [Animation]
+Workspace/Rig/Animate/wave/WaveAnim [Animation]
+Workspace/Rig/Body Colors [BodyColors]
 Workspace/Rig/Body Colors [BodyColors]
 Workspace/Rig/BrownCharmerHair [Accessory]
+Workspace/Rig/BrownCharmerHair [Accessory]
 Workspace/Rig/BrownCharmerHair/Handle [MeshPart] pos(-135.96, 4.99, -52.38) rot(0.00, 0.00, 0.00) size(1.30, 1.07, 1.59)
+Workspace/Rig/BrownCharmerHair/Handle [MeshPart] pos(-85.00, 55.99, 98.70) rot(0.00, 0.00, 0.00) size(1.30, 1.07, 1.59)
+Workspace/Rig/BrownCharmerHair/Handle/AccessoryRigidConstraint [RigidConstraint]
 Workspace/Rig/BrownCharmerHair/Handle/AccessoryRigidConstraint [RigidConstraint]
 Workspace/Rig/BrownCharmerHair/Handle/HairAttachment [Attachment]
+Workspace/Rig/BrownCharmerHair/Handle/HairAttachment [Attachment]
+Workspace/Rig/BrownCharmerHair/Handle/HairAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/BrownCharmerHair/Handle/HairAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/BrownCharmerHair/Handle/OriginalSize [Vector3Value]
+Workspace/Rig/BrownCharmerHair/Handle/OriginalSize [Vector3Value]
 Workspace/Rig/Head [MeshPart] pos(-135.96, 4.56, -52.33) rot(0.00, 0.00, 0.00) size(1.20, 1.20, 1.20)
+Workspace/Rig/Head [MeshPart] pos(-85.00, 55.56, 98.75) rot(0.00, 0.00, 0.00) size(1.20, 1.20, 1.20)
+Workspace/Rig/Head/AvatarPartScaleType [StringValue]
 Workspace/Rig/Head/AvatarPartScaleType [StringValue]
 Workspace/Rig/Head/FaceCenterAttachment [Attachment]
+Workspace/Rig/Head/FaceCenterAttachment [Attachment]
+Workspace/Rig/Head/FaceCenterAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/Head/FaceCenterAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/Head/FaceControls [FaceControls]
+Workspace/Rig/Head/FaceControls [FaceControls]
+Workspace/Rig/Head/FaceFrontAttachment [Attachment]
 Workspace/Rig/Head/FaceFrontAttachment [Attachment]
 Workspace/Rig/Head/FaceFrontAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/Head/FaceFrontAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/Head/HairAttachment [Attachment]
 Workspace/Rig/Head/HairAttachment [Attachment]
 Workspace/Rig/Head/HairAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/Head/HairAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/Head/HatAttachment [Attachment]
 Workspace/Rig/Head/HatAttachment [Attachment]
 Workspace/Rig/Head/HatAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/Head/HatAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/Head/HeadWrapTarget [WrapTarget]
 Workspace/Rig/Head/HeadWrapTarget [WrapTarget]
 Workspace/Rig/Head/HumanoidRootPartNoCollision [NoCollisionConstraint]
+Workspace/Rig/Head/HumanoidRootPartNoCollision [NoCollisionConstraint]
+Workspace/Rig/Head/LeftUpperArmNoCollision [NoCollisionConstraint]
 Workspace/Rig/Head/LeftUpperArmNoCollision [NoCollisionConstraint]
 Workspace/Rig/Head/Neck [AnimationConstraint]
+Workspace/Rig/Head/Neck [AnimationConstraint]
+Workspace/Rig/Head/NeckBallSocket [BallSocketConstraint]
 Workspace/Rig/Head/NeckBallSocket [BallSocketConstraint]
 Workspace/Rig/Head/NeckRigAttachment [Attachment]
+Workspace/Rig/Head/NeckRigAttachment [Attachment]
+Workspace/Rig/Head/NeckRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/Head/NeckRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/Head/OriginalSize [Vector3Value]
+Workspace/Rig/Head/OriginalSize [Vector3Value]
+Workspace/Rig/Head/RightUpperArmNoCollision [NoCollisionConstraint]
 Workspace/Rig/Head/RightUpperArmNoCollision [NoCollisionConstraint]
 Workspace/Rig/Humanoid [Humanoid]
+Workspace/Rig/Humanoid [Humanoid]
+Workspace/Rig/Humanoid/Animator [Animator]
 Workspace/Rig/Humanoid/Animator [Animator]
 Workspace/Rig/Humanoid/BodyDepthScale [NumberValue]
+Workspace/Rig/Humanoid/BodyDepthScale [NumberValue]
+Workspace/Rig/Humanoid/BodyHeightScale [NumberValue]
 Workspace/Rig/Humanoid/BodyHeightScale [NumberValue]
 Workspace/Rig/Humanoid/BodyProportionScale [NumberValue]
+Workspace/Rig/Humanoid/BodyProportionScale [NumberValue]
+Workspace/Rig/Humanoid/BodyTypeScale [NumberValue]
 Workspace/Rig/Humanoid/BodyTypeScale [NumberValue]
 Workspace/Rig/Humanoid/BodyWidthScale [NumberValue]
+Workspace/Rig/Humanoid/BodyWidthScale [NumberValue]
+Workspace/Rig/Humanoid/HeadScale [NumberValue]
 Workspace/Rig/Humanoid/HeadScale [NumberValue]
 Workspace/Rig/Humanoid/HumanoidDescription [HumanoidDescription]
+Workspace/Rig/Humanoid/HumanoidDescription [HumanoidDescription]
+Workspace/Rig/Humanoid/HumanoidDescription/AccessoryDescription [AccessoryDescription]
 Workspace/Rig/Humanoid/HumanoidDescription/AccessoryDescription [AccessoryDescription]
 Workspace/Rig/Humanoid/HumanoidDescription/BodyPartDescription [BodyPartDescription]
 Workspace/Rig/Humanoid/HumanoidDescription/BodyPartDescription [BodyPartDescription]
@@ -3411,204 +3666,409 @@ Workspace/Rig/Humanoid/HumanoidDescription/BodyPartDescription [BodyPartDescript
 Workspace/Rig/Humanoid/HumanoidDescription/BodyPartDescription [BodyPartDescription]
 Workspace/Rig/Humanoid/HumanoidDescription/BodyPartDescription [BodyPartDescription]
 Workspace/Rig/Humanoid/HumanoidDescription/BodyPartDescription [BodyPartDescription]
+Workspace/Rig/Humanoid/HumanoidDescription/BodyPartDescription [BodyPartDescription]
+Workspace/Rig/Humanoid/HumanoidDescription/BodyPartDescription [BodyPartDescription]
+Workspace/Rig/Humanoid/HumanoidDescription/BodyPartDescription [BodyPartDescription]
+Workspace/Rig/Humanoid/HumanoidDescription/BodyPartDescription [BodyPartDescription]
+Workspace/Rig/Humanoid/HumanoidDescription/BodyPartDescription [BodyPartDescription]
+Workspace/Rig/Humanoid/HumanoidDescription/BodyPartDescription [BodyPartDescription]
 Workspace/Rig/HumanoidRootPart [Part] pos(-135.96, 3.01, -52.33) rot(0.00, 0.00, 0.00) size(2.00, 2.00, 1.00)
+Workspace/Rig/HumanoidRootPart [Part] pos(-85.00, 54.01, 98.75) rot(0.00, 0.00, 0.00) size(2.00, 2.00, 1.00)
+Workspace/Rig/HumanoidRootPart/OriginalSize [Vector3Value]
 Workspace/Rig/HumanoidRootPart/OriginalSize [Vector3Value]
 Workspace/Rig/HumanoidRootPart/RootAttachment [Attachment]
+Workspace/Rig/HumanoidRootPart/RootAttachment [Attachment]
+Workspace/Rig/HumanoidRootPart/RootAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/HumanoidRootPart/RootAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/HumanoidRootPart/RootRigAttachment [Attachment]
+Workspace/Rig/HumanoidRootPart/RootRigAttachment [Attachment]
+Workspace/Rig/HumanoidRootPart/RootRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/HumanoidRootPart/RootRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LeftFoot [MeshPart] pos(-136.41, 0.31, -52.47) rot(0.00, 0.00, 0.00) size(0.84, 0.63, 1.24)
+Workspace/Rig/LeftFoot [MeshPart] pos(-85.45, 51.31, 98.61) rot(0.00, 0.00, 0.00) size(0.84, 0.63, 1.24)
+Workspace/Rig/LeftFoot/AvatarPartScaleType [StringValue]
 Workspace/Rig/LeftFoot/AvatarPartScaleType [StringValue]
 Workspace/Rig/LeftFoot/LeftAnkle [AnimationConstraint]
+Workspace/Rig/LeftFoot/LeftAnkle [AnimationConstraint]
+Workspace/Rig/LeftFoot/LeftAnkleBallSocket [BallSocketConstraint]
 Workspace/Rig/LeftFoot/LeftAnkleBallSocket [BallSocketConstraint]
 Workspace/Rig/LeftFoot/LeftAnkleRigAttachment [Attachment]
+Workspace/Rig/LeftFoot/LeftAnkleRigAttachment [Attachment]
+Workspace/Rig/LeftFoot/LeftAnkleRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LeftFoot/LeftAnkleRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LeftFoot/LeftFoot [WrapTarget]
+Workspace/Rig/LeftFoot/LeftFoot [WrapTarget]
+Workspace/Rig/LeftFoot/LeftFootAttachment [Attachment]
 Workspace/Rig/LeftFoot/LeftFootAttachment [Attachment]
 Workspace/Rig/LeftFoot/LeftFootAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/LeftFoot/LeftFootAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/LeftFoot/OriginalSize [Vector3Value]
 Workspace/Rig/LeftFoot/OriginalSize [Vector3Value]
 Workspace/Rig/LeftHand [MeshPart] pos(-137.34, 2.03, -52.32) rot(0.00, 0.00, 0.00) size(0.69, 1.10, 0.74)
+Workspace/Rig/LeftHand [MeshPart] pos(-86.38, 53.03, 98.75) rot(0.00, 0.00, 0.00) size(0.69, 1.10, 0.74)
+Workspace/Rig/LeftHand/AvatarPartScaleType [StringValue]
 Workspace/Rig/LeftHand/AvatarPartScaleType [StringValue]
 Workspace/Rig/LeftHand/LeftGripAttachment [Attachment]
+Workspace/Rig/LeftHand/LeftGripAttachment [Attachment]
+Workspace/Rig/LeftHand/LeftGripAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LeftHand/LeftGripAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LeftHand/LeftHand [WrapTarget]
+Workspace/Rig/LeftHand/LeftHand [WrapTarget]
+Workspace/Rig/LeftHand/LeftWrist [AnimationConstraint]
 Workspace/Rig/LeftHand/LeftWrist [AnimationConstraint]
 Workspace/Rig/LeftHand/LeftWristBallSocket [BallSocketConstraint]
+Workspace/Rig/LeftHand/LeftWristBallSocket [BallSocketConstraint]
+Workspace/Rig/LeftHand/LeftWristRigAttachment [Attachment]
 Workspace/Rig/LeftHand/LeftWristRigAttachment [Attachment]
 Workspace/Rig/LeftHand/LeftWristRigAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/LeftHand/LeftWristRigAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/LeftHand/OriginalSize [Vector3Value]
 Workspace/Rig/LeftHand/OriginalSize [Vector3Value]
 Workspace/Rig/LeftLowerArm [MeshPart] pos(-137.27, 2.73, -52.22) rot(0.00, 0.00, 0.00) size(0.63, 0.95, 0.62)
+Workspace/Rig/LeftLowerArm [MeshPart] pos(-86.31, 53.73, 98.85) rot(0.00, 0.00, 0.00) size(0.63, 0.95, 0.62)
+Workspace/Rig/LeftLowerArm/AvatarPartScaleType [StringValue]
 Workspace/Rig/LeftLowerArm/AvatarPartScaleType [StringValue]
 Workspace/Rig/LeftLowerArm/LeftElbow [AnimationConstraint]
+Workspace/Rig/LeftLowerArm/LeftElbow [AnimationConstraint]
+Workspace/Rig/LeftLowerArm/LeftElbowBallSocket [BallSocketConstraint]
 Workspace/Rig/LeftLowerArm/LeftElbowBallSocket [BallSocketConstraint]
 Workspace/Rig/LeftLowerArm/LeftElbowRigAttachment [Attachment]
+Workspace/Rig/LeftLowerArm/LeftElbowRigAttachment [Attachment]
+Workspace/Rig/LeftLowerArm/LeftElbowRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LeftLowerArm/LeftElbowRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LeftLowerArm/LeftLowerArm [WrapTarget]
+Workspace/Rig/LeftLowerArm/LeftLowerArm [WrapTarget]
+Workspace/Rig/LeftLowerArm/LeftWristRigAttachment [Attachment]
 Workspace/Rig/LeftLowerArm/LeftWristRigAttachment [Attachment]
 Workspace/Rig/LeftLowerArm/LeftWristRigAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/LeftLowerArm/LeftWristRigAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/LeftLowerArm/OriginalSize [Vector3Value]
 Workspace/Rig/LeftLowerArm/OriginalSize [Vector3Value]
 Workspace/Rig/LeftLowerLeg [MeshPart] pos(-136.40, 0.68, -52.28) rot(0.00, 0.00, 0.00) size(0.74, 1.08, 0.82)
+Workspace/Rig/LeftLowerLeg [MeshPart] pos(-85.45, 51.68, 98.79) rot(0.00, 0.00, 0.00) size(0.74, 1.08, 0.82)
+Workspace/Rig/LeftLowerLeg/AvatarPartScaleType [StringValue]
 Workspace/Rig/LeftLowerLeg/AvatarPartScaleType [StringValue]
 Workspace/Rig/LeftLowerLeg/LeftAnkleRigAttachment [Attachment]
+Workspace/Rig/LeftLowerLeg/LeftAnkleRigAttachment [Attachment]
+Workspace/Rig/LeftLowerLeg/LeftAnkleRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LeftLowerLeg/LeftAnkleRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LeftLowerLeg/LeftKnee [AnimationConstraint]
+Workspace/Rig/LeftLowerLeg/LeftKnee [AnimationConstraint]
+Workspace/Rig/LeftLowerLeg/LeftKneeBallSocket [BallSocketConstraint]
 Workspace/Rig/LeftLowerLeg/LeftKneeBallSocket [BallSocketConstraint]
 Workspace/Rig/LeftLowerLeg/LeftKneeRigAttachment [Attachment]
+Workspace/Rig/LeftLowerLeg/LeftKneeRigAttachment [Attachment]
+Workspace/Rig/LeftLowerLeg/LeftKneeRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LeftLowerLeg/LeftKneeRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LeftLowerLeg/LeftLowerLeg [WrapTarget]
+Workspace/Rig/LeftLowerLeg/LeftLowerLeg [WrapTarget]
+Workspace/Rig/LeftLowerLeg/OriginalSize [Vector3Value]
 Workspace/Rig/LeftLowerLeg/OriginalSize [Vector3Value]
 Workspace/Rig/LeftUpperArm [MeshPart] pos(-137.15, 3.30, -52.31) rot(0.00, 0.00, 0.00) size(0.57, 1.09, 0.78)
+Workspace/Rig/LeftUpperArm [MeshPart] pos(-86.19, 54.30, 98.77) rot(0.00, 0.00, 0.00) size(0.57, 1.09, 0.78)
+Workspace/Rig/LeftUpperArm/AvatarPartScaleType [StringValue]
 Workspace/Rig/LeftUpperArm/AvatarPartScaleType [StringValue]
 Workspace/Rig/LeftUpperArm/LeftElbowRigAttachment [Attachment]
+Workspace/Rig/LeftUpperArm/LeftElbowRigAttachment [Attachment]
+Workspace/Rig/LeftUpperArm/LeftElbowRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LeftUpperArm/LeftElbowRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LeftUpperArm/LeftHandNoCollision [NoCollisionConstraint]
+Workspace/Rig/LeftUpperArm/LeftHandNoCollision [NoCollisionConstraint]
+Workspace/Rig/LeftUpperArm/LeftShoulder [AnimationConstraint]
 Workspace/Rig/LeftUpperArm/LeftShoulder [AnimationConstraint]
 Workspace/Rig/LeftUpperArm/LeftShoulderAttachment [Attachment]
+Workspace/Rig/LeftUpperArm/LeftShoulderAttachment [Attachment]
+Workspace/Rig/LeftUpperArm/LeftShoulderAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LeftUpperArm/LeftShoulderAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LeftUpperArm/LeftShoulderBallSocket [BallSocketConstraint]
+Workspace/Rig/LeftUpperArm/LeftShoulderBallSocket [BallSocketConstraint]
+Workspace/Rig/LeftUpperArm/LeftShoulderRigAttachment [Attachment]
 Workspace/Rig/LeftUpperArm/LeftShoulderRigAttachment [Attachment]
 Workspace/Rig/LeftUpperArm/LeftShoulderRigAttachment/JointRotation [Attachment]
+Workspace/Rig/LeftUpperArm/LeftShoulderRigAttachment/JointRotation [Attachment]
+Workspace/Rig/LeftUpperArm/LeftShoulderRigAttachment/JointRotation/OriginalPosition [Vector3Value]
 Workspace/Rig/LeftUpperArm/LeftShoulderRigAttachment/JointRotation/OriginalPosition [Vector3Value]
 Workspace/Rig/LeftUpperArm/LeftShoulderRigAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/LeftUpperArm/LeftShoulderRigAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/LeftUpperArm/LeftUpperArm [WrapTarget]
 Workspace/Rig/LeftUpperArm/LeftUpperArm [WrapTarget]
 Workspace/Rig/LeftUpperArm/OriginalSize [Vector3Value]
+Workspace/Rig/LeftUpperArm/OriginalSize [Vector3Value]
 Workspace/Rig/LeftUpperLeg [MeshPart] pos(-136.38, 1.58, -52.38) rot(0.00, 0.00, 0.00) size(0.76, 1.38, 0.77)
+Workspace/Rig/LeftUpperLeg [MeshPart] pos(-85.42, 52.58, 98.69) rot(0.00, 0.00, 0.00) size(0.76, 1.38, 0.77)
+Workspace/Rig/LeftUpperLeg/AvatarPartScaleType [StringValue]
 Workspace/Rig/LeftUpperLeg/AvatarPartScaleType [StringValue]
 Workspace/Rig/LeftUpperLeg/LeftFootNoCollision [NoCollisionConstraint]
+Workspace/Rig/LeftUpperLeg/LeftFootNoCollision [NoCollisionConstraint]
+Workspace/Rig/LeftUpperLeg/LeftHip [AnimationConstraint]
 Workspace/Rig/LeftUpperLeg/LeftHip [AnimationConstraint]
 Workspace/Rig/LeftUpperLeg/LeftHipBallSocket [BallSocketConstraint]
+Workspace/Rig/LeftUpperLeg/LeftHipBallSocket [BallSocketConstraint]
+Workspace/Rig/LeftUpperLeg/LeftHipRigAttachment [Attachment]
 Workspace/Rig/LeftUpperLeg/LeftHipRigAttachment [Attachment]
 Workspace/Rig/LeftUpperLeg/LeftHipRigAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/LeftUpperLeg/LeftHipRigAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/LeftUpperLeg/LeftKneeRigAttachment [Attachment]
 Workspace/Rig/LeftUpperLeg/LeftKneeRigAttachment [Attachment]
 Workspace/Rig/LeftUpperLeg/LeftKneeRigAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/LeftUpperLeg/LeftKneeRigAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/LeftUpperLeg/LeftUpperLeg [WrapTarget]
 Workspace/Rig/LeftUpperLeg/LeftUpperLeg [WrapTarget]
 Workspace/Rig/LeftUpperLeg/OriginalSize [Vector3Value]
+Workspace/Rig/LeftUpperLeg/OriginalSize [Vector3Value]
+Workspace/Rig/LeftUpperLeg/RightUpperLegNoCollision [NoCollisionConstraint]
 Workspace/Rig/LeftUpperLeg/RightUpperLegNoCollision [NoCollisionConstraint]
 Workspace/Rig/LowerTorso [MeshPart] pos(-135.96, 2.29, -52.43) rot(0.00, 0.00, 0.00) size(1.70, 0.57, 0.95)
+Workspace/Rig/LowerTorso [MeshPart] pos(-85.00, 53.29, 98.65) rot(0.00, 0.00, 0.00) size(1.70, 0.57, 0.95)
+Workspace/Rig/LowerTorso/AvatarPartScaleType [StringValue]
 Workspace/Rig/LowerTorso/AvatarPartScaleType [StringValue]
 Workspace/Rig/LowerTorso/LeftHipRigAttachment [Attachment]
+Workspace/Rig/LowerTorso/LeftHipRigAttachment [Attachment]
+Workspace/Rig/LowerTorso/LeftHipRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LowerTorso/LeftHipRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LowerTorso/LeftLowerLegNoCollision [NoCollisionConstraint]
+Workspace/Rig/LowerTorso/LeftLowerLegNoCollision [NoCollisionConstraint]
+Workspace/Rig/LowerTorso/LeftUpperArmNoCollision [NoCollisionConstraint]
 Workspace/Rig/LowerTorso/LeftUpperArmNoCollision [NoCollisionConstraint]
 Workspace/Rig/LowerTorso/LowerTorso [WrapTarget]
+Workspace/Rig/LowerTorso/LowerTorso [WrapTarget]
+Workspace/Rig/LowerTorso/OriginalSize [Vector3Value]
 Workspace/Rig/LowerTorso/OriginalSize [Vector3Value]
 Workspace/Rig/LowerTorso/RightHipRigAttachment [Attachment]
+Workspace/Rig/LowerTorso/RightHipRigAttachment [Attachment]
+Workspace/Rig/LowerTorso/RightHipRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LowerTorso/RightHipRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/LowerTorso/RightLowerLegNoCollision [NoCollisionConstraint]
+Workspace/Rig/LowerTorso/RightLowerLegNoCollision [NoCollisionConstraint]
+Workspace/Rig/LowerTorso/RightUpperArmNoCollision [NoCollisionConstraint]
 Workspace/Rig/LowerTorso/RightUpperArmNoCollision [NoCollisionConstraint]
 Workspace/Rig/LowerTorso/Root [AnimationConstraint]
+Workspace/Rig/LowerTorso/Root [AnimationConstraint]
+Workspace/Rig/LowerTorso/RootRigAttachment [Attachment]
 Workspace/Rig/LowerTorso/RootRigAttachment [Attachment]
 Workspace/Rig/LowerTorso/RootRigAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/LowerTorso/RootRigAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/LowerTorso/WaistBackAttachment [Attachment]
 Workspace/Rig/LowerTorso/WaistBackAttachment [Attachment]
 Workspace/Rig/LowerTorso/WaistBackAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/LowerTorso/WaistBackAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/LowerTorso/WaistCenterAttachment [Attachment]
 Workspace/Rig/LowerTorso/WaistCenterAttachment [Attachment]
 Workspace/Rig/LowerTorso/WaistCenterAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/LowerTorso/WaistCenterAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/LowerTorso/WaistFrontAttachment [Attachment]
 Workspace/Rig/LowerTorso/WaistFrontAttachment [Attachment]
 Workspace/Rig/LowerTorso/WaistFrontAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/LowerTorso/WaistFrontAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/LowerTorso/WaistRigAttachment [Attachment]
 Workspace/Rig/LowerTorso/WaistRigAttachment [Attachment]
 Workspace/Rig/LowerTorso/WaistRigAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/LowerTorso/WaistRigAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/Pants [Pants]
 Workspace/Rig/Pants [Pants]
 Workspace/Rig/RightFoot [MeshPart] pos(-135.50, 0.31, -52.47) rot(0.00, 0.00, 0.00) size(0.84, 0.63, 1.24)
+Workspace/Rig/RightFoot [MeshPart] pos(-84.55, 51.31, 98.61) rot(0.00, 0.00, 0.00) size(0.84, 0.63, 1.24)
+Workspace/Rig/RightFoot/AvatarPartScaleType [StringValue]
 Workspace/Rig/RightFoot/AvatarPartScaleType [StringValue]
 Workspace/Rig/RightFoot/OriginalSize [Vector3Value]
+Workspace/Rig/RightFoot/OriginalSize [Vector3Value]
+Workspace/Rig/RightFoot/RightAnkle [AnimationConstraint]
 Workspace/Rig/RightFoot/RightAnkle [AnimationConstraint]
 Workspace/Rig/RightFoot/RightAnkleBallSocket [BallSocketConstraint]
+Workspace/Rig/RightFoot/RightAnkleBallSocket [BallSocketConstraint]
+Workspace/Rig/RightFoot/RightAnkleRigAttachment [Attachment]
 Workspace/Rig/RightFoot/RightAnkleRigAttachment [Attachment]
 Workspace/Rig/RightFoot/RightAnkleRigAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/RightFoot/RightAnkleRigAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/RightFoot/RightFoot [WrapTarget]
 Workspace/Rig/RightFoot/RightFoot [WrapTarget]
 Workspace/Rig/RightFoot/RightFootAttachment [Attachment]
+Workspace/Rig/RightFoot/RightFootAttachment [Attachment]
+Workspace/Rig/RightFoot/RightFootAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/RightFoot/RightFootAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/RightHand [MeshPart] pos(-134.57, 2.03, -52.32) rot(0.00, 0.00, 0.00) size(0.69, 1.10, 0.74)
+Workspace/Rig/RightHand [MeshPart] pos(-83.62, 53.03, 98.75) rot(0.00, 0.00, 0.00) size(0.69, 1.10, 0.74)
+Workspace/Rig/RightHand/AvatarPartScaleType [StringValue]
 Workspace/Rig/RightHand/AvatarPartScaleType [StringValue]
 Workspace/Rig/RightHand/OriginalSize [Vector3Value]
+Workspace/Rig/RightHand/OriginalSize [Vector3Value]
+Workspace/Rig/RightHand/RightGripAttachment [Attachment]
 Workspace/Rig/RightHand/RightGripAttachment [Attachment]
 Workspace/Rig/RightHand/RightGripAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/RightHand/RightGripAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/RightHand/RightHand [WrapTarget]
 Workspace/Rig/RightHand/RightHand [WrapTarget]
 Workspace/Rig/RightHand/RightWrist [AnimationConstraint]
+Workspace/Rig/RightHand/RightWrist [AnimationConstraint]
+Workspace/Rig/RightHand/RightWristBallSocket [BallSocketConstraint]
 Workspace/Rig/RightHand/RightWristBallSocket [BallSocketConstraint]
 Workspace/Rig/RightHand/RightWristRigAttachment [Attachment]
+Workspace/Rig/RightHand/RightWristRigAttachment [Attachment]
+Workspace/Rig/RightHand/RightWristRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/RightHand/RightWristRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/RightLowerArm [MeshPart] pos(-134.65, 2.73, -52.22) rot(0.00, 0.00, 0.00) size(0.63, 0.95, 0.62)
+Workspace/Rig/RightLowerArm [MeshPart] pos(-83.69, 53.73, 98.85) rot(0.00, 0.00, 0.00) size(0.63, 0.95, 0.62)
+Workspace/Rig/RightLowerArm/AvatarPartScaleType [StringValue]
 Workspace/Rig/RightLowerArm/AvatarPartScaleType [StringValue]
 Workspace/Rig/RightLowerArm/OriginalSize [Vector3Value]
+Workspace/Rig/RightLowerArm/OriginalSize [Vector3Value]
+Workspace/Rig/RightLowerArm/RightElbow [AnimationConstraint]
 Workspace/Rig/RightLowerArm/RightElbow [AnimationConstraint]
 Workspace/Rig/RightLowerArm/RightElbowBallSocket [BallSocketConstraint]
+Workspace/Rig/RightLowerArm/RightElbowBallSocket [BallSocketConstraint]
+Workspace/Rig/RightLowerArm/RightElbowRigAttachment [Attachment]
 Workspace/Rig/RightLowerArm/RightElbowRigAttachment [Attachment]
 Workspace/Rig/RightLowerArm/RightElbowRigAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/RightLowerArm/RightElbowRigAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/RightLowerArm/RightLowerArm [WrapTarget]
 Workspace/Rig/RightLowerArm/RightLowerArm [WrapTarget]
 Workspace/Rig/RightLowerArm/RightWristRigAttachment [Attachment]
+Workspace/Rig/RightLowerArm/RightWristRigAttachment [Attachment]
+Workspace/Rig/RightLowerArm/RightWristRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/RightLowerArm/RightWristRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/RightLowerLeg [MeshPart] pos(-135.51, 0.68, -52.28) rot(0.00, 0.00, 0.00) size(0.74, 1.08, 0.82)
+Workspace/Rig/RightLowerLeg [MeshPart] pos(-84.55, 51.68, 98.79) rot(0.00, 0.00, 0.00) size(0.74, 1.08, 0.82)
+Workspace/Rig/RightLowerLeg/AvatarPartScaleType [StringValue]
 Workspace/Rig/RightLowerLeg/AvatarPartScaleType [StringValue]
 Workspace/Rig/RightLowerLeg/OriginalSize [Vector3Value]
+Workspace/Rig/RightLowerLeg/OriginalSize [Vector3Value]
+Workspace/Rig/RightLowerLeg/RightAnkleRigAttachment [Attachment]
 Workspace/Rig/RightLowerLeg/RightAnkleRigAttachment [Attachment]
 Workspace/Rig/RightLowerLeg/RightAnkleRigAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/RightLowerLeg/RightAnkleRigAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/RightLowerLeg/RightKnee [AnimationConstraint]
 Workspace/Rig/RightLowerLeg/RightKnee [AnimationConstraint]
 Workspace/Rig/RightLowerLeg/RightKneeBallSocket [BallSocketConstraint]
+Workspace/Rig/RightLowerLeg/RightKneeBallSocket [BallSocketConstraint]
+Workspace/Rig/RightLowerLeg/RightKneeRigAttachment [Attachment]
 Workspace/Rig/RightLowerLeg/RightKneeRigAttachment [Attachment]
 Workspace/Rig/RightLowerLeg/RightKneeRigAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/RightLowerLeg/RightKneeRigAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/RightLowerLeg/RightLowerLeg [WrapTarget]
 Workspace/Rig/RightLowerLeg/RightLowerLeg [WrapTarget]
 Workspace/Rig/RightUpperArm [MeshPart] pos(-134.76, 3.30, -52.31) rot(0.00, 0.00, 0.00) size(0.57, 1.09, 0.78)
+Workspace/Rig/RightUpperArm [MeshPart] pos(-83.81, 54.30, 98.77) rot(0.00, 0.00, 0.00) size(0.57, 1.09, 0.78)
+Workspace/Rig/RightUpperArm/AvatarPartScaleType [StringValue]
 Workspace/Rig/RightUpperArm/AvatarPartScaleType [StringValue]
 Workspace/Rig/RightUpperArm/OriginalSize [Vector3Value]
+Workspace/Rig/RightUpperArm/OriginalSize [Vector3Value]
+Workspace/Rig/RightUpperArm/RightElbowRigAttachment [Attachment]
 Workspace/Rig/RightUpperArm/RightElbowRigAttachment [Attachment]
 Workspace/Rig/RightUpperArm/RightElbowRigAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/RightUpperArm/RightElbowRigAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/RightUpperArm/RightHandNoCollision [NoCollisionConstraint]
 Workspace/Rig/RightUpperArm/RightHandNoCollision [NoCollisionConstraint]
 Workspace/Rig/RightUpperArm/RightShoulder [AnimationConstraint]
+Workspace/Rig/RightUpperArm/RightShoulder [AnimationConstraint]
+Workspace/Rig/RightUpperArm/RightShoulderAttachment [Attachment]
 Workspace/Rig/RightUpperArm/RightShoulderAttachment [Attachment]
 Workspace/Rig/RightUpperArm/RightShoulderAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/RightUpperArm/RightShoulderAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/RightUpperArm/RightShoulderBallSocket [BallSocketConstraint]
 Workspace/Rig/RightUpperArm/RightShoulderBallSocket [BallSocketConstraint]
 Workspace/Rig/RightUpperArm/RightShoulderRigAttachment [Attachment]
+Workspace/Rig/RightUpperArm/RightShoulderRigAttachment [Attachment]
+Workspace/Rig/RightUpperArm/RightShoulderRigAttachment/JointRotation [Attachment]
 Workspace/Rig/RightUpperArm/RightShoulderRigAttachment/JointRotation [Attachment]
 Workspace/Rig/RightUpperArm/RightShoulderRigAttachment/JointRotation/OriginalPosition [Vector3Value]
+Workspace/Rig/RightUpperArm/RightShoulderRigAttachment/JointRotation/OriginalPosition [Vector3Value]
+Workspace/Rig/RightUpperArm/RightShoulderRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/RightUpperArm/RightShoulderRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/RightUpperArm/RightUpperArm [WrapTarget]
+Workspace/Rig/RightUpperArm/RightUpperArm [WrapTarget]
 Workspace/Rig/RightUpperLeg [MeshPart] pos(-135.53, 1.58, -52.38) rot(0.00, 0.00, 0.00) size(0.76, 1.38, 0.77)
+Workspace/Rig/RightUpperLeg [MeshPart] pos(-84.58, 52.58, 98.69) rot(0.00, 0.00, 0.00) size(0.76, 1.38, 0.77)
+Workspace/Rig/RightUpperLeg/AvatarPartScaleType [StringValue]
 Workspace/Rig/RightUpperLeg/AvatarPartScaleType [StringValue]
 Workspace/Rig/RightUpperLeg/OriginalSize [Vector3Value]
+Workspace/Rig/RightUpperLeg/OriginalSize [Vector3Value]
+Workspace/Rig/RightUpperLeg/RightFootNoCollision [NoCollisionConstraint]
 Workspace/Rig/RightUpperLeg/RightFootNoCollision [NoCollisionConstraint]
 Workspace/Rig/RightUpperLeg/RightHip [AnimationConstraint]
+Workspace/Rig/RightUpperLeg/RightHip [AnimationConstraint]
+Workspace/Rig/RightUpperLeg/RightHipBallSocket [BallSocketConstraint]
 Workspace/Rig/RightUpperLeg/RightHipBallSocket [BallSocketConstraint]
 Workspace/Rig/RightUpperLeg/RightHipRigAttachment [Attachment]
+Workspace/Rig/RightUpperLeg/RightHipRigAttachment [Attachment]
+Workspace/Rig/RightUpperLeg/RightHipRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/RightUpperLeg/RightHipRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/RightUpperLeg/RightKneeRigAttachment [Attachment]
+Workspace/Rig/RightUpperLeg/RightKneeRigAttachment [Attachment]
+Workspace/Rig/RightUpperLeg/RightKneeRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/RightUpperLeg/RightKneeRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/RightUpperLeg/RightUpperLeg [WrapTarget]
+Workspace/Rig/RightUpperLeg/RightUpperLeg [WrapTarget]
+Workspace/Rig/Shirt [Shirt]
 Workspace/Rig/Shirt [Shirt]
 Workspace/Rig/UpperTorso [MeshPart] pos(-135.96, 3.12, -52.37) rot(0.00, 0.00, 0.00) size(1.82, 1.77, 1.11)
+Workspace/Rig/UpperTorso [MeshPart] pos(-85.00, 54.12, 98.71) rot(0.00, 0.00, 0.00) size(1.82, 1.77, 1.11)
+Workspace/Rig/UpperTorso/AvatarPartScaleType [StringValue]
 Workspace/Rig/UpperTorso/AvatarPartScaleType [StringValue]
 Workspace/Rig/UpperTorso/BodyBackAttachment [Attachment]
+Workspace/Rig/UpperTorso/BodyBackAttachment [Attachment]
+Workspace/Rig/UpperTorso/BodyBackAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/UpperTorso/BodyBackAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/UpperTorso/BodyFrontAttachment [Attachment]
+Workspace/Rig/UpperTorso/BodyFrontAttachment [Attachment]
+Workspace/Rig/UpperTorso/BodyFrontAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/UpperTorso/BodyFrontAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/UpperTorso/HumanoidRootPartNoCollision [NoCollisionConstraint]
+Workspace/Rig/UpperTorso/HumanoidRootPartNoCollision [NoCollisionConstraint]
+Workspace/Rig/UpperTorso/LeftCollarAttachment [Attachment]
 Workspace/Rig/UpperTorso/LeftCollarAttachment [Attachment]
 Workspace/Rig/UpperTorso/LeftCollarAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/UpperTorso/LeftCollarAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/UpperTorso/LeftLowerArmNoCollision [NoCollisionConstraint]
 Workspace/Rig/UpperTorso/LeftLowerArmNoCollision [NoCollisionConstraint]
 Workspace/Rig/UpperTorso/LeftLowerLegNoCollision [NoCollisionConstraint]
+Workspace/Rig/UpperTorso/LeftLowerLegNoCollision [NoCollisionConstraint]
+Workspace/Rig/UpperTorso/LeftShoulderRigAttachment [Attachment]
 Workspace/Rig/UpperTorso/LeftShoulderRigAttachment [Attachment]
 Workspace/Rig/UpperTorso/LeftShoulderRigAttachment/JointRotation [Attachment]
+Workspace/Rig/UpperTorso/LeftShoulderRigAttachment/JointRotation [Attachment]
+Workspace/Rig/UpperTorso/LeftShoulderRigAttachment/JointRotation/OriginalPosition [Vector3Value]
 Workspace/Rig/UpperTorso/LeftShoulderRigAttachment/JointRotation/OriginalPosition [Vector3Value]
 Workspace/Rig/UpperTorso/LeftShoulderRigAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/UpperTorso/LeftShoulderRigAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/UpperTorso/LeftUpperLegNoCollision [NoCollisionConstraint]
 Workspace/Rig/UpperTorso/LeftUpperLegNoCollision [NoCollisionConstraint]
 Workspace/Rig/UpperTorso/NeckAttachment [Attachment]
+Workspace/Rig/UpperTorso/NeckAttachment [Attachment]
+Workspace/Rig/UpperTorso/NeckAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/UpperTorso/NeckAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/UpperTorso/NeckRigAttachment [Attachment]
+Workspace/Rig/UpperTorso/NeckRigAttachment [Attachment]
+Workspace/Rig/UpperTorso/NeckRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/UpperTorso/NeckRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/UpperTorso/OriginalSize [Vector3Value]
+Workspace/Rig/UpperTorso/OriginalSize [Vector3Value]
+Workspace/Rig/UpperTorso/RightCollarAttachment [Attachment]
 Workspace/Rig/UpperTorso/RightCollarAttachment [Attachment]
 Workspace/Rig/UpperTorso/RightCollarAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/UpperTorso/RightCollarAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/UpperTorso/RightLowerArmNoCollision [NoCollisionConstraint]
 Workspace/Rig/UpperTorso/RightLowerArmNoCollision [NoCollisionConstraint]
 Workspace/Rig/UpperTorso/RightLowerLegNoCollision [NoCollisionConstraint]
+Workspace/Rig/UpperTorso/RightLowerLegNoCollision [NoCollisionConstraint]
+Workspace/Rig/UpperTorso/RightShoulderRigAttachment [Attachment]
 Workspace/Rig/UpperTorso/RightShoulderRigAttachment [Attachment]
 Workspace/Rig/UpperTorso/RightShoulderRigAttachment/JointRotation [Attachment]
+Workspace/Rig/UpperTorso/RightShoulderRigAttachment/JointRotation [Attachment]
+Workspace/Rig/UpperTorso/RightShoulderRigAttachment/JointRotation/OriginalPosition [Vector3Value]
 Workspace/Rig/UpperTorso/RightShoulderRigAttachment/JointRotation/OriginalPosition [Vector3Value]
 Workspace/Rig/UpperTorso/RightShoulderRigAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/UpperTorso/RightShoulderRigAttachment/OriginalPosition [Vector3Value]
+Workspace/Rig/UpperTorso/RightUpperLegNoCollision [NoCollisionConstraint]
 Workspace/Rig/UpperTorso/RightUpperLegNoCollision [NoCollisionConstraint]
 Workspace/Rig/UpperTorso/UpperTorso [WrapTarget]
+Workspace/Rig/UpperTorso/UpperTorso [WrapTarget]
+Workspace/Rig/UpperTorso/Waist [AnimationConstraint]
 Workspace/Rig/UpperTorso/Waist [AnimationConstraint]
 Workspace/Rig/UpperTorso/WaistBallSocket [BallSocketConstraint]
+Workspace/Rig/UpperTorso/WaistBallSocket [BallSocketConstraint]
 Workspace/Rig/UpperTorso/WaistRigAttachment [Attachment]
+Workspace/Rig/UpperTorso/WaistRigAttachment [Attachment]
+Workspace/Rig/UpperTorso/WaistRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Rig/UpperTorso/WaistRigAttachment/OriginalPosition [Vector3Value]
 Workspace/Scaffolding [Model]
 Workspace/Scaffolding [Model]
@@ -3642,7 +4102,7 @@ Workspace/Scaffolding/Truss [TrussPart] pos(40.13, 29.00, -55.68) rot(0.00, 135.
 Workspace/Scaffolding/Truss [TrussPart] pos(40.13, 29.00, 55.68) rot(0.00, 45.00, 0.00) size(2.00, 56.00, 2.00)
 Workspace/Scaffolding/Truss [TrussPart] pos(55.68, 29.00, -40.13) rot(0.00, 135.00, 0.00) size(2.00, 56.00, 2.00)
 Workspace/Scaffolding/Truss [TrussPart] pos(55.68, 29.00, 40.13) rot(0.00, 45.00, 0.00) size(2.00, 56.00, 2.00)
-Workspace/SpawnLocation [SpawnLocation] pos(-3.25, 50.50, 84.00) rot(0.00, 0.00, 0.00) size(12.00, 1.00, 12.00)
+Workspace/SpawnLocation [SpawnLocation] pos(104.00, 0.50, 109.00) rot(0.00, 0.00, 0.00) size(12.00, 1.00, 12.00)
 Workspace/SpawnLocation/Decal [Decal]
 Workspace/Support [Model]
 Workspace/Support [Model]
@@ -3669,3 +4129,8 @@ Workspace/Support/Wedge [Part] pos(60.75, 11.00, 8.75) rot(0.00, 90.00, 0.00) si
 Workspace/Support/Wedge [Part] pos(60.75, 110.00, -8.75) rot(-90.00, 90.00, 0.00) size(2.50, 20.00, 20.00)
 Workspace/Support/Wedge [Part] pos(60.75, 110.00, 8.75) rot(-90.00, 90.00, 0.00) size(2.50, 20.00, 20.00)
 Workspace/Terrain [Terrain] pos(0.00, 0.00, 0.00) rot(0.00, 0.00, 0.00) size(2044.00, 252.00, 2044.00)
+Workspace/Wall [Part] pos(-100.50, 80.50, 143.25) rot(0.00, -90.00, 0.00) size(120.00, 61.00, 1.00)
+Workspace/Wall [Part] pos(-32.50, 68.00, 78.50) rot(0.00, -90.00, 0.00) size(9.50, 34.00, 0.50)
+Workspace/Wall [Part] pos(0.00, 84.75, 78.50) rot(0.00, -90.00, 0.00) size(9.50, 0.50, 64.50)
+Workspace/Wall [Part] pos(100.50, 80.50, 143.25) rot(0.00, -90.00, 0.00) size(120.00, 61.00, 1.00)
+Workspace/Wall [Part] pos(32.50, 68.00, 78.50) rot(0.00, -90.00, 0.00) size(9.50, 34.00, 0.50)
