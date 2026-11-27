@@ -751,6 +751,7 @@ ReplicatedStorage/Modules/RankHandler/RecordTemplate/Stats/Time/UIStroke [UIStro
 ReplicatedStorage/Modules/RankHandler/RecordTemplate/Stats/UIListLayout [UIListLayout]
 ReplicatedStorage/Modules/RankHandler/RecordTemplate/UIPadding [UIPadding]
 ReplicatedStorage/Modules/RankHandler/RecordTemplate/UIStroke [UIStroke]
+ReplicatedStorage/Modules/RunSettings [ModuleScript]
 ReplicatedStorage/Modules/Utilities [ModuleScript]
 ReplicatedStorage/Modules/Utilities/CloneTable [ModuleScript]
 ReplicatedStorage/Modules/Utilities/CompareTables [ModuleScript]
@@ -1362,6 +1363,7 @@ ServerScriptService/Globals/ProgressionTracker [Script]
 ServerScriptService/Globals/ValueInit [Script]
 ServerScriptService/Modules [Folder]
 ServerScriptService/Modules/LogService [ModuleScript]
+ServerScriptService/Scorer [ModuleScript]
 ServerStorage [ServerStorage]
 ServerStorage/CharPack [Folder]
 ServerStorage/CharPack/CharacterHandler [Script]
@@ -1720,6 +1722,25 @@ ServerStorage/Prefabs/HallwayCorner/RightDetails/TopWedge [Part] pos(-2.05, 16.0
 ServerStorage/Prefabs/HallwayCorner/Wall [Part] pos(-1.25, 8.50, -76.00) rot(0.00, 180.00, 0.00) size(0.50, 16.00, 40.00)
 ServerStorage/Prefabs/HallwayCorner/Wall [Part] pos(-21.00, 8.50, -95.75) rot(0.00, 90.00, 0.00) size(0.50, 16.00, 40.00)
 ServerStorage/Prefabs/HallwayCorner/Wall [Part] pos(-40.75, 8.50, -56.25) rot(0.00, 0.00, 0.00) size(0.50, 16.00, 0.50)
+ServerStorage/Prefabs/HallwayGate [Model]
+ServerStorage/Prefabs/HallwayGate/Ceiling [Part] pos(-17.00, 67.50, 203.75) rot(0.00, 180.00, 0.00) size(5.00, 1.00, 1.00)
+ServerStorage/Prefabs/HallwayGate/Ceiling [Part] pos(17.00, 67.50, 203.75) rot(0.00, 180.00, 0.00) size(5.00, 1.00, 1.00)
+ServerStorage/Prefabs/HallwayGate/Pillar [Model]
+ServerStorage/Prefabs/HallwayGate/Pillar [Model]
+ServerStorage/Prefabs/HallwayGate/Pillar/CornerWedge [Part] pos(-18.75, 51.25, 203.50) rot(0.00, 180.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/HallwayGate/Pillar/CornerWedge [Part] pos(-18.75, 66.75, 203.50) rot(0.00, 90.00, -180.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/HallwayGate/Pillar/CornerWedge [Part] pos(18.75, 51.25, 203.50) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/HallwayGate/Pillar/CornerWedge [Part] pos(18.75, 66.75, 203.50) rot(0.00, 180.00, -180.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/HallwayGate/Pillar/Pillar [Part] pos(-19.25, 59.00, 204.00) rot(0.00, 0.00, 0.00) size(0.50, 16.00, 0.50)
+ServerStorage/Prefabs/HallwayGate/Pillar/Pillar [Part] pos(19.25, 59.00, 204.00) rot(0.00, 90.00, 0.00) size(0.50, 16.00, 0.50)
+ServerStorage/Prefabs/HallwayGate/Pillar/Wedge [Part] pos(-18.75, 51.25, 204.00) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/HallwayGate/Pillar/Wedge [Part] pos(-18.75, 66.75, 204.00) rot(0.00, -90.00, -180.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/HallwayGate/Pillar/Wedge [Part] pos(-19.25, 51.25, 203.50) rot(0.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/HallwayGate/Pillar/Wedge [Part] pos(-19.25, 66.75, 203.50) rot(0.00, 0.00, -180.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/HallwayGate/Pillar/Wedge [Part] pos(18.75, 51.25, 204.00) rot(0.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/HallwayGate/Pillar/Wedge [Part] pos(18.75, 66.75, 204.00) rot(0.00, 90.00, -180.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/HallwayGate/Pillar/Wedge [Part] pos(19.25, 51.25, 203.50) rot(0.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
+ServerStorage/Prefabs/HallwayGate/Pillar/Wedge [Part] pos(19.25, 66.75, 203.50) rot(0.00, 0.00, -180.00) size(0.50, 0.50, 0.50)
 ServerStorage/RBX_ANIMSAVES [Model]
 ServerStorage/RBX_ANIMSAVES/Rig [ObjectValue]
 ServerStorage/RBX_ANIMSAVES/Rig [ObjectValue]
@@ -3123,6 +3144,9 @@ Workspace/ChamberWall [Part] pos(77.75, 60.00, 0.00) rot(0.00, 0.00, 0.00) size(
 Workspace/ChamberWall/Decal [Decal]
 Workspace/Floor [Part] pos(0.00, 50.50, 143.75) rot(0.00, -90.00, 0.00) size(121.00, 1.00, 200.00)
 Workspace/Floor [Part] pos(0.00, 50.50, 78.50) rot(0.00, -90.00, 0.00) size(9.50, 1.00, 65.50)
+Workspace/Floor [Part] pos(220.00, 51.00, 349.25) rot(0.00, -90.00, 0.00) size(200.00, 1.00, 200.00)
+Workspace/Hallway [Model]
+Workspace/Hallway [Model]
 Workspace/Hallway [Model]
 Workspace/Hallway [Model]
 Workspace/Hallway [Model]
@@ -3135,8 +3159,10 @@ Workspace/Hallway/Carpet [Part] pos(0.00, 51.05, 241.75) rot(0.00, 0.00, 0.00) s
 Workspace/Hallway/Carpet [Part] pos(0.00, 51.05, 266.75) rot(0.00, 0.00, 0.00) size(30.00, 0.10, 25.00)
 Workspace/Hallway/Carpet [Part] pos(0.00, 51.05, 291.75) rot(0.00, 0.00, 0.00) size(30.00, 0.10, 25.00)
 Workspace/Hallway/Carpet [Part] pos(0.00, 51.05, 316.75) rot(0.00, 0.00, 0.00) size(30.00, 0.10, 25.00)
+Workspace/Hallway/Carpet [Part] pos(107.50, 51.05, 349.25) rot(0.00, 90.00, 0.00) size(30.00, 0.10, 25.00)
 Workspace/Hallway/Carpet [Part] pos(32.50, 51.05, 349.25) rot(0.00, 90.00, 0.00) size(30.00, 0.10, 25.00)
 Workspace/Hallway/Carpet [Part] pos(57.50, 51.05, 349.25) rot(0.00, 90.00, 0.00) size(30.00, 0.10, 25.00)
+Workspace/Hallway/Carpet [Part] pos(82.50, 51.05, 349.25) rot(0.00, 90.00, 0.00) size(30.00, 0.10, 25.00)
 Workspace/Hallway/Ceiling [Part] pos(-17.25, 67.50, 216.75) rot(0.00, 0.00, 0.00) size(5.50, 1.00, 25.00)
 Workspace/Hallway/Ceiling [Part] pos(-17.25, 67.50, 241.75) rot(0.00, 0.00, 0.00) size(5.50, 1.00, 25.00)
 Workspace/Hallway/Ceiling [Part] pos(-17.25, 67.50, 266.75) rot(0.00, 0.00, 0.00) size(5.50, 1.00, 25.00)
@@ -3152,6 +3178,11 @@ Workspace/Hallway/Ceiling [Part] pos(0.00, 73.50, 241.75) rot(0.00, 0.00, 0.00) 
 Workspace/Hallway/Ceiling [Part] pos(0.00, 73.50, 266.75) rot(0.00, 0.00, 0.00) size(40.00, 1.00, 25.00)
 Workspace/Hallway/Ceiling [Part] pos(0.00, 73.50, 291.75) rot(0.00, 0.00, 0.00) size(40.00, 1.00, 25.00)
 Workspace/Hallway/Ceiling [Part] pos(0.00, 73.50, 316.75) rot(0.00, 0.00, 0.00) size(40.00, 1.00, 25.00)
+Workspace/Hallway/Ceiling [Part] pos(107.50, 67.50, 332.00) rot(0.00, 90.00, 0.00) size(5.50, 1.00, 25.00)
+Workspace/Hallway/Ceiling [Part] pos(107.50, 67.50, 366.50) rot(0.00, 90.00, 0.00) size(5.50, 1.00, 25.00)
+Workspace/Hallway/Ceiling [Part] pos(107.50, 70.50, 329.75) rot(0.00, 90.00, 0.00) size(1.00, 5.00, 25.00)
+Workspace/Hallway/Ceiling [Part] pos(107.50, 70.50, 368.75) rot(0.00, 90.00, 0.00) size(1.00, 5.00, 25.00)
+Workspace/Hallway/Ceiling [Part] pos(107.50, 73.50, 349.25) rot(0.00, 90.00, 0.00) size(40.00, 1.00, 25.00)
 Workspace/Hallway/Ceiling [Part] pos(17.25, 67.50, 216.75) rot(0.00, 0.00, 0.00) size(5.50, 1.00, 25.00)
 Workspace/Hallway/Ceiling [Part] pos(17.25, 67.50, 241.75) rot(0.00, 0.00, 0.00) size(5.50, 1.00, 25.00)
 Workspace/Hallway/Ceiling [Part] pos(17.25, 67.50, 266.75) rot(0.00, 0.00, 0.00) size(5.50, 1.00, 25.00)
@@ -3172,13 +3203,22 @@ Workspace/Hallway/Ceiling [Part] pos(57.50, 67.50, 366.50) rot(0.00, 90.00, 0.00
 Workspace/Hallway/Ceiling [Part] pos(57.50, 70.50, 329.75) rot(0.00, 90.00, 0.00) size(1.00, 5.00, 25.00)
 Workspace/Hallway/Ceiling [Part] pos(57.50, 70.50, 368.75) rot(0.00, 90.00, 0.00) size(1.00, 5.00, 25.00)
 Workspace/Hallway/Ceiling [Part] pos(57.50, 73.50, 349.25) rot(0.00, 90.00, 0.00) size(40.00, 1.00, 25.00)
+Workspace/Hallway/Ceiling [Part] pos(82.50, 67.50, 332.00) rot(0.00, 90.00, 0.00) size(5.50, 1.00, 25.00)
+Workspace/Hallway/Ceiling [Part] pos(82.50, 67.50, 366.50) rot(0.00, 90.00, 0.00) size(5.50, 1.00, 25.00)
+Workspace/Hallway/Ceiling [Part] pos(82.50, 70.50, 329.75) rot(0.00, 90.00, 0.00) size(1.00, 5.00, 25.00)
+Workspace/Hallway/Ceiling [Part] pos(82.50, 70.50, 368.75) rot(0.00, 90.00, 0.00) size(1.00, 5.00, 25.00)
+Workspace/Hallway/Ceiling [Part] pos(82.50, 73.50, 349.25) rot(0.00, 90.00, 0.00) size(40.00, 1.00, 25.00)
 Workspace/Hallway/Floor [Part] pos(0.00, 50.75, 216.75) rot(0.00, 0.00, 0.00) size(40.00, 0.50, 25.00)
 Workspace/Hallway/Floor [Part] pos(0.00, 50.75, 241.75) rot(0.00, 0.00, 0.00) size(40.00, 0.50, 25.00)
 Workspace/Hallway/Floor [Part] pos(0.00, 50.75, 266.75) rot(0.00, 0.00, 0.00) size(40.00, 0.50, 25.00)
 Workspace/Hallway/Floor [Part] pos(0.00, 50.75, 291.75) rot(0.00, 0.00, 0.00) size(40.00, 0.50, 25.00)
 Workspace/Hallway/Floor [Part] pos(0.00, 50.75, 316.75) rot(0.00, 0.00, 0.00) size(40.00, 0.50, 25.00)
+Workspace/Hallway/Floor [Part] pos(107.50, 50.75, 349.25) rot(0.00, 90.00, 0.00) size(40.00, 0.50, 25.00)
 Workspace/Hallway/Floor [Part] pos(32.50, 50.75, 349.25) rot(0.00, 90.00, 0.00) size(40.00, 0.50, 25.00)
 Workspace/Hallway/Floor [Part] pos(57.50, 50.75, 349.25) rot(0.00, 90.00, 0.00) size(40.00, 0.50, 25.00)
+Workspace/Hallway/Floor [Part] pos(82.50, 50.75, 349.25) rot(0.00, 90.00, 0.00) size(40.00, 0.50, 25.00)
+Workspace/Hallway/LeftDetails [Model]
+Workspace/Hallway/LeftDetails [Model]
 Workspace/Hallway/LeftDetails [Model]
 Workspace/Hallway/LeftDetails [Model]
 Workspace/Hallway/LeftDetails [Model]
@@ -3196,10 +3236,18 @@ Workspace/Hallway/LeftDetails/Border [Part] pos(-19.45, 54.05, 241.75) rot(0.00,
 Workspace/Hallway/LeftDetails/Border [Part] pos(-19.45, 54.05, 266.75) rot(0.00, -90.00, 0.00) size(24.00, 0.10, 0.10)
 Workspace/Hallway/LeftDetails/Border [Part] pos(-19.45, 54.05, 291.75) rot(0.00, -90.00, 0.00) size(24.00, 0.10, 0.10)
 Workspace/Hallway/LeftDetails/Border [Part] pos(-19.45, 54.05, 316.75) rot(0.00, -90.00, 0.00) size(24.00, 0.10, 0.10)
+Workspace/Hallway/LeftDetails/Border [Part] pos(107.50, 52.50, 368.70) rot(0.00, 90.00, 0.00) size(0.10, 3.00, 24.00)
+Workspace/Hallway/LeftDetails/Border [Part] pos(107.50, 54.05, 368.70) rot(0.00, 0.00, 0.00) size(24.00, 0.10, 0.10)
 Workspace/Hallway/LeftDetails/Border [Part] pos(32.50, 52.50, 368.70) rot(0.00, 90.00, 0.00) size(0.10, 3.00, 24.00)
 Workspace/Hallway/LeftDetails/Border [Part] pos(32.50, 54.05, 368.70) rot(0.00, 0.00, 0.00) size(24.00, 0.10, 0.10)
 Workspace/Hallway/LeftDetails/Border [Part] pos(57.50, 52.50, 368.70) rot(0.00, 90.00, 0.00) size(0.10, 3.00, 24.00)
 Workspace/Hallway/LeftDetails/Border [Part] pos(57.50, 54.05, 368.70) rot(0.00, 0.00, 0.00) size(24.00, 0.10, 0.10)
+Workspace/Hallway/LeftDetails/Border [Part] pos(82.50, 52.50, 368.70) rot(0.00, 90.00, 0.00) size(0.10, 3.00, 24.00)
+Workspace/Hallway/LeftDetails/Border [Part] pos(82.50, 54.05, 368.70) rot(0.00, 0.00, 0.00) size(24.00, 0.10, 0.10)
+Workspace/Hallway/LeftDetails/Pillar [Model]
+Workspace/Hallway/LeftDetails/Pillar [Model]
+Workspace/Hallway/LeftDetails/Pillar [Model]
+Workspace/Hallway/LeftDetails/Pillar [Model]
 Workspace/Hallway/LeftDetails/Pillar [Model]
 Workspace/Hallway/LeftDetails/Pillar [Model]
 Workspace/Hallway/LeftDetails/Pillar [Model]
@@ -3224,10 +3272,14 @@ Workspace/Hallway/LeftDetails/Pillar/CornerWedge [Part] pos(-18.75, 51.25, 280.0
 Workspace/Hallway/LeftDetails/Pillar/CornerWedge [Part] pos(-18.75, 51.25, 303.50) rot(0.00, 180.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/CornerWedge [Part] pos(-18.75, 51.25, 305.00) rot(0.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/CornerWedge [Part] pos(-18.75, 51.25, 328.50) rot(0.00, 180.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/LeftDetails/Pillar/CornerWedge [Part] pos(119.25, 51.25, 368.00) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/CornerWedge [Part] pos(20.75, 51.25, 368.00) rot(0.00, -180.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/CornerWedge [Part] pos(44.25, 51.25, 368.00) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/CornerWedge [Part] pos(45.75, 51.25, 368.00) rot(0.00, -180.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/CornerWedge [Part] pos(69.25, 51.25, 368.00) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/LeftDetails/Pillar/CornerWedge [Part] pos(70.75, 51.25, 368.00) rot(0.00, -180.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/LeftDetails/Pillar/CornerWedge [Part] pos(94.25, 51.25, 368.00) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/LeftDetails/Pillar/CornerWedge [Part] pos(95.75, 51.25, 368.00) rot(0.00, -180.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/Pillar [Part] pos(-19.25, 59.00, 204.50) rot(0.00, -90.00, 0.00) size(0.50, 16.00, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/Pillar [Part] pos(-19.25, 59.00, 229.00) rot(0.00, 0.00, 0.00) size(0.50, 16.00, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/Pillar [Part] pos(-19.25, 59.00, 229.50) rot(0.00, -90.00, 0.00) size(0.50, 16.00, 0.50)
@@ -3238,10 +3290,14 @@ Workspace/Hallway/LeftDetails/Pillar/Pillar [Part] pos(-19.25, 59.00, 279.50) ro
 Workspace/Hallway/LeftDetails/Pillar/Pillar [Part] pos(-19.25, 59.00, 304.00) rot(0.00, 0.00, 0.00) size(0.50, 16.00, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/Pillar [Part] pos(-19.25, 59.00, 304.50) rot(0.00, -90.00, 0.00) size(0.50, 16.00, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/Pillar [Part] pos(-19.25, 59.00, 329.00) rot(0.00, 0.00, 0.00) size(0.50, 16.00, 0.50)
+Workspace/Hallway/LeftDetails/Pillar/Pillar [Part] pos(119.75, 59.00, 368.50) rot(0.00, 90.00, 0.00) size(0.50, 16.00, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/Pillar [Part] pos(20.25, 59.00, 368.50) rot(0.00, 0.00, 0.00) size(0.50, 16.00, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/Pillar [Part] pos(44.75, 59.00, 368.50) rot(0.00, 90.00, 0.00) size(0.50, 16.00, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/Pillar [Part] pos(45.25, 59.00, 368.50) rot(0.00, 0.00, 0.00) size(0.50, 16.00, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/Pillar [Part] pos(69.75, 59.00, 368.50) rot(0.00, 90.00, 0.00) size(0.50, 16.00, 0.50)
+Workspace/Hallway/LeftDetails/Pillar/Pillar [Part] pos(70.25, 59.00, 368.50) rot(0.00, 0.00, 0.00) size(0.50, 16.00, 0.50)
+Workspace/Hallway/LeftDetails/Pillar/Pillar [Part] pos(94.75, 59.00, 368.50) rot(0.00, 90.00, 0.00) size(0.50, 16.00, 0.50)
+Workspace/Hallway/LeftDetails/Pillar/Pillar [Part] pos(95.25, 59.00, 368.50) rot(0.00, 0.00, 0.00) size(0.50, 16.00, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/TopWedge [Part] pos(-18.75, 66.75, 204.50) rot(-90.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/TopWedge [Part] pos(-18.75, 66.75, 229.00) rot(-90.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/TopWedge [Part] pos(-18.75, 66.75, 229.50) rot(-90.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
@@ -3252,10 +3308,14 @@ Workspace/Hallway/LeftDetails/Pillar/TopWedge [Part] pos(-18.75, 66.75, 279.50) 
 Workspace/Hallway/LeftDetails/Pillar/TopWedge [Part] pos(-18.75, 66.75, 304.00) rot(-90.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/TopWedge [Part] pos(-18.75, 66.75, 304.50) rot(-90.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/TopWedge [Part] pos(-18.75, 66.75, 329.00) rot(-90.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/LeftDetails/Pillar/TopWedge [Part] pos(119.75, 66.75, 368.00) rot(-90.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/TopWedge [Part] pos(20.25, 66.75, 368.00) rot(-90.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/TopWedge [Part] pos(44.75, 66.75, 368.00) rot(-90.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/TopWedge [Part] pos(45.25, 66.75, 368.00) rot(-90.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/TopWedge [Part] pos(69.75, 66.75, 368.00) rot(-90.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/LeftDetails/Pillar/TopWedge [Part] pos(70.25, 66.75, 368.00) rot(-90.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/LeftDetails/Pillar/TopWedge [Part] pos(94.75, 66.75, 368.00) rot(-90.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/LeftDetails/Pillar/TopWedge [Part] pos(95.25, 66.75, 368.00) rot(-90.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/Wedge [Part] pos(-18.75, 51.25, 204.50) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/Wedge [Part] pos(-18.75, 51.25, 229.00) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/Wedge [Part] pos(-18.75, 51.25, 229.50) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
@@ -3276,6 +3336,8 @@ Workspace/Hallway/LeftDetails/Pillar/Wedge [Part] pos(-19.25, 51.25, 280.00) rot
 Workspace/Hallway/LeftDetails/Pillar/Wedge [Part] pos(-19.25, 51.25, 303.50) rot(0.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/Wedge [Part] pos(-19.25, 51.25, 305.00) rot(0.00, 180.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/Wedge [Part] pos(-19.25, 51.25, 328.50) rot(0.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/LeftDetails/Pillar/Wedge [Part] pos(119.25, 51.25, 368.50) rot(0.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/LeftDetails/Pillar/Wedge [Part] pos(119.75, 51.25, 368.00) rot(0.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/Wedge [Part] pos(20.25, 51.25, 368.00) rot(0.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/Wedge [Part] pos(20.75, 51.25, 368.50) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/Wedge [Part] pos(44.25, 51.25, 368.50) rot(0.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
@@ -3284,6 +3346,12 @@ Workspace/Hallway/LeftDetails/Pillar/Wedge [Part] pos(45.25, 51.25, 368.00) rot(
 Workspace/Hallway/LeftDetails/Pillar/Wedge [Part] pos(45.75, 51.25, 368.50) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/Wedge [Part] pos(69.25, 51.25, 368.50) rot(0.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/LeftDetails/Pillar/Wedge [Part] pos(69.75, 51.25, 368.00) rot(0.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/LeftDetails/Pillar/Wedge [Part] pos(70.25, 51.25, 368.00) rot(0.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/LeftDetails/Pillar/Wedge [Part] pos(70.75, 51.25, 368.50) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/LeftDetails/Pillar/Wedge [Part] pos(94.25, 51.25, 368.50) rot(0.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/LeftDetails/Pillar/Wedge [Part] pos(94.75, 51.25, 368.00) rot(0.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/LeftDetails/Pillar/Wedge [Part] pos(95.25, 51.25, 368.00) rot(0.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/LeftDetails/Pillar/Wedge [Part] pos(95.75, 51.25, 368.50) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/LeftDetails/Slice [Part] pos(-19.47, 59.00, 210.75) rot(-20.00, 0.00, 0.00) size(0.05, 12.00, 0.20)
 Workspace/Hallway/LeftDetails/Slice [Part] pos(-19.47, 59.00, 222.75) rot(20.00, 0.00, 0.00) size(0.05, 12.00, 0.20)
 Workspace/Hallway/LeftDetails/Slice [Part] pos(-19.47, 59.00, 235.75) rot(-20.00, 0.00, 0.00) size(0.05, 12.00, 0.20)
@@ -3294,17 +3362,23 @@ Workspace/Hallway/LeftDetails/Slice [Part] pos(-19.47, 59.00, 285.75) rot(-20.00
 Workspace/Hallway/LeftDetails/Slice [Part] pos(-19.47, 59.00, 297.75) rot(20.00, 0.00, 0.00) size(0.05, 12.00, 0.20)
 Workspace/Hallway/LeftDetails/Slice [Part] pos(-19.47, 59.00, 310.75) rot(-20.00, 0.00, 0.00) size(0.05, 12.00, 0.20)
 Workspace/Hallway/LeftDetails/Slice [Part] pos(-19.47, 59.00, 322.75) rot(20.00, 0.00, 0.00) size(0.05, 12.00, 0.20)
+Workspace/Hallway/LeftDetails/Slice [Part] pos(101.50, 59.00, 368.73) rot(-20.00, 90.00, 0.00) size(0.05, 12.00, 0.20)
+Workspace/Hallway/LeftDetails/Slice [Part] pos(113.50, 59.00, 368.73) rot(20.00, 90.00, 0.00) size(0.05, 12.00, 0.20)
 Workspace/Hallway/LeftDetails/Slice [Part] pos(26.50, 59.00, 368.73) rot(-20.00, 90.00, 0.00) size(0.05, 12.00, 0.20)
 Workspace/Hallway/LeftDetails/Slice [Part] pos(38.50, 59.00, 368.73) rot(20.00, 90.00, 0.00) size(0.05, 12.00, 0.20)
 Workspace/Hallway/LeftDetails/Slice [Part] pos(51.50, 59.00, 368.73) rot(-20.00, 90.00, 0.00) size(0.05, 12.00, 0.20)
 Workspace/Hallway/LeftDetails/Slice [Part] pos(63.50, 59.00, 368.73) rot(20.00, 90.00, 0.00) size(0.05, 12.00, 0.20)
+Workspace/Hallway/LeftDetails/Slice [Part] pos(76.50, 59.00, 368.73) rot(-20.00, 90.00, 0.00) size(0.05, 12.00, 0.20)
+Workspace/Hallway/LeftDetails/Slice [Part] pos(88.50, 59.00, 368.73) rot(20.00, 90.00, 0.00) size(0.05, 12.00, 0.20)
 Workspace/Hallway/LeftDetails/TopBorder [Part] pos(-19.45, 65.50, 216.75) rot(0.00, 0.00, 0.00) size(0.10, 3.00, 24.00)
 Workspace/Hallway/LeftDetails/TopBorder [Part] pos(-19.45, 65.50, 241.75) rot(0.00, 0.00, 0.00) size(0.10, 3.00, 24.00)
 Workspace/Hallway/LeftDetails/TopBorder [Part] pos(-19.45, 65.50, 266.75) rot(0.00, 0.00, 0.00) size(0.10, 3.00, 24.00)
 Workspace/Hallway/LeftDetails/TopBorder [Part] pos(-19.45, 65.50, 291.75) rot(0.00, 0.00, 0.00) size(0.10, 3.00, 24.00)
 Workspace/Hallway/LeftDetails/TopBorder [Part] pos(-19.45, 65.50, 316.75) rot(0.00, 0.00, 0.00) size(0.10, 3.00, 24.00)
+Workspace/Hallway/LeftDetails/TopBorder [Part] pos(107.50, 65.50, 368.70) rot(0.00, 90.00, 0.00) size(0.10, 3.00, 24.00)
 Workspace/Hallway/LeftDetails/TopBorder [Part] pos(32.50, 65.50, 368.70) rot(0.00, 90.00, 0.00) size(0.10, 3.00, 24.00)
 Workspace/Hallway/LeftDetails/TopBorder [Part] pos(57.50, 65.50, 368.70) rot(0.00, 90.00, 0.00) size(0.10, 3.00, 24.00)
+Workspace/Hallway/LeftDetails/TopBorder [Part] pos(82.50, 65.50, 368.70) rot(0.00, 90.00, 0.00) size(0.10, 3.00, 24.00)
 Workspace/Hallway/LeftDetails/TopRope [Part] pos(-17.43, 65.68, 209.25) rot(35.00, -90.00, 0.00) size(0.25, 0.25, 5.50)
 Workspace/Hallway/LeftDetails/TopRope [Part] pos(-17.43, 65.68, 216.75) rot(35.00, -90.00, 0.00) size(0.25, 0.25, 5.50)
 Workspace/Hallway/LeftDetails/TopRope [Part] pos(-17.43, 65.68, 224.25) rot(35.00, -90.00, 0.00) size(0.25, 0.25, 5.50)
@@ -3320,19 +3394,31 @@ Workspace/Hallway/LeftDetails/TopRope [Part] pos(-17.43, 65.68, 299.25) rot(35.0
 Workspace/Hallway/LeftDetails/TopRope [Part] pos(-17.43, 65.68, 309.25) rot(35.00, -90.00, 0.00) size(0.25, 0.25, 5.50)
 Workspace/Hallway/LeftDetails/TopRope [Part] pos(-17.43, 65.68, 316.75) rot(35.00, -90.00, 0.00) size(0.25, 0.25, 5.50)
 Workspace/Hallway/LeftDetails/TopRope [Part] pos(-17.43, 65.68, 324.25) rot(35.00, -90.00, 0.00) size(0.25, 0.25, 5.50)
+Workspace/Hallway/LeftDetails/TopRope [Part] pos(100.00, 65.68, 366.68) rot(35.00, 0.00, 0.00) size(0.25, 0.25, 5.50)
+Workspace/Hallway/LeftDetails/TopRope [Part] pos(107.50, 65.68, 366.68) rot(35.00, 0.00, 0.00) size(0.25, 0.25, 5.50)
+Workspace/Hallway/LeftDetails/TopRope [Part] pos(115.00, 65.68, 366.68) rot(35.00, 0.00, 0.00) size(0.25, 0.25, 5.50)
 Workspace/Hallway/LeftDetails/TopRope [Part] pos(25.00, 65.68, 366.68) rot(35.00, 0.00, 0.00) size(0.25, 0.25, 5.50)
 Workspace/Hallway/LeftDetails/TopRope [Part] pos(32.50, 65.68, 366.68) rot(35.00, 0.00, 0.00) size(0.25, 0.25, 5.50)
 Workspace/Hallway/LeftDetails/TopRope [Part] pos(40.00, 65.68, 366.68) rot(35.00, 0.00, 0.00) size(0.25, 0.25, 5.50)
 Workspace/Hallway/LeftDetails/TopRope [Part] pos(50.00, 65.68, 366.68) rot(35.00, 0.00, 0.00) size(0.25, 0.25, 5.50)
 Workspace/Hallway/LeftDetails/TopRope [Part] pos(57.50, 65.68, 366.68) rot(35.00, 0.00, 0.00) size(0.25, 0.25, 5.50)
 Workspace/Hallway/LeftDetails/TopRope [Part] pos(65.00, 65.68, 366.68) rot(35.00, 0.00, 0.00) size(0.25, 0.25, 5.50)
+Workspace/Hallway/LeftDetails/TopRope [Part] pos(75.00, 65.68, 366.68) rot(35.00, 0.00, 0.00) size(0.25, 0.25, 5.50)
+Workspace/Hallway/LeftDetails/TopRope [Part] pos(82.50, 65.68, 366.68) rot(35.00, 0.00, 0.00) size(0.25, 0.25, 5.50)
+Workspace/Hallway/LeftDetails/TopRope [Part] pos(90.00, 65.68, 366.68) rot(35.00, 0.00, 0.00) size(0.25, 0.25, 5.50)
 Workspace/Hallway/LeftDetails/TopWedge [Part] pos(-18.95, 66.55, 216.75) rot(-90.00, -90.00, 0.00) size(24.00, 0.90, 0.90)
 Workspace/Hallway/LeftDetails/TopWedge [Part] pos(-18.95, 66.55, 241.75) rot(-90.00, -90.00, 0.00) size(24.00, 0.90, 0.90)
 Workspace/Hallway/LeftDetails/TopWedge [Part] pos(-18.95, 66.55, 266.75) rot(-90.00, -90.00, 0.00) size(24.00, 0.90, 0.90)
 Workspace/Hallway/LeftDetails/TopWedge [Part] pos(-18.95, 66.55, 291.75) rot(-90.00, -90.00, 0.00) size(24.00, 0.90, 0.90)
 Workspace/Hallway/LeftDetails/TopWedge [Part] pos(-18.95, 66.55, 316.75) rot(-90.00, -90.00, 0.00) size(24.00, 0.90, 0.90)
+Workspace/Hallway/LeftDetails/TopWedge [Part] pos(107.50, 66.55, 368.20) rot(-90.00, 0.00, 0.00) size(24.00, 0.90, 0.90)
 Workspace/Hallway/LeftDetails/TopWedge [Part] pos(32.50, 66.55, 368.20) rot(-90.00, 0.00, 0.00) size(24.00, 0.90, 0.90)
 Workspace/Hallway/LeftDetails/TopWedge [Part] pos(57.50, 66.55, 368.20) rot(-90.00, 0.00, 0.00) size(24.00, 0.90, 0.90)
+Workspace/Hallway/LeftDetails/TopWedge [Part] pos(82.50, 66.55, 368.20) rot(-90.00, 0.00, 0.00) size(24.00, 0.90, 0.90)
+Workspace/Hallway/Light [Model]
+Workspace/Hallway/Light [Model]
+Workspace/Hallway/Light [Model]
+Workspace/Hallway/Light [Model]
 Workspace/Hallway/Light [Model]
 Workspace/Hallway/Light [Model]
 Workspace/Hallway/Light [Model]
@@ -3357,10 +3443,14 @@ Workspace/Hallway/Light/Base [Part] pos(10.00, 69.75, 241.75) rot(0.00, 0.00, 0.
 Workspace/Hallway/Light/Base [Part] pos(10.00, 69.75, 266.75) rot(0.00, 0.00, 0.00) size(4.00, 0.50, 25.00)
 Workspace/Hallway/Light/Base [Part] pos(10.00, 69.75, 291.75) rot(0.00, 0.00, 0.00) size(4.00, 0.50, 25.00)
 Workspace/Hallway/Light/Base [Part] pos(10.00, 69.75, 316.75) rot(0.00, 0.00, 0.00) size(4.00, 0.50, 25.00)
+Workspace/Hallway/Light/Base [Part] pos(107.50, 69.75, 339.25) rot(0.00, 90.00, 0.00) size(4.00, 0.50, 25.00)
+Workspace/Hallway/Light/Base [Part] pos(107.50, 69.75, 359.25) rot(0.00, 90.00, 0.00) size(4.00, 0.50, 25.00)
 Workspace/Hallway/Light/Base [Part] pos(32.50, 69.75, 339.25) rot(0.00, 90.00, 0.00) size(4.00, 0.50, 25.00)
 Workspace/Hallway/Light/Base [Part] pos(32.50, 69.75, 359.25) rot(0.00, 90.00, 0.00) size(4.00, 0.50, 25.00)
 Workspace/Hallway/Light/Base [Part] pos(57.50, 69.75, 339.25) rot(0.00, 90.00, 0.00) size(4.00, 0.50, 25.00)
 Workspace/Hallway/Light/Base [Part] pos(57.50, 69.75, 359.25) rot(0.00, 90.00, 0.00) size(4.00, 0.50, 25.00)
+Workspace/Hallway/Light/Base [Part] pos(82.50, 69.75, 339.25) rot(0.00, 90.00, 0.00) size(4.00, 0.50, 25.00)
+Workspace/Hallway/Light/Base [Part] pos(82.50, 69.75, 359.25) rot(0.00, 90.00, 0.00) size(4.00, 0.50, 25.00)
 Workspace/Hallway/Light/Light [Part] pos(-10.00, 69.25, 216.75) rot(0.00, 0.00, 0.00) size(3.00, 0.50, 25.00)
 Workspace/Hallway/Light/Light [Part] pos(-10.00, 69.25, 241.75) rot(0.00, 0.00, 0.00) size(3.00, 0.50, 25.00)
 Workspace/Hallway/Light/Light [Part] pos(-10.00, 69.25, 266.75) rot(0.00, 0.00, 0.00) size(3.00, 0.50, 25.00)
@@ -3371,10 +3461,18 @@ Workspace/Hallway/Light/Light [Part] pos(10.00, 69.25, 241.75) rot(0.00, 0.00, 0
 Workspace/Hallway/Light/Light [Part] pos(10.00, 69.25, 266.75) rot(0.00, 0.00, 0.00) size(3.00, 0.50, 25.00)
 Workspace/Hallway/Light/Light [Part] pos(10.00, 69.25, 291.75) rot(0.00, 0.00, 0.00) size(3.00, 0.50, 25.00)
 Workspace/Hallway/Light/Light [Part] pos(10.00, 69.25, 316.75) rot(0.00, 0.00, 0.00) size(3.00, 0.50, 25.00)
+Workspace/Hallway/Light/Light [Part] pos(107.50, 69.25, 339.25) rot(0.00, 90.00, 0.00) size(3.00, 0.50, 25.00)
+Workspace/Hallway/Light/Light [Part] pos(107.50, 69.25, 359.25) rot(0.00, 90.00, 0.00) size(3.00, 0.50, 25.00)
 Workspace/Hallway/Light/Light [Part] pos(32.50, 69.25, 339.25) rot(0.00, 90.00, 0.00) size(3.00, 0.50, 25.00)
 Workspace/Hallway/Light/Light [Part] pos(32.50, 69.25, 359.25) rot(0.00, 90.00, 0.00) size(3.00, 0.50, 25.00)
 Workspace/Hallway/Light/Light [Part] pos(57.50, 69.25, 339.25) rot(0.00, 90.00, 0.00) size(3.00, 0.50, 25.00)
 Workspace/Hallway/Light/Light [Part] pos(57.50, 69.25, 359.25) rot(0.00, 90.00, 0.00) size(3.00, 0.50, 25.00)
+Workspace/Hallway/Light/Light [Part] pos(82.50, 69.25, 339.25) rot(0.00, 90.00, 0.00) size(3.00, 0.50, 25.00)
+Workspace/Hallway/Light/Light [Part] pos(82.50, 69.25, 359.25) rot(0.00, 90.00, 0.00) size(3.00, 0.50, 25.00)
+Workspace/Hallway/Light/Light/SurfaceLight [SurfaceLight]
+Workspace/Hallway/Light/Light/SurfaceLight [SurfaceLight]
+Workspace/Hallway/Light/Light/SurfaceLight [SurfaceLight]
+Workspace/Hallway/Light/Light/SurfaceLight [SurfaceLight]
 Workspace/Hallway/Light/Light/SurfaceLight [SurfaceLight]
 Workspace/Hallway/Light/Light/SurfaceLight [SurfaceLight]
 Workspace/Hallway/Light/Light/SurfaceLight [SurfaceLight]
@@ -3419,6 +3517,10 @@ Workspace/Hallway/Light/Pole [Part] pos(11.50, 71.50, 280.50) rot(0.00, 0.00, 0.
 Workspace/Hallway/Light/Pole [Part] pos(11.50, 71.50, 303.00) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
 Workspace/Hallway/Light/Pole [Part] pos(11.50, 71.50, 305.50) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
 Workspace/Hallway/Light/Pole [Part] pos(11.50, 71.50, 328.00) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Hallway/Light/Pole [Part] pos(118.75, 71.50, 337.75) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Hallway/Light/Pole [Part] pos(118.75, 71.50, 340.75) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Hallway/Light/Pole [Part] pos(118.75, 71.50, 357.75) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Hallway/Light/Pole [Part] pos(118.75, 71.50, 360.75) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
 Workspace/Hallway/Light/Pole [Part] pos(21.25, 71.50, 337.75) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
 Workspace/Hallway/Light/Pole [Part] pos(21.25, 71.50, 340.75) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
 Workspace/Hallway/Light/Pole [Part] pos(21.25, 71.50, 357.75) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
@@ -3435,6 +3537,10 @@ Workspace/Hallway/Light/Pole [Part] pos(68.75, 71.50, 337.75) rot(0.00, 90.00, 0
 Workspace/Hallway/Light/Pole [Part] pos(68.75, 71.50, 340.75) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
 Workspace/Hallway/Light/Pole [Part] pos(68.75, 71.50, 357.75) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
 Workspace/Hallway/Light/Pole [Part] pos(68.75, 71.50, 360.75) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Hallway/Light/Pole [Part] pos(71.25, 71.50, 337.75) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Hallway/Light/Pole [Part] pos(71.25, 71.50, 340.75) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Hallway/Light/Pole [Part] pos(71.25, 71.50, 357.75) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Hallway/Light/Pole [Part] pos(71.25, 71.50, 360.75) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
 Workspace/Hallway/Light/Pole [Part] pos(8.50, 71.50, 205.50) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
 Workspace/Hallway/Light/Pole [Part] pos(8.50, 71.50, 228.00) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
 Workspace/Hallway/Light/Pole [Part] pos(8.50, 71.50, 230.50) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
@@ -3445,6 +3551,14 @@ Workspace/Hallway/Light/Pole [Part] pos(8.50, 71.50, 280.50) rot(0.00, 0.00, 0.0
 Workspace/Hallway/Light/Pole [Part] pos(8.50, 71.50, 303.00) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
 Workspace/Hallway/Light/Pole [Part] pos(8.50, 71.50, 305.50) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
 Workspace/Hallway/Light/Pole [Part] pos(8.50, 71.50, 328.00) rot(0.00, 0.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Hallway/Light/Pole [Part] pos(93.75, 71.50, 337.75) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Hallway/Light/Pole [Part] pos(93.75, 71.50, 340.75) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Hallway/Light/Pole [Part] pos(93.75, 71.50, 357.75) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Hallway/Light/Pole [Part] pos(93.75, 71.50, 360.75) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Hallway/Light/Pole [Part] pos(96.25, 71.50, 337.75) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Hallway/Light/Pole [Part] pos(96.25, 71.50, 340.75) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Hallway/Light/Pole [Part] pos(96.25, 71.50, 357.75) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
+Workspace/Hallway/Light/Pole [Part] pos(96.25, 71.50, 360.75) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
 Workspace/Hallway/RightDetails [Model]
 Workspace/Hallway/RightDetails [Model]
 Workspace/Hallway/RightDetails [Model]
@@ -3452,6 +3566,10 @@ Workspace/Hallway/RightDetails [Model]
 Workspace/Hallway/RightDetails [Model]
 Workspace/Hallway/RightDetails [Model]
 Workspace/Hallway/RightDetails [Model]
+Workspace/Hallway/RightDetails [Model]
+Workspace/Hallway/RightDetails [Model]
+Workspace/Hallway/RightDetails/Border [Part] pos(107.50, 52.50, 329.80) rot(0.00, -90.00, 0.00) size(0.10, 3.00, 24.00)
+Workspace/Hallway/RightDetails/Border [Part] pos(107.50, 54.05, 329.80) rot(0.00, 180.00, 0.00) size(24.00, 0.10, 0.10)
 Workspace/Hallway/RightDetails/Border [Part] pos(19.45, 52.50, 216.75) rot(0.00, 180.00, 0.00) size(0.10, 3.00, 24.00)
 Workspace/Hallway/RightDetails/Border [Part] pos(19.45, 52.50, 241.75) rot(0.00, 180.00, 0.00) size(0.10, 3.00, 24.00)
 Workspace/Hallway/RightDetails/Border [Part] pos(19.45, 52.50, 266.75) rot(0.00, 180.00, 0.00) size(0.10, 3.00, 24.00)
@@ -3466,6 +3584,8 @@ Workspace/Hallway/RightDetails/Border [Part] pos(32.50, 52.50, 329.80) rot(0.00,
 Workspace/Hallway/RightDetails/Border [Part] pos(32.50, 54.05, 329.80) rot(0.00, 180.00, 0.00) size(24.00, 0.10, 0.10)
 Workspace/Hallway/RightDetails/Border [Part] pos(57.50, 52.50, 329.80) rot(0.00, -90.00, 0.00) size(0.10, 3.00, 24.00)
 Workspace/Hallway/RightDetails/Border [Part] pos(57.50, 54.05, 329.80) rot(0.00, 180.00, 0.00) size(24.00, 0.10, 0.10)
+Workspace/Hallway/RightDetails/Border [Part] pos(82.50, 52.50, 329.80) rot(0.00, -90.00, 0.00) size(0.10, 3.00, 24.00)
+Workspace/Hallway/RightDetails/Border [Part] pos(82.50, 54.05, 329.80) rot(0.00, 180.00, 0.00) size(24.00, 0.10, 0.10)
 Workspace/Hallway/RightDetails/Pillar [Model]
 Workspace/Hallway/RightDetails/Pillar [Model]
 Workspace/Hallway/RightDetails/Pillar [Model]
@@ -3480,6 +3600,11 @@ Workspace/Hallway/RightDetails/Pillar [Model]
 Workspace/Hallway/RightDetails/Pillar [Model]
 Workspace/Hallway/RightDetails/Pillar [Model]
 Workspace/Hallway/RightDetails/Pillar [Model]
+Workspace/Hallway/RightDetails/Pillar [Model]
+Workspace/Hallway/RightDetails/Pillar [Model]
+Workspace/Hallway/RightDetails/Pillar [Model]
+Workspace/Hallway/RightDetails/Pillar [Model]
+Workspace/Hallway/RightDetails/Pillar/CornerWedge [Part] pos(119.25, 51.25, 330.50) rot(0.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/RightDetails/Pillar/CornerWedge [Part] pos(18.75, 51.25, 205.00) rot(0.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/RightDetails/Pillar/CornerWedge [Part] pos(18.75, 51.25, 228.50) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/RightDetails/Pillar/CornerWedge [Part] pos(18.75, 51.25, 230.00) rot(0.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
@@ -3494,6 +3619,10 @@ Workspace/Hallway/RightDetails/Pillar/CornerWedge [Part] pos(20.75, 51.25, 330.5
 Workspace/Hallway/RightDetails/Pillar/CornerWedge [Part] pos(44.25, 51.25, 330.50) rot(0.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/RightDetails/Pillar/CornerWedge [Part] pos(45.75, 51.25, 330.50) rot(0.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/RightDetails/Pillar/CornerWedge [Part] pos(69.25, 51.25, 330.50) rot(0.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/RightDetails/Pillar/CornerWedge [Part] pos(70.75, 51.25, 330.50) rot(0.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/RightDetails/Pillar/CornerWedge [Part] pos(94.25, 51.25, 330.50) rot(0.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/RightDetails/Pillar/CornerWedge [Part] pos(95.75, 51.25, 330.50) rot(0.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/RightDetails/Pillar/Pillar [Part] pos(119.75, 59.00, 330.00) rot(0.00, -180.00, 0.00) size(0.50, 16.00, 0.50)
 Workspace/Hallway/RightDetails/Pillar/Pillar [Part] pos(19.25, 59.00, 204.50) rot(0.00, 180.00, 0.00) size(0.50, 16.00, 0.50)
 Workspace/Hallway/RightDetails/Pillar/Pillar [Part] pos(19.25, 59.00, 229.00) rot(0.00, 90.00, 0.00) size(0.50, 16.00, 0.50)
 Workspace/Hallway/RightDetails/Pillar/Pillar [Part] pos(19.25, 59.00, 229.50) rot(0.00, 180.00, 0.00) size(0.50, 16.00, 0.50)
@@ -3508,6 +3637,10 @@ Workspace/Hallway/RightDetails/Pillar/Pillar [Part] pos(20.25, 59.00, 330.00) ro
 Workspace/Hallway/RightDetails/Pillar/Pillar [Part] pos(44.75, 59.00, 330.00) rot(0.00, -180.00, 0.00) size(0.50, 16.00, 0.50)
 Workspace/Hallway/RightDetails/Pillar/Pillar [Part] pos(45.25, 59.00, 330.00) rot(0.00, -90.00, 0.00) size(0.50, 16.00, 0.50)
 Workspace/Hallway/RightDetails/Pillar/Pillar [Part] pos(69.75, 59.00, 330.00) rot(0.00, -180.00, 0.00) size(0.50, 16.00, 0.50)
+Workspace/Hallway/RightDetails/Pillar/Pillar [Part] pos(70.25, 59.00, 330.00) rot(0.00, -90.00, 0.00) size(0.50, 16.00, 0.50)
+Workspace/Hallway/RightDetails/Pillar/Pillar [Part] pos(94.75, 59.00, 330.00) rot(0.00, -180.00, 0.00) size(0.50, 16.00, 0.50)
+Workspace/Hallway/RightDetails/Pillar/Pillar [Part] pos(95.25, 59.00, 330.00) rot(0.00, -90.00, 0.00) size(0.50, 16.00, 0.50)
+Workspace/Hallway/RightDetails/Pillar/TopWedge [Part] pos(119.75, 66.75, 330.50) rot(-90.00, -180.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/RightDetails/Pillar/TopWedge [Part] pos(18.75, 66.75, 204.50) rot(-90.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/RightDetails/Pillar/TopWedge [Part] pos(18.75, 66.75, 229.00) rot(-90.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/RightDetails/Pillar/TopWedge [Part] pos(18.75, 66.75, 229.50) rot(-90.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
@@ -3522,6 +3655,11 @@ Workspace/Hallway/RightDetails/Pillar/TopWedge [Part] pos(20.25, 66.75, 330.50) 
 Workspace/Hallway/RightDetails/Pillar/TopWedge [Part] pos(44.75, 66.75, 330.50) rot(-90.00, -180.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/RightDetails/Pillar/TopWedge [Part] pos(45.25, 66.75, 330.50) rot(-90.00, -180.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/RightDetails/Pillar/TopWedge [Part] pos(69.75, 66.75, 330.50) rot(-90.00, -180.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/RightDetails/Pillar/TopWedge [Part] pos(70.25, 66.75, 330.50) rot(-90.00, -180.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/RightDetails/Pillar/TopWedge [Part] pos(94.75, 66.75, 330.50) rot(-90.00, -180.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/RightDetails/Pillar/TopWedge [Part] pos(95.25, 66.75, 330.50) rot(-90.00, -180.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/RightDetails/Pillar/Wedge [Part] pos(119.25, 51.25, 330.00) rot(0.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/RightDetails/Pillar/Wedge [Part] pos(119.75, 51.25, 330.50) rot(0.00, -180.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/RightDetails/Pillar/Wedge [Part] pos(18.75, 51.25, 204.50) rot(0.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/RightDetails/Pillar/Wedge [Part] pos(18.75, 51.25, 229.00) rot(0.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/RightDetails/Pillar/Wedge [Part] pos(18.75, 51.25, 229.50) rot(0.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
@@ -3550,6 +3688,14 @@ Workspace/Hallway/RightDetails/Pillar/Wedge [Part] pos(45.25, 51.25, 330.50) rot
 Workspace/Hallway/RightDetails/Pillar/Wedge [Part] pos(45.75, 51.25, 330.00) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/RightDetails/Pillar/Wedge [Part] pos(69.25, 51.25, 330.00) rot(0.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/Hallway/RightDetails/Pillar/Wedge [Part] pos(69.75, 51.25, 330.50) rot(0.00, -180.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/RightDetails/Pillar/Wedge [Part] pos(70.25, 51.25, 330.50) rot(0.00, -180.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/RightDetails/Pillar/Wedge [Part] pos(70.75, 51.25, 330.00) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/RightDetails/Pillar/Wedge [Part] pos(94.25, 51.25, 330.00) rot(0.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/RightDetails/Pillar/Wedge [Part] pos(94.75, 51.25, 330.50) rot(0.00, -180.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/RightDetails/Pillar/Wedge [Part] pos(95.25, 51.25, 330.50) rot(0.00, -180.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/RightDetails/Pillar/Wedge [Part] pos(95.75, 51.25, 330.00) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/Hallway/RightDetails/Slice [Part] pos(101.50, 59.00, 329.77) rot(20.00, -90.00, 0.00) size(0.05, 12.00, 0.20)
+Workspace/Hallway/RightDetails/Slice [Part] pos(113.50, 59.00, 329.77) rot(-20.00, -90.00, 0.00) size(0.05, 12.00, 0.20)
 Workspace/Hallway/RightDetails/Slice [Part] pos(19.47, 59.00, 210.75) rot(20.00, 180.00, 0.00) size(0.05, 12.00, 0.20)
 Workspace/Hallway/RightDetails/Slice [Part] pos(19.47, 59.00, 222.75) rot(-20.00, 180.00, 0.00) size(0.05, 12.00, 0.20)
 Workspace/Hallway/RightDetails/Slice [Part] pos(19.47, 59.00, 235.75) rot(20.00, 180.00, 0.00) size(0.05, 12.00, 0.20)
@@ -3564,6 +3710,9 @@ Workspace/Hallway/RightDetails/Slice [Part] pos(26.50, 59.00, 329.77) rot(20.00,
 Workspace/Hallway/RightDetails/Slice [Part] pos(38.50, 59.00, 329.77) rot(-20.00, -90.00, 0.00) size(0.05, 12.00, 0.20)
 Workspace/Hallway/RightDetails/Slice [Part] pos(51.50, 59.00, 329.77) rot(20.00, -90.00, 0.00) size(0.05, 12.00, 0.20)
 Workspace/Hallway/RightDetails/Slice [Part] pos(63.50, 59.00, 329.77) rot(-20.00, -90.00, 0.00) size(0.05, 12.00, 0.20)
+Workspace/Hallway/RightDetails/Slice [Part] pos(76.50, 59.00, 329.77) rot(20.00, -90.00, 0.00) size(0.05, 12.00, 0.20)
+Workspace/Hallway/RightDetails/Slice [Part] pos(88.50, 59.00, 329.77) rot(-20.00, -90.00, 0.00) size(0.05, 12.00, 0.20)
+Workspace/Hallway/RightDetails/TopBorder [Part] pos(107.50, 65.50, 329.80) rot(0.00, -90.00, 0.00) size(0.10, 3.00, 24.00)
 Workspace/Hallway/RightDetails/TopBorder [Part] pos(19.45, 65.50, 216.75) rot(0.00, 180.00, 0.00) size(0.10, 3.00, 24.00)
 Workspace/Hallway/RightDetails/TopBorder [Part] pos(19.45, 65.50, 241.75) rot(0.00, 180.00, 0.00) size(0.10, 3.00, 24.00)
 Workspace/Hallway/RightDetails/TopBorder [Part] pos(19.45, 65.50, 266.75) rot(0.00, 180.00, 0.00) size(0.10, 3.00, 24.00)
@@ -3571,6 +3720,10 @@ Workspace/Hallway/RightDetails/TopBorder [Part] pos(19.45, 65.50, 291.75) rot(0.
 Workspace/Hallway/RightDetails/TopBorder [Part] pos(19.45, 65.50, 316.75) rot(0.00, 180.00, 0.00) size(0.10, 3.00, 24.00)
 Workspace/Hallway/RightDetails/TopBorder [Part] pos(32.50, 65.50, 329.80) rot(0.00, -90.00, 0.00) size(0.10, 3.00, 24.00)
 Workspace/Hallway/RightDetails/TopBorder [Part] pos(57.50, 65.50, 329.80) rot(0.00, -90.00, 0.00) size(0.10, 3.00, 24.00)
+Workspace/Hallway/RightDetails/TopBorder [Part] pos(82.50, 65.50, 329.80) rot(0.00, -90.00, 0.00) size(0.10, 3.00, 24.00)
+Workspace/Hallway/RightDetails/TopRope [Part] pos(100.00, 65.68, 331.82) rot(35.00, -180.00, 0.00) size(0.25, 0.25, 5.50)
+Workspace/Hallway/RightDetails/TopRope [Part] pos(107.50, 65.68, 331.82) rot(35.00, -180.00, 0.00) size(0.25, 0.25, 5.50)
+Workspace/Hallway/RightDetails/TopRope [Part] pos(115.00, 65.68, 331.82) rot(35.00, -180.00, 0.00) size(0.25, 0.25, 5.50)
 Workspace/Hallway/RightDetails/TopRope [Part] pos(17.43, 65.68, 209.25) rot(35.00, 90.00, 0.00) size(0.25, 0.25, 5.50)
 Workspace/Hallway/RightDetails/TopRope [Part] pos(17.43, 65.68, 216.75) rot(35.00, 90.00, 0.00) size(0.25, 0.25, 5.50)
 Workspace/Hallway/RightDetails/TopRope [Part] pos(17.43, 65.68, 224.25) rot(35.00, 90.00, 0.00) size(0.25, 0.25, 5.50)
@@ -3592,6 +3745,10 @@ Workspace/Hallway/RightDetails/TopRope [Part] pos(40.00, 65.68, 331.82) rot(35.0
 Workspace/Hallway/RightDetails/TopRope [Part] pos(50.00, 65.68, 331.82) rot(35.00, -180.00, 0.00) size(0.25, 0.25, 5.50)
 Workspace/Hallway/RightDetails/TopRope [Part] pos(57.50, 65.68, 331.82) rot(35.00, -180.00, 0.00) size(0.25, 0.25, 5.50)
 Workspace/Hallway/RightDetails/TopRope [Part] pos(65.00, 65.68, 331.82) rot(35.00, -180.00, 0.00) size(0.25, 0.25, 5.50)
+Workspace/Hallway/RightDetails/TopRope [Part] pos(75.00, 65.68, 331.82) rot(35.00, -180.00, 0.00) size(0.25, 0.25, 5.50)
+Workspace/Hallway/RightDetails/TopRope [Part] pos(82.50, 65.68, 331.82) rot(35.00, -180.00, 0.00) size(0.25, 0.25, 5.50)
+Workspace/Hallway/RightDetails/TopRope [Part] pos(90.00, 65.68, 331.82) rot(35.00, -180.00, 0.00) size(0.25, 0.25, 5.50)
+Workspace/Hallway/RightDetails/TopWedge [Part] pos(107.50, 66.55, 330.30) rot(-90.00, -180.00, 0.00) size(24.00, 0.90, 0.90)
 Workspace/Hallway/RightDetails/TopWedge [Part] pos(18.95, 66.55, 216.75) rot(-90.00, 90.00, 0.00) size(24.00, 0.90, 0.90)
 Workspace/Hallway/RightDetails/TopWedge [Part] pos(18.95, 66.55, 241.75) rot(-90.00, 90.00, 0.00) size(24.00, 0.90, 0.90)
 Workspace/Hallway/RightDetails/TopWedge [Part] pos(18.95, 66.55, 266.75) rot(-90.00, 90.00, 0.00) size(24.00, 0.90, 0.90)
@@ -3599,11 +3756,14 @@ Workspace/Hallway/RightDetails/TopWedge [Part] pos(18.95, 66.55, 291.75) rot(-90
 Workspace/Hallway/RightDetails/TopWedge [Part] pos(18.95, 66.55, 316.75) rot(-90.00, 90.00, 0.00) size(24.00, 0.90, 0.90)
 Workspace/Hallway/RightDetails/TopWedge [Part] pos(32.50, 66.55, 330.30) rot(-90.00, -180.00, 0.00) size(24.00, 0.90, 0.90)
 Workspace/Hallway/RightDetails/TopWedge [Part] pos(57.50, 66.55, 330.30) rot(-90.00, -180.00, 0.00) size(24.00, 0.90, 0.90)
+Workspace/Hallway/RightDetails/TopWedge [Part] pos(82.50, 66.55, 330.30) rot(-90.00, -180.00, 0.00) size(24.00, 0.90, 0.90)
 Workspace/Hallway/Wall [Part] pos(-19.75, 59.00, 216.75) rot(0.00, 0.00, 0.00) size(0.50, 16.00, 25.00)
 Workspace/Hallway/Wall [Part] pos(-19.75, 59.00, 241.75) rot(0.00, 0.00, 0.00) size(0.50, 16.00, 25.00)
 Workspace/Hallway/Wall [Part] pos(-19.75, 59.00, 266.75) rot(0.00, 0.00, 0.00) size(0.50, 16.00, 25.00)
 Workspace/Hallway/Wall [Part] pos(-19.75, 59.00, 291.75) rot(0.00, 0.00, 0.00) size(0.50, 16.00, 25.00)
 Workspace/Hallway/Wall [Part] pos(-19.75, 59.00, 316.75) rot(0.00, 0.00, 0.00) size(0.50, 16.00, 25.00)
+Workspace/Hallway/Wall [Part] pos(107.50, 59.00, 329.50) rot(0.00, -90.00, 0.00) size(0.50, 16.00, 25.00)
+Workspace/Hallway/Wall [Part] pos(107.50, 59.00, 369.00) rot(0.00, 90.00, 0.00) size(0.50, 16.00, 25.00)
 Workspace/Hallway/Wall [Part] pos(19.75, 59.00, 216.75) rot(0.00, 180.00, 0.00) size(0.50, 16.00, 25.00)
 Workspace/Hallway/Wall [Part] pos(19.75, 59.00, 241.75) rot(0.00, 180.00, 0.00) size(0.50, 16.00, 25.00)
 Workspace/Hallway/Wall [Part] pos(19.75, 59.00, 266.75) rot(0.00, 180.00, 0.00) size(0.50, 16.00, 25.00)
@@ -3613,6 +3773,8 @@ Workspace/Hallway/Wall [Part] pos(32.50, 59.00, 329.50) rot(0.00, -90.00, 0.00) 
 Workspace/Hallway/Wall [Part] pos(32.50, 59.00, 369.00) rot(0.00, 90.00, 0.00) size(0.50, 16.00, 25.00)
 Workspace/Hallway/Wall [Part] pos(57.50, 59.00, 329.50) rot(0.00, -90.00, 0.00) size(0.50, 16.00, 25.00)
 Workspace/Hallway/Wall [Part] pos(57.50, 59.00, 369.00) rot(0.00, 90.00, 0.00) size(0.50, 16.00, 25.00)
+Workspace/Hallway/Wall [Part] pos(82.50, 59.00, 329.50) rot(0.00, -90.00, 0.00) size(0.50, 16.00, 25.00)
+Workspace/Hallway/Wall [Part] pos(82.50, 59.00, 369.00) rot(0.00, 90.00, 0.00) size(0.50, 16.00, 25.00)
 Workspace/HallwayCorner [Model]
 Workspace/HallwayCorner/Carpet [Part] pos(0.00, 51.05, 346.75) rot(0.00, 180.00, 0.00) size(30.00, 0.10, 35.00)
 Workspace/HallwayCorner/Carpet [Part] pos(17.50, 51.05, 349.25) rot(0.00, 90.00, 0.00) size(30.00, 0.10, 5.00)
@@ -3695,94 +3857,43 @@ Workspace/HallwayCorner/Wall [Part] pos(-19.75, 59.00, 349.25) rot(0.00, 0.00, 0
 Workspace/HallwayCorner/Wall [Part] pos(0.00, 59.00, 369.00) rot(0.00, -90.00, 0.00) size(0.50, 16.00, 40.00)
 Workspace/HallwayCorner/Wall [Part] pos(19.75, 59.00, 329.50) rot(0.00, 180.00, 0.00) size(0.50, 16.00, 0.50)
 Workspace/HallwayGate [Model]
+Workspace/HallwayGate [Model]
 Workspace/HallwayGate/Ceiling [Part] pos(-17.00, 67.50, 203.75) rot(0.00, 180.00, 0.00) size(5.00, 1.00, 1.00)
+Workspace/HallwayGate/Ceiling [Part] pos(120.50, 67.50, 332.25) rot(0.00, 90.00, 0.00) size(5.00, 1.00, 1.00)
+Workspace/HallwayGate/Ceiling [Part] pos(120.50, 67.50, 366.25) rot(0.00, 90.00, 0.00) size(5.00, 1.00, 1.00)
 Workspace/HallwayGate/Ceiling [Part] pos(17.00, 67.50, 203.75) rot(0.00, 180.00, 0.00) size(5.00, 1.00, 1.00)
+Workspace/HallwayGate/Pillar [Model]
+Workspace/HallwayGate/Pillar [Model]
 Workspace/HallwayGate/Pillar [Model]
 Workspace/HallwayGate/Pillar [Model]
 Workspace/HallwayGate/Pillar/CornerWedge [Part] pos(-18.75, 51.25, 203.50) rot(0.00, 180.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/HallwayGate/Pillar/CornerWedge [Part] pos(-18.75, 66.75, 203.50) rot(0.00, 90.00, -180.00) size(0.50, 0.50, 0.50)
+Workspace/HallwayGate/Pillar/CornerWedge [Part] pos(120.75, 51.25, 330.50) rot(0.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/HallwayGate/Pillar/CornerWedge [Part] pos(120.75, 51.25, 368.00) rot(0.00, 180.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/HallwayGate/Pillar/CornerWedge [Part] pos(120.75, 66.75, 330.50) rot(0.00, 0.00, -180.00) size(0.50, 0.50, 0.50)
+Workspace/HallwayGate/Pillar/CornerWedge [Part] pos(120.75, 66.75, 368.00) rot(0.00, 90.00, -180.00) size(0.50, 0.50, 0.50)
 Workspace/HallwayGate/Pillar/CornerWedge [Part] pos(18.75, 51.25, 203.50) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/HallwayGate/Pillar/CornerWedge [Part] pos(18.75, 66.75, 203.50) rot(0.00, 180.00, -180.00) size(0.50, 0.50, 0.50)
 Workspace/HallwayGate/Pillar/Pillar [Part] pos(-19.25, 59.00, 204.00) rot(0.00, 0.00, 0.00) size(0.50, 16.00, 0.50)
+Workspace/HallwayGate/Pillar/Pillar [Part] pos(120.25, 59.00, 330.00) rot(0.00, -90.00, 0.00) size(0.50, 16.00, 0.50)
+Workspace/HallwayGate/Pillar/Pillar [Part] pos(120.25, 59.00, 368.50) rot(0.00, 0.00, 0.00) size(0.50, 16.00, 0.50)
 Workspace/HallwayGate/Pillar/Pillar [Part] pos(19.25, 59.00, 204.00) rot(0.00, 90.00, 0.00) size(0.50, 16.00, 0.50)
 Workspace/HallwayGate/Pillar/Wedge [Part] pos(-18.75, 51.25, 204.00) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/HallwayGate/Pillar/Wedge [Part] pos(-18.75, 66.75, 204.00) rot(0.00, -90.00, -180.00) size(0.50, 0.50, 0.50)
 Workspace/HallwayGate/Pillar/Wedge [Part] pos(-19.25, 51.25, 203.50) rot(0.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/HallwayGate/Pillar/Wedge [Part] pos(-19.25, 66.75, 203.50) rot(0.00, 0.00, -180.00) size(0.50, 0.50, 0.50)
+Workspace/HallwayGate/Pillar/Wedge [Part] pos(120.25, 51.25, 330.50) rot(0.00, 180.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/HallwayGate/Pillar/Wedge [Part] pos(120.25, 51.25, 368.00) rot(0.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/HallwayGate/Pillar/Wedge [Part] pos(120.25, 66.75, 330.50) rot(0.00, 180.00, -180.00) size(0.50, 0.50, 0.50)
+Workspace/HallwayGate/Pillar/Wedge [Part] pos(120.25, 66.75, 368.00) rot(0.00, 0.00, -180.00) size(0.50, 0.50, 0.50)
+Workspace/HallwayGate/Pillar/Wedge [Part] pos(120.75, 51.25, 330.00) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/HallwayGate/Pillar/Wedge [Part] pos(120.75, 51.25, 368.50) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
+Workspace/HallwayGate/Pillar/Wedge [Part] pos(120.75, 66.75, 330.00) rot(0.00, -90.00, -180.00) size(0.50, 0.50, 0.50)
+Workspace/HallwayGate/Pillar/Wedge [Part] pos(120.75, 66.75, 368.50) rot(0.00, -90.00, -180.00) size(0.50, 0.50, 0.50)
 Workspace/HallwayGate/Pillar/Wedge [Part] pos(18.75, 51.25, 204.00) rot(0.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/HallwayGate/Pillar/Wedge [Part] pos(18.75, 66.75, 204.00) rot(0.00, 90.00, -180.00) size(0.50, 0.50, 0.50)
 Workspace/HallwayGate/Pillar/Wedge [Part] pos(19.25, 51.25, 203.50) rot(0.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
 Workspace/HallwayGate/Pillar/Wedge [Part] pos(19.25, 66.75, 203.50) rot(0.00, 0.00, -180.00) size(0.50, 0.50, 0.50)
-Workspace/HallwayPreview [Model]
-Workspace/HallwayPreview/Carpet [Part] pos(82.50, 51.05, 349.25) rot(0.00, 90.00, 0.00) size(30.00, 0.10, 25.00)
-Workspace/HallwayPreview/Ceiling [Part] pos(82.50, 67.50, 332.00) rot(0.00, 90.00, 0.00) size(5.50, 1.00, 25.00)
-Workspace/HallwayPreview/Ceiling [Part] pos(82.50, 67.50, 366.50) rot(0.00, 90.00, 0.00) size(5.50, 1.00, 25.00)
-Workspace/HallwayPreview/Ceiling [Part] pos(82.50, 70.50, 329.75) rot(0.00, 90.00, 0.00) size(1.00, 5.00, 25.00)
-Workspace/HallwayPreview/Ceiling [Part] pos(82.50, 70.50, 368.75) rot(0.00, 90.00, 0.00) size(1.00, 5.00, 25.00)
-Workspace/HallwayPreview/Ceiling [Part] pos(82.50, 73.50, 349.25) rot(0.00, 90.00, 0.00) size(40.00, 1.00, 25.00)
-Workspace/HallwayPreview/Floor [Part] pos(82.50, 50.75, 349.25) rot(0.00, 90.00, 0.00) size(40.00, 0.50, 25.00)
-Workspace/HallwayPreview/LeftDetails [Model]
-Workspace/HallwayPreview/LeftDetails/Border [Part] pos(82.50, 52.50, 368.70) rot(0.00, 90.00, 0.00) size(0.10, 3.00, 24.00)
-Workspace/HallwayPreview/LeftDetails/Border [Part] pos(82.50, 54.05, 368.70) rot(0.00, 0.00, 0.00) size(24.00, 0.10, 0.10)
-Workspace/HallwayPreview/LeftDetails/Pillar [Model]
-Workspace/HallwayPreview/LeftDetails/Pillar [Model]
-Workspace/HallwayPreview/LeftDetails/Pillar/CornerWedge [Part] pos(70.75, 51.25, 368.00) rot(0.00, -180.00, 0.00) size(0.50, 0.50, 0.50)
-Workspace/HallwayPreview/LeftDetails/Pillar/CornerWedge [Part] pos(94.25, 51.25, 368.00) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
-Workspace/HallwayPreview/LeftDetails/Pillar/Pillar [Part] pos(70.25, 59.00, 368.50) rot(0.00, 0.00, 0.00) size(0.50, 16.00, 0.50)
-Workspace/HallwayPreview/LeftDetails/Pillar/Pillar [Part] pos(94.75, 59.00, 368.50) rot(0.00, 90.00, 0.00) size(0.50, 16.00, 0.50)
-Workspace/HallwayPreview/LeftDetails/Pillar/TopWedge [Part] pos(70.25, 66.75, 368.00) rot(-90.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
-Workspace/HallwayPreview/LeftDetails/Pillar/TopWedge [Part] pos(94.75, 66.75, 368.00) rot(-90.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
-Workspace/HallwayPreview/LeftDetails/Pillar/Wedge [Part] pos(70.25, 51.25, 368.00) rot(0.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
-Workspace/HallwayPreview/LeftDetails/Pillar/Wedge [Part] pos(70.75, 51.25, 368.50) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
-Workspace/HallwayPreview/LeftDetails/Pillar/Wedge [Part] pos(94.25, 51.25, 368.50) rot(0.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
-Workspace/HallwayPreview/LeftDetails/Pillar/Wedge [Part] pos(94.75, 51.25, 368.00) rot(0.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
-Workspace/HallwayPreview/LeftDetails/Slice [Part] pos(76.50, 59.00, 368.73) rot(-20.00, 90.00, 0.00) size(0.05, 12.00, 0.20)
-Workspace/HallwayPreview/LeftDetails/Slice [Part] pos(88.50, 59.00, 368.73) rot(20.00, 90.00, 0.00) size(0.05, 12.00, 0.20)
-Workspace/HallwayPreview/LeftDetails/TopBorder [Part] pos(82.50, 65.50, 368.70) rot(0.00, 90.00, 0.00) size(0.10, 3.00, 24.00)
-Workspace/HallwayPreview/LeftDetails/TopRope [Part] pos(75.00, 65.68, 366.68) rot(35.00, 0.00, 0.00) size(0.25, 0.25, 5.50)
-Workspace/HallwayPreview/LeftDetails/TopRope [Part] pos(82.50, 65.68, 366.68) rot(35.00, 0.00, 0.00) size(0.25, 0.25, 5.50)
-Workspace/HallwayPreview/LeftDetails/TopRope [Part] pos(90.00, 65.68, 366.68) rot(35.00, 0.00, 0.00) size(0.25, 0.25, 5.50)
-Workspace/HallwayPreview/LeftDetails/TopWedge [Part] pos(82.50, 66.55, 368.20) rot(-90.00, 0.00, 0.00) size(24.00, 0.90, 0.90)
-Workspace/HallwayPreview/Light [Model]
-Workspace/HallwayPreview/Light [Model]
-Workspace/HallwayPreview/Light/Base [Part] pos(82.50, 69.75, 339.25) rot(0.00, 90.00, 0.00) size(4.00, 0.50, 25.00)
-Workspace/HallwayPreview/Light/Base [Part] pos(82.50, 69.75, 359.25) rot(0.00, 90.00, 0.00) size(4.00, 0.50, 25.00)
-Workspace/HallwayPreview/Light/Light [Part] pos(82.50, 69.25, 339.25) rot(0.00, 90.00, 0.00) size(3.00, 0.50, 25.00)
-Workspace/HallwayPreview/Light/Light [Part] pos(82.50, 69.25, 359.25) rot(0.00, 90.00, 0.00) size(3.00, 0.50, 25.00)
-Workspace/HallwayPreview/Light/Light/SurfaceLight [SurfaceLight]
-Workspace/HallwayPreview/Light/Light/SurfaceLight [SurfaceLight]
-Workspace/HallwayPreview/Light/Pole [Part] pos(71.25, 71.50, 337.75) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
-Workspace/HallwayPreview/Light/Pole [Part] pos(71.25, 71.50, 340.75) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
-Workspace/HallwayPreview/Light/Pole [Part] pos(71.25, 71.50, 357.75) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
-Workspace/HallwayPreview/Light/Pole [Part] pos(71.25, 71.50, 360.75) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
-Workspace/HallwayPreview/Light/Pole [Part] pos(93.75, 71.50, 337.75) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
-Workspace/HallwayPreview/Light/Pole [Part] pos(93.75, 71.50, 340.75) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
-Workspace/HallwayPreview/Light/Pole [Part] pos(93.75, 71.50, 357.75) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
-Workspace/HallwayPreview/Light/Pole [Part] pos(93.75, 71.50, 360.75) rot(0.00, 90.00, 0.00) size(0.20, 3.00, 0.20)
-Workspace/HallwayPreview/RightDetails [Model]
-Workspace/HallwayPreview/RightDetails/Border [Part] pos(82.50, 52.50, 329.80) rot(0.00, -90.00, 0.00) size(0.10, 3.00, 24.00)
-Workspace/HallwayPreview/RightDetails/Border [Part] pos(82.50, 54.05, 329.80) rot(0.00, 180.00, 0.00) size(24.00, 0.10, 0.10)
-Workspace/HallwayPreview/RightDetails/Pillar [Model]
-Workspace/HallwayPreview/RightDetails/Pillar [Model]
-Workspace/HallwayPreview/RightDetails/Pillar/CornerWedge [Part] pos(70.75, 51.25, 330.50) rot(0.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
-Workspace/HallwayPreview/RightDetails/Pillar/CornerWedge [Part] pos(94.25, 51.25, 330.50) rot(0.00, 0.00, 0.00) size(0.50, 0.50, 0.50)
-Workspace/HallwayPreview/RightDetails/Pillar/Pillar [Part] pos(70.25, 59.00, 330.00) rot(0.00, -90.00, 0.00) size(0.50, 16.00, 0.50)
-Workspace/HallwayPreview/RightDetails/Pillar/Pillar [Part] pos(94.75, 59.00, 330.00) rot(0.00, -180.00, 0.00) size(0.50, 16.00, 0.50)
-Workspace/HallwayPreview/RightDetails/Pillar/TopWedge [Part] pos(70.25, 66.75, 330.50) rot(-90.00, -180.00, 0.00) size(0.50, 0.50, 0.50)
-Workspace/HallwayPreview/RightDetails/Pillar/TopWedge [Part] pos(94.75, 66.75, 330.50) rot(-90.00, -180.00, 0.00) size(0.50, 0.50, 0.50)
-Workspace/HallwayPreview/RightDetails/Pillar/Wedge [Part] pos(70.25, 51.25, 330.50) rot(0.00, -180.00, 0.00) size(0.50, 0.50, 0.50)
-Workspace/HallwayPreview/RightDetails/Pillar/Wedge [Part] pos(70.75, 51.25, 330.00) rot(0.00, -90.00, 0.00) size(0.50, 0.50, 0.50)
-Workspace/HallwayPreview/RightDetails/Pillar/Wedge [Part] pos(94.25, 51.25, 330.00) rot(0.00, 90.00, 0.00) size(0.50, 0.50, 0.50)
-Workspace/HallwayPreview/RightDetails/Pillar/Wedge [Part] pos(94.75, 51.25, 330.50) rot(0.00, -180.00, 0.00) size(0.50, 0.50, 0.50)
-Workspace/HallwayPreview/RightDetails/Slice [Part] pos(76.50, 59.00, 329.77) rot(20.00, -90.00, 0.00) size(0.05, 12.00, 0.20)
-Workspace/HallwayPreview/RightDetails/Slice [Part] pos(88.50, 59.00, 329.77) rot(-20.00, -90.00, 0.00) size(0.05, 12.00, 0.20)
-Workspace/HallwayPreview/RightDetails/TopBorder [Part] pos(82.50, 65.50, 329.80) rot(0.00, -90.00, 0.00) size(0.10, 3.00, 24.00)
-Workspace/HallwayPreview/RightDetails/TopRope [Part] pos(75.00, 65.68, 331.82) rot(35.00, -180.00, 0.00) size(0.25, 0.25, 5.50)
-Workspace/HallwayPreview/RightDetails/TopRope [Part] pos(82.50, 65.68, 331.82) rot(35.00, -180.00, 0.00) size(0.25, 0.25, 5.50)
-Workspace/HallwayPreview/RightDetails/TopRope [Part] pos(90.00, 65.68, 331.82) rot(35.00, -180.00, 0.00) size(0.25, 0.25, 5.50)
-Workspace/HallwayPreview/RightDetails/TopWedge [Part] pos(82.50, 66.55, 330.30) rot(-90.00, -180.00, 0.00) size(24.00, 0.90, 0.90)
-Workspace/HallwayPreview/Wall [Part] pos(82.50, 59.00, 329.50) rot(0.00, -90.00, 0.00) size(0.50, 16.00, 25.00)
-Workspace/HallwayPreview/Wall [Part] pos(82.50, 59.00, 369.00) rot(0.00, 90.00, 0.00) size(0.50, 16.00, 25.00)
 Workspace/HazardHitbox [Part] pos(-101.00, 2.50, -27.00) rot(0.00, 0.00, 0.00) size(4.00, 5.00, 6.00)
 Workspace/HazardHitbox/BillboardGui [BillboardGui]
 Workspace/HazardHitbox/BillboardGui/Active [Frame] pos(0.5, 0, 0.5, 0) size(0.667, -8, 0.667, -8)
@@ -4074,6 +4185,14 @@ Workspace/MainStructure/Top/Wedge [Part] pos(7.50, 81.00, 7.50) rot(0.00, -180.0
 Workspace/OuterWall [Part] pos(-66.50, 60.00, 83.00) rot(0.00, -90.00, 0.00) size(0.50, 120.00, 67.50)
 Workspace/OuterWall [Part] pos(0.00, 102.50, 83.00) rot(0.00, -90.00, 0.00) size(0.50, 35.00, 65.50)
 Workspace/OuterWall [Part] pos(66.50, 60.00, 83.00) rot(0.00, -90.00, 0.00) size(0.50, 120.00, 67.50)
+Workspace/PerformanceTrackers [Folder]
+Workspace/PerformanceTrackers/AchievementTracker [Script]
+Workspace/PerformanceTrackers/BattleTracker [Script]
+Workspace/PerformanceTrackers/DisasterScorer [ModuleScript]
+Workspace/PerformanceTrackers/MissionScorer [ModuleScript]
+Workspace/PerformanceTrackers/PackageLink [PackageLink]
+Workspace/PerformanceTrackers/Scorer [ModuleScript]
+Workspace/PerformanceTrackers/ScorerBase [ModuleScript]
 Workspace/Pillar [Part] pos(-61.12, 53.50, 83.50) rot(0.00, -90.00, 0.00) size(0.50, 5.00, 57.75)
 Workspace/Pillar [Part] pos(-95.00, 80.50, 198.25) rot(0.00, -90.00, 0.00) size(10.00, 59.00, 10.00)
 Workspace/Pillar [Part] pos(-95.00, 80.50, 88.25) rot(0.00, -90.00, 0.00) size(10.00, 59.00, 10.00)
