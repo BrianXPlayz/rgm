@@ -235,11 +235,12 @@ function onRelease()
 		handler.MomentumController.TempSpeed.Value = mag
 		local count = 0
 		repeat
-			-- You are guaranteed 2 ticks of full speed
+			-- You are guaranteed 4 ticks of full speed
 			slideVel.PlaneVelocity = Vector2.new(lv.X, lv.Z) * mag
+			handler.MomentumController.TempSpeed.Value = mag
 			count += 1
 			task.wait()
-		until count >= 2 and (char.Humanoid.MoveDirection.Magnitude > 0.01 or count >= 20) -- can stop
+		until count >= 4 and (char.Humanoid.MoveDirection.Magnitude > 0.01 or count >= 20) -- can stop
 	end
 	
 	handler.StateManager.SetState:Fire("Idle")
