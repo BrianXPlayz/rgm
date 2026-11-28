@@ -1053,6 +1053,7 @@ ReplicatedStorage/WakaTimeProjectId [StringValue]
 Selection [Selection]
 SerializationService [SerializationService]
 ServerScriptService [ServerScriptService]
+ServerScriptService/FacilityPack [Folder]
 ServerScriptService/Gamemodes [Folder]
 ServerScriptService/Globals [Folder]
 ServerScriptService/Globals/Adonis [Folder]
@@ -4847,7 +4848,7 @@ Workspace/Scaffolding/Truss [TrussPart] pos(40.13, 29.00, -55.68) rot(0.00, 135.
 Workspace/Scaffolding/Truss [TrussPart] pos(40.13, 29.00, 55.68) rot(0.00, 45.00, 0.00) size(2.00, 56.00, 2.00)
 Workspace/Scaffolding/Truss [TrussPart] pos(55.68, 29.00, -40.13) rot(0.00, 135.00, 0.00) size(2.00, 56.00, 2.00)
 Workspace/Scaffolding/Truss [TrussPart] pos(55.68, 29.00, 40.13) rot(0.00, 45.00, 0.00) size(2.00, 56.00, 2.00)
-Workspace/SpawnLocation [SpawnLocation] pos(104.00, 0.50, 109.00) rot(0.00, 0.00, 0.00) size(12.00, 1.00, 12.00)
+Workspace/SpawnLocation [SpawnLocation] pos(0.00, 51.50, 152.25) rot(0.00, 0.00, 0.00) size(12.00, 1.00, 12.00)
 Workspace/SpawnLocation/Decal [Decal]
 Workspace/StatusScreens [Folder]
 Workspace/StatusScreens/MainScreen [Part] pos(0.00, 92.50, 83.50) rot(0.00, -180.00, 0.00) size(70.00, 10.00, 0.50)

@@ -1,7 +1,65 @@
 local module = {}
 
 local gamemodes = {
-	
+	Test = {
+		FullName = "Test",
+		Description = "dev test",
+		Goal = 5,
+		RankBounds = {0, 26},
+		Sections = {
+			{
+				Goal = 1,
+				Regen = 100, -- literally cannot die
+				Cool = 67, -- +1 RP if you get it
+				Stale = 100, -- -1 RP if you get it
+				LevelStop = true, -- Must gain power thru action to advance
+			},
+			{
+				Goal = 5,
+				Limit = 60, -- 1 minute
+				Survival = true,
+				-- When LIMIT is present, survival = true means time until success
+				-- When survival = false, is time limit until failure
+			}
+		},
+		RankCurve = {
+			
+		},
+		IntensityCurve = {
+			{
+				-- INTENSITY LEVEL
+				-- It's up to each mode to determine how intensity is calculated
+				Degree = 1, -- Cosmetic
+				
+				Min = 0,
+				Max = 10,
+				WarnMultiplier = 1,
+				GraceMultiplier = 1,
+				DecayMultiplier = 1, -- Integrity damage
+				DamageMultiplier = 1, -- Player damage
+				-- Global multiplier for EVERYTHING. USE WITH CAUTION
+				RPMultiplier = 1,
+			},
+		}
+	},
+	Initiation = {
+		
+	},
+	Standard = {
+
+	},
+	Crescendo = {
+
+	},
+	Deathwish = {
+
+	},
+	Marathon = {
+
+	},
+	Pacer = {
+
+	},
 }
 
 function module:GetMode(name)

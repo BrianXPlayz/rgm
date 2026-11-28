@@ -39,14 +39,6 @@ local function deepClone(original)
 	return clone
 end
 
-local function atomic(target, args, finally)
-	local status = pcall(target, args)
-	if finally then
-		finally(status)
-	end
-	return status
-end
-
 -- Main
 function Tracker.new(plr, gamemode, prefs, start)
 	local self = setmetatable({}, Tracker)
@@ -82,11 +74,13 @@ function Tracker.new(plr, gamemode, prefs, start)
 	self.Threads = {} -- Waiting operations that MUST be atomic
 	
 	self.Integrity = 100
+	self.Intensity = 0
 	self.RankPoints = 0
+	self.Power = 0 -- in gw, basically levels
 	self.CrashReason = nil
 	
 	self.Stats = {}
-	for i = 1, self.Sections do
+	for i = 1, #self.Sections do
 		self.Stats[i] = {
 			Damage = 0,
 			Time = 0,
@@ -104,6 +98,44 @@ function Tracker.new(plr, gamemode, prefs, start)
 	return self
 end
 
+function Tracker:NextSection(origin, done) -- Start the next lap, you know, yadda yadda yadda
+	if self.Active == false then -- Prevents post-finish editing
+		return nil
+	end
+
+	local diff = origin and (os.clock() - origin) or 0
+	local cStats = self.Stats[self.Section]
+	if self.Running == true and cStats.Time then
+		cStats.Time -= diff -- Comp. delay compensation
+	end
+	cStats.Survival = self.Alive
+	
+	if cStats.Time <= (self.Sections[self.Section].Cool or -1) then
+		self:Increment(1, true)
+		cStats.Cool = true
+		self.Intensity += 1
+	elseif cStats.Time > (self.Sections[self.Section].Stale or math.huge) then
+		-- STALE
+		cStats.Stale = true
+		self:Increment(-0.5, true)
+	end
+
+	if self.Section == #self.Sections or done then -- FINISH!
+		if done ~= true then -- Only prevents double finalization due to call
+			-- from the Finalize function to this when shutdown works
+			self:Finalize({Origin = origin})
+		end
+	else -- Normal update
+		self.Section += 1 -- Increment
+		cStats = self.Stats[self.Section]
+		if self.Running == true and cStats.Time then
+			cStats.Time += diff -- Comp. delay compensation
+		end
+		print(self.Player.Name.." finished Section "..tostring(self.Section - 1))
+		self:UpdateScore()
+	end
+end
+
 function Tracker:Init()
 	local function increment(dt) -- For the timer, what else would it be?
 		if self.Running == false then
@@ -114,6 +146,33 @@ function Tracker:Init()
 		local update = false
 		if sStats.Time then
 			sStats.Time += dt
+		end
+		self.TotalTime += dt
+		
+		-- Handle passive stuff
+		local tickResults = self.Handler.Update(self.Player)
+		self.Integrity = math.max(self.Integrity + (tickResults.Integrity or 0), 0)
+		self.Power = math.min(
+			self.Sections[self.Section].LevelStop and self.Sections[self.Section].Goal - 0.01 or math.huge,
+			self.Power + (tickResults.Power or 0)
+		)
+		
+		-- Check for torikans, etc.
+		if self.Sections[self.Section].Limit and sStats.Time > self.Sections[self.Section].Limit then
+			-- either KABOOM or next section
+			if self.Sections[self.Section].Survival then
+				self:NextSection()
+			else
+				self.Alive = false
+				sStats.Survival = false
+				self:Finalize({})
+			end
+		end
+		
+		if self.Integrity <= 0 then
+			self.Alive = false
+			self.Stats[self.Section].Survival = false
+			self:Finalize({})
 		end
 	end
 
@@ -169,7 +228,7 @@ function Tracker:Init()
 	-- First update
 	self:UpdateScore()
 	
-	self.Handler.Start(self)
+	self.Handler.Start(self.Player)
 end
 
 function Tracker:UpdateScore(final) -- Does a full update of the player's score.
@@ -185,35 +244,38 @@ function Tracker:UpdateScore(final) -- Does a full update of the player's score.
 		self.Rank = rankTable.Value
 	end
 	
-	if self.Integrity <= 0 then -- KABOOM
-		
-		self.Alive = false
-		self.Stats[self.Section].Survival = false
-		self:Finalize({})
+	-- Set section based on power generated
+	local last = 0
+	for num, info in ipairs(self.Sections) do
+		if info.Goal and self.Power > info.Goal then
+			continue
+		end
+		last = num
+		break
 	end
+	self.Section = math.max(self.Section, last) -- Cannot go down
 	
 	if final ~= true then
 		self:CheckQuit()
 	end
 end
 
-function Tracker:Increment(val)
+function Tracker:Increment(val, noScaling)
 	if self.Active == false then -- Prevents post-finish editing
 		return nil
 	end
 	
-	local reqNum = coroutine.running() -- unique id
-	table.insert(self.Threads, reqNum)
-	repeat
-		task.wait()
-	until self.Threads[1] == reqNum
-	
-	local atomicOp = atomic(function()
-		self.RankPoints += val
-	end)
-	if self.Threads[1] == reqNum then
-		table.remove(self.Threads, 1)
+	if noScaling ~= true then
+		-- Apply multipliers
+		val *= self.Player.Surge.Value/100
+		if self.Player.Stress.Value > self.Player.Surge.Value then
+			val *= (self.Player.Surge.Value)/(self.Player.Stress.Value)
+		end
+		
+		val *= self.Sections[self.Section].RPMultiplier or 1
 	end
+	
+	self.RankPoints += val
 	
 	self:UpdateScore()
 end
@@ -223,18 +285,7 @@ function Tracker:Damage(val)
 		return nil
 	end
 
-	local reqNum = coroutine.running() -- unique id
-	table.insert(self.Threads, reqNum)
-	repeat
-		task.wait()
-	until self.Threads[1] == reqNum
-
-	local atomicOp = atomic(function()
-		self.Integrity -= val
-	end)
-	if self.Threads[1] == reqNum then
-		table.remove(self.Threads, 1)
-	end
+	self.Integrity -= val
 
 	self:UpdateScore()
 end
@@ -253,34 +304,6 @@ function Tracker:CheckQuit() -- AUTOCRASH CALCULATIONS
 		self.CrashReason = reason
 		self.Alive = false
 		self:Finalize({Discard = true, Instant = true})
-	end
-end
-
-function Tracker:NextSection(origin, done) -- Start the next lap, you know, yadda yadda yadda
-	if self.Active == false then -- Prevents post-finish editing
-		return nil
-	end
-
-	local diff = origin and (os.clock() - origin) or 0
-	local cStats = self.Stats[self.Section]
-	if self.Running == true and cStats.Time then
-		cStats.Time -= diff -- Comp. delay compensation
-	end
-	cStats.Survival = self.Alive
-
-	if self.Section == self.Sections or done then -- FINISH!
-		if done ~= true then -- Only prevents double finalization due to call
-			-- from the Finalize function to this when shutdown works
-			self:Finalize({Origin = origin})
-		end
-	else -- Normal update
-		self.Section += 1 -- Increment
-		cStats = self.Stats[self.Section]
-		if self.Running == true and cStats.Time then
-			cStats.Time += diff -- Comp. delay compensation
-		end
-		print(self.Player.Name.." finished Section "..tostring(self.Section - 1))
-		self:UpdateScore()
 	end
 end
 
@@ -344,7 +367,7 @@ function Tracker:Finalize(options) -- Ends everything and finalizes the player's
 		self:NextSection(options.Origin, true)
 	end
 	
-	self.Handler.End(self, options)
+	self.Handler.OnEnd(self.Player, options)
 
 	self.Active = false -- No changes possible
 	self.Running = false
@@ -444,19 +467,23 @@ function module.Finalize(plr)
 	end
 end
 
+function module:GetLink()
+	return trackers
+end
+
 function module:Get(plr)
 	return trackers[plr]
 end
 
 -- fun fact you can actually DO this.
 local exposed = {
-	"Pause", "Resume", "Increment", "NextSection", "SetRank"
+	"Pause", "Resume", "Increment", "NextSection", "SetRank", "Damage"
 }
 for i, v in pairs(exposed) do
 	-- Generates a module function based on everything the tracker has
-	module[i] = function(plr, ...)
+	module[v] = function(plr, ...)
 		if trackers[plr] then
-			trackers[plr][v](...)
+			return Tracker[v](trackers[plr], ...)
 		end
 	end
 end
