@@ -8,7 +8,6 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 --// Modules
 local DSHandler = require(ReplicatedStorage:WaitForChild("DataStoreHandler"))
-local LogService = require(game.ServerScriptService.Modules.LogService)
 
 --// Helpers
 local function is(obj, class)
@@ -41,9 +40,9 @@ end
 --// Tag Binder (core system)
 local function bind(tag, fn)
 	task.spawn(function()
-		for _, obj in ipairs(CollectionService:GetTagged(tag)) do
+		for i, obj in ipairs(CollectionService:GetTagged(tag)) do
 			task.spawn(fn, obj)
-			if _ % 50 == 0 then task.wait() end
+			if i % 50 == 0 then task.wait() end
 		end
 
 		CollectionService:GetInstanceAddedSignal(tag):Connect(fn)
@@ -68,8 +67,6 @@ end
 
 for _, p in ipairs(Players:GetPlayers()) do setupPlayer(p) end
 Players.PlayerAdded:Connect(setupPlayer)
-
-LogService.Info("OverlapFilter", "Initialized")
 
 --// SOUND SYSTEM (data-driven)
 local SOUND_GROUPS = {
