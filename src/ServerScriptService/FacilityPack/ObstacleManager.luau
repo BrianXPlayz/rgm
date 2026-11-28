@@ -8,6 +8,9 @@ const sScriptService = game:GetService("ServerScriptService")
 
 -- VERY IMPORTANT: Adjacency Matrix (?)
 const matrix = {
+	ReactorControl = {"MainLobby"},
+	MainLobby = {"ReactorControl", "MiscLabs", "MaintenanceJunction", "FuelLabs"},
+	MiscLabs = {"MainLobby", "FuelLabs", "MaintenanceJunction"},
 	
 }
 
@@ -17,6 +20,8 @@ function module.Initiate(facility)
 	
 	local obstacles = facility:WaitForChild("Obstacles")
 	local active = {} -- Active obstacles
+	
+	local chains = {} -- For players chaining obstacles
 	
 	-- LITERALLY everything is in here
 	function retState.EnableObstacle()
