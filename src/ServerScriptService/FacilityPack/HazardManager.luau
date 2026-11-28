@@ -6,13 +6,7 @@ const rStorage = game:GetService("ReplicatedStorage")
 const events = rStorage:WaitForChild("Events")
 const sScriptService = game:GetService("ServerScriptService")
 
--- VERY IMPORTANT: Adjacency Matrix (?)
-const matrix = {
-	
-}
-
-function module.Initiate(plr)
-	local facility = game.Workspace.Facilities:WaitForChild(plr.Name)
+function module.Initiate(facility)
 	local connections = {}
 	
 	-- LITERALLY everything is in here
@@ -24,6 +18,10 @@ function module.Initiate(plr)
 	end
 	
 	facility.Destroying:Connect(cleanup)
+end
+
+function module.ToggleHazard(plr, inst: Instance)
+	
 end
 
 return module

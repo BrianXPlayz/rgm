@@ -1,7 +1,6 @@
 local module = {}
 
-function module.Initiate(plr)
-	local facility = game.Workspace.Facilities:WaitForChild(plr.Name)
+function module.Initiate(facility)
 	local connections = {}
 	
 	-- LITERALLY everything is in here

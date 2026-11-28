@@ -3,36 +3,32 @@ local module = {}
 local rStorage = game:GetService("ReplicatedStorage")
 local sStorage = game:GetService("ServerStorage")
 local Scorer = require(game:GetService("ServerScriptService"):WaitForChild("Scorer"))
+local facilityPack = require(game:GetService("ServerScriptService"):WaitForChild("FacilityPack"))
 
 local trackers = Scorer:GetLink()
-local sequences = {} -- [plr] = thread
+local sequences = {} -- [plr] = copy
 
-function mainSequence(plr)
-	local facility = game.Workspace.Facilities:WaitForChild(plr.Name)
-	
-	
-end
-
-function module.Start(plr)
+function module.Initiate(plr)
 	if sequences[plr] then
 		return
 	end
 	
-	sequences[plr] = task.spawn(mainSequence, plr)
-end
-
-function module.Update(plr)
-	-- Ticks for integrity regen/damage and power gen
-	local returnVal = {}
-	
-	return returnVal
-end
-
-function module.OnEnd(plr)
-	if sequences[plr] then
-		task.cancel(sequences[plr])
-		sequences[plr] = nil
+	local facility = game.Workspace.Facilities:FindFirstChild(plr.Name)
+	if not facility then
+		return
 	end
+	local handler = facilityPack.Initiate(facility)
+	
+	-- Generate everything that the scorer needs to see.
+	local returnSequence = {}
+	
+	task.spawn(function()
+		-- MAIN SEQUENCE
+		
+	end)
+	
+	sequences[plr] = returnSequence
+	return returnSequence
 end
 
 return module
