@@ -40,7 +40,7 @@ local function deepClone(original)
 end
 
 -- Main
-function Tracker.new(plr, gamemode, prefs, start)
+function Tracker.new(plr, gamemode, start)
 	local self = setmetatable({}, Tracker)
 
 	if plr:FindFirstChild("Survived") then
@@ -245,15 +245,9 @@ function Tracker:UpdateScore(final) -- Does a full update of the player's score.
 	end
 	
 	-- Set section based on power generated
-	local last = 0
-	for num, info in ipairs(self.Sections) do
-		if info.Goal and self.Power > info.Goal then
-			continue
-		end
-		last = num
-		break
+	if self.Power > (self.Sections[self.Section].Goal or math.huge) then
+		self:NextSection()
 	end
-	self.Section = math.max(self.Section, last) -- Cannot go down
 	
 	if final ~= true then
 		self:CheckQuit()
@@ -406,9 +400,9 @@ function Tracker:Finalize(options) -- Ends everything and finalizes the player's
 	tag.Parent = self.Player
 
 	if self.Alive then
-		print(self.Player.Name.." has finished! Final score: "..tostring(self.Score))
+		print(self.Player.Name.." has finished! Final RP: "..tostring(self.RankPoints))
 	else
-		print(self.Player.Name.." has died! Final score: "..tostring(self.Score))
+		print(self.Player.Name.." has died! Final RP: "..tostring(self.RankPoints))
 	end
 
 	-- Set the run DATE
@@ -432,8 +426,10 @@ function Tracker:Finalize(options) -- Ends everything and finalizes the player's
 	end
 
 	-- Add the score to the player's recent bests.
+	self.Handler = nil
 	local clone = deepClone(self)
 	clone.Info = nil
+	clone.Sections = nil
 	clone.Preferences = nil
 	clone.Connections = nil
 	clone.Active = nil
@@ -451,13 +447,12 @@ function Tracker:Destroy() -- Cleanup and remove
 end
 
 -- Module functions
-function module.StartRun(plr: Instance, gamemode)
+function module.StartRun(plr: Instance, gamemode, ...)
 	if trackers[plr] then
 		return -- nope.
 	end
 	
-	local prefs = DSHandler:GetValue(plr, "Settings")
-	trackers[plr] = Tracker.new(plr, gamemode, prefs)
+	trackers[plr] = Tracker.new(plr, gamemode, ...)
 end
 
 function module.Finalize(plr)

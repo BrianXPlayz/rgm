@@ -19,8 +19,6 @@ local DSHandler = require(ReplicatedStorage.DataStoreHandler)
 local initiated = {}
 local initiating = {}
 
-local facilities = {}
-
 --// LOGGER
 local function log(system, msg, plr)
 	print(("[Server:%s] %s -> %s"):format(system, msg, plr and plr.Name or "global"))
@@ -41,6 +39,14 @@ local seals = {
 }
 
 --// COLLISIONS + GLOBAL INIT
+const KEEP_FOLDERS = {
+	Terrain = true,
+	Buffers = true,
+	Camera = true,
+	Facilities = true,
+}
+local facilities = {}
+local facilityTemplate = Instance.new("Model")
 local function setupGlobals()
 	log("Init", "Setting up collision groups", nil)
 
@@ -75,6 +81,16 @@ local function setupGlobals()
 			fader.Parent = faders
 		end
 	end
+	
+	-- Create the facility template
+	for i, v in ipairs(game.Workspace:GetChildren()) do
+		if KEEP_FOLDERS[v.Name] == true or v:GetAttribute("KeepInWorkspace") then
+			continue
+		end
+		v.Parent = facilityTemplate
+	end
+	facilityTemplate.WorldPivot = CFrame.new()
+	facilityTemplate.Parent = ServerStorage
 end
 
 setupGlobals()
@@ -174,23 +190,46 @@ local function onAdded(plr)
 	repeat task.wait() until plr:FindFirstChild("PlayerGui") or not plr
 	if not plr then return end
 
-	if plr:GetRankInGroup(32962952) < 150
-		and game.GameId == 6326668295
-		and not RunService:IsStudio() then
-		plr:Kick("Sorry, "..plr.Name..", I can't give credit. Come back when you're a tester.")
-	end
-
 	DSHandler.Initiate(plr)
+	
+	if not plr or plr.Parent ~= Players then
+		return
+	end
 
 	setupPlayerValues(plr)
 	
 	plr.CharacterAdded:Connect(function(char)
 		setupCharacter(plr, char)
 		setupLoadout(plr, char)
+		
+		local target = game.Workspace.Facilities:FindFirstChild(plr.Name)
+		if target then
+			plr:RequestStreamAroundAsync(target.WorldPivot.Position, 3000)
+			char:MoveTo(target:FindFirstChildOfClass("SpawnLocation").Position)
+		end
 	end)
 	plr.CharacterRemoving:Connect(function(char)
 		char:Destroy()
 	end)
+	
+	-- Generate facility
+	local lowest = 1
+	for i = 1, 12 do
+		if facilities[i] == nil or facilities[i].Parent == nil then
+			facilities[i] = plr
+			lowest = i
+			break
+		end
+	end
+	local clone = facilityTemplate:Clone()
+	clone:PivotTo(CFrame.new(vector.create(
+		-4500 + (3000 * ((lowest - 1) % 4)),
+		0,
+		-3000 + (3000 * math.floor((lowest - 1) / 4))
+	)))
+	clone.Name = plr.Name
+	clone.Parent = game.Workspace.Facilities
+	
 	plr:LoadCharacterAsync()
 
 	table.insert(initiated, plr)
@@ -204,3 +243,16 @@ for i, plr in pairs(Players:GetPlayers()) do
 	end)
 end
 Players.PlayerAdded:Connect(onAdded)
+
+function onRemoved(plr)
+	for i = 1, 12 do
+		if facilities[i] == plr then
+			facilities[i] = nil
+			break
+		end
+	end
+	if game.Workspace.Facilities:FindFirstChild(plr.Name) then
+		game.Workspace.Facilities[plr.Name]:Destroy()
+	end
+end
+Players.PlayerRemoving:Connect(onRemoved)
