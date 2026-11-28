@@ -58,7 +58,7 @@ function update(dt)
 		ta.MaxForce = 0
 		return nil
 	end
-	if (plr.Character:FindFirstChild("CharacterHandler") and plr.Character.CharacterHandler:FindFirstChild("MomentumController")) == nil then
+	if plr.Character:FindFirstChild("MomentumController", true) == nil then
 		vf.MaxForce = 0
 		ta.MaxForce = 0
 		return nil

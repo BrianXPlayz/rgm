@@ -217,7 +217,7 @@ function dash(state, override)
 			end
 		end
 		task.spawn(function()
-			char.CharacterHandler.FastFall.Trigger:FireServer(lastPos, state, true)
+			char.CharacterHandler.FastFall.Trigger:FireServer(state, lastPos, true)
 		end)
 		dodgeUsed = true
 
@@ -258,11 +258,11 @@ function dash(state, override)
 				task.cancel(bRoutine)
 			end
 			task.spawn(function()
-				char.CharacterHandler.FastFall.Trigger:FireServer(lastPos, state, false, true)
+				char.CharacterHandler.FastFall.Trigger:FireServer(state, lastPos, false, true)
 			end)
 		else
 			task.spawn(function()
-				char.CharacterHandler.FastFall.Trigger:FireServer(lastPos, state, false)
+				char.CharacterHandler.FastFall.Trigger:FireServer(state, lastPos, false)
 			end)
 		end
 

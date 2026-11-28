@@ -88,7 +88,7 @@ function onWorkaround(part, origin)
 		local cutoff = math.huge
 
 		local function onTouched(hit, frame)
-			if (hit.Parent:FindFirstChild("CharacterHandler") and hit.Parent.CharacterHandler:FindFirstChild("DamageManager")) ~= nil and string.find(hit.Name, "Parry") == nil and frame < cutoff then -- Hit an entity
+			if hit.Parent:FindFirstChild("DamageManager", true) ~= nil and string.find(hit.Name, "Parry") == nil and frame < cutoff then -- Hit an entity
 				if (hit.Parent.HitTeam.Value ~= part.HitTeam.Value and part:GetAttribute("HitEnemies") == true) or (hit.Parent.HitTeam.Value == part.HitTeam.Value and part:GetAttribute("HitTeammates") == true) then -- Hit an enemy AND HitEnemies on or hit a teammate AND HitTeammates on
 					if hit.Parent.CharacterHandler.StateManager.ActionStates.CanDamage.Value == true then
 						-- 2 frame buffer

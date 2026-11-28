@@ -27,8 +27,8 @@ You have a few functions available, but mainly:
 -- CONFIG
 const baseSpeed = 45 -- Minimum velocity from entering stance
 const strideAdd = 25 -- Added to your current velocity after a successful Stride
-const fullStride = 60 -- Full Stride does this instead of strideAdd
-const addlMult = 1.1 -- Multiplies velocity on Stride
+const fullStride = 50 -- Full Stride does this instead of strideAdd
+const addlMult = 1.1 -- Multiplies velocity on Stride (applied twice on FS)
 const strideTime = 0.5 -- Time to charge a Stride
 const cooldown = 0.5
 
@@ -219,6 +219,7 @@ function onRelease()
 		
 		if supercharge >= strideTime then
 			mag += fullStride
+			mag *= addlMult
 			emitAll(particlePart.RootPart.FullStride, true)
 		else
 			mag += strideAdd

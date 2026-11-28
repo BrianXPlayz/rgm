@@ -125,7 +125,7 @@ local templates: {[string]: any} = {
 		}
 	},
 	Keybinds = {
-		Kicks = "LeftControl",
+		Kicks = "MouseRightButton",
 		CameraLock = "LeftAlt",
 		Parry = "F",
 		Pause = "P",
@@ -136,7 +136,7 @@ local templates: {[string]: any} = {
 		EquipSpecial = "Four",
 		Attack = "MouseLeftButton",
 		Dash = "LeftShift",
-		FastFall = "MouseRightButton",
+		FastFall = "LeftControl",
 		QuickRetry = "LeftBracket",
 	},
 	PersonalNotes = {

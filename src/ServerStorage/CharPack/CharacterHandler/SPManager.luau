@@ -60,7 +60,9 @@ return function()
 		local function check(part)
 			if part.Name == "Health" and part:IsA("Script") then
 				part:Destroy()
-				hpCheck:Disconnect()
+				if hpCheck then
+					hpCheck:Disconnect()
+				end
 			end
 		end
 

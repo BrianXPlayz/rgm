@@ -31,7 +31,7 @@ local function onStep(dt)
 	if char == nil or part == nil then
 		return nil
 	end
-	if (char:FindFirstChild("CharacterHandler") and char.CharacterHandler:FindFirstChild("StateManager")) and char.CharacterHandler.StateManager:FindFirstChild("ActionStates") and char.CharacterHandler.StateManager.ActionStates:FindFirstChild("CanMove")
+	if char:FindFirstChild("StateManager", true) and char.CharacterHandler.StateManager:FindFirstChild("ActionStates") and char.CharacterHandler.StateManager.ActionStates:FindFirstChild("CanMove")
 		and char.CharacterHandler.StateManager.ActionStates.CanMove.Value == false then
 		return nil
 	end

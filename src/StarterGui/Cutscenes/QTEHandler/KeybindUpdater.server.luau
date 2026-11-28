@@ -21,11 +21,6 @@ function format_int(number) -- credit to Bart Kiers
 end
 
 function update()
-	local result = DSHandler:GetFiles(plr)
-	if result == nil or typeof(result) ~= "table" or result == {} then
-		return nil
-	end
-
 	local init = DSHandler:GetValue(plr, "Keybinds")
 	if init ~= nil then
 		script.Parent.UpdateBinds:FireClient(plr, init)
