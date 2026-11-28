@@ -60,7 +60,7 @@ function Tracker.new(plr, gamemode, start)
 	self.Alive = true
 	self.Gamemode = gamemode
 	self.Info = ModeInfo:GetMode(self.Gamemode)
-	self.Handler = require(Gamemodes[gamemode])
+	self.Handler = require(Gamemodes[gamemode]).Initiate(self)
 
 	self.Preferences = RunSettings:GetValues(self.Player)
 	self.QuitCriteria = self.Preferences.AutoCrash

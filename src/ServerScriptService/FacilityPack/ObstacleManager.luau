@@ -12,10 +12,20 @@ const matrix = {
 }
 
 function module.Initiate(facility)
+	local retState = {}
 	local connections = {}
 	
-	-- LITERALLY everything is in here
+	local obstacles = facility:WaitForChild("Obstacles")
+	local active = {} -- Active obstacles
 	
+	-- LITERALLY everything is in here
+	function retState.EnableObstacle()
+		
+	end
+	
+	function retState:GetLink()
+		return active
+	end
 	
 	-- After the player leaves
 	local function cleanup()
@@ -23,6 +33,8 @@ function module.Initiate(facility)
 	end
 	
 	facility.Destroying:Connect(cleanup)
+	
+	return retState
 end
 
 return module

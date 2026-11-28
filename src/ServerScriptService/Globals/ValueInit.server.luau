@@ -40,6 +40,7 @@ local seals = {
 
 --// COLLISIONS + GLOBAL INIT
 const KEEP_FOLDERS = {
+	Audio = true,
 	Terrain = true,
 	Buffers = true,
 	Camera = true,

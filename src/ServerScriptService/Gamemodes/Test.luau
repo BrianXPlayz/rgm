@@ -8,7 +8,8 @@ local facilityPack = require(game:GetService("ServerScriptService"):WaitForChild
 local trackers = Scorer:GetLink()
 local sequences = {} -- [plr] = copy
 
-function module.Initiate(plr)
+function module.Initiate(tracker)
+	local plr = tracker.Player
 	if sequences[plr] then
 		return
 	end
@@ -19,13 +20,31 @@ function module.Initiate(plr)
 	end
 	local handler = facilityPack.Initiate(facility)
 	
-	-- Generate everything that the scorer needs to see.
-	local returnSequence = {}
+	local connections = {}
 	
-	task.spawn(function()
+	-- Generate everything that the scorer needs to see.
+	local mainSequence = task.spawn(function()
 		-- MAIN SEQUENCE
 		
 	end)
+	local function update()
+		local retState = {
+			
+		}
+		
+		return retState
+	end
+	local function cleanup()
+		for i, v in pairs(connections) do
+			v:Disconnect()
+		end
+		task.cancel(mainSequence)
+		sequences[plr] = nil
+	end
+	local returnSequence = {
+		Update = update,
+		OnEnd = cleanup,
+	}
 	
 	sequences[plr] = returnSequence
 	return returnSequence
