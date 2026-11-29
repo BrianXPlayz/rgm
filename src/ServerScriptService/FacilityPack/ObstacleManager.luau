@@ -163,6 +163,7 @@ function module.Initiate(facility)
 		if pPart:GetAttribute("State") == nil then
 			pPart:SetAttribute("State", "Idle")
 		end
+		local class = classes[inst:GetAttribute("Class")]
 		
 		local aMult, dMult
 		if plr and link[plr] then
@@ -173,48 +174,89 @@ function module.Initiate(facility)
 		if state == true then -- Set deadlines
 			pPart:SetAttribute("State", "Warning")
 			pPart:SetAttribute("ActiveTime", game.Workspace:GetServerTimeNow() + 
-				classes[inst.Name].WarnTime * aMult or 1
+				class.WarnTime * (aMult or 1)
 			)
-			pPart:SetAttribute("DamageTime", game.Workspace:GetServerTimeNow() + 
-				classes[inst.Name].DamageTime * dMult or 1
+			pPart:SetAttribute("DammageTime", game.Workspace:GetServerTimeNow() + 
+				class.WarnTime * (aMult or 1) + class.ActiveTime * (dMult or 1)
 			)
+			pPart:SetAttribute("Target", plr and plr.UserId or 0)
 			active[inst] = true
 		else
+			if pPart:GetAttribute("State") ~= "Idle" then
+				local user = pPart:GetAttribute("Target")
+				if user ~= 0 and user ~= nil and user ~= plr.UserId then
+					-- WRONG PERSON
+					return
+				end
+			end
 			pPart:SetAttribute("State", "Idle")
 			pPart:SetAttribute("ActiveTime", nil)
 			pPart:SetAttribute("DamageTime", nil)
-			active[inst] = false
+			pPart:SetAttribute("Target", nil)
+			active[inst] = nil
 		end
+	end
+	
+	function retState.Chain(plr, length)
+		if chains[plr] == nil then
+			chains[plr] = "ReactorControl"
+		end
+		
+		local usedUp = {} -- Do not repeat segments
+		local sequence = {} -- Sequence of groups
+		local sEdges = {} -- Edges to trigger, in order.
+		for i = 1, length do -- Length is CONTINUOUS.
+			local current = matrix[chains[plr] or sequence[i - 1]]
+			-- Get all the connections there are
+			local possibilities = {}
+			for key, val in pairs(current) do -- O(n) sadly
+				table.insert(possibilities, key)
+			end
+			
+			repeat
+				local index = math.random(1, #possibilities)
+				if usedUp[index] == nil then
+					break
+				end
+			end
+		end
+		
+		return true -- Chain complete. Ready for next.
 	end
 	
 	function retState.Update(dt)
 		-- Change states of every obstacle + calculate damage taken
 		local st = game.Workspace:GetServerTimeNow()
-		local rStats = {Power = 0, Damage = 0} -- Impact on each
+		local rStats = {} -- Impact on each
 		
 		for inst, isActive in pairs(active) do
 			local state = inst.PrimaryPart:GetAttribute("State")
 			local class = classes[inst.PrimaryPart:GetAttribute("Class")]
+			local ID = inst.PrimaryPart:GetAttribute("Target")
+			
+			if rStats[ID] == nil then
+				rStats.ID = {Power = 0, Integrity = 0}
+			end
 			
 			if state == "Warning" then
-				if st >= inst.PrimaryPart:GetAttribute("DamageTime") then
+				if st >= inst.PrimaryPart:GetAttribute("ActiveTime") then
 					inst.PrimaryPart:SetAttribute("State", "Active")
 				end
 			elseif state == "Active" then
-				if st >= inst.PrimaryPart:GetAttribute("DamageTime") then
+				if st >= inst.PrimaryPart:GetAttribute("DammageTime") then
 					if not class.DamageRate then -- One-off damage
-						rStats.Damage += (class.Damage)
+						rStats.ID.Damage += (class.Damage)
 						retState.ToggleObstacle(inst, false)
 					else
 						inst.PrimaryPart:SetAttribute("State", "Damaging")
 					end
 				end
 				-- Add up to total damage
-				rStats.Power += (class.ActiveDrain)
+				rStats.ID.Power += (class.ActiveDrain)
 			elseif state == "Damaging" then
-				rStats.Power += (class.DamagingDrain)
+				rStats.ID.Power += (class.DamagingDrain)
 				if class.DamageRate then
-					rStats.Damage += (class.Damage * dt)
+					rStats.ID.Damage += (class.Damage * dt)
 				end
 			end
 		end
@@ -222,9 +264,14 @@ function module.Initiate(facility)
 	end
 	
 	local function onClear(inst, credit)
+		if inst.PrimaryPart == nil or inst.PrimaryPart:GetAttribute("State") == "Idle" then
+			return nil -- Not clearable
+		end
+		
+		facility.Events.ObstacleClear:Fire(inst, credit)
 		retState.ToggleObstacle(inst, false, credit)
 	end
-	table.insert(connections, facility:WaitForChild("Events"):WaitForChild("HazardClear").Event:Connect(onClear))
+	table.insert(connections, facility:WaitForChild("Events"):WaitForChild("ObstacleTrigger").Event:Connect(onClear))
 	
 	-- After the player leaves
 	local function cleanup()
