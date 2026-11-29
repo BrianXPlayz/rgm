@@ -45,6 +45,17 @@ Players [Players]
 ProcessInstancePhysicsService [ProcessInstancePhysicsService]
 ProximityPromptService [ProximityPromptService]
 ReplicatedFirst [ReplicatedFirst]
+ReplicatedFirst/LocalScript [LocalScript]
+ReplicatedFirst/LocalScript/Loading [ScreenGui]
+ReplicatedFirst/LocalScript/Loading/Fade [Frame] pos(0, 0, 0, 0) size(1, 0, 1, 0)
+ReplicatedFirst/LocalScript/Loading/Frame [Frame] pos(0, 0, 0, 0) size(1, 0, 1, 0)
+ReplicatedFirst/LocalScript/Loading/Frame/Content [Frame] pos(0.5, 0, 0.5, 0) size(0, 1500, 0, 600)
+ReplicatedFirst/LocalScript/Loading/Frame/Content/Count [TextLabel] pos(0.5, 0, 0.65, 0) size(1, 0, 0.1, 0)
+ReplicatedFirst/LocalScript/Loading/Frame/Content/Current [TextLabel] pos(0.5, 0, 0.55, 0) size(1, 0, 0.1, 0)
+ReplicatedFirst/LocalScript/Loading/Frame/Content/Heading [TextLabel] pos(0.5, 0, 0, 0) size(1, 0, 0.5, 0)
+ReplicatedFirst/LocalScript/Loading/Frame/Content/Progress [Frame] pos(0, 0, 0.5, 0) size(1, 0, 0.025, 0)
+ReplicatedFirst/LocalScript/Loading/Frame/Content/Tip [TextLabel] pos(0.5, 0, 0.8, 0) size(1, 0, 0.2, 0)
+ReplicatedFirst/LocalScript/Loading/Frame/Content/UIScale [UIScale]
 ReplicatedStorage [ReplicatedStorage]
 ReplicatedStorage/CombatItems [Folder]
 ReplicatedStorage/CombatItems/Animations [Folder]
