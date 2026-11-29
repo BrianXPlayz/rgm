@@ -187,24 +187,54 @@ function module.Initiate(facility)
 		end
 	end
 	
-	function retState.Update()
+	function retState.Update(dt)
 		-- Change states of every obstacle + calculate damage taken
-		for inst, state in pairs(active) do
-			if inst:GetAttribute("")
+		local st = game.Workspace:GetServerTimeNow()
+		local rStats = {Power = 0, Damage = 0} -- Impact on each
+		
+		for inst, isActive in pairs(active) do
+			local state = inst.PrimaryPart:GetAttribute("State")
+			local class = classes[inst.PrimaryPart:GetAttribute("Class")]
+			
+			if state == "Warning" then
+				if st >= inst.PrimaryPart:GetAttribute("DamageTime") then
+					inst.PrimaryPart:SetAttribute("State", "Active")
+				end
+			elseif state == "Active" then
+				if st >= inst.PrimaryPart:GetAttribute("DamageTime") then
+					if not class.DamageRate then -- One-off damage
+						rStats.Damage += (class.Damage)
+						retState.ToggleObstacle(inst, false)
+					else
+						inst.PrimaryPart:SetAttribute("State", "Damaging")
+					end
+				end
+				-- Add up to total damage
+				rStats.Power += (class.ActiveDrain)
+			elseif state == "Damaging" then
+				rStats.Power += (class.DamagingDrain)
+				if class.DamageRate then
+					rStats.Damage += (class.Damage * dt)
+				end
+			end
 		end
+		return rStats
 	end
 	
 	local function onClear(inst, credit)
 		retState.ToggleObstacle(inst, false, credit)
 	end
-	facility:WaitForChild("Events"):WaitForChild("HazardClear").Event:Connect(onClear)
+	table.insert(connections, facility:WaitForChild("Events"):WaitForChild("HazardClear").Event:Connect(onClear))
 	
 	-- After the player leaves
 	local function cleanup()
-		
+		for i, v in pairs(connections) do
+			v:Disconnect()
+		end
+		-- not much you have to do, the entire thing is destroyed
 	end
 	
-	facility.Destroying:Connect(cleanup)
+	facility.Destroying:Once(cleanup)
 	
 	return retState
 end
