@@ -144,14 +144,27 @@ const states = {
 
 local link = Scorer:GetLink()
 
+function skibidiShuffle(original)
+	local copy = table.clone(original)
+	local ret = {}
+	for i = 1, #original do
+		local index = math.random(1, #copy)
+		table.insert(ret, copy[index])
+		table.remove(copy, index)
+	end
+	return ret
+end
+
 function module.Initiate(facility)
 	local retState = {}
 	local connections = {}
+	local tasks = {}
 	
 	local obstacles = facility:WaitForChild("Obstacles")
 	local active = {} -- Active obstacles
 	
 	local chains = {} -- For players chaining obstacles
+	local chaining = {}
 	
 	-- LITERALLY everything is in here
 	function retState.ToggleObstacle(inst, state, plr)
@@ -163,7 +176,7 @@ function module.Initiate(facility)
 		if pPart:GetAttribute("State") == nil then
 			pPart:SetAttribute("State", "Idle")
 		end
-		local class = classes[inst:GetAttribute("Class")]
+		local class = classes[pPart:GetAttribute("Class")]
 		
 		local aMult, dMult
 		if plr and link[plr] then
@@ -176,7 +189,7 @@ function module.Initiate(facility)
 			pPart:SetAttribute("ActiveTime", game.Workspace:GetServerTimeNow() + 
 				class.WarnTime * (aMult or 1)
 			)
-			pPart:SetAttribute("DammageTime", game.Workspace:GetServerTimeNow() + 
+			pPart:SetAttribute("DamageTime", game.Workspace:GetServerTimeNow() + 
 				class.WarnTime * (aMult or 1) + class.ActiveTime * (dMult or 1)
 			)
 			pPart:SetAttribute("Target", plr and plr.UserId or 0)
@@ -184,7 +197,7 @@ function module.Initiate(facility)
 		else
 			if pPart:GetAttribute("State") ~= "Idle" then
 				local user = pPart:GetAttribute("Target")
-				if user ~= 0 and user ~= nil and user ~= plr.UserId then
+				if plr and user ~= 0 and user ~= nil and user ~= plr.UserId then
 					-- WRONG PERSON
 					return
 				end
@@ -197,31 +210,100 @@ function module.Initiate(facility)
 		end
 	end
 	
-	function retState.Chain(plr, length)
+	function retState.Chain(plr, length, percent)
+		if chaining[plr] == true then return end -- Chaining in progress
+		chaining[plr] = true
+		
 		if chains[plr] == nil then
 			chains[plr] = "ReactorControl"
 		end
 		
 		local usedUp = {} -- Do not repeat segments
-		local sequence = {} -- Sequence of groups
-		local sEdges = {} -- Edges to trigger, in order.
+		local sequence = {} -- Sequence of edges
+		local triggers = {} -- Groups to trigger, in order.
 		for i = 1, length do -- Length is CONTINUOUS.
-			local current = matrix[chains[plr] or sequence[i - 1]]
+			-- Current = the VERTEX
+			local current = matrix[sequence[i - 1] or chains[plr]]
 			-- Get all the connections there are
 			local possibilities = {}
 			for key, val in pairs(current) do -- O(n) sadly
 				table.insert(possibilities, key)
 			end
 			
-			repeat
-				local index = math.random(1, #possibilities)
-				if usedUp[index] == nil then
+			local index = nil
+			for j = 1, #possibilities do -- Select a random segment
+				index = math.random(1, #possibilities) -- Number
+				-- Current[possibilities[index]] is an EDGE
+				if table.find(usedUp, current[possibilities[index]]) == nil then
+					table.insert(usedUp, current[possibilities[index]])
 					break
+				end
+				if #possibilities == 1 then break end -- Fallback
+				table.remove(possibilities, index)
+			end
+			-- Fallback ensures there IS a target. This is safe.
+			sequence[i] = possibilities[index]
+			triggers[i] = edges[current[possibilities[index]]]
+		end
+		
+		local total = {}
+		-- O(n^??????)
+		for i = 1, #triggers do
+			-- Ugly but it's the only way
+			for order, groupName in ipairs(triggers[i]) do
+				for _, inst in ipairs(obstacles[groupName]:GetChildren()) do
+					if not table.find(total, inst) then
+						table.insert(total, inst)
+					end
 				end
 			end
 		end
 		
+		total = skibidiShuffle(total)
+		local count = 0
+		local remaining = 0
+		for i, inst in ipairs(total) do
+			if inst.PrimaryPart:GetAttribute("State") == "Idle" then
+				retState.ToggleObstacle(inst, true, plr)
+				remaining += 1
+
+				-- MAXIMUM SCUFFED ACTIVATE
+				local waitOnComp
+				waitOnComp = inst.PrimaryPart:GetAttributeChangedSignal("State"):Connect(function()
+					if inst.PrimaryPart:GetAttribute("State") == "Idle" then
+						remaining -= 1
+						waitOnComp:Disconnect()
+					end
+				end)
+				table.insert(connections, waitOnComp)
+				task.wait(0.15)
+			end
+			count += 1 -- If it wasn't idle it counts anyway
+
+			if count >= math.ceil(#total * percent) then
+				break -- Done
+			end
+		end
+		
+		-- Thanks to MAXIMUM SCUFF this is 0 when all hazards go idle by any way
+		repeat
+			task.wait()
+		until remaining == 0 or chaining[plr] == false
+		
+		for i, inst in ipairs(total) do
+			if inst.PrimaryPart:GetAttribute("Target") == 0 or inst.PrimaryPart:GetAttribute("Target") == plr.UserId then
+				retState.ToggleObstacle(inst, false)
+			end
+		end
+		
+		chains[plr] = sequence[#sequence]
+		chaining[plr] = false
+		
 		return true -- Chain complete. Ready for next.
+	end
+	
+	function retState.CancelChain(plr)
+		chaining[plr] = false
 	end
 	
 	function retState.Update(dt)
@@ -235,7 +317,7 @@ function module.Initiate(facility)
 			local ID = inst.PrimaryPart:GetAttribute("Target")
 			
 			if rStats[ID] == nil then
-				rStats.ID = {Power = 0, Integrity = 0}
+				rStats[ID] = {Power = 0, Damage = 0}
 			end
 			
 			if state == "Warning" then
@@ -243,20 +325,20 @@ function module.Initiate(facility)
 					inst.PrimaryPart:SetAttribute("State", "Active")
 				end
 			elseif state == "Active" then
-				if st >= inst.PrimaryPart:GetAttribute("DammageTime") then
+				if st >= inst.PrimaryPart:GetAttribute("DamageTime") then
 					if not class.DamageRate then -- One-off damage
-						rStats.ID.Damage += (class.Damage)
+						rStats[ID].Damage += (class.Damage)
 						retState.ToggleObstacle(inst, false)
 					else
 						inst.PrimaryPart:SetAttribute("State", "Damaging")
 					end
 				end
 				-- Add up to total damage
-				rStats.ID.Power += (class.ActiveDrain)
+				rStats[ID].Power += (class.ActiveDrain)
 			elseif state == "Damaging" then
-				rStats.ID.Power += (class.DamagingDrain)
+				rStats[ID].Power += (class.DamagingDrain)
 				if class.DamageRate then
-					rStats.ID.Damage += (class.Damage * dt)
+					rStats[ID].Damage += (class.Damage * dt)
 				end
 			end
 		end
@@ -266,6 +348,13 @@ function module.Initiate(facility)
 	local function onClear(inst, credit)
 		if inst.PrimaryPart == nil or inst.PrimaryPart:GetAttribute("State") == "Idle" then
 			return nil -- Not clearable
+		end
+		
+		if inst.PrimaryPart:GetAttribute("Target") and credit then
+			if inst.PrimaryPart:GetAttribute("Target") ~= 0
+				and inst.PrimaryPart:GetAttribute("Target") ~= credit.UserId then
+				return nil -- Not the owner
+			end
 		end
 		
 		facility.Events.ObstacleClear:Fire(inst, credit)
