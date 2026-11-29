@@ -86,3 +86,9 @@ end
 
 updateHealth()
 updateFlow()
+
+script.Parent:GetPropertyChangedSignal("Enabled"):Connect(function()
+	script.Parent.ServerSyncer.SetBusy:FireServer(script.Parent.Enabled)
+end)
+
+script.Parent.ServerSyncer.SetBusy:FireServer(script.Parent.Enabled)
