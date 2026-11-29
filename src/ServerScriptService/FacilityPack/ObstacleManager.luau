@@ -190,13 +190,14 @@ function module.Initiate(facility)
 	function retState.Update()
 		-- Change states of every obstacle + calculate damage taken
 		for inst, state in pairs(active) do
-			
+			if inst:GetAttribute("")
 		end
 	end
 	
-	function retState:GetLink()
-		return active
+	local function onClear(inst, credit)
+		retState.ToggleObstacle(inst, false, credit)
 	end
+	facility:WaitForChild("Events"):WaitForChild("HazardClear").Event:Connect(onClear)
 	
 	-- After the player leaves
 	local function cleanup()

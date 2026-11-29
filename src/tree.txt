@@ -3306,6 +3306,9 @@ Workspace/ChamberWall [Part] pos(57.75, 60.00, 77.75) rot(0.00, -90.00, 0.00) si
 Workspace/ChamberWall [Part] pos(70.25, 60.00, 51.44) rot(0.00, 180.00, 0.00) size(5.00, 120.00, 32.62)
 Workspace/ChamberWall [Part] pos(77.75, 60.00, 0.00) rot(0.00, 0.00, 0.00) size(10.00, 120.00, 145.50)
 Workspace/ChamberWall/Decal [Decal]
+Workspace/Events [Folder]
+Workspace/Events/EnemyClear [BindableEvent]
+Workspace/Events/HazardClear [BindableEvent]
 Workspace/Facilities [Folder]
 Workspace/Floor [Part] pos(-164.00, 50.50, 100.25) rot(0.00, -90.00, 0.00) size(150.00, 1.00, 110.00)
 Workspace/Floor [Part] pos(-169.00, 50.50, 425.25) rot(0.00, -90.00, 0.00) size(100.00, 1.00, 150.00)

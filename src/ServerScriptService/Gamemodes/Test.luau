@@ -29,7 +29,8 @@ function module.Initiate(tracker)
 	end)
 	local function update()
 		local retState = {
-			
+			Power = 0,
+			Integrity = 0
 		}
 		
 		return retState
