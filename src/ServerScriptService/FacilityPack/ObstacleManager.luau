@@ -158,13 +158,13 @@ end
 function module.Initiate(facility)
 	local retState = {}
 	local connections = {}
-	local tasks = {}
 	
 	local obstacles = facility:WaitForChild("Obstacles")
 	local active = {} -- Active obstacles
 	
 	local chains = {} -- For players chaining obstacles
 	local chaining = {}
+	local cancelRequests = {}
 	
 	-- LITERALLY everything is in here
 	function retState.ToggleObstacle(inst, state, plr)
@@ -210,60 +210,71 @@ function module.Initiate(facility)
 		end
 	end
 	
+	function retState.ToggleMultiple(group, state, plr)
+		for _, inst in ipairs(group) do
+			if inst.ClassName == "Model" then
+				retState.ToggleObstacle(inst, state, plr)
+			end
+		end
+	end
+	
 	function retState.Chain(plr, length, percent)
 		if chaining[plr] == true then return end -- Chaining in progress
-		chaining[plr] = true
-		
-		if chains[plr] == nil then
-			chains[plr] = "ReactorControl"
-		end
-		
-		local usedUp = {} -- Do not repeat segments
-		local sequence = {} -- Sequence of edges
-		local triggers = {} -- Groups to trigger, in order.
-		for i = 1, length do -- Length is CONTINUOUS.
-			-- Current = the VERTEX
-			local current = matrix[sequence[i - 1] or chains[plr]]
-			-- Get all the connections there are
-			local possibilities = {}
-			for key, val in pairs(current) do -- O(n) sadly
-				table.insert(possibilities, key)
+		local success, _ = pcall(function()
+			chaining[plr] = true
+
+			if chains[plr] == nil then
+				chains[plr] = "ReactorControl"
 			end
-			
-			local index = nil
-			for j = 1, #possibilities do -- Select a random segment
-				index = math.random(1, #possibilities) -- Number
-				-- Current[possibilities[index]] is an EDGE
-				if table.find(usedUp, current[possibilities[index]]) == nil then
-					table.insert(usedUp, current[possibilities[index]])
-					break
+
+			local usedUp = {} -- Do not repeat segments
+			local sequence = {} -- Sequence of edges
+			local triggers = {} -- Groups to trigger, in order.
+			for i = 1, length do -- Length is CONTINUOUS.
+				-- Current = the VERTEX
+				local current = matrix[sequence[i - 1] or chains[plr]]
+				-- Get all the connections there are
+				local possibilities = {}
+				for key, val in pairs(current) do -- O(n) sadly
+					table.insert(possibilities, key)
 				end
-				if #possibilities == 1 then break end -- Fallback
-				table.remove(possibilities, index)
+
+				local index = nil
+				for j = 1, #possibilities do -- Select a random segment
+					index = math.random(1, #possibilities) -- Number
+					-- Current[possibilities[index]] is an EDGE
+					if table.find(usedUp, current[possibilities[index]]) == nil then
+						table.insert(usedUp, current[possibilities[index]])
+						break
+					end
+					if #possibilities == 1 then break end -- Fallback
+					table.remove(possibilities, index)
+				end
+				-- Fallback ensures there IS a target. This is safe.
+				sequence[i] = possibilities[index]
+				triggers[i] = edges[current[possibilities[index]]]
 			end
-			-- Fallback ensures there IS a target. This is safe.
-			sequence[i] = possibilities[index]
-			triggers[i] = edges[current[possibilities[index]]]
-		end
-		
-		local total = {}
-		-- O(n^??????)
-		for i = 1, #triggers do
-			-- Ugly but it's the only way
-			for order, groupName in ipairs(triggers[i]) do
-				for _, inst in ipairs(obstacles[groupName]:GetChildren()) do
-					if not table.find(total, inst) then
-						table.insert(total, inst)
+
+			local total = {}
+			-- O(n^??????)
+			for i = 1, #triggers do
+				-- Ugly but it's the only way
+				for order, groupName in ipairs(triggers[i]) do
+					for _, inst in ipairs(obstacles[groupName]:GetChildren()) do
+						if inst.PrimaryPart:GetAttribute("State") ~= "Idle" then
+							continue -- Only count inactives
+						end
+						if not table.find(total, inst) then
+							table.insert(total, inst)
+						end
 					end
 				end
 			end
-		end
-		
-		total = skibidiShuffle(total)
-		local count = 0
-		local remaining = 0
-		for i, inst in ipairs(total) do
-			if inst.PrimaryPart:GetAttribute("State") == "Idle" then
+
+			total = skibidiShuffle(total)
+			local count = 0
+			local remaining = 0
+			for i, inst in ipairs(total) do
 				retState.ToggleObstacle(inst, true, plr)
 				remaining += 1
 
@@ -272,38 +283,49 @@ function module.Initiate(facility)
 				waitOnComp = inst.PrimaryPart:GetAttributeChangedSignal("State"):Connect(function()
 					if inst.PrimaryPart:GetAttribute("State") == "Idle" then
 						remaining -= 1
+						if table.find(connections, waitOnComp) then
+							table.remove(connections, table.find(connections, waitOnComp)) -- Remove connection
+						end
 						waitOnComp:Disconnect()
 					end
 				end)
 				table.insert(connections, waitOnComp)
 				task.wait(0.15)
-			end
-			count += 1 -- If it wasn't idle it counts anyway
+				if cancelRequests[plr] then
+					break
+				end
+				count += 1 -- Only idle counts
 
-			if count >= math.ceil(#total * percent) then
-				break -- Done
+				if count >= math.ceil(#total * percent) then
+					break -- Done
+				end
 			end
-		end
-		
-		-- Thanks to MAXIMUM SCUFF this is 0 when all hazards go idle by any way
-		repeat
-			task.wait()
-		until remaining == 0 or chaining[plr] == false
-		
-		for i, inst in ipairs(total) do
-			if inst.PrimaryPart:GetAttribute("Target") == 0 or inst.PrimaryPart:GetAttribute("Target") == plr.UserId then
-				retState.ToggleObstacle(inst, false)
+
+			-- Thanks to MAXIMUM SCUFF this is 0 when all hazards go idle by any way
+			repeat
+				task.wait()
+			until remaining == 0 or cancelRequests[plr]
+
+			for i, inst in ipairs(total) do
+				if inst.PrimaryPart:GetAttribute("Target") == 0 or inst.PrimaryPart:GetAttribute("Target") == plr.UserId then
+					retState.ToggleObstacle(inst, false)
+				end
 			end
-		end
+
+			if remaining == 0 then
+				chains[plr] = sequence[#sequence]
+			end
+		end)
 		
-		chains[plr] = sequence[#sequence]
+		cancelRequests[plr] = nil
 		chaining[plr] = false
-		
-		return true -- Chain complete. Ready for next.
+		return success -- Chain complete. Ready for next.
 	end
 	
 	function retState.CancelChain(plr)
-		chaining[plr] = false
+		if chaining[plr] then
+			cancelRequests[plr] = true
+		end
 	end
 	
 	function retState.Update(dt)
@@ -345,6 +367,30 @@ function module.Initiate(facility)
 		return rStats
 	end
 	
+	function retState.Reset(plr)
+		if typeof(plr) == "Instance" then
+			plr = {plr}
+		end
+		
+		for i, v in plr do
+			if typeof(v) == "Instance" then
+				task.spawn(function()
+					chains[v] = "ReactorControl"
+					if chaining[v] then
+						cancelRequests[v] = true
+						repeat
+							task.wait()
+						until chaining[v] == false
+					end
+					chaining[v] = false
+					cancelRequests[v] = nil
+				end)
+			end
+		end
+		
+		retState.ToggleMultiple(obstacles:GetDescendants(), false)
+	end
+	
 	local function onClear(inst, credit)
 		if inst.PrimaryPart == nil or inst.PrimaryPart:GetAttribute("State") == "Idle" then
 			return nil -- Not clearable
@@ -357,7 +403,8 @@ function module.Initiate(facility)
 			end
 		end
 		
-		facility.Events.ObstacleClear:Fire(inst, credit)
+		local origin = inst.PrimaryPart:GetAttribute("State")
+		facility.Events.ObstacleClear:Fire(inst, credit, origin)
 		retState.ToggleObstacle(inst, false, credit)
 	end
 	table.insert(connections, facility:WaitForChild("Events"):WaitForChild("ObstacleTrigger").Event:Connect(onClear))
