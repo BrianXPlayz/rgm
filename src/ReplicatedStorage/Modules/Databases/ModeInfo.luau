@@ -33,6 +33,8 @@ local gamemodes = {
 				
 				Min = 0,
 				Max = 10,
+				
+				-- Genuinely important stuff
 				WarnMultiplier = 1,
 				GraceMultiplier = 1,
 				DecayMultiplier = 1, -- Integrity damage

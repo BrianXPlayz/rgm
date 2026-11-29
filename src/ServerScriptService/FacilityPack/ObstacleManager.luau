@@ -5,6 +5,7 @@ const sStorage = game:GetService("ServerStorage")
 const rStorage = game:GetService("ReplicatedStorage")
 const events = rStorage:WaitForChild("Events")
 const sScriptService = game:GetService("ServerScriptService")
+const Scorer = require(sScriptService:WaitForChild("Scorer"))
 
 -- VERY IMPORTANT: Adjacency Matrix (?)
 const matrix = {
@@ -121,6 +122,28 @@ const edges = {
 	EdgeZ = {}, -- StorageA - MiningOps
 }
 
+const classes = {
+	-- [ClassName] = {Warning, Active}
+	PipeLeak = {
+		WarnTime = 2,
+		ActiveTime = 10,
+		DamageRate = true, -- Damage is dealt PER SECOND
+		Damage = 2.5, -- Per second. Otherwise a 1-time decrease
+		
+		ActiveDrain = 0.025, -- % of total power gen
+		DamagingDrain = 0.05, -- % of total power gen
+	}
+}
+
+const states = {
+	Idle = true,
+	Warning = true,
+	Active = true,
+	Damaging = true
+}
+
+local link = Scorer:GetLink()
+
 function module.Initiate(facility)
 	local retState = {}
 	local connections = {}
@@ -131,8 +154,44 @@ function module.Initiate(facility)
 	local chains = {} -- For players chaining obstacles
 	
 	-- LITERALLY everything is in here
-	function retState.EnableObstacle()
+	function retState.ToggleObstacle(inst, state, plr)
+		if inst.PrimaryPart == nil then
+			return nil
+		end
 		
+		local pPart = inst.PrimaryPart
+		if pPart:GetAttribute("State") == nil then
+			pPart:SetAttribute("State", "Idle")
+		end
+		
+		local aMult, dMult
+		if plr and link[plr] then
+			aMult = link[plr].IntensityInfo.WarnMultiplier or 1
+			dMult = link[plr].IntensityInfo.GraceMultiplier or 1
+		end
+		
+		if state == true then -- Set deadlines
+			pPart:SetAttribute("State", "Warning")
+			pPart:SetAttribute("ActiveTime", game.Workspace:GetServerTimeNow() + 
+				classes[inst.Name].WarnTime * aMult or 1
+			)
+			pPart:SetAttribute("DamageTime", game.Workspace:GetServerTimeNow() + 
+				classes[inst.Name].DamageTime * dMult or 1
+			)
+			active[inst] = true
+		else
+			pPart:SetAttribute("State", "Idle")
+			pPart:SetAttribute("ActiveTime", nil)
+			pPart:SetAttribute("DamageTime", nil)
+			active[inst] = false
+		end
+	end
+	
+	function retState.Update()
+		-- Change states of every obstacle + calculate damage taken
+		for inst, state in pairs(active) do
+			
+		end
 	end
 	
 	function retState:GetLink()

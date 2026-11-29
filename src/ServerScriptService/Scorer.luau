@@ -60,7 +60,6 @@ function Tracker.new(plr, gamemode, start)
 	self.Alive = true
 	self.Gamemode = gamemode
 	self.Info = ModeInfo:GetMode(self.Gamemode)
-	self.Handler = require(Gamemodes[gamemode]).Initiate(self)
 
 	self.Preferences = RunSettings:GetValues(self.Player)
 	self.QuitCriteria = self.Preferences.AutoCrash
@@ -71,12 +70,12 @@ function Tracker.new(plr, gamemode, start)
 	self.Sections = self.Info["Sections"]
 	self.TotalTime = 0
 	self.Connections = {}
-	self.Threads = {} -- Waiting operations that MUST be atomic
 	
 	self.Integrity = 100
-	self.Intensity = 0
 	self.RankPoints = 0
 	self.Power = 0 -- in gw, basically levels
+	self.IntensityInfo = self.Info.IntensityCurve[1]
+	self.Intensity = self.IntensityInfo.Min or 0
 	self.CrashReason = nil
 	
 	self.Stats = {}
@@ -90,6 +89,8 @@ function Tracker.new(plr, gamemode, start)
 
 	self.Date = nil
 	self.Rank = "SUPER F" -- in case of unfinished
+	
+	self.Handler = require(Gamemodes[gamemode]).Initiate(self)
 
 	task.spawn(function() -- So the thread doesn't yield.
 		self:Init()
@@ -156,6 +157,15 @@ function Tracker:Init()
 			self.Sections[self.Section].LevelStop and self.Sections[self.Section].Goal - 0.01 or math.huge,
 			self.Power + (tickResults.Power or 0)
 		)
+		self.Intensity += (tickResults.Power or 0)
+		
+		-- Find intensity curve
+		for i, group in ipairs(self.Info.IntensityCurve) do
+			if group.Max == nil or self.Intensity < group.Max or i == #self.Info.IntensityCurve then
+				self.IntensityInfo = group
+				break
+			end
+		end
 		
 		-- Check for torikans, etc.
 		if self.Sections[self.Section].Limit and sStats.Time > self.Sections[self.Section].Limit then
