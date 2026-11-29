@@ -605,7 +605,9 @@ ReplicatedStorage/Events/GUI/AdorneeInfo [RemoteEvent]
 ReplicatedStorage/Events/GUI/GetAdorneeInfoLocal [BindableFunction]
 ReplicatedStorage/Events/GameHasDiedSignal [BindableEvent]
 ReplicatedStorage/Events/Gamemodes [Folder]
-ReplicatedStorage/Events/Gamemodes/Start [RemoteEvent]
+ReplicatedStorage/Events/Gamemodes/ModeStarted [RemoteEvent]
+ReplicatedStorage/Events/Gamemodes/Scene [RemoteEvent]
+ReplicatedStorage/Events/Gamemodes/StartRequest [RemoteEvent]
 ReplicatedStorage/Events/Gamemodes/UpdateData [UnreliableRemoteEvent]
 ReplicatedStorage/Events/GetFiltered [RemoteFunction]
 ReplicatedStorage/Events/GetInput [RemoteFunction]
@@ -1024,6 +1026,7 @@ ServerScriptService/FacilityPack [ModuleScript]
 ServerScriptService/FacilityPack/HazardManager [ModuleScript]
 ServerScriptService/FacilityPack/ObstacleManager [ModuleScript]
 ServerScriptService/FacilityPack/StatusScreens [ModuleScript]
+ServerScriptService/GamemodeGlobals [Script]
 ServerScriptService/Gamemodes [Folder]
 ServerScriptService/Gamemodes/Test [ModuleScript]
 ServerScriptService/Globals [Folder]
@@ -2024,6 +2027,8 @@ ServerStorage/SaveInStudio [BoolValue]
 ServiceVisibilityService [ServiceVisibilityService]
 SoundService [SoundService]
 StarterGui [StarterGui]
+StarterGui/Adornees [Folder]
+StarterGui/Adornees/OTracker [LocalScript]
 StarterGui/Cutscenes [ScreenGui]
 StarterGui/Cutscenes/BottomBar [Frame] pos(0, 0, 1, 0) size(1, 0, 0.1, 0)
 StarterGui/Cutscenes/Caption [TextLabel] pos(0.5, 0, 0.85, -5) size(0.75, 0, 0.05, 0)
@@ -2212,15 +2217,7 @@ StarterGui/Main/Popups/InfinityWar [TextLabel] pos(0.5, 0, 0.5, 0) size(0, 1250,
 StarterGui/Main/Popups/InfinityWar/UIScale [UIScale]
 StarterGui/Main/Popups/InfinityWar/UIShadow [UIShadow]
 StarterGui/Main/Popups/InfinityWar/UIStroke [UIStroke]
-StarterGui/Main/Popups/ReadyGo [Frame] pos(0.5, 0, 0.5, 0) size(0, 1000, 0, 250)
-StarterGui/Main/Popups/ReadyGo/Go [Frame] pos(0, 0, 1, 0) size(1, 0, 1, 0)
-StarterGui/Main/Popups/ReadyGo/Go/Label [TextLabel] pos(0, 0, 0, 0) size(1, 0, 1, 0)
-StarterGui/Main/Popups/ReadyGo/Go/Label/UIStroke [UIStroke]
-StarterGui/Main/Popups/ReadyGo/Ready [Frame] pos(0, 0, 0, 0) size(1, 0, 1, 0)
-StarterGui/Main/Popups/ReadyGo/Ready/Label [TextLabel] pos(0, 0, 0, 0) size(1, 0, 1, 0)
-StarterGui/Main/Popups/ReadyGo/Ready/Label/UIStroke [UIStroke]
-StarterGui/Main/Popups/ReadyGo/UIScale [UIScale]
-StarterGui/Main/Popups/SplitTime [Frame] pos(0.5, 0, 0.5, 0) size(0, 600, 0, 250)
+StarterGui/Main/Popups/SplitTime [Frame] pos(0.5, 0, 0.5, 0) size(0, 800, 0, 350)
 StarterGui/Main/Popups/SplitTime/Cool [Frame] pos(0, 0, 0, 0) size(1, 0, 1, 0)
 StarterGui/Main/Popups/SplitTime/Cool/Bonus [TextLabel] pos(0, 0, 0.8, 0) size(1, 0, 0.2, 0)
 StarterGui/Main/Popups/SplitTime/Cool/Bonus/UIStroke [UIStroke]
@@ -2236,6 +2233,26 @@ StarterGui/Main/Popups/SplitTime/Stale/Label/UIStroke [UIStroke]
 StarterGui/Main/Popups/SplitTime/Stale/Time [TextLabel] pos(0, 0, 0.65, 0) size(1, 0, 0.15, 0)
 StarterGui/Main/Popups/SplitTime/Stale/Time/UIStroke [UIStroke]
 StarterGui/Main/Popups/SplitTime/UIScale [UIScale]
+StarterGui/Main/Popups/Start [Frame] pos(0.5, 0, 0.5, 0) size(1, 0, 1, 0)
+StarterGui/Main/Popups/Start/BottomBar [Frame] pos(0, 0, 1, 0) size(1, 0, 0.2, 0)
+StarterGui/Main/Popups/Start/Count [Frame] pos(0.5, 0, 0.5, 0) size(0, 1000, 0, 250)
+StarterGui/Main/Popups/Start/Count/Go [Frame] pos(0, 0, 1, 0) size(1, 0, 1, 0)
+StarterGui/Main/Popups/Start/Count/Go/Label [TextLabel] pos(0, 0, 0, 0) size(1, 0, 1, 0)
+StarterGui/Main/Popups/Start/Count/Go/Label/UIStroke [UIStroke]
+StarterGui/Main/Popups/Start/Count/Ready [Frame] pos(0, 0, 0, 0) size(1, 0, 1, 0)
+StarterGui/Main/Popups/Start/Count/Ready/Label [TextLabel] pos(0, 0, 0, 0) size(1, 0, 1, 0)
+StarterGui/Main/Popups/Start/Count/Ready/Label/UIStroke [UIStroke]
+StarterGui/Main/Popups/Start/Count/UIScale [UIScale]
+StarterGui/Main/Popups/Start/ModeDescription [Frame] pos(0.05, 0, 0.8, -10) size(0, 1500, 0, 550)
+StarterGui/Main/Popups/Start/ModeDescription/Text1 [TextLabel] pos(0, 0, 0, 0) size(1, 0, 0.25, 0)
+StarterGui/Main/Popups/Start/ModeDescription/Text1/UIStroke [UIStroke]
+StarterGui/Main/Popups/Start/ModeDescription/Text2 [TextLabel] pos(0, 0, 0.25, 0) size(1, 0, 0.2, 0)
+StarterGui/Main/Popups/Start/ModeDescription/Text2/UIStroke [UIStroke]
+StarterGui/Main/Popups/Start/ModeDescription/Text3 [TextLabel] pos(0, 0, 0.4, 0) size(1, 0, 0.6, 0)
+StarterGui/Main/Popups/Start/ModeDescription/Text3/UIStroke [UIStroke]
+StarterGui/Main/Popups/Start/ModeDescription/UIScale [UIScale]
+StarterGui/Main/Popups/Start/TopBar [Frame] pos(0, 0, 0, 0) size(1, 0, 0.2, 0)
+StarterGui/Main/SceneHandler [LocalScript]
 StarterGui/Main/Surge [Frame] pos(1, -20, 0.5, 0) size(0, 550, 0, 350)
 StarterGui/Main/Surge/Caption [TextLabel] pos(0, 0, 0, 0) size(1, 0, 0, 75)
 StarterGui/Main/Surge/Caption/UIStroke [UIStroke]
@@ -16880,11 +16897,8 @@ Workspace/StatusScreens/MainScreen/SurfaceGui/Popups [Frame] pos(0.5, 0, 0.5, 0)
 Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Cool [Frame] pos(1, 0, 0, 0) size(1, 0, 1, 0)
 Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Cool/Heading [TextLabel] pos(0.5, 0, 0.1, 0) size(1, 0, 0.6, 0)
 Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Cool/Time [TextLabel] pos(0.5, 0, 0.65, 0) size(1, 0, 0.25, 0)
-Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/End [Frame] pos(0, 0, 0, 0) size(1, 0, 1, 0)
-Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/End/Circle [Frame] pos(0.5, 0, 0.5, 0) size(0.7, 0, 0.7, 0)
-Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/End/Circle/UICorner [UICorner]
-Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/End/Heading [TextLabel] pos(0.5, 0, 0.1, 0) size(1, 0, 0.6, 0)
-Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/End/Time [TextLabel] pos(0.5, 0, 0.65, 0) size(1, 0, 0.25, 0)
+Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Fail [Frame] pos(0, 0, 0, 0) size(1, 0, 1, 0)
+Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Fail/Heading [TextLabel] pos(0.5, 0, 0.5, 0) size(1, 0, 0.8, 0)
 Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Go [Frame] pos(0, 0, 0, 0) size(1, 0, 1, 0)
 Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Go/Circle [Frame] pos(0.5, 0, 0.5, 0) size(0.6, 0, 0.6, 0)
 Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Go/Circle/UICorner [UICorner]
@@ -16905,6 +16919,11 @@ Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Ready/UIGradient [UIGradien
 Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Stale [Frame] pos(1, 0, 0, 0) size(1, 0, 1, 0)
 Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Stale/Heading [TextLabel] pos(0.5, 0, 0.1, 0) size(1, 0, 0.6, 0)
 Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Stale/Time [TextLabel] pos(0.5, 0, 0.65, 0) size(1, 0, 0.25, 0)
+Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Success [Frame] pos(0, 0, 0, 0) size(1, 0, 1, 0)
+Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Success/Circle [Frame] pos(0.5, 0, 0.5, 0) size(0.7, 0, 0.7, 0)
+Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Success/Circle/UICorner [UICorner]
+Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Success/Heading [TextLabel] pos(0.5, 0, 0.1, 0) size(1, 0, 0.6, 0)
+Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Success/Time [TextLabel] pos(0.5, 0, 0.65, 0) size(1, 0, 0.25, 0)
 Workspace/StatusScreens/MainScreen/SurfaceGui/UIPadding [UIPadding]
 Workspace/Support [Model]
 Workspace/Support [Model]

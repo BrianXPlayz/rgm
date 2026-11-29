@@ -55,7 +55,7 @@ function Tracker.new(plr, gamemode, start)
 	else -- Worst case
 		self.StartTime = os.clock()
 	end
-	self.Running = true
+	self.Running = false
 	self.Active = true
 	self.Alive = true
 	self.Gamemode = gamemode
