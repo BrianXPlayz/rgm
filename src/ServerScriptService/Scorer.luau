@@ -89,7 +89,7 @@ function Tracker.new(plr, gamemode)
 	
 	self.Handler = require(Gamemodes[gamemode]).Initiate(self)
 	
-	events.Gamemodes.ModeStarted:FireClient(self.Player, self.StartTime)
+	events.Gamemodes.ModeStarted:FireClient(self.Player, self.Gamemode, self.StartTime)
 
 	task.spawn(function() -- So the thread doesn't yield.
 		self:Init()
