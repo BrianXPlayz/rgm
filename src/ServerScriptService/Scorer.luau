@@ -40,7 +40,7 @@ local function deepClone(original)
 end
 
 -- Main
-function Tracker.new(plr, gamemode, start)
+function Tracker.new(plr, gamemode)
 	local self = setmetatable({}, Tracker)
 
 	if plr:FindFirstChild("Survived") then
@@ -50,11 +50,7 @@ function Tracker.new(plr, gamemode, start)
 	self.Player = plr
 	self.Comment = ""
 
-	if start then -- Manual override
-		self.StartTime = start
-	else -- Worst case
-		self.StartTime = os.clock()
-	end
+	self.StartTime = game.Workspace:GetServerTimeNow()
 	self.Running = false
 	self.Active = true
 	self.Alive = true
@@ -104,7 +100,7 @@ function Tracker:NextSection(origin, done) -- Start the next lap, you know, yadd
 		return nil
 	end
 
-	local diff = origin and (os.clock() - origin) or 0
+	local diff = origin and (game.Workspace:GetServerTimeNow() - origin) or 0
 	local cStats = self.Stats[self.Section]
 	if self.Running == true and cStats.Time then
 		cStats.Time -= diff -- Comp. delay compensation
@@ -133,12 +129,29 @@ function Tracker:NextSection(origin, done) -- Start the next lap, you know, yadd
 			cStats.Time += diff -- Comp. delay compensation
 		end
 		print(self.Player.Name.." finished Section "..tostring(self.Section - 1))
+		
+		events.Gamemodes.ReliableUpdateData:FireClient(self.Player,
+			{
+				Stats = {[self.Section - 1] = self.Stats[self.Section - 1]},
+				Section = self.Section
+			}
+		)
+		
 		self:UpdateScore()
 	end
 end
 
 function Tracker:Init()
 	local function increment(dt) -- For the timer, what else would it be?
+		events.Gamemodes.UpdateData:FireClient(self.Player,
+			{
+				Power = self.Power,
+				Intensity = self.Intensity,
+				Integrity = self.Integrity,
+				Origin = game.Workspace:GetServerTimeNow(),
+			}
+		)
+		
 		if self.Running == false then
 			return nil
 		end
@@ -280,6 +293,9 @@ function Tracker:Increment(val, noScaling)
 	end
 	
 	self.RankPoints += val
+	events.Gamemodes.ReliableUpdateData:FireClient(self.Player,
+		{RankPoints = self.RankPoints}
+	)
 	
 	self:UpdateScore()
 end
@@ -318,8 +334,18 @@ function Tracker:Pause(origin) -- Just for the timer lol
 
 	self.Running = false
 	if origin and self.Stats[self.Section].Time then
-		self.Stats[self.Section].Time -= (os.clock() - origin) -- Comp. delay compensation
+		self.Stats[self.Section].Time -= (game.Workspace:GetServerTimeNow() - origin) -- Comp. delay compensation
+		events.Gamemodes.ReliableUpdateData:FireClient(
+			self.Player,
+			{StopTime = game.Workspace:GetServerTimeNow() - (game.Workspace:GetServerTimeNow() - origin)}
+		)
+	else
+		events.Gamemodes.ReliableUpdateData:FireClient(
+			self.Player,
+			{StopTime = game.Workspace:GetServerTimeNow()}
+		)
 	end
+	
 	print(self.Player.Name.." paused")
 end
 
@@ -330,7 +356,16 @@ function Tracker:Resume(origin) -- same thing basically
 
 	self.Running = true
 	if origin and self.Stats[self.Section].Time then
-		self.Stats[self.Section].Time += (os.clock() - origin) -- Comp. delay compensation
+		self.Stats[self.Section].Time += (game.Workspace:GetServerTimeNow() - origin) -- Comp. delay compensation
+		events.Gamemodes.ReliableUpdateData:FireClient(
+			self.Player,
+			{StartTime = game.Workspace:GetServerTimeNow() + (game.Workspace:GetServerTimeNow() - origin)}
+		)
+	else
+		events.Gamemodes.ReliableUpdateData:FireClient(
+			self.Player,
+			{StartTime = game.Workspace:GetServerTimeNow()}
+		)
 	end
 end
 
@@ -402,6 +437,19 @@ function Tracker:Finalize(options) -- Ends everything and finalizes the player's
 	end
 
 	self:UpdateScore(true) -- Last check!
+	
+	events.Gamemodes.ReliableUpdateData:FireClient(
+		self.Player,
+		{
+			Stats = self.Stats,
+			TotalTime = self.TotalTime,
+			Section = self.Section,
+			Power = self.Power,
+			Integrity = self.Integrity,
+			RankPoints = self.RankPoints,
+			Alive = self.Alive,
+		}
+	)
 
 	-- Add "SURVIVED!" tag
 	local tag = Instance.new("BoolValue")
@@ -421,11 +469,7 @@ function Tracker:Finalize(options) -- Ends everything and finalizes the player's
 	-- Then the run ACCURACY and RANK
 	if options.Instant == true then
 		if self.Player.Character then
-			self.Player.Character:BreakJoints()
-			if self.Player.Character:FindFirstChild("Humanoid") then
-				self.Player.Character.Humanoid.Health = math.huge * -1
-				self.Player.Character.Humanoid:ChangeState(Enum.HumanoidStateType.Dead)
-			end
+			self.Player:LoadCharacterAsync()
 		end
 		rStorage.Events.Missions.AutoCrash:Fire(self.Player)
 		return nil
@@ -461,8 +505,23 @@ function module.StartRun(plr: Instance, gamemode, ...)
 	if trackers[plr] then
 		return -- nope.
 	end
+	if not Gamemodes:FindFirstChild(gamemode) then
+		return -- not valid gamemode
+	end
 	
 	trackers[plr] = Tracker.new(plr, gamemode, ...)
+end
+
+function module.Restart(plr)
+	if not trackers[plr] then
+		return -- Nothing to restart
+	end
+	
+	local mode = trackers[plr].Gamemode
+	trackers[plr]:Finalize({Instant = true, Discard = true})
+	trackers[plr]:Destroy()
+	events.Gamemodes.Restarting:FireClient(plr)
+	module.StartRun(plr, mode)
 end
 
 function module.Finalize(plr)
@@ -492,5 +551,9 @@ for i, v in pairs(exposed) do
 		end
 	end
 end
+
+events.Gamemodes.StartRequest.OnServerEvent:Connect(function(plr, ...)
+	module.StartRun(plr, ...)
+end)
 
 return module

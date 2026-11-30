@@ -14,7 +14,7 @@ local ProfileStore = require(script.Parent.ProfileStore)
 local modules = game:GetService("ServerScriptService"):WaitForChild("Modules")
 local bullet = require(ReplicatedStorage.Modules.Buffers)
 local DSHandler = require(ReplicatedStorage.DataStoreHandler)
-
+local Scorer = require(modules.Parent.Scorer)
 --// STATE
 local initiated = {}
 local initiating = {}
