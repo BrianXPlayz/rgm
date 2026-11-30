@@ -9,4 +9,3 @@ STATE MANAGER
 We actually track whether a player is in a gamemode.
 For maximum smoothness, you can 
 ]]
-

@@ -3069,6 +3069,8 @@ StarterGui/Popups/PopupHandler/ItemReplace/Frame/Title [TextLabel] pos(0, 0, 0, 
 StarterGui/Popups/PopupHandler/ItemReplace/Frame/UIScale [UIScale]
 StarterGui/Popups/PopupHandler/ItemReplace/Frame/UIStroke [UIStroke]
 StarterGui/Popups/PopupHandler/PopText [TextLabel] pos(0, 0, 0, 0) size(1, 0, 0, 0)
+StarterGui/TitleScreen [ScreenGui]
+StarterGui/TitleScreen/TextButton [TextButton] pos(0.5, 0, 0.5, 0) size(0, 200, 0, 50)
 StarterPack [StarterPack]
 StarterPlayer [StarterPlayer]
 StarterPlayer/StarterCharacterScripts [StarterCharacterScripts]
