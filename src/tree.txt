@@ -623,6 +623,7 @@ ReplicatedStorage/Events/Gamemodes/ReliableUpdateData [RemoteEvent]
 ReplicatedStorage/Events/Gamemodes/RestartRequest [RemoteEvent]
 ReplicatedStorage/Events/Gamemodes/Restarting [RemoteEvent]
 ReplicatedStorage/Events/Gamemodes/Scene [RemoteEvent]
+ReplicatedStorage/Events/Gamemodes/SettingVote [RemoteEvent]
 ReplicatedStorage/Events/Gamemodes/StartRequest [RemoteEvent]
 ReplicatedStorage/Events/Gamemodes/UpdateData [UnreliableRemoteEvent]
 ReplicatedStorage/Events/GetFiltered [RemoteFunction]
@@ -16887,6 +16888,16 @@ Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Go/Circle/UIStroke [UIStrok
 Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Go/Left [TextLabel] pos(0, 0, 0.55, 0) size(0.5, 0, 1.75, 0)
 Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Go/Right [TextLabel] pos(1, 0, 0.45, 0) size(0.5, 0, 1.75, 0)
 Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Go/UIGradient [UIGradient]
+Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Idle [Frame] pos(0, 0, 0, 0) size(1, 0, 1, 0)
+Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Idle/Circle [Frame] pos(0.5, 0, 0.5, 0) size(0.85, 0, 0.85, 0)
+Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Idle/Circle/Circle [Frame] pos(0.5, 0, 0.5, 0) size(0.8, 0, 0.8, 0)
+Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Idle/Circle/Circle/UICorner [UICorner]
+Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Idle/Circle/Circle/UIGradient [UIGradient]
+Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Idle/Circle/UICorner [UICorner]
+Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Idle/Circle/UIGradient [UIGradient]
+Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Idle/Heading [TextLabel] pos(0.5, 0, 0.1, 0) size(1, 0, 0.6, 0)
+Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Idle/Heading [TextLabel] pos(0.5, 0, 0.6, 0) size(1, 0, 0.3, 0)
+Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Idle/UIGradient [UIGradient]
 Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Ready [Frame] pos(0, 0, 0, 0) size(1, 0, 1, 0)
 Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Ready/Circle [Frame] pos(0.5, 0, 0.5, 0) size(0.8, 0, 0.8, 0)
 Workspace/StatusScreens/MainScreen/SurfaceGui/Popups/Ready/Circle/Circle [Frame] pos(0.5, 0, 0.5, 0) size(0.8, 0, 0.8, 0)

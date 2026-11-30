@@ -94,7 +94,7 @@ function module:Update(plr, key, value)
 	-- Mark aggregate as updated
 	aggregate = nil
 end
-game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("Missions"):WaitForChild("SettingVote").OnServerEvent:Connect(function(plr, ...)
+game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("Gamemodes"):WaitForChild("SettingVote").OnServerEvent:Connect(function(plr, ...)
 	module:Update(plr, ...)
 end)
 

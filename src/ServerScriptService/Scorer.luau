@@ -90,7 +90,7 @@ function Tracker.new(plr, gamemode)
 	self.Handler = require(Gamemodes[gamemode]).Initiate(self)
 	
 	events.Gamemodes.ModeStarted:FireClient(self.Player, self.Gamemode, self.StartTime)
-
+	
 	task.spawn(function() -- So the thread doesn't yield.
 		self:Init()
 	end)
@@ -362,8 +362,10 @@ function Tracker:Pause(origin) -- Just for the timer lol
 	events.Gamemodes.ReliableUpdateData:FireClient(
 		self.Player,
 		{	
-			Intervals = {
-				[self.Section] = intervals
+			Stats = {
+				[self.Section] = {
+					Intervals = intervals
+				}
 			},
 			ID = self.StartTime
 		}
@@ -387,8 +389,10 @@ function Tracker:Resume(origin) -- same thing basically
 	events.Gamemodes.ReliableUpdateData:FireClient(
 		self.Player,
 		{
-			Intervals = {
-				[self.Section] = intervals
+			Stats = {
+				[self.Section] = {
+					Intervals = intervals
+				}
 			},
 			ID = self.StartTime
 		}
