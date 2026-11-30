@@ -35,23 +35,44 @@ function format_int(number, places) -- credit to Bart Kiers
 	return minus .. int:reverse():gsub("^,", "") .. fraction
 end
 
-local lastHealth = math.huge
-function updateHealth()
-	if not char:FindFirstChild("Health") or char.Health.ClassName ~= "NumberValue" then return end
-	
-	info.HealthBar.Text.Text = tostring(math.round(char.Health.Value))
-	info.HealthBar.Value.Size = UDim2.fromScale(char.Health.Value / char.MaxHealth.Value, 1)
+function onChar(c)
+	char = c
+	local lastHealth = math.huge
+	local function updateHealth()
+		if not char:FindFirstChild("Health") or char.Health.ClassName ~= "NumberValue" then return end
+
+		info.HealthBar.Text.Text = tostring(math.round(char.Health.Value))
+		info.HealthBar.Value.Size = UDim2.fromScale(char.Health.Value / char.MaxHealth.Value, 1)
+	end
+
+	-- Wait for children
+	local function onChild(child)
+		if child.Name == "Health" or child.Name == "MaxHealth" then
+			child.Changed:Connect(updateHealth)
+			updateHealth()
+		end
+	end
+
+	char.ChildAdded:Connect(onChild)
+	for _, child in pairs(char:GetChildren()) do
+		onChild(child)
+	end
+	updateHealth()
 end
 
 local lastFlow = 100
-function updateFlow()
+local function updateFlow()
 	info.Flow.Text = string.format("<b>%*</b><font size='40'> FLOW</font>", format_int(plr.Flow.Value, 2))
 	info.FlowBar.Value.Size = UDim2.fromScale(plr.Flow.Value / 100, 1)
 end
 plr:WaitForChild("Flow").Changed:Connect(updateFlow)
+updateFlow()
+
+onChar(char)
+plr.CharacterAdded:Connect(onChar)
 
 function onStep()
-	local speed = char.PrimaryPart and char.PrimaryPart.AssemblyLinearVelocity.Magnitude or 0
+	local speed = char and char.PrimaryPart and char.PrimaryPart.AssemblyLinearVelocity.Magnitude or 0
 	speed = math.floor(speed)
 	
 	info.Speed.Text = string.format("<b>%*</b><font size='40'> SPD</font>", speed)
@@ -71,24 +92,9 @@ game:GetService("RunService").Heartbeat:Connect(onStep)
 local snapshot = game:GetService("Players"):GetUserThumbnailAsync(plr.UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size352x352)
 info.Player.Image = snapshot
 
--- Wait for children
-function onChild(child)
-	if child.Name == "Health" or child.Name == "MaxHealth" then
-		child.Changed:Connect(updateHealth)
-		updateHealth()
-	end
-end
-
-char.ChildAdded:Connect(onChild)
-for _, child in pairs(char:GetChildren()) do
-	onChild(child)
-end
-
-updateHealth()
-updateFlow()
-
-script.Parent:GetPropertyChangedSignal("Enabled"):Connect(function()
+function updateEnabled()
 	script.Parent.ServerSyncer.SetBusy:FireServer(script.Parent.Enabled)
-end)
+end
+script.Parent:GetPropertyChangedSignal("Enabled"):Connect(updateEnabled)
 
-script.Parent.ServerSyncer.SetBusy:FireServer(script.Parent.Enabled)
+updateEnabled()
