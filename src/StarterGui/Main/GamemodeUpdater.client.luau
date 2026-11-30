@@ -99,6 +99,9 @@ function update(theInfo, reliable)
 	preservedUpdate(theInfo, runStats)
 	
 	-- Update section times
+	if runStats.Stats == nil then
+		return -- No stats yet
+	end
 	for i, v in ipairs(runStats.Stats) do
 		if v.Intervals then
 			reconstructedTiming[i] = {
@@ -144,6 +147,8 @@ function mainUpdate(inst)
 		string.sub(rawTime, 1, -5),
 		string.sub(rawTime, -4)
 	)
+	
+	-- Sections 
 end
 
 const binds = {

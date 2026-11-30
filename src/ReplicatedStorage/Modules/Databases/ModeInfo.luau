@@ -5,7 +5,6 @@ local gamemodes = {
 		FullName = "Test",
 		Description = "dev test",
 		Goal = 5,
-		RankBounds = {0, 26},
 		Sections = {
 			{
 				Goal = 1,
@@ -22,8 +21,15 @@ local gamemodes = {
 				-- When survival = false, is time limit until failure
 			}
 		},
-		RankCurve = {
-			
+		Ranks = {
+			{
+				Value = "SUPER FIRED",
+				Threshold = 0,
+			},
+			{
+				Value = "GRAND DAD",
+				Threshold = 1,
+			},
 		},
 		IntensityCurve = {
 			{
@@ -39,8 +45,23 @@ local gamemodes = {
 				GraceMultiplier = 1,
 				DecayMultiplier = 1, -- Integrity damage
 				DamageMultiplier = 1, -- Player damage
+				GroupPercent = 0.3, -- % (0-1) of hazards spawned per group
 				-- Global multiplier for EVERYTHING. USE WITH CAUTION
 				RPMultiplier = 1,
+			},
+			{
+				-- INTENSITY LEVEL
+				-- It's up to each mode to determine how intensity is calculated
+				Degree = 1, -- Cosmetic
+
+				Min = 10,
+
+				-- Genuinely important stuff
+				WarnMultiplier = 0.2,
+				GraceMultiplier = 0.5,
+				DecayMultiplier = 3, -- Integrity damage
+				DamageMultiplier = 3, -- Player damage
+				GroupPercent = 1,
 			},
 		}
 	},

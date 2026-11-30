@@ -85,7 +85,7 @@ function Tracker.new(plr, gamemode)
 	end
 
 	self.Date = nil
-	self.Rank = "SUPER F" -- in case of unfinished
+	self.Rank = "SUPER FIRED" -- in case of unfinished
 	
 	self.Handler = require(Gamemodes[gamemode]).Initiate(self)
 	
@@ -277,12 +277,14 @@ function Tracker:UpdateScore(final) -- Does a full update of the player's score.
 	end
 
 	-- Recalculate, based on rank points, your rank
+	local temp = self.Info.Ranks[1]
 	for i, rankTable in ipairs(self.Info.Ranks) do
 		if self.RankPoints < rankTable.Threshold then
 			break
 		end
-		self.Rank = rankTable.Value
+		temp = rankTable.Value
 	end
+	self.Rank = temp
 	
 	-- Set section based on power generated
 	if self.Power > (self.Sections[self.Section].Goal or math.huge) then

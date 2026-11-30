@@ -93,7 +93,7 @@ local snapshot = game:GetService("Players"):GetUserThumbnailAsync(plr.UserId, En
 info.Player.Image = snapshot
 
 function updateEnabled()
-	script.Parent.ServerSyncer.SetBusy:FireServer(script.Parent.Enabled)
+	script.Parent.ServerSyncer.SetBusy:FireServer(char, script.Parent.Enabled)
 end
 script.Parent:GetPropertyChangedSignal("Enabled"):Connect(updateEnabled)
 
