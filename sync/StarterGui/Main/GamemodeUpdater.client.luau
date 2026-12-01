@@ -1,0 +1,601 @@
+-- Services
+local rStorage = game:GetService("ReplicatedStorage")
+local events = rStorage:WaitForChild("Events")
+local gEvents = events:WaitForChild("Gamemodes")
+local cService = game:GetService("CollectionService")
+local ts = game:GetService("TweenService")
+
+-- Modules
+local gInfo = require(rStorage:WaitForChild("Modules"):WaitForChild("Databases"):WaitForChild("ModeInfo"))
+local IntResolve = require(rStorage:WaitForChild("Modules"):WaitForChild("IntervalResolve"))
+
+-- Models & Elements
+local plr = game:GetService("Players").LocalPlayer
+local facility = nil
+local frame = script.Parent
+local popups = script.Parent:WaitForChild("Popups")
+
+local overlapInfo = OverlapParams.new()
+overlapInfo.FilterType = Enum.RaycastFilterType.Include
+overlapInfo.RespectCanCollide = false
+
+-- Stylesheets
+const degrees = {
+	[1] = {
+		Name = "FIRST DEGREE",
+		Symbol = "I",
+		Color = Color3.new(0.5, 1, 0.5),
+		Accent = Color3.new(0, 0, 0)
+	},
+	[2] = {
+		Name = "SECOND DEGREE",
+		Symbol = "II",
+		Color = Color3.new(1, 1, 0.50),
+		Accent = Color3.new(0, 0, 0)
+	},
+	[3] = {
+		Name = "THIRD DEGREE",
+		Symbol = "III",
+		Color = Color3.new(1, 0.5, 0),
+		Accent = Color3.new(0, 0, 0)
+	},
+	[4] = {
+		Name = "FOURTH DEGREE",
+		Symbol = "IV",
+		Color = Color3.new(1, 0.2, 0.2),
+		Accent = Color3.new(0, 0, 0)
+	},
+	[5] = {
+		Name = "FIFTH DEGREE",
+		Symbol = "V",
+		Color = Color3.new(0.6, 0.2, 1),
+		Accent = Color3.new(1, 1, 1)
+	},
+	[6] = {
+		Name = "SIXTH DEGREE",
+		Symbol = "X",
+		Color = Color3.new(),
+		Accent = Color3.new(1, 1, 1)
+	},
+	LimitedRush = {
+		Name = "SP. DEGREE",
+		Symbol = "LR",
+		Color = Color3.new(0.392157, 0.392157, 0.392157),
+		Accent = Color3.new(1, 1, 1)
+	},
+	PowerlessRush = {
+		Name = "SP. DEGREE",
+		Symbol = "PR",
+		Color = Color3.new(0, 0, 0),
+		Accent = Color3.new(1, 0, 1)
+	},
+	InfinityWar = {
+		Name = "??????",
+		Symbol = "!!",
+		Color = Color3.new(1, 1, 1),
+		Accent = Color3.new(1, 1, 1)
+	},
+}
+
+-- Tweens
+local infoIn = TweenInfo.new(0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.Out)
+local infoOut = TweenInfo.new(0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.In)
+local infoLine = TweenInfo.new(0.25)
+local infoPulse = TweenInfo.new(0.5, Enum.EasingStyle.Cubic, Enum.EasingDirection.Out, -1)
+
+local tweens = {
+	UI = {
+		In = {
+			Grading = ts:Create(frame.Grading, infoIn, {AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 0)}),
+			Info = ts:Create(frame.Info, infoIn, {AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 20, 1, -20)}),
+			Intensity = ts:Create(frame.Intensity, infoIn, {AnchorPoint = Vector2.new(0.5, 1)}),
+			IntensityWarn = ts:Create(frame.Intensity.Warning, infoIn, {AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -20, 1, -20)}),
+			IntensityBG = ts:Create(frame.Intensity.Background, infoIn, {AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -15, 1, -10)}),
+			Surge = ts:Create(frame.Surge, infoIn, {AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -20, 0.5, 0)})
+		},
+		Out = {
+			Grading = ts:Create(frame.Grading, infoIn, {AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, -0.05, 0)}),
+			Info = ts:Create(frame.Info, infoIn, {AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(0, -20, 1, 20)}),
+			Intensity = ts:Create(frame.Intensity, infoIn, {AnchorPoint = Vector2.new(0.5, 0)}),
+			IntensityWarn = ts:Create(frame.Intensity.Warning, infoIn, {AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -20, 1, 20)}),
+			IntensityBG = ts:Create(frame.Intensity.Background, infoIn, {AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -15, 1, 10)}),
+			Surge = ts:Create(frame.Surge, infoIn, {AnchorPoint = Vector2.new(0, 0), Position = UDim2.new(1, 20, 0.5, 0)})
+		}
+	},
+	Ready = {
+		Phase1 = {
+			TopIn = ts:Create(popups.Start.TopBar, infoIn, {AnchorPoint = Vector2.new(0, 0)}),
+			BotIn = ts:Create(popups.Start.BottomBar, infoIn, {AnchorPoint = Vector2.new(0, 1)}),
+			CamIn = ts:Create(game.Workspace.CurrentCamera, infoIn, {FieldOfView = 50})
+		},
+		Phase2 = {
+			TopOut = ts:Create(popups.Start.TopBar, infoOut, {AnchorPoint = Vector2.new(0, 1)}),
+			BotOut = ts:Create(popups.Start.BottomBar, infoOut, {AnchorPoint = Vector2.new(0, 0)}),
+			CamOut = ts:Create(game.Workspace.CurrentCamera, infoOut, {FieldOfView = 70}),
+			TextOut = ts:Create(popups.Start.ModeDescription, infoOut, {Position = UDim2.new(-0.05, 0, 0.8, -10), AnchorPoint = Vector2.new(1, 1)})
+		},
+		Count = {
+			GoIn = ts:Create(popups.Start.Count.Go, infoLine, {Position = UDim2.fromScale(0, 0)}),
+			ReadyOut = ts:Create(popups.Start.Count.Ready, infoLine, {Position = UDim2.fromScale(0, -1)}),
+		}
+	}
+}
+function playGroup(group)
+	for i, v in pairs(group) do
+		v:Play()
+	end
+end
+
+-- Tagged elements to update
+local cached = {
+	
+}
+
+-- Actual important shi hide
+const toolTypes = {
+	"Hammer", "Wrench", "Drill", "Saw"
+}
+local keybinds = script.Parent:WaitForChild("ServerSyncer"):WaitForChild("GetBinds"):InvokeServer()
+
+local runStats = {}
+local reconstructedTiming = {}
+local reconstructedTime = 0
+local runInfo = nil
+local latest = 0
+local currentStart = 0
+
+-- Helpers
+function dataUpdate(key, tablekey, val)
+	if key == nil then
+		keybinds = tablekey.Keybinds
+	elseif key == "Keybinds" and type(tablekey) == "table" and #tablekey == 1 then
+		keybinds[tablekey[1]] = val
+	end
+end
+rStorage.Events:WaitForChild("Datastore"):WaitForChild("OnUpdateClient").OnClientEvent:Connect(dataUpdate)
+
+function formatTime(val)
+	local mins = math.floor(val/60)
+	local secs = math.fmod(math.floor(val), 60)
+	local msec = math.fmod(math.floor(val * 1000), 1000)
+	local mString = tostring(msec)
+
+	if secs < 10 then
+		secs = "0"..tostring(secs)
+	end
+	for i = 1, 2 do
+		if msec < 10^i then
+			mString = "0"..mString
+		end
+	end
+	return tostring(mins)..":"..tostring(secs).."."..mString
+end
+function format_int(number, places) -- credit to Bart Kiers
+	if type(places) == "number" then
+		number = math.floor(number * 10^places)/10^places
+		local cutoffs = places
+		for i = 0, places do
+			if number == math.floor(number * 10^i)/10^i then -- round check
+				cutoffs = places - i
+				break
+			end
+		end
+
+		number = tostring(number)
+		if cutoffs == places then -- add decimal
+			number = number.."."
+		end
+
+		-- Now add zeroes
+		for i = 1, cutoffs do
+			number = number.."0"
+		end
+	end
+
+	local i, j, minus, int, fraction = tostring(number):find('([-]?)(%d+)([.]?%d*)')
+	-- reverse the int-string and append a comma to all blocks of 3 digits
+	int = int:reverse():gsub("(%d%d%d)", "%1,")
+	-- reverse the int-string back remove an optional comma and put the 
+	-- optional minus and fractional part back
+	return minus .. int:reverse():gsub("^,", "") .. fraction
+end
+
+-- Scene handling
+-- instead of cutscene handler, everything is inline
+function ready(startTime, gamemode)
+	startTime = startTime or game.Workspace:GetServerTimeNow() + 2.5
+	
+	task.spawn(function()
+		-- Workspace UI
+		local sScreen = facility.StatusScreens.MainScreen:WaitForChild("SurfaceGui")
+		sScreen.Popups.Idle.Visible = true
+		task.wait(1.5)
+		sScreen.Popups.Idle.Visible = false
+		sScreen.Popups.Ready.Visible = false
+		repeat
+			task.wait()
+		until game.Workspace:GetServerTimeNow() >= startTime - 0.25
+		sScreen.Popups.Ready.Visible = false
+		sScreen.Popups.Go.Visible = true
+		task.wait(1)
+		sScreen.Popups.Go.Visible = false
+	end)
+
+	-- reset state
+	popups.Start.Count.Visible = false
+	popups.Start.Count.Go.Position = UDim2.fromScale(0, 1)
+	popups.Start.Count.Ready.Position = UDim2.fromScale(0, 0)
+	popups.Start.TopBar.AnchorPoint = Vector2.new(0, 1)
+	popups.Start.BottomBar.AnchorPoint = Vector2.new(0, 0)
+	popups.Start.ModeDescription.Text1.Visible = false
+	popups.Start.ModeDescription.Text2.Visible = false
+	popups.Start.ModeDescription.Text3.Visible = false
+	popups.Start.ModeDescription.Position = UDim2.new(0.05, 0, 0.8, -10)
+	popups.Start.ModeDescription.AnchorPoint = Vector2.new(0, 1)
+	popups.Start.ModeDescription.Text3.Text = string.upper(gamemode)
+
+	popups.Start.Visible = true
+
+	-- do stuff
+	playGroup(tweens.UI.Out)
+	playGroup(tweens.Ready.Phase1)
+	for i = 1, 3 do
+		popups.Start.ModeDescription["Text"..i].Visible = true
+		task.wait(0.3)
+	end
+	task.wait(0.6)
+	popups.Start.Count.Visible = true
+	playGroup(tweens.Ready.Phase2)
+	repeat
+		task.wait()
+	until game.Workspace:GetServerTimeNow() >= startTime - 0.25
+	playGroup(tweens.Ready.Count)
+	task.wait(0.25)
+	playGroup(tweens.UI.In)
+	task.wait(0.75)
+	popups.Start.Visible = false
+end
+
+const binds = {
+	ReadyGo = ready
+}
+
+function startScene(name, ...)
+	if binds[name] then
+		task.spawn(binds[name], ...)
+	end
+end
+
+events:WaitForChild("Gamemodes"):WaitForChild("Scene").OnClientEvent:Connect(startScene)
+
+-- Updates
+function preservedUpdate(newInfo, parent)
+	-- Put ONLY changes in newInfo into parent
+	for i, v in pairs(newInfo) do
+		local trueKey = tonumber(i) or i
+		if type(v) == "table" then
+			parent[trueKey] = parent[trueKey] or {}
+			preservedUpdate(v, parent[trueKey])
+		else
+			parent[trueKey] = v
+		end
+	end
+	-- Because luau does pointers, it's edited in plce
+end
+
+-- Main loop
+function update(theInfo, reliable)
+	if not reliable then
+		if theInfo.Origin and theInfo.Origin < latest then
+			return -- OUT OF ORDER
+		elseif theInfo.Origin then
+			latest = theInfo.Origin
+		end
+	end
+	-- ID check
+	if theInfo.ID ~= currentStart then
+		return
+	end
+	
+	preservedUpdate(theInfo, runStats)
+	
+	-- Update section times
+	if theInfo.Stats == nil then
+		return -- No stats yet
+	end
+	for i, v in ipairs(runStats.Stats) do
+		if v.Intervals then
+			reconstructedTiming[i] = {
+				Banked = IntResolve.GetTime(v.Intervals, true),
+				Running = (v.Intervals[#v.Intervals] and (v.Intervals[#v.Intervals][2] == nil))
+			}
+		end
+	end
+end
+gEvents:WaitForChild("UpdateData").OnClientEvent:Connect(update)
+gEvents:WaitForChild("ReliableUpdateData").OnClientEvent:Connect(function(run)
+	update(run, true)
+end)
+
+function reset(gamemode, id)
+	runStats = {
+		Section = 1,
+	}
+	reconstructedTiming = {}
+	runInfo = gInfo:GetMode(gamemode)
+	reconstructedTime = 0
+	latest = 0
+	currentStart = id
+end
+gEvents:WaitForChild("ModeStarted").OnClientEvent:Connect(reset)
+
+-- GUI specific functionality
+function mainUpdate(inst)
+	-- Integrity update
+	if runStats.Integrity <= 25 then
+		inst.HP.TextColor3 = Color3.new(1, 0, 0)
+	end
+	inst.IntegBG.BackgroundTransparency = math.min(1, runStats.Integrity/50)
+
+	local rawInteg = format_int(runStats.Integrity, 2)
+	local rawTime = formatTime(reconstructedTime)
+	
+	inst.HP.Text = string.format(
+		"%*<font size='40'>%*%%</font>",
+		string.sub(rawInteg, 1, -4),
+		string.sub(rawInteg, -3)
+	)
+	inst.Time.Text = string.format(
+		"%*<font size='40'>%*</font>",
+		string.sub(rawTime, 1, -5),
+		string.sub(rawTime, -4)
+	)
+	
+	-- Sections update
+	inst.Split.Text = tostring(runStats.Section).."/"..tostring(#runInfo.Sections)
+	
+	-- Rank update
+	inst.Rank.Text = "N/A" -- PLACEHOLDEr
+	inst.RValue.Text = string.format(
+		"%*<font size='20'> <b>RP</b></font>",
+		format_int(runStats.RankPoints or 0, 2)
+	)
+end
+
+function splitUpdate(inst)
+	-- generate shi (hide) per section
+	inst.Power.Text = format_int(runStats.Power or 0, 2).." / "..format_int(runInfo.Goal, 2).." GW"
+	for i, v in ipairs(runInfo.Sections) do
+		if inst.List:FindFirstChild(tostring(i)) == nil then
+			local clone = script.SplitTemplate:Clone()
+			clone.Name = tostring(i)
+			clone.Parent = inst.List
+		end
+		local lastGoal = runInfo.Sections[i - 1] and runInfo.Sections[i - 1].Goal or 0
+		inst.List[tostring(i)].Size = UDim2.fromScale(
+			math.clamp((v.Goal - lastGoal) / (runInfo.Goal), 0, 1),
+			1
+		)
+		inst.LayoutOrder = i
+		
+		if runStats.Stats[i] then
+			inst.List[tostring(i)].BackgroundTransparency = 0.5
+			if runStats.Stats[i].Cool then
+				inst.List[tostring(i)].BackgroundColor3 = Color3.new(0, 1, 0)
+			elseif runStats.Stats[i].Stale then
+				inst.List[tostring(i)].BackgroundColor3 = Color3.new(1, 0, 0)
+			else
+				inst.List[tostring(i)].BackgroundColor3 = Color3.new(1, 1, 0)
+			end
+		else
+			inst.List[tostring(i)].BackgroundColor3 = Color3.new(1, 1, 0)
+			inst.List[tostring(i)].BackgroundTransparency = 1
+			inst.List[tostring(i)].Progress.Size = UDim2.fromScale(0, 1)
+			continue -- Not yet tracked
+		end
+		
+		inst.List[tostring(i)].Progress.BackgroundColor3 = inst.List[tostring(i)].BackgroundColor3
+		inst.List[tostring(i)].Progress.Size = UDim2.fromScale(
+			math.clamp((runStats.Power - lastGoal) / (v.Goal - lastGoal), 0, 1),
+			1
+		)
+	end
+end
+
+const updateBinds = {
+	Grading = mainUpdate,
+	Splits = splitUpdate,
+}
+
+function onRunGUI(gui)
+	if gui:GetAttribute("GUIType") == nil then
+		return nil
+	end
+	
+	if cached[gui:GetAttribute("GUIType")] == nil then
+		cached[gui:GetAttribute("GUIType")] = {}
+	end
+	cached[gui:GetAttribute("GUIType")][gui] = true
+	
+	local function onDest()
+		-- Uncache
+		cached[gui:GetAttribute("GUIType")][gui] = nil
+	end
+	gui.Destroying:Once(onDest)
+end
+
+for _, gui in pairs(cService:GetTagged("RunGUI")) do
+	onRunGUI(gui)
+end
+cService:GetInstanceAddedSignal("RunGUI"):Connect(onRunGUI)
+
+-- Hazards update
+local cInstances = {}
+local oConnections = {}
+local trackedOs = {} -- Tracked obstacles
+function input(inst)
+	if not trackedOs[inst] then
+		return -- Not active, CHEATER.
+	end
+	if inst:GetAttribute("State") == "Idle" then
+		return -- neither
+	end
+	
+	facility.Events.ObstacleTrigger:FireServer(inst)
+end
+
+function trackObstacle(inst, key)
+	if inst.ClassName ~= "Model" then
+		return -- Not an obstacle
+	end
+	
+	local pPart = inst.PrimaryPart
+	local wPart = script.Indicator:Clone()
+	wPart.Parent = inst:WaitForChild("WarnPart")
+	table.insert(cInstances, wPart)
+	local pulse = ts:Create(wPart:WaitForChild("DangerOutline"), infoPulse, {
+		Size = UDim2.new(1, 0, 1, 0)
+	})
+	
+	overlapInfo:AddToFilter(inst.PrimaryPart)
+	
+	local function stateChange()
+		if pPart:GetAttribute("Target") ~= nil and pPart:GetAttribute("Target") ~= 0 and pPart:GetAttribute("Target") ~= plr.UserId then
+			trackedOs[inst] = nil
+			return -- Targeting someone else
+		end
+		local state = pPart:GetAttribute("State")
+		-- Danger pulse
+		wPart.DangerOutline.Visible = (state == "Damaging")
+		if state ~= "Damaging" then
+			pulse:Cancel()
+			wPart.DangerOutline.Size = UDim2.new(2/3, 0, 2/3, 0)
+		else
+			pulse:Play()
+		end
+		
+		trackedOs[inst] = (state ~= "Idle" and true or nil)
+		inst.PrimaryPart.Prompt.Enabled = (state ~= "Idle")
+		inst.PrimaryPart.Prompt.ObjectText = tostring(pPart:GetAttribute("Tool"))
+		inst.PrimaryPart.Prompt.ActionText = "Repair"
+		
+		if runInfo and runInfo.Sections[runStats.Section].SeismicShift then
+			-- Scrambled eggs
+			pPart.Prompt.KeyboardKeyCode = Enum.KeyCode:FromName(
+				keybinds[toolTypes[math.random(1, #toolTypes)]]
+			)
+		else
+			pPart.Prompt.KeyboardKeyCode = Enum.KeyCode:FromName(
+				keybinds[pPart:GetAttribute("Tool") or "Saw"]
+			)
+		end
+		if state == "Idle" then
+			wPart.Enabled = false
+			return -- All done
+		end
+		
+		-- Warn/active times
+		wPart.Activated.Visible = (state == "Activated")
+		wPart.Warning.Visible = (state == "Warning")
+		wPart.Damaging.Visible = (state == "Damaging")
+		wPart.Enabled = true
+	end
+	table.insert(oConnections, pPart:GetAttributeChangedSignal("State"):Connect(stateChange))
+	table.insert(oConnections, pPart:WaitForChild("Prompt").Triggered:Connect(function()
+		input(inst)
+	end))
+
+	stateChange()
+end
+
+function updateFacility()
+	local key = plr:FindFirstChild("VersusID") and plr.VersusID.Value or plr.Name
+	if facility and key == facility.Name then
+		return
+	end
+	
+	facility = game.Workspace.Facilities:FindFirstChild(key)
+	
+	-- Remove stuff from ye olde facility
+	for _, inst in ipairs(oConnections) do
+		inst:Disconnect()
+		inst = nil
+	end
+	for _, inst in pairs(trackedOs) do
+		inst = nil
+	end
+	for _, inst in pairs(cInstances) do
+		inst:Destroy()
+	end
+	
+	for _, obst in pairs(facility.Obstacles:GetDescendants()) do
+		trackObstacle(obst, key)
+	end
+	table.insert(oConnections, facility.Obstacles.DescendantAdded:Connect(function(obst)
+		trackObstacle(obst, key)
+	end))
+end
+
+-- Initial tracking
+game.Workspace:WaitForChild("Facilities"):WaitForChild(plr.Name)
+updateFacility()
+plr.ChildAdded:Connect(updateFacility)
+plr.ChildRemoved:Connect(updateFacility)
+
+function tickUpdate(dt)
+	if runStats.Stats == nil then
+		return -- Not in a run
+	end
+
+	-- Recalculate total time
+	local gst = game.Workspace:GetServerTimeNow()
+	local tempSum = 0
+	for i, v in ipairs(reconstructedTiming) do
+		tempSum += v.Banked
+		if v.Running and runStats.Stats[i].Intervals then
+			tempSum += (gst - runStats.Stats[i].Intervals[#runStats.Stats[i].Intervals][1])
+		end
+	end
+	reconstructedTime = tempSum
+
+	for name, list in pairs(cached) do
+		for gui, _ in pairs(list) do
+			updateBinds[name](gui)
+		end
+	end
+	
+	for inst, _ in pairs(trackedOs) do
+		local tPercent = -1 -- Default to no change
+		if inst.PrimaryPart:GetAttribute("State") == "Warning" then
+			tPercent = (inst.PrimaryPart:GetAttribute("ActiveTime") - gst)
+				/(inst.PrimaryPart:GetAttribute("ActiveTime") - inst.PrimaryPart:GetAttribute("StartTime"))
+			tPercent = math.clamp(1 - tPercent, 0, 1)
+		elseif inst.PrimaryPart:GetAttribute("State") == "Activated" then
+			tPercent = (inst.PrimaryPart:GetAttribute("DamageTime") - gst)
+				/(inst.PrimaryPart:GetAttribute("DamageTime") - inst.PrimaryPart:GetAttribute("ActiveTime"))
+			tPercent = math.clamp(1 - tPercent, 0, 1)
+		end
+		
+		if tPercent >= 0 then
+			inst.WarnPart.Indicator[inst.PrimaryPart:GetAttribute("State")].Progress.Size = UDim2.fromScale(tPercent, 1)
+		end
+	end
+	
+	-- Set intensity info
+	local degree = runStats.IntensityInfo and runStats.IntensityInfo.Degree or 1
+	degree = degrees[degree] -- chai tea
+	frame.Intensity.BackgroundColor3 = degree.Color
+	frame.Intensity.Warning.Title.Text = degree.Name
+	frame.Intensity.Warning.Value.Text = format_int(runStats.Intensity or 0, 2)
+	frame.Intensity.Background.Text = degree.Symbol
+	
+	for i, v in ipairs(frame.Intensity:GetDescendants()) do
+		if v:IsA("TextLabel") then
+			v.TextColor3 = degree.Color
+			v.TextStrokeColor3 = degree.Accent
+		end
+	end
+end
+game:GetService("RunService").Heartbeat:Connect(tickUpdate)
+
+playGroup(tweens.UI.Out)

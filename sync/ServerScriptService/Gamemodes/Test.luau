@@ -1,0 +1,131 @@
+local module = {}
+
+local rStorage = game:GetService("ReplicatedStorage")
+local sStorage = game:GetService("ServerStorage")
+local events = rStorage:WaitForChild("Events")
+local Scorer = require(game:GetService("ServerScriptService"):WaitForChild("Scorer"))
+local facilityPack = require(game:GetService("ServerScriptService"):WaitForChild("FacilityPack"))
+
+local trackers = Scorer:GetLink()
+local sequences = {} -- [plr] = copy
+
+const baseValues = {
+	BrokenPipe = {
+		Power = 0.01,
+		RP = 0.05,
+	},
+	Enemy = {
+		
+	}
+}
+
+function module.Initiate(tracker)
+	local plr = tracker.Player
+	if sequences[plr] then
+		return
+	end
+	
+	local facility = game.Workspace.Facilities:FindFirstChild(plr.Name)
+	if not facility then
+		return
+	end
+	local handler = facilityPack.Initiate(facility)
+	
+	local connections = {}
+	
+	-- Generate everything that the scorer needs to see.
+	local mainThread = nil
+	local mainSequence = function()	
+		-- Main sequence
+		task.spawn(function()
+			-- Obstacle chaining
+			while true do
+				local res = handler.ObstacleManager.Chain(plr, 1, 1)
+				task.wait()
+			end
+		end)
+	end
+	local start = function()
+		-- Starting sequence
+		local char = plr.Character or plr.CharacterAdded:Wait()
+		repeat
+			char.CharacterHandler:WaitForChild("StateManager").SetState:Fire("Ultimate")
+			char.CharacterHandler:WaitForChild("StateManager").SetLastIdle:Fire("Ultimate")
+			task.wait()
+		until char.CharacterState.Value == "Ultimate"
+
+		local startTime = game.Workspace:GetServerTimeNow() + 2.5
+		events.Gamemodes.Scene:FireClient(plr, "ReadyGo", startTime, tracker.Gamemode)
+		repeat
+			task.wait()
+		until game.Workspace:GetServerTimeNow() >= startTime
+		tracker:Resume(startTime)
+
+		repeat
+			char.CharacterHandler:WaitForChild("StateManager").SetState:Fire("Idle")
+			char.CharacterHandler:WaitForChild("StateManager").SetLastIdle:Fire("Idle")
+			task.wait()
+		until char.CharacterState.Value == "Idle"
+		
+		mainThread = task.spawn(mainSequence)
+	end
+	local function update(dt)
+		local retState = {
+			Power = 1,
+			Integrity = 0
+		}
+		
+		local obstacleStats = handler.ObstacleManager.Update(dt)
+		for i, v in pairs(obstacleStats) do
+			-- Find stuff impacted by YOU!
+			if i == 0 or i == plr.UserId then
+				retState.Power -= v.Power or 0 -- Power sapped
+				retState.Integrity -= v.Damage or 0 -- Damage taken
+			end
+		end
+		
+		-- not in every gamemode but
+		retState.Power = math.max(0, retState.Power)
+		retState.Power *= tracker.Sections[tracker.Section].PowerGen
+		retState.Power *= dt
+		
+		if retState.Integrity == 0 then
+			-- Passive regen
+			retState.Integrity = tracker.IntensityInfo.Regen
+		end
+		
+		return retState
+	end
+	local function onClear(inst, p, origin)
+		if p ~= plr then
+			return -- not mine
+		end
+		
+		-- PLACEHOLDER CODE
+		local class = inst:GetAttribute("Class") or "BrokenPipe"
+		local values = baseValues[class]
+		tracker:Increment(values.RP)
+		tracker:AddPower(values.Power)
+	end
+	table.insert(connections, facility.Events.ObstacleClear.Event:Connect(onClear))
+	
+	local function cleanup()
+		for i, v in pairs(connections) do
+			v:Disconnect()
+		end
+		sequences[plr] = nil
+		if mainThread then
+			task.cancel(mainThread)
+		end
+	end
+	local returnSequence = {
+		Start = start,
+		Update = update,
+		OnEnd = cleanup,
+	}
+	
+	sequences[plr] = returnSequence
+	return returnSequence
+end
+
+return module

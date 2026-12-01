@@ -1,0 +1,439 @@
+local module = {}
+
+-- Services
+const sStorage = game:GetService("ServerStorage")
+const rStorage = game:GetService("ReplicatedStorage")
+const events = rStorage:WaitForChild("Events")
+const sScriptService = game:GetService("ServerScriptService")
+const Scorer = require(sScriptService:WaitForChild("Scorer"))
+
+-- VERY IMPORTANT: Adjacency Matrix (?)
+const matrix = {
+	ReactorControl = {
+		MainLobby = "EdgeA"
+	},
+	MainLobby = {
+		ReactorControl = "EdgeA",
+		MiscLabs = "EdgeB",
+		MaintenanceJunction = "EdgeC",
+		FuelLabs = "EdgeD",
+	},
+	MiscLabs = {
+		MainLobby = "EdgeB",
+		SciJunction = "EdgeE",
+	},
+	MaintenanceJunction = {
+		ReacOpsHQ = "EdgeF",
+		MainLobby = "EdgeC",
+		Cafeteria = "EdgeG",
+		MaintenanceHQ = "EdgeH",
+	},
+	MaintenanceHQ = {
+		MaintenanceJunction = "EdgeH"
+	},
+	Cafeteria = {
+		MaintenanceJunction = "EdgeG"
+	},
+	ReacOpsHQ = {
+		MaintenanceJunction = "EdgeF",
+		StorageA = "EdgeI",
+		LiquidTanks = "EdgeJ",
+	},
+	SciJunction = {
+		MiscLabs = "EdgeE",
+		FuelLabs = "EdgeK",
+		Server = "EdgeL",
+		Turbine = "EdgeM",
+	},
+	FuelLabs = {
+		SciJunction = "EdgeK",
+		MainLobby = "EdgeD",
+		StorageB = "EdgeN",
+	},
+	Server = {
+		SciJunction = "EdgeL",
+	},
+	Turbine = {
+		SciJunction = "EdgeM",
+		Entrance = "EdgeO"
+	},
+	StorageB = {
+		FuelLabs = "EdgeN",
+		Entrance = "EdgeQ",
+		BreakRoom = "EdgeS",
+	},
+	BreakRoom = {
+		StorageB = "EdgeS",
+		Entrance = "EdgeT",
+		MiningOps = "EdgeU",
+		Conference = "EdgeV",
+	},
+	Conference = {
+		BreakRoom = "EdgeV",
+		MiningOps = "EdgeW",
+		Entrance = "EdgeX",
+	},
+	MiningOps = {
+		Conference = "EdgeW",
+		BreakRoom = "EdgeU",
+		Entrance = "EdgeY",
+		StorageA = "EdgeZ",
+	},
+	StorageA = {
+		ReacOpsHQ = "EdgeI",
+		MiningOps = "EdgeZ",
+	},
+	LiquidTanks = {
+		ReacOpsHQ = "EdgeJ"
+	},
+	Entrance = {
+		MiningOps = "EdgeY",
+		Conference = "EdgeX",
+		BreakRoom = "EdgeT",
+		StorageB = "EdgeQ",
+		Turbine = "EdgeO"
+	},
+	
+}
+const edges = {
+	EdgeA = {"EdgeA"}, -- ReactorControl - MainLobby
+	EdgeB = {}, -- MainLobby - MiscLabs
+	EdgeC = {}, -- MainLobby - MaintenanceJunction
+	EdgeD = {}, -- MainLobby - FuelLabs
+	EdgeE = {}, -- MiscLabs - SciJunction
+	EdgeF = {}, -- ReacOpsHQ - MaintenanceJunction
+	EdgeG = {}, -- MaintenanceJunction - Cafeteria
+	EdgeH = {}, -- MaintenanceJunction - MaintenanceHQ
+	EdgeI = {}, -- ReacOpsHQ - StorageA
+	EdgeJ = {}, -- ReacOpsHQ - LiquidTanks
+	EdgeK = {}, -- FuelLabs - SciJunction
+	EdgeL = {}, -- SciJunction - Server
+	EdgeM = {}, -- SciJunction - Turbine
+	EdgeN = {}, -- StorageB - FuelLabs
+	EdgeO = {}, -- Turbine - Entrance
+	EdgeQ = {}, -- StorageB - Entrance
+	EdgeS = {}, -- BreakRoom - StorageB
+	EdgeT = {}, -- BreakRoom - Entrance
+	EdgeU = {}, -- MiningOps - BreakRoom
+	EdgeV = {}, -- Conference - BreakRoom
+	EdgeW = {}, -- MiningOps - Conference
+	EdgeX = {}, -- Conference - Entrance
+	EdgeY = {}, -- MiningOps - Entrance
+	EdgeZ = {}, -- StorageA - MiningOps
+}
+
+const classes = {
+	-- [ClassName] = {Warning, Active}
+	PipeLeak = {
+		Tool = "Saw", -- What tool is needed to clear (ignored in seismic shuffle)
+	
+		WarnTime = 2,
+		ActiveTime = 10,
+		DamageRate = true, -- Damage is dealt PER SECOND
+		Damage = 2.5, -- Per second. Otherwise a 1-time decrease
+		
+		ActiveDrain = 0.025, -- % of total power gen
+		DamagingDrain = 0.05, -- % of total power gen
+	}
+}
+
+const states = {
+	Idle = true,
+	Warning = true,
+	Active = true,
+	Damaging = true
+}
+
+local link = Scorer:GetLink()
+
+function skibidiShuffle(original)
+	local copy = table.clone(original)
+	local ret = {}
+	for i = 1, #original do
+		local index = math.random(1, #copy)
+		table.insert(ret, copy[index])
+		table.remove(copy, index)
+	end
+	return ret
+end
+
+function module.Initiate(facility)
+	local retState = {}
+	local connections = {}
+	
+	local obstacles = facility:WaitForChild("Obstacles")
+	local active = {} -- Active obstacles
+	
+	local chains = {} -- For players chaining obstacles
+	local chaining = {}
+	local cancelRequests = {}
+	
+	-- LITERALLY everything is in here
+	function retState.ToggleObstacle(inst, state, plr)
+		if inst.PrimaryPart == nil then
+			return nil
+		end
+		
+		local pPart = inst.PrimaryPart
+		if pPart:GetAttribute("State") == nil then
+			pPart:SetAttribute("State", "Idle")
+		end
+		local class = classes[pPart:GetAttribute("Class")]
+		if class == nil then
+			warn("Obstacle "..inst.Name.." is an invalid class, "..pPart:GetAttribute("Class"))
+		end
+		
+		local aMult, dMult
+		if plr and link[plr] then
+			aMult = link[plr].IntensityInfo.WarnMultiplier or 1
+			dMult = link[plr].IntensityInfo.GraceMultiplier or 1
+		end
+		
+		local origin = game.Workspace:GetServerTimeNow()
+		
+		pPart:SetAttribute("Tool", class.Tool)
+		
+		if state == true then -- Set deadlines
+			pPart:SetAttribute("Target", plr and plr.UserId or 0)
+			pPart:SetAttribute("State", "Warning")
+			pPart:SetAttribute("StartTime", origin)
+			pPart:SetAttribute("ActiveTime", origin + 
+				class.WarnTime * (aMult or 1)
+			)
+			pPart:SetAttribute("DamageTime", origin + 
+				class.WarnTime * (aMult or 1) + class.ActiveTime * (dMult or 1)
+			)
+			active[inst] = true
+		else
+			if pPart:GetAttribute("State") ~= "Idle" then
+				local user = pPart:GetAttribute("Target")
+				if plr and user ~= 0 and user ~= nil and user ~= plr.UserId then
+					-- WRONG PERSON
+					return
+				end
+			end
+			pPart:SetAttribute("Target", nil)
+			pPart:SetAttribute("State", "Idle")
+			pPart:SetAttribute("StartTime", nil)
+			pPart:SetAttribute("ActiveTime", nil)
+			pPart:SetAttribute("DamageTime", nil)
+			active[inst] = nil
+		end
+	end
+	
+	function retState.ToggleMultiple(group, state, plr)
+		for _, inst in ipairs(group) do
+			if inst.ClassName == "Model" then
+				retState.ToggleObstacle(inst, state, plr)
+			end
+		end
+	end
+	
+	function retState.Chain(plr, length, percent)
+		if chaining[plr] == true then return end -- Chaining in progress
+		local success, _ = pcall(function()
+			chaining[plr] = true
+
+			if chains[plr] == nil then
+				chains[plr] = "ReactorControl"
+			end
+
+			local usedUp = {} -- Do not repeat segments
+			local sequence = {} -- Sequence of edges
+			local triggers = {} -- Groups to trigger, in order.
+			for i = 1, length do -- Length is CONTINUOUS.
+				-- Current = the VERTEX
+				local current = matrix[sequence[i - 1] or chains[plr]]
+				-- Get all the connections there are
+				local possibilities = {}
+				for key, val in pairs(current) do -- O(n) sadly
+					table.insert(possibilities, key)
+				end
+
+				local index = nil
+				for j = 1, #possibilities do -- Select a random segment
+					index = math.random(1, #possibilities) -- Number
+					-- Current[possibilities[index]] is an EDGE
+					if table.find(usedUp, current[possibilities[index]]) == nil then
+						table.insert(usedUp, current[possibilities[index]])
+						break
+					end
+					if #possibilities == 1 then break end -- Fallback
+					table.remove(possibilities, index)
+				end
+				-- Fallback ensures there IS a target. This is safe.
+				sequence[i] = possibilities[index]
+				triggers[i] = edges[current[possibilities[index]]]
+			end
+
+			local total = {}
+			-- O(n^??????)
+			for i = 1, #triggers do
+				-- Ugly but it's the only way
+				for order, groupName in ipairs(triggers[i]) do
+					if obstacles:FindFirstChild(groupName) == nil then
+						continue -- nope
+					end
+					for _, inst in ipairs(obstacles[groupName]:GetChildren()) do
+						if inst.PrimaryPart:GetAttribute("State") and inst.PrimaryPart:GetAttribute("State") ~= "Idle" then
+							continue -- Only count inactives
+						end
+						if not table.find(total, inst) then
+							table.insert(total, inst)
+						end
+					end
+				end
+			end
+
+			total = skibidiShuffle(total)
+			local count = 0
+			local remaining = 0
+			for i, inst in ipairs(total) do
+				retState.ToggleObstacle(inst, true, plr)
+				remaining += 1
+
+				-- MAXIMUM SCUFFED ACTIVATE
+				local waitOnComp
+				waitOnComp = inst.PrimaryPart:GetAttributeChangedSignal("State"):Connect(function()
+					if inst.PrimaryPart:GetAttribute("State") == "Idle" then
+						remaining -= 1
+						if table.find(connections, waitOnComp) then
+							table.remove(connections, table.find(connections, waitOnComp)) -- Remove connection
+						end
+						waitOnComp:Disconnect()
+					end
+				end)
+				table.insert(connections, waitOnComp)
+				task.wait(0.15)
+				if cancelRequests[plr] then
+					break
+				end
+				count += 1 -- Only idle counts
+
+				if count >= math.ceil(#total * percent) then
+					break -- Done
+				end
+			end
+
+			-- Thanks to MAXIMUM SCUFF this is 0 when all hazards go idle by any way
+			repeat
+				task.wait()
+			until remaining == 0 or cancelRequests[plr]
+
+			for i, inst in ipairs(total) do
+				if inst.PrimaryPart:GetAttribute("Target") == 0 or inst.PrimaryPart:GetAttribute("Target") == plr.UserId then
+					retState.ToggleObstacle(inst, false)
+				end
+			end
+
+			if remaining == 0 then
+				chains[plr] = sequence[#sequence]
+			end
+		end)
+		
+		cancelRequests[plr] = nil
+		chaining[plr] = false
+		return success -- Chain complete. Ready for next.
+	end
+	
+	function retState.CancelChain(plr)
+		if chaining[plr] then
+			cancelRequests[plr] = true
+		end
+	end
+	
+	function retState.Update(dt)
+		-- Change states of every obstacle + calculate damage taken
+		local st = game.Workspace:GetServerTimeNow()
+		local rStats = {} -- Impact on each
+		
+		for inst, isActive in pairs(active) do
+			local state = inst.PrimaryPart:GetAttribute("State")
+			local class = classes[inst.PrimaryPart:GetAttribute("Class")]
+			local ID = inst.PrimaryPart:GetAttribute("Target")
+			
+			if rStats[ID] == nil then
+				rStats[ID] = {Power = 0, Damage = 0}
+			end
+			
+			if state == "Warning" then
+				if st >= inst.PrimaryPart:GetAttribute("ActiveTime") then
+					inst.PrimaryPart:SetAttribute("State", "Activated")
+				end
+			elseif state == "Activated" then
+				if st >= inst.PrimaryPart:GetAttribute("DamageTime") then
+					if not class.DamageRate then -- One-off damage
+						rStats[ID].Damage += (class.Damage)
+						retState.ToggleObstacle(inst, false)
+					else
+						inst.PrimaryPart:SetAttribute("State", "Damaging")
+					end
+				end
+				-- Add up to total damage
+				rStats[ID].Power += (class.ActiveDrain)
+			elseif state == "Damaging" then
+				rStats[ID].Power += (class.DamagingDrain)
+				if class.DamageRate then
+					rStats[ID].Damage += (class.Damage * dt)
+				end
+			end
+		end
+		return rStats
+	end
+	
+	function retState.Reset(plr)
+		if typeof(plr) == "Instance" then
+			plr = {plr}
+		end
+		
+		for i, v in plr do
+			if typeof(v) == "Instance" then
+				task.spawn(function()
+					chains[v] = "ReactorControl"
+					if chaining[v] then
+						cancelRequests[v] = true
+						repeat
+							task.wait()
+						until chaining[v] == false
+					end
+					chaining[v] = false
+					cancelRequests[v] = nil
+				end)
+			end
+		end
+		
+		retState.ToggleMultiple(obstacles:GetDescendants(), false)
+	end
+	
+	local function onClear(credit, inst)
+		if inst.PrimaryPart == nil or inst.PrimaryPart:GetAttribute("State") == "Idle" then
+			return nil -- Not clearable
+		end
+		
+		if inst.PrimaryPart:GetAttribute("Target") and credit then
+			if inst.PrimaryPart:GetAttribute("Target") ~= 0
+				and inst.PrimaryPart:GetAttribute("Target") ~= credit.UserId then
+				return nil -- Not the owner
+			end
+		end
+		
+		local origin = inst.PrimaryPart:GetAttribute("State")
+		facility.Events.ObstacleClear:Fire(inst, credit, origin)
+		retState.ToggleObstacle(inst, false, credit)
+	end
+	table.insert(connections, facility:WaitForChild("Events"):WaitForChild("ObstacleTrigger").OnServerEvent:Connect(onClear))
+	
+	-- After the player leaves
+	local function cleanup()
+		for i, v in pairs(connections) do
+			v:Disconnect()
+		end
+		-- not much you have to do, the entire thing is destroyed
+	end
+	
+	facility.Destroying:Once(cleanup)
+	
+	return retState
+end
+
+return module
