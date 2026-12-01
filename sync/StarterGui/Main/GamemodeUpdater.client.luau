@@ -102,6 +102,10 @@ local tweens = {
 			Surge = ts:Create(frame.Surge, infoIn, {AnchorPoint = Vector2.new(0, 0), Position = UDim2.new(1, 20, 0.5, 0)})
 		}
 	},
+	Split = {
+		In = ts:Create(popups.SplitTime, infoIn, {AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5)}),
+		Out = ts:Create(popups.SplitTime, infoOut, {AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromScale(-0.05, 0.5)}),
+	},
 	Ready = {
 		Phase1 = {
 			TopIn = ts:Create(popups.Start.TopBar, infoIn, {AnchorPoint = Vector2.new(0, 0)}),
@@ -202,23 +206,110 @@ end
 
 -- Scene handling
 -- instead of cutscene handler, everything is inline
+function cool(section)
+	-- section is optional
+	section = section or runStats.Section
+	-- Workspace UI
+	local sScreen = facility.StatusScreens.MainScreen:WaitForChild("SurfaceGui"):WaitForChild("Popups")
+	local tempTweens = {
+		ts:Create(sScreen.Cool, infoIn, {Position = UDim2.fromScale(0, 0)}),
+		ts:Create(sScreen.Cool, infoOut, {Position = UDim2.fromScale(-1, 0)}),
+	}
+	sScreen.Cool.Position = UDim2.fromScale(1, 0)
+	
+	-- Set time
+	popups.SplitTime.Cool.Visible = true
+	popups.SplitTime.Stale.Visible = false
+	popups.SplitTime.Cool.Time.Text = formatTime(runStats[section].Time).." / "..formatTime(runInfo.Sections[section].Cool)
+	sScreen.Cool.Time.Text = popups.SplitTime.Cool.Time.Text
+	
+	tempTweens[1]:Play()
+	tweens.Split.In:Play()
+	task.wait(2)
+	tweens.Split.Out:Play()
+	tempTweens[2]:Play()
+
+	for i, tween in ipairs(tempTweens) do
+		tween:Destroy()
+	end
+end
+
+function stale(section)
+	-- section is optional
+	section = section or runStats.Section
+	-- Workspace UI
+	local sScreen = facility.StatusScreens.MainScreen:WaitForChild("SurfaceGui"):WaitForChild("Popups")
+	local tempTweens = {
+		ts:Create(sScreen.Stale, infoIn, {Position = UDim2.fromScale(0, 0)}),
+		ts:Create(sScreen.Stale, infoOut, {Position = UDim2.fromScale(-1, 0)}),
+	}
+	sScreen.Stale.Position = UDim2.fromScale(1, 0)
+
+	-- Set time
+	popups.SplitTime.Stale.Visible = true
+	popups.SplitTime.Cool.Visible = false
+	popups.SplitTime.Stale.Time.Text = formatTime(runStats.Sections[section].Time).." / "..formatTime(runInfo.Sections[section].Stale)
+	sScreen.Stale.Time.Text = popups.SplitTime.Stale.Time.Text
+
+	tempTweens[1]:Play()
+	tweens.Split.In:Play()
+	task.wait(2)
+	tweens.Split.Out:Play()
+	tempTweens[2]:Play()
+
+	for i, tween in ipairs(tempTweens) do
+		tween:Destroy()
+	end
+end
+
 function ready(startTime, gamemode)
 	startTime = startTime or game.Workspace:GetServerTimeNow() + 2.5
 	
 	task.spawn(function()
 		-- Workspace UI
+		local tempTweens = {}
 		local sScreen = facility.StatusScreens.MainScreen:WaitForChild("SurfaceGui")
 		sScreen.Popups.Idle.Visible = true
 		task.wait(1.5)
 		sScreen.Popups.Idle.Visible = false
-		sScreen.Popups.Ready.Visible = false
+		
+		-- READY
+		sScreen.Popups.Ready.Circle.Size = UDim2.fromScale(0, 0)
+		sScreen.Popups.Ready.Visible = true
+		table.insert(tempTweens, 
+			ts:Create(sScreen.Popups.Ready.Circle, TweenInfo.new(0.5, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Size = UDim2.fromScale(0.8, 0.8)})
+		)
+		tempTweens[1]:Play()
 		repeat
 			task.wait()
 		until game.Workspace:GetServerTimeNow() >= startTime - 0.25
-		sScreen.Popups.Ready.Visible = false
+		
+		sScreen.Popups.Go.Circle.Size = UDim2.fromScale(0, 0)
+		sScreen.Popups.Go.Circle.Visible = false
+		sScreen.Popups.Go.BackgroundTransparency = 1
+		sScreen.Popups.Go.Left.AnchorPoint = Vector2.new(1, 0.5)
+		sScreen.Popups.Go.Right.AnchorPoint = Vector2.new(0, 0.5)
+		tempTweens[2] = ts:Create(sScreen.Popups.Go.Left, TweenInfo.new(0.25, Enum.EasingStyle.Quart, Enum.EasingDirection.In), {AnchorPoint = Vector2.new(0, 0.5)})
+		tempTweens[3] = ts:Create(sScreen.Popups.Go.Right, TweenInfo.new(0.25, Enum.EasingStyle.Quart, Enum.EasingDirection.In), {AnchorPoint = Vector2.new(1, 0.5)})
+		tempTweens[2]:Play()
+		tempTweens[3]:Play()
+		
 		sScreen.Popups.Go.Visible = true
-		task.wait(1)
+		task.wait(0.25)
+		sScreen.Popups.Ready.Visible = false
+		sScreen.Popups.Go.BackgroundTransparency = 0
+		sScreen.Popups.Go.Circle.Visible = true
+		sScreen.Popups.Go.Circle.UIStroke.Transparency = 0
+		tempTweens[4] = ts:Create(sScreen.Popups.Go.Circle, TweenInfo.new(0.5, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Size = UDim2.fromScale(0.6, 0.6)})
+		tempTweens[5] = ts:Create(sScreen.Popups.Go.Circle.UIStroke, TweenInfo.new(0.5), {Transparency = 1})
+		
+		tempTweens[4]:Play()
+		tempTweens[5]:Play()
+		task.wait(0.75)
 		sScreen.Popups.Go.Visible = false
+		for i, tween in ipairs(tempTweens) do
+			tween:Destroy()
+		end
 	end)
 
 	-- reset state
@@ -257,7 +348,9 @@ function ready(startTime, gamemode)
 end
 
 const binds = {
-	ReadyGo = ready
+	ReadyGo = ready,
+	Cool = cool,
+	Stale = stale
 }
 
 function startScene(name, ...)
@@ -366,6 +459,10 @@ function splitUpdate(inst)
 	-- generate shi (hide) per section
 	inst.Power.Text = format_int(runStats.Power or 0, 2).." / "..format_int(runInfo.Goal, 2).." GW"
 	for i, v in ipairs(runInfo.Sections) do
+		if v.Goal == nil then
+			continue -- Untimed
+		end
+		
 		if inst.List:FindFirstChild(tostring(i)) == nil then
 			local clone = script.SplitTemplate:Clone()
 			clone.Name = tostring(i)

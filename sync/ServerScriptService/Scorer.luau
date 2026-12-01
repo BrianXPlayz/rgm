@@ -105,6 +105,7 @@ function Tracker:NextSection(origin, done) -- Start the next lap, you know, yadd
 
 	origin = origin or game.Workspace:GetServerTimeNow() 
 	local cStats = self.Stats[self.Section]
+	local cInfo = self.Sections[self.Section]
 	local intervals = cStats.Intervals
 	-- Automatically set next interval
 	intervals[#intervals] = intervals[#intervals] or {origin}
@@ -119,16 +120,6 @@ function Tracker:NextSection(origin, done) -- Start the next lap, you know, yadd
 	cStats.Time = IntResolve.GetTime(cStats.Intervals)
 	
 	cStats.Survival = self.Alive
-	
-	if cStats.Time <= (self.Sections[self.Section].Cool or -1) then
-		self:Increment(1, true)
-		cStats.Cool = true
-		self.Intensity += 1
-	elseif cStats.Time > (self.Sections[self.Section].Stale or math.huge) then
-		-- STALE
-		cStats.Stale = true
-		self:Increment(-0.5, true)
-	end
 
 	if self.Section == #self.Sections or done then -- FINISH!
 		if done ~= true then -- Only prevents double finalization due to call
@@ -138,6 +129,18 @@ function Tracker:NextSection(origin, done) -- Start the next lap, you know, yadd
 	else -- Normal update
 		self.Section += 1 -- Increment
 		print(self.Player.Name.." finished Section "..tostring(self.Section - 1))
+		
+		if cStats.Time <= (cInfo.Cool or -1) then
+			self:Increment(1, true)
+			cStats.Cool = true
+			self.Intensity += 1
+			events.Gamemodes.Scene:FireClient(self.Player, "Cool", self.Section - 1)
+		elseif cStats.Time > (cInfo.Stale or math.huge) then
+			-- STALE
+			cStats.Stale = true
+			self:Increment(-0.5, true)
+			events.Gamemodes.Scene:FireClient(self.Player, "Stale", self.Section - 1)
+		end
 		
 		events.Gamemodes.ReliableUpdateData:FireClient(self.Player,
 			{
@@ -185,7 +188,7 @@ function Tracker:Init()
 		local tickResults = self.Handler.Update(dt)
 		self.Integrity = math.clamp(self.Integrity + (tickResults.Integrity or 0), 0, 100)
 		self.Power = math.min(
-			self.Sections[self.Section].LevelStop and self.Sections[self.Section].Goal - 0.01 or math.huge,
+			self.Sections[self.Section].LevelStop and self.Sections[self.Section].Goal - 0.001 or math.huge,
 			self.Power + (tickResults.Power or 0)
 		)
 		self.Intensity += (tickResults.Power or 0)
@@ -302,6 +305,13 @@ function Tracker:Increment(val, noScaling)
 		return nil
 	end
 	
+	-- Add Surge
+	if self.Player.Character and self.Player.Character:FindFirstChild("CharacterHandler") then
+		task.spawn(function()
+			self.Player.Character.CharacterHandler.SurgeManager.AddSurge:Fire(val / 0.4)
+		end)
+	end
+	
 	if noScaling ~= true then
 		-- Apply multipliers
 		val *= self.Player.Surge.Value/100
@@ -329,7 +339,7 @@ function Tracker:AddPower(val)
 	end
 
 	self.Power += val
-
+	
 	self:UpdateScore()
 end
 

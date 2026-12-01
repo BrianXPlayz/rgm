@@ -17,9 +17,16 @@ local gamemodes = {
 			},
 			{
 				Goal = 5,
-				Limit = 60, -- 1 minute
-				Survival = true,
+				Cool = 67,
+				Stale = 100,
 				-- When LIMIT is present, survival = true means time until success
+				-- When survival = false, is time limit until failure
+				PowerGen = 0.025, -- By default, w/o extra from you
+			},
+			{
+				Limit = 60, -- Time limit
+				Survival = true,
+				-- When LIMIT is present, survival = true means limit = time until success
 				-- When survival = false, is time limit until failure
 				PowerGen = 0.025, -- By default, w/o extra from you
 			}

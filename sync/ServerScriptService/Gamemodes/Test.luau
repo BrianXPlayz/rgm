@@ -11,7 +11,7 @@ local sequences = {} -- [plr] = copy
 
 const baseValues = {
 	BrokenPipe = {
-		Power = 0.01,
+		Power = 0.1,
 		RP = 0.05,
 	},
 	Enemy = {
@@ -117,6 +117,9 @@ function module.Initiate(tracker)
 		if mainThread then
 			task.cancel(mainThread)
 		end
+		
+		handler.ObstacleManager.Reset(plr)
+		handler.HazardManager.ToggleGroup("", false)
 	end
 	local returnSequence = {
 		Start = start,
