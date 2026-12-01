@@ -26,8 +26,8 @@ From there, follow ingame instructions, and good luck!
 - The ONLY AI used was Roblox Studio Script Editor's built-in autocomplete. AI was never used to generate entire sections of code or to generate specific functions, algorithms, or logic. No more than 1-2 lines were generated at a time, and the only approved suggestions were from when the AI suggested exactly what I had been thinking, character for character. It was used infrequently and only for minor purposes such as the following:
 ```lua
 local tempTweens = {
-		ts:Create(sScreen.Cool, infoIn, {Position = UDim2.fromScale(0, 0)})
+	ts:Create(sScreen.Cool, infoIn, {Position = UDim2.fromScale(0, 0)})
     -- AI suggested the following line
-		ts:Create(sScreen.Cool, infoOut, {Position = UDim2.fromScale(-1, 0)}),
+	ts:Create(sScreen.Cool, infoOut, {Position = UDim2.fromScale(-1, 0)}),
 }
 ```
