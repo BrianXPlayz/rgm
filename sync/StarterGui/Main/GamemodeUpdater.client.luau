@@ -206,56 +206,33 @@ end
 
 -- Scene handling
 -- instead of cutscene handler, everything is inline
-function cool(section)
-	-- section is optional
-	section = section or runStats.Section
+function split(thisInfo)
 	-- Workspace UI
 	local sScreen = facility.StatusScreens.MainScreen:WaitForChild("SurfaceGui"):WaitForChild("Popups")
 	local tempTweens = {
-		ts:Create(sScreen.Cool, infoIn, {Position = UDim2.fromScale(0, 0)}),
-		ts:Create(sScreen.Cool, infoOut, {Position = UDim2.fromScale(-1, 0)}),
+		ts:Create(sScreen[thisInfo.Type], infoIn, {Position = UDim2.fromScale(0, 0)}),
+		ts:Create(sScreen[thisInfo.Type], infoOut, {Position = UDim2.fromScale(-1, 0)}),
 	}
-	sScreen.Cool.Position = UDim2.fromScale(1, 0)
+	sScreen[thisInfo.Type].Position = UDim2.fromScale(1, 0)
 	
 	-- Set time
-	popups.SplitTime.Cool.Visible = true
-	popups.SplitTime.Stale.Visible = false
-	popups.SplitTime.Cool.Time.Text = formatTime(runStats[section].Time).." / "..formatTime(runInfo.Sections[section].Cool)
-	sScreen.Cool.Time.Text = popups.SplitTime.Cool.Time.Text
-	
-	tempTweens[1]:Play()
-	tweens.Split.In:Play()
-	task.wait(2)
-	tweens.Split.Out:Play()
-	tempTweens[2]:Play()
-
-	for i, tween in ipairs(tempTweens) do
-		tween:Destroy()
+	for i, ch in ipairs(popups.SplitTime:GetChildren()) do
+		if ch.ClassName == "Frame" then
+			ch.Visible = (ch.Name == thisInfo.Type)
+		end
 	end
-end
-
-function stale(section)
-	-- section is optional
-	section = section or runStats.Section
-	-- Workspace UI
-	local sScreen = facility.StatusScreens.MainScreen:WaitForChild("SurfaceGui"):WaitForChild("Popups")
-	local tempTweens = {
-		ts:Create(sScreen.Stale, infoIn, {Position = UDim2.fromScale(0, 0)}),
-		ts:Create(sScreen.Stale, infoOut, {Position = UDim2.fromScale(-1, 0)}),
-	}
-	sScreen.Stale.Position = UDim2.fromScale(1, 0)
-
-	-- Set time
-	popups.SplitTime.Stale.Visible = true
-	popups.SplitTime.Cool.Visible = false
-	popups.SplitTime.Stale.Time.Text = formatTime(runStats.Sections[section].Time).." / "..formatTime(runInfo.Sections[section].Stale)
-	sScreen.Stale.Time.Text = popups.SplitTime.Stale.Time.Text
-
+	popups.SplitTime[thisInfo.Type].Time.Text = formatTime(thisInfo.Time).." / "..formatTime(thisInfo.Goal)
+	sScreen[thisInfo.Type].Time.Text = popups.SplitTime[thisInfo.Type].Time.Text
+	
 	tempTweens[1]:Play()
+	popups.SplitTime.Visible = true
 	tweens.Split.In:Play()
 	task.wait(2)
 	tweens.Split.Out:Play()
 	tempTweens[2]:Play()
+	task.delay(0.5, function()
+		popups.SplitTime.Visible = false
+	end)
 
 	for i, tween in ipairs(tempTweens) do
 		tween:Destroy()
@@ -349,8 +326,7 @@ end
 
 const binds = {
 	ReadyGo = ready,
-	Cool = cool,
-	Stale = stale
+	Split = split,
 }
 
 function startScene(name, ...)

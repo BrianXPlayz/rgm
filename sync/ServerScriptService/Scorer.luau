@@ -130,16 +130,25 @@ function Tracker:NextSection(origin, done) -- Start the next lap, you know, yadd
 		self.Section += 1 -- Increment
 		print(self.Player.Name.." finished Section "..tostring(self.Section - 1))
 		
+		-- COOL popup
 		if cStats.Time <= (cInfo.Cool or -1) then
 			self:Increment(1, true)
 			cStats.Cool = true
 			self.Intensity += 1
-			events.Gamemodes.Scene:FireClient(self.Player, "Cool", self.Section - 1)
+			events.Gamemodes.Scene:FireClient(self.Player, "Split", {
+				Time = cStats.Time,
+				Goal = cInfo.Cool,
+				Type = "Cool"
+			})
 		elseif cStats.Time > (cInfo.Stale or math.huge) then
 			-- STALE
 			cStats.Stale = true
 			self:Increment(-0.5, true)
-			events.Gamemodes.Scene:FireClient(self.Player, "Stale", self.Section - 1)
+			events.Gamemodes.Scene:FireClient(self.Player, "Split", {
+				Time = cStats.Time,
+				Goal = cInfo.Stale,
+				Type = "Stale"
+			})
 		end
 		
 		events.Gamemodes.ReliableUpdateData:FireClient(self.Player,
@@ -308,7 +317,7 @@ function Tracker:Increment(val, noScaling)
 	-- Add Surge
 	if self.Player.Character and self.Player.Character:FindFirstChild("CharacterHandler") then
 		task.spawn(function()
-			self.Player.Character.CharacterHandler.SurgeManager.AddSurge:Fire(val / 0.4)
+			self.Player.Character.CharacterHandler.SurgeManager.AddSurge:Fire(val / 0.4 * 100)
 		end)
 	end
 	
@@ -323,6 +332,7 @@ function Tracker:Increment(val, noScaling)
 	end
 	
 	self.RankPoints += val
+	self.Intensity += val
 	events.Gamemodes.ReliableUpdateData:FireClient(self.Player,
 		{
 			RankPoints = self.RankPoints,
