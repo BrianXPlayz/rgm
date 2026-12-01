@@ -5,11 +5,11 @@ REACTOR GRANDMASTERS ~ Powerful Pulse is a concept that combines elements of ARI
 I've had the idea in the back of my head for a long while now. It originated as a joke I had with some other members of the reactor core game community, but now, thanks to Taiyaki, I've had the incentive to bring it to life. This isn't actually the first reactor core game I've worked on with in-depth movement, but it's the one that leans the most into movement, to the point the reactor core is just the setting. The movement system was inspired by the concept of a Limiter Cut in Crazy Taxi.
 
 ## controls
-WASD - move
-M2 - fast fall (invincible during fastfall)
-LSHIFT - dash (invincible during dash)
-LALT - lock camera
-LCTRL - (Hold) Stride Stance, (Release) End Stride
+- WASD - move
+- M2 - fast fall (invincible during fastfall)
+- LSHIFT - dash (invincible during dash)
+- LALT - lock camera
+- LCTRL - (Hold) Stride Stance, (Release) End Stride
 
 ## Stride Stance
 Stride Stance makes you drift around and maintain speed when held.
