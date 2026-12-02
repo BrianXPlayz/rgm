@@ -10253,6 +10253,11 @@
                         {
                           "name": "UIStroke",
                           "className": "UIStroke",
+                          "guid": "11849136"
+                        },
+                        {
+                          "name": "UIStroke",
+                          "className": "UIStroke",
                           "guid": "28815"
                         }
                       ]
@@ -10266,6 +10271,18 @@
                           "name": "UIGradient",
                           "className": "UIGradient",
                           "guid": "28618"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TimeLeft",
+                      "className": "TextLabel",
+                      "guid": "11849135",
+                      "children": [
+                        {
+                          "name": "UIShadow",
+                          "className": "UIShadow",
+                          "guid": "11849690"
                         }
                       ]
                     }
@@ -10460,6 +10477,52 @@
               "className": "Folder",
               "guid": "12721",
               "children": [
+                {
+                  "name": "Clear",
+                  "className": "Frame",
+                  "guid": "10885338",
+                  "children": [
+                    {
+                      "name": "Gamemode",
+                      "className": "TextLabel",
+                      "guid": "10885341",
+                      "children": [
+                        {
+                          "name": "UIShadow",
+                          "className": "UIShadow",
+                          "guid": "10887131"
+                        },
+                        {
+                          "name": "UIStroke",
+                          "className": "UIStroke",
+                          "guid": "10885342"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Label",
+                      "className": "TextLabel",
+                      "guid": "10885343",
+                      "children": [
+                        {
+                          "name": "UIShadow",
+                          "className": "UIShadow",
+                          "guid": "10886500"
+                        },
+                        {
+                          "name": "UIStroke",
+                          "className": "UIStroke",
+                          "guid": "10885344"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "UIScale",
+                      "className": "UIScale",
+                      "guid": "10885339"
+                    }
+                  ]
+                },
                 {
                   "name": "InfinityWar",
                   "className": "TextLabel",
@@ -14741,6 +14804,11 @@
               ]
             }
           ]
+        },
+        {
+          "name": "Results",
+          "className": "ScreenGui",
+          "guid": "10884469"
         },
         {
           "name": "TitleScreen",
@@ -83353,7 +83421,7 @@
           "guid": "12699",
           "children": [
             {
-              "name": "PowerLaser",
+              "name": "PL1",
               "className": "Model",
               "guid": "13406",
               "children": [
@@ -83363,9 +83431,51 @@
                   "guid": "15582"
                 },
                 {
+                  "name": "Beam",
+                  "className": "Part",
+                  "guid": "12329705",
+                  "children": [
+                    {
+                      "name": "Smoke",
+                      "className": "ParticleEmitter",
+                      "guid": "12331660"
+                    },
+                    {
+                      "name": "Smoke",
+                      "className": "ParticleEmitter",
+                      "guid": "12338615"
+                    }
+                  ]
+                },
+                {
+                  "name": "Beam",
+                  "className": "Part",
+                  "guid": "12338614"
+                },
+                {
+                  "name": "Bottom",
+                  "className": "MeshPart",
+                  "guid": "12338612"
+                },
+                {
                   "name": "Bottom",
                   "className": "MeshPart",
                   "guid": "13364"
+                },
+                {
+                  "name": "Divider",
+                  "className": "MeshPart",
+                  "guid": "12338610"
+                },
+                {
+                  "name": "Divider",
+                  "className": "MeshPart",
+                  "guid": "12338611"
+                },
+                {
+                  "name": "Divider",
+                  "className": "MeshPart",
+                  "guid": "12338613"
                 },
                 {
                   "name": "Divider",
@@ -83385,7 +83495,17 @@
                 {
                   "name": "Limiter",
                   "className": "UnionOperation",
+                  "guid": "12338605"
+                },
+                {
+                  "name": "Limiter",
+                  "className": "UnionOperation",
                   "guid": "28895"
+                },
+                {
+                  "name": "Mid",
+                  "className": "MeshPart",
+                  "guid": "12338608"
                 },
                 {
                   "name": "Mid",
@@ -83395,7 +83515,17 @@
                 {
                   "name": "Pole",
                   "className": "Part",
+                  "guid": "12338606"
+                },
+                {
+                  "name": "Pole",
+                  "className": "Part",
                   "guid": "15596"
+                },
+                {
+                  "name": "Power",
+                  "className": "Part",
+                  "guid": "12338603"
                 },
                 {
                   "name": "Power",
@@ -83405,9 +83535,82 @@
                     {
                       "name": "SurfaceLight",
                       "className": "SurfaceLight",
+                      "guid": "12338604"
+                    },
+                    {
+                      "name": "SurfaceLight",
+                      "className": "SurfaceLight",
                       "guid": "27760"
                     }
                   ]
+                },
+                {
+                  "name": "Spike",
+                  "className": "Model",
+                  "guid": "12338585",
+                  "children": [
+                    {
+                      "name": "Part",
+                      "className": "Part",
+                      "guid": "12338586"
+                    }
+                  ]
+                },
+                {
+                  "name": "Spike",
+                  "className": "Model",
+                  "guid": "12338588",
+                  "children": [
+                    {
+                      "name": "Part",
+                      "className": "Part",
+                      "guid": "12338590"
+                    }
+                  ]
+                },
+                {
+                  "name": "Spike",
+                  "className": "Model",
+                  "guid": "12338591",
+                  "children": [
+                    {
+                      "name": "Part",
+                      "className": "Part",
+                      "guid": "12338592"
+                    },
+                    {
+                      "name": "Part",
+                      "className": "Part",
+                      "guid": "12338593"
+                    }
+                  ]
+                },
+                {
+                  "name": "Spike",
+                  "className": "Model",
+                  "guid": "12338594"
+                },
+                {
+                  "name": "Spike",
+                  "className": "Model",
+                  "guid": "12338597",
+                  "children": [
+                    {
+                      "name": "Part",
+                      "className": "Part",
+                      "guid": "12338598"
+                    },
+                    {
+                      "name": "Part",
+                      "className": "Part",
+                      "guid": "12338599"
+                    }
+                  ]
+                },
+                {
+                  "name": "Spike",
+                  "className": "Model",
+                  "guid": "12338600"
                 },
                 {
                   "name": "Spike",
@@ -83514,505 +83717,322 @@
                 {
                   "name": "Top",
                   "className": "MeshPart",
+                  "guid": "12338609"
+                },
+                {
+                  "name": "Top",
+                  "className": "MeshPart",
                   "guid": "13369"
                 }
               ]
             },
             {
-              "name": "PowerLaser",
+              "name": "PL2",
               "className": "Model",
-              "guid": "13413",
+              "guid": "12338584",
               "children": [
                 {
                   "name": "Base",
                   "className": "Part",
-                  "guid": "15597"
+                  "guid": "12338607"
                 },
                 {
-                  "name": "Bottom",
-                  "className": "MeshPart",
-                  "guid": "13370"
-                },
-                {
-                  "name": "Divider",
-                  "className": "MeshPart",
-                  "guid": "13372"
-                },
-                {
-                  "name": "Divider",
-                  "className": "MeshPart",
-                  "guid": "13373"
-                },
-                {
-                  "name": "Divider",
-                  "className": "MeshPart",
-                  "guid": "13374"
-                },
-                {
-                  "name": "Limiter",
-                  "className": "UnionOperation",
-                  "guid": "28896"
-                },
-                {
-                  "name": "Mid",
-                  "className": "MeshPart",
-                  "guid": "13371"
-                },
-                {
-                  "name": "Pole",
+                  "name": "Beam",
                   "className": "Part",
-                  "guid": "15611"
-                },
-                {
-                  "name": "Power",
-                  "className": "Part",
-                  "guid": "15610",
-                  "children": [
-                    {
-                      "name": "SurfaceLight",
-                      "className": "SurfaceLight",
-                      "guid": "27761"
-                    }
-                  ]
-                },
-                {
-                  "name": "Spike",
-                  "className": "Model",
-                  "guid": "13414",
-                  "children": [
-                    {
-                      "name": "Part",
-                      "className": "Part",
-                      "guid": "15598"
-                    },
-                    {
-                      "name": "Part",
-                      "className": "Part",
-                      "guid": "15599"
-                    }
-                  ]
-                },
-                {
-                  "name": "Spike",
-                  "className": "Model",
-                  "guid": "13415",
-                  "children": [
-                    {
-                      "name": "Part",
-                      "className": "Part",
-                      "guid": "15600"
-                    },
-                    {
-                      "name": "Part",
-                      "className": "Part",
-                      "guid": "15601"
-                    }
-                  ]
-                },
-                {
-                  "name": "Spike",
-                  "className": "Model",
-                  "guid": "13416",
-                  "children": [
-                    {
-                      "name": "Part",
-                      "className": "Part",
-                      "guid": "15602"
-                    },
-                    {
-                      "name": "Part",
-                      "className": "Part",
-                      "guid": "15603"
-                    }
-                  ]
-                },
-                {
-                  "name": "Spike",
-                  "className": "Model",
-                  "guid": "13417",
-                  "children": [
-                    {
-                      "name": "Part",
-                      "className": "Part",
-                      "guid": "15604"
-                    },
-                    {
-                      "name": "Part",
-                      "className": "Part",
-                      "guid": "15605"
-                    }
-                  ]
-                },
-                {
-                  "name": "Spike",
-                  "className": "Model",
-                  "guid": "13418",
-                  "children": [
-                    {
-                      "name": "Part",
-                      "className": "Part",
-                      "guid": "15606"
-                    },
-                    {
-                      "name": "Part",
-                      "className": "Part",
-                      "guid": "15607"
-                    }
-                  ]
-                },
-                {
-                  "name": "Spike",
-                  "className": "Model",
-                  "guid": "13419",
-                  "children": [
-                    {
-                      "name": "Part",
-                      "className": "Part",
-                      "guid": "15608"
-                    },
-                    {
-                      "name": "Part",
-                      "className": "Part",
-                      "guid": "15609"
-                    }
-                  ]
-                },
-                {
-                  "name": "Top",
-                  "className": "MeshPart",
-                  "guid": "13375"
+                  "guid": "12338933"
                 }
               ]
             },
             {
-              "name": "PowerLaser",
+              "name": "PL3",
               "className": "Model",
-              "guid": "13420",
+              "guid": "12338903",
               "children": [
                 {
                   "name": "Base",
                   "className": "Part",
-                  "guid": "15612"
+                  "guid": "12338926"
                 },
                 {
                   "name": "Bottom",
                   "className": "MeshPart",
-                  "guid": "13376"
+                  "guid": "12338931"
+                },
+                {
+                  "name": "Bottom",
+                  "className": "MeshPart",
+                  "guid": "12339708"
                 },
                 {
                   "name": "Divider",
                   "className": "MeshPart",
-                  "guid": "13378"
+                  "guid": "12338929"
                 },
                 {
                   "name": "Divider",
                   "className": "MeshPart",
-                  "guid": "13379"
+                  "guid": "12338930"
                 },
                 {
                   "name": "Divider",
                   "className": "MeshPart",
-                  "guid": "13380"
+                  "guid": "12338932"
+                },
+                {
+                  "name": "Divider",
+                  "className": "MeshPart",
+                  "guid": "12339707"
+                },
+                {
+                  "name": "Divider",
+                  "className": "MeshPart",
+                  "guid": "12339709"
                 },
                 {
                   "name": "Limiter",
                   "className": "UnionOperation",
-                  "guid": "28897"
+                  "guid": "12338924"
                 },
                 {
                   "name": "Mid",
                   "className": "MeshPart",
-                  "guid": "13377"
+                  "guid": "12338927"
                 },
                 {
                   "name": "Pole",
                   "className": "Part",
-                  "guid": "15626"
+                  "guid": "12338925"
                 },
                 {
                   "name": "Power",
                   "className": "Part",
-                  "guid": "15625",
+                  "guid": "12338922",
                   "children": [
                     {
                       "name": "SurfaceLight",
                       "className": "SurfaceLight",
-                      "guid": "27762"
+                      "guid": "12338923"
+                    }
+                  ]
+                },
+                {
+                  "name": "Power",
+                  "className": "Part",
+                  "guid": "12339699",
+                  "children": [
+                    {
+                      "name": "SurfaceLight",
+                      "className": "SurfaceLight",
+                      "guid": "12339700"
                     }
                   ]
                 },
                 {
                   "name": "Spike",
                   "className": "Model",
-                  "guid": "13421",
+                  "guid": "12338904",
                   "children": [
                     {
                       "name": "Part",
                       "className": "Part",
-                      "guid": "15613"
-                    },
-                    {
-                      "name": "Part",
-                      "className": "Part",
-                      "guid": "15614"
+                      "guid": "12338906"
                     }
                   ]
                 },
                 {
                   "name": "Spike",
                   "className": "Model",
-                  "guid": "13422",
+                  "guid": "12338907",
                   "children": [
                     {
                       "name": "Part",
                       "className": "Part",
-                      "guid": "15615"
-                    },
-                    {
-                      "name": "Part",
-                      "className": "Part",
-                      "guid": "15616"
+                      "guid": "12338909"
                     }
                   ]
                 },
                 {
                   "name": "Spike",
                   "className": "Model",
-                  "guid": "13423",
+                  "guid": "12338910",
                   "children": [
                     {
                       "name": "Part",
                       "className": "Part",
-                      "guid": "15617"
+                      "guid": "12338911"
                     },
                     {
                       "name": "Part",
                       "className": "Part",
-                      "guid": "15618"
+                      "guid": "12338912"
                     }
                   ]
                 },
                 {
                   "name": "Spike",
                   "className": "Model",
-                  "guid": "13424",
+                  "guid": "12338913",
                   "children": [
                     {
                       "name": "Part",
                       "className": "Part",
-                      "guid": "15619"
+                      "guid": "12338914"
                     },
                     {
                       "name": "Part",
                       "className": "Part",
-                      "guid": "15620"
+                      "guid": "12338915"
                     }
                   ]
                 },
                 {
                   "name": "Spike",
                   "className": "Model",
-                  "guid": "13425",
+                  "guid": "12338916",
                   "children": [
                     {
                       "name": "Part",
                       "className": "Part",
-                      "guid": "15621"
+                      "guid": "12338917"
                     },
                     {
                       "name": "Part",
                       "className": "Part",
-                      "guid": "15622"
+                      "guid": "12338918"
                     }
                   ]
                 },
                 {
                   "name": "Spike",
                   "className": "Model",
-                  "guid": "13426",
-                  "children": [
-                    {
-                      "name": "Part",
-                      "className": "Part",
-                      "guid": "15623"
-                    },
-                    {
-                      "name": "Part",
-                      "className": "Part",
-                      "guid": "15624"
-                    }
-                  ]
+                  "guid": "12338919"
                 },
                 {
                   "name": "Top",
                   "className": "MeshPart",
-                  "guid": "13381"
+                  "guid": "12338928"
                 }
               ]
             },
             {
-              "name": "PowerLaser",
+              "name": "PL4",
               "className": "Model",
-              "guid": "13427",
+              "guid": "12339680",
               "children": [
                 {
                   "name": "Base",
                   "className": "Part",
-                  "guid": "15627"
+                  "guid": "12339703"
                 },
                 {
-                  "name": "Bottom",
-                  "className": "MeshPart",
-                  "guid": "13382"
-                },
-                {
-                  "name": "Divider",
-                  "className": "MeshPart",
-                  "guid": "13384"
+                  "name": "Beam",
+                  "className": "Part",
+                  "guid": "12339710"
                 },
                 {
                   "name": "Divider",
                   "className": "MeshPart",
-                  "guid": "13385"
-                },
-                {
-                  "name": "Divider",
-                  "className": "MeshPart",
-                  "guid": "13386"
+                  "guid": "12339706"
                 },
                 {
                   "name": "Limiter",
                   "className": "UnionOperation",
-                  "guid": "28898"
+                  "guid": "12339701"
                 },
                 {
                   "name": "Mid",
                   "className": "MeshPart",
-                  "guid": "13383"
+                  "guid": "12339704"
                 },
                 {
                   "name": "Pole",
                   "className": "Part",
-                  "guid": "15641"
+                  "guid": "12339702"
                 },
                 {
-                  "name": "Power",
-                  "className": "Part",
-                  "guid": "15640",
+                  "name": "Spike",
+                  "className": "Model",
+                  "guid": "12339681",
                   "children": [
                     {
-                      "name": "SurfaceLight",
-                      "className": "SurfaceLight",
-                      "guid": "27763"
+                      "name": "Part",
+                      "className": "Part",
+                      "guid": "12339682"
+                    },
+                    {
+                      "name": "Part",
+                      "className": "Part",
+                      "guid": "12339683"
                     }
                   ]
                 },
                 {
                   "name": "Spike",
                   "className": "Model",
-                  "guid": "13428",
+                  "guid": "12339684",
                   "children": [
                     {
                       "name": "Part",
                       "className": "Part",
-                      "guid": "15628"
-                    },
-                    {
-                      "name": "Part",
-                      "className": "Part",
-                      "guid": "15629"
+                      "guid": "12339685"
                     }
                   ]
                 },
                 {
                   "name": "Spike",
                   "className": "Model",
-                  "guid": "13429",
+                  "guid": "12339687",
                   "children": [
                     {
                       "name": "Part",
                       "className": "Part",
-                      "guid": "15630"
+                      "guid": "12339688"
                     },
                     {
                       "name": "Part",
                       "className": "Part",
-                      "guid": "15631"
+                      "guid": "12339689"
                     }
                   ]
                 },
                 {
                   "name": "Spike",
                   "className": "Model",
-                  "guid": "13430",
+                  "guid": "12339690",
                   "children": [
                     {
                       "name": "Part",
                       "className": "Part",
-                      "guid": "15632"
+                      "guid": "12339691"
                     },
                     {
                       "name": "Part",
                       "className": "Part",
-                      "guid": "15633"
+                      "guid": "12339692"
                     }
                   ]
                 },
                 {
                   "name": "Spike",
                   "className": "Model",
-                  "guid": "13431",
+                  "guid": "12339693",
                   "children": [
                     {
                       "name": "Part",
                       "className": "Part",
-                      "guid": "15634"
-                    },
-                    {
-                      "name": "Part",
-                      "className": "Part",
-                      "guid": "15635"
+                      "guid": "12339694"
                     }
                   ]
                 },
                 {
                   "name": "Spike",
                   "className": "Model",
-                  "guid": "13432",
-                  "children": [
-                    {
-                      "name": "Part",
-                      "className": "Part",
-                      "guid": "15636"
-                    },
-                    {
-                      "name": "Part",
-                      "className": "Part",
-                      "guid": "15637"
-                    }
-                  ]
-                },
-                {
-                  "name": "Spike",
-                  "className": "Model",
-                  "guid": "13433",
-                  "children": [
-                    {
-                      "name": "Part",
-                      "className": "Part",
-                      "guid": "15638"
-                    },
-                    {
-                      "name": "Part",
-                      "className": "Part",
-                      "guid": "15639"
-                    }
-                  ]
+                  "guid": "12339696"
                 },
                 {
                   "name": "Top",
                   "className": "MeshPart",
-                  "guid": "13387"
+                  "guid": "12339705"
                 }
               ]
             }
@@ -84920,6 +84940,16 @@
               "guid": "13435",
               "children": [
                 {
+                  "name": "Collector",
+                  "className": "Part",
+                  "guid": "12349957"
+                },
+                {
+                  "name": "CollectorRing",
+                  "className": "UnionOperation",
+                  "guid": "12353251"
+                },
+                {
                   "name": "Pole",
                   "className": "Part",
                   "guid": "15649"
@@ -85360,14 +85390,44 @@
               "guid": "15580",
               "children": [
                 {
+                  "name": "Average Core Shockwave",
+                  "className": "Sound",
+                  "guid": "12343673"
+                },
+                {
                   "name": "Center",
                   "className": "Attachment",
                   "guid": "12383"
                 },
                 {
+                  "name": "CoreHum",
+                  "className": "Sound",
+                  "guid": "12343672"
+                },
+                {
+                  "name": "Explosion",
+                  "className": "Sound",
+                  "guid": "12343725"
+                },
+                {
+                  "name": "FinalExplosion",
+                  "className": "Sound",
+                  "guid": "12343724"
+                },
+                {
+                  "name": "Ignition",
+                  "className": "Sound",
+                  "guid": "12354207"
+                },
+                {
                   "name": "PointLight",
                   "className": "PointLight",
                   "guid": "27189"
+                },
+                {
+                  "name": "Scream",
+                  "className": "Sound",
+                  "guid": "12343757"
                 }
               ]
             },

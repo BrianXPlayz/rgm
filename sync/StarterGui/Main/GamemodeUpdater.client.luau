@@ -122,6 +122,22 @@ local tweens = {
 			GoIn = ts:Create(popups.Start.Count.Go, infoLine, {Position = UDim2.fromScale(0, 0)}),
 			ReadyOut = ts:Create(popups.Start.Count.Ready, infoLine, {Position = UDim2.fromScale(0, -1)}),
 		}
+	},
+	Clear = {
+		In = {
+			Frame = ts:Create(popups.Clear, infoOut, {Size = UDim2.fromOffset(1750, 500)}),
+			Label = ts:Create(popups.Clear.Label, infoOut, {TextTransparency = 0}),
+			LabelS = ts:Create(popups.Clear.Label.UIStroke, infoOut, {Transparency = 0}),
+			Gamemode = ts:Create(popups.Clear.Gamemode, infoOut, {TextTransparency = 0}),
+			GamemodeS = ts:Create(popups.Clear.Gamemode.UIStroke, infoOut, {Transparency = 0}),
+		},
+		Out = {
+			Frame = ts:Create(popups.Clear, infoOut, {Size = UDim2.fromOffset(3500, 1000)}),
+			Label = ts:Create(popups.Clear.Label, infoOut, {TextTransparency = 1}),
+			LabelS = ts:Create(popups.Clear.Label.UIStroke, infoOut, {Transparency = 1}),
+			Gamemode = ts:Create(popups.Clear.Gamemode, infoOut, {TextTransparency = 1}),
+			GamemodeS = ts:Create(popups.Clear.Gamemode.UIStroke, infoOut, {Transparency = 1}),
+		}
 	}
 }
 function playGroup(group)
@@ -223,9 +239,11 @@ function split(thisInfo)
 	end
 	popups.SplitTime[thisInfo.Type].Time.Text = formatTime(thisInfo.Time).." / "..formatTime(thisInfo.Goal)
 	sScreen[thisInfo.Type].Time.Text = popups.SplitTime[thisInfo.Type].Time.Text
+	popups.SplitTime.AnchorPoint = Vector2.new(0, 0.5)
+	popups.SplitTime.Position = UDim2.fromScale(1.05, 0.5)
+	popups.SplitTime.Visible = true
 	
 	tempTweens[1]:Play()
-	popups.SplitTime.Visible = true
 	tweens.Split.In:Play()
 	task.wait(2)
 	tweens.Split.Out:Play()
@@ -324,9 +342,26 @@ function ready(startTime, gamemode)
 	popups.Start.Visible = false
 end
 
+function clear()
+	popups.Clear.Visible = false
+	popups.Clear.Size = UDim2.fromOffset(3500, 1000)
+	popups.Clear.Label.TextTransparency = 1
+	popups.Clear.Label.UIStroke.Transparency = 1
+	popups.Clear.Gamemode.TextTransparency = 1
+	popups.Clear.Gamemode.UIStroke.Transparency = 1
+	popups.Clear.Gamemode.Text = string.upper(runInfo.Name or "NIL").." MODE"
+	popups.Clear.Visible = true
+	playGroup(tweens.Clear.In)
+	task.wait(5)
+	playGroup(tweens.Clear.Out)
+	task.wait(0.5)
+	popups.Clear.Visible = false
+end
+
 const binds = {
 	ReadyGo = ready,
 	Split = split,
+	Clear = clear
 }
 
 function startScene(name, ...)
@@ -336,6 +371,12 @@ function startScene(name, ...)
 end
 
 events:WaitForChild("Gamemodes"):WaitForChild("Scene").OnClientEvent:Connect(startScene)
+gEvents.Finished.OnClientEvent:Connect(function(opts)
+	playGroup(tweens.UI.Out)
+	if opts.Alive and not opts.Discard then
+		startScene("Clear")
+	end
+end)
 
 -- Updates
 function preservedUpdate(newInfo, parent)
@@ -434,6 +475,18 @@ end
 function splitUpdate(inst)
 	-- generate shi (hide) per section
 	inst.Power.Text = format_int(runStats.Power or 0, 2).." / "..format_int(runInfo.Goal, 2).." GW"
+	local statsNow = reconstructedTime[runStats.Section]
+	if statsNow and runInfo.Sections[runStats.Section] then
+		inst.TimeLeft.Visible = (runInfo.Sections[runStats.Section].Limit)
+		if runInfo.Sections[runStats.Section].Limit then
+			if runInfo.Sections[runStats.Section].Survival then
+				-- Survive to win
+				inst.TimeLeft.Text = "SURVIVE "..formatTime(runInfo.Sections[runStats.Section].Limit - statsNow)
+			else
+				inst.TimeLeft.Text = formatTime(runInfo.Sections[runStats.Section].Limit - statsNow).." LEFT"
+			end
+		end
+	end
 	for i, v in ipairs(runInfo.Sections) do
 		if v.Goal == nil then
 			continue -- Untimed

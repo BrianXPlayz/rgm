@@ -332,7 +332,6 @@ function Tracker:Increment(val, noScaling)
 	end
 	
 	self.RankPoints += val
-	self.Intensity += val
 	events.Gamemodes.ReliableUpdateData:FireClient(self.Player,
 		{
 			RankPoints = self.RankPoints,
@@ -349,6 +348,7 @@ function Tracker:AddPower(val)
 	end
 
 	self.Power += val
+	self.Intensity += val
 	
 	self:UpdateScore()
 end
@@ -518,6 +518,11 @@ function Tracker:Finalize(options) -- Ends everything and finalizes the player's
 		print(self.Player.Name.." has finished! Final RP: "..tostring(self.RankPoints))
 	else
 		print(self.Player.Name.." has died! Final RP: "..tostring(self.RankPoints))
+		if not options.Instant then
+			if self.Player.Character then
+				self.Player.Character:BreakJoints()
+			end
+		end
 	end
 
 	-- Set the run DATE
@@ -531,7 +536,8 @@ function Tracker:Finalize(options) -- Ends everything and finalizes the player's
 		return nil
 	end
 	
-	rStorage.Events.Gamemodes.Finished:FireClient(self.Player)
+	options.Alive = self.Alive
+	rStorage.Events.Gamemodes.Finished:FireClient(self.Player, options)
 	events.Gamemodes.ReliableUpdateData:FireClient(
 		self.Player,
 		{
