@@ -1,7 +1,8 @@
 local plr = game:GetService("Players").LocalPlayer
 local char = plr.Character or plr.CharacterAdded:Wait()
-local info = script.Parent.Info
-local surge = script.Parent.Surge
+local frame = script.Parent
+local info = frame.Info
+local surge = frame.Surge
 
 local cValues = require(game:GetService("ReplicatedStorage"):WaitForChild("Modules"):WaitForChild("ValueTables")):GetValue()
 
@@ -64,6 +65,7 @@ local lastFlow = 100
 local function updateFlow()
 	info.Flow.Text = string.format("<b>%*</b><font size='40'> FLOW</font>", format_int(plr.Flow.Value, 2))
 	info.FlowBar.Value.Size = UDim2.fromScale(plr.Flow.Value / 100, 1)
+	frame.Vignettes.Flow.ImageTransparency = math.clamp(plr.Flow.Value/50, 0, 1)
 end
 plr:WaitForChild("Flow").Changed:Connect(updateFlow)
 updateFlow()

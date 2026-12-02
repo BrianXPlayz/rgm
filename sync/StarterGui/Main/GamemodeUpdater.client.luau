@@ -145,7 +145,16 @@ function playGroup(group)
 		v:Play()
 	end
 end
-
+function resetTweens(group)
+	group = group or tweens
+	for i, v in pairs(group) do
+		if typeof(v) == "table" then
+			resetTweens(v)
+		else
+			v:Cancel()
+		end
+	end
+end
 -- Tagged elements to update
 local cached = {
 	
@@ -323,6 +332,7 @@ function ready(startTime, gamemode)
 	popups.Start.Visible = true
 
 	-- do stuff
+	resetTweens()
 	playGroup(tweens.UI.Out)
 	playGroup(tweens.Ready.Phase1)
 	for i = 1, 3 do
@@ -455,6 +465,7 @@ function mainUpdate(inst)
 		inst.HP.TextColor3 = Color3.new(1, 1, 1)
 	end
 	inst.IntegBG.BackgroundTransparency = math.min(1, runStats.Integrity/50)
+	frame.Vignettes.Integrity.ImageTransparency = math.clamp(runStats.Integrity/50 - 0.1, 0, 1)
 
 	local rawInteg = format_int(runStats.Integrity, 2)
 	local rawTime = formatTime(reconstructedTime)
@@ -687,7 +698,7 @@ plr.ChildAdded:Connect(updateFacility)
 plr.ChildRemoved:Connect(updateFacility)
 
 function tickUpdate(dt)
-	if runStats.Stats == nil then
+	if runStats.Stats == nil or runStats.Alive == false then
 		frame.Alarms.Abnormal:Stop()
 		frame.Alarms.High:Stop()
 		frame.Alarms.Critical:Stop()
@@ -716,9 +727,9 @@ function tickUpdate(dt)
 	end
 	
 	-- Integrity alarms
-	frame.Alarms.Abnormal.Playing = (runStats.Integrity < 50)
-	frame.Alarms.High.Playing = (runStats.Integrity < 25)
-	frame.Alarms.Critical.Playing = (runStats.Integrity < 10)
+	frame.Alarms.Abnormal.Playing = (runStats.Alive ~= false) and (runStats.Integrity < 50)
+	frame.Alarms.High.Playing = (runStats.Alive ~= false) and (runStats.Integrity < 25)
+	frame.Alarms.Critical.Playing = (runStats.Alive ~= false) and (runStats.Integrity < 10)
 	
 	-- Tracking obstacles
 	for inst, _ in pairs(trackedOs) do

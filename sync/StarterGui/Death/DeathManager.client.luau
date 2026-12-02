@@ -21,3 +21,14 @@ end
 plr.CharacterAdded:Connect(onCharacter)
 
 onCharacter(plr.Character)
+
+function onKaboom(opts)
+	if opts.Reason == "Reactor" then
+		-- kaboom
+		game:GetService("TweenService"):Create(script.Parent.kaboom, TweenInfo.new(0.25), {BackgroundTransparency = 0}):Play()
+		-- Memory management? Actual organization? NEVER HEARD OF IT
+		task.wait(2)
+		script.Parent.kaboom.Visible = false
+	end
+end
+game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("Gamemodes"):WaitForChild("Finished").OnClientEvent:Connect(onKaboom)

@@ -104,9 +104,14 @@ function module.Initiate(tracker)
 		
 		-- SET REACTOR STATS
 		facility.ReactorCore.Shield.Transparency = tracker.Integrity/100
+		facility.ReactorCore.Inner.Center.Critical.Rate = (
+			tracker.Integrity > 50 and 0
+			or (50 - tracker.Integrity) * 2
+		)
+		facility.ReactorCore.Inner.Smoke.Rate = facility.ReactorCore.Inner.Center.Critical.Rate/2
 		facility.ReactorCore.Inner.CoreHum.PlaybackSpeed = (
 			tracker.Integrity > 50 and 2 - (tracker.Integrity - 50)/50
-			or 2 + (1 - tracker.Integrity/50) * 18
+			or 2 + (1 - tracker.Integrity/50) * 8
 		)
 		
 		return retState
@@ -135,9 +140,11 @@ function module.Initiate(tracker)
 		
 		-- AAAAAA
 		facility.ReactorCore.Inner.CoreHum:Stop()
-		facility.ReactorCore.Inner.Explosion:Play()
-		facility.ReactorCore.Inner.FinalExplosion:Play()
-		facility.ReactorCore.Inner.Scream:Play()
+		if tracker.Integrity <= 0 then
+			facility.ReactorCore.Inner.Explosion:Play()
+			facility.ReactorCore.Inner.FinalExplosion:Play()
+			facility.ReactorCore.Inner.Scream:Play()
+		end
 		
 		facility.StatusScreens.MainScreen.SurfaceGui.Popups.Success.Visible = (tracker.Alive)
 		facility.StatusScreens.MainScreen.SurfaceGui.Popups.Fail.Visible = (not tracker.Alive)

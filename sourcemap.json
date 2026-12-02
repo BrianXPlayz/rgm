@@ -9936,6 +9936,11 @@
               "filePaths": [
                 "sync/StarterGui/Death/DeathManager.client.luau"
               ]
+            },
+            {
+              "name": "kaboom",
+              "className": "Frame",
+              "guid": "18741847"
             }
           ]
         },
@@ -10920,6 +10925,23 @@
                       "guid": "28833"
                     }
                   ]
+                }
+              ]
+            },
+            {
+              "name": "Vignettes",
+              "className": "Frame",
+              "guid": "17345838",
+              "children": [
+                {
+                  "name": "Flow",
+                  "className": "ImageLabel",
+                  "guid": "17345974"
+                },
+                {
+                  "name": "Integrity",
+                  "className": "ImageLabel",
+                  "guid": "17345117"
                 }
               ]
             }
@@ -85547,7 +85569,14 @@
                 {
                   "name": "Center",
                   "className": "Attachment",
-                  "guid": "12383"
+                  "guid": "12383",
+                  "children": [
+                    {
+                      "name": "Critical",
+                      "className": "ParticleEmitter",
+                      "guid": "17341711"
+                    }
+                  ]
                 },
                 {
                   "name": "CoreHum",
@@ -85590,6 +85619,11 @@
                   "name": "Scream",
                   "className": "Sound",
                   "guid": "27444"
+                },
+                {
+                  "name": "Smoke",
+                  "className": "ParticleEmitter",
+                  "guid": "17342417"
                 }
               ]
             },

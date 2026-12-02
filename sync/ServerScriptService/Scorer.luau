@@ -89,6 +89,8 @@ function Tracker.new(plr, gamemode)
 	
 	self.Handler = require(Gamemodes[gamemode]).Initiate(self)
 	
+	self.Player:LoadCharacterAsync()
+	
 	events.Gamemodes.ModeStarted:FireClient(self.Player, self.Gamemode, self.StartTime)
 	
 	task.spawn(function() -- So the thread doesn't yield.
@@ -223,6 +225,7 @@ function Tracker:Init()
 		end
 		
 		if self.Integrity <= 0 then
+			self.CrashReason = "Reactor"
 			self.Alive = false
 			self.Stats[self.Section].Survival = false
 			self:Finalize({})
@@ -530,13 +533,11 @@ function Tracker:Finalize(options) -- Ends everything and finalizes the player's
 
 	-- Then the run ACCURACY and RANK
 	if options.Instant == true then
-		if self.Player.Character then
-			self.Player:LoadCharacterAsync()
-		end
 		return nil
 	end
 	
 	options.Alive = self.Alive
+	options.Reason = self.CrashReason
 	rStorage.Events.Gamemodes.Finished:FireClient(self.Player, options)
 	events.Gamemodes.ReliableUpdateData:FireClient(
 		self.Player,
