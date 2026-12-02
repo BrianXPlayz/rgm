@@ -130,6 +130,20 @@ function module.Initiate(tracker)
 	end
 	table.insert(connections, facility.Events.ObstacleClear.Event:Connect(onClear))
 	
+	local function sectionClear()
+		-- receives the NEW section
+		if tracker.Section == 11 then
+			tracker.RushVariant = (tracker.RankPoints >= 26 and "PowerlessRush") or "LimitedRush"
+			print("you're winner")
+			task.wait(3)
+			print("now shut this thing down")
+			task.wait(2)
+			print("NOW")
+			task.wait(2)
+			-- it begins.
+		end
+	end
+	
 	local function cleanup()
 		for i, v in pairs(connections) do
 			v:Disconnect()
@@ -159,6 +173,7 @@ function module.Initiate(tracker)
 	local returnSequence = {
 		Start = start,
 		Update = update,
+		OnSectionClear = sectionClear,
 		OnEnd = cleanup,
 	}
 	

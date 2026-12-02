@@ -128,7 +128,7 @@ const classes = {
 		Tool = "Saw", -- What tool is needed to clear (ignored in seismic shuffle)
 	
 		WarnTime = 2,
-		ActiveTime = 10,
+		ActiveTime = 7.5,
 		DamageRate = true, -- Damage is dealt PER SECOND
 		Damage = 2.5, -- Per second. Otherwise a 1-time decrease
 		

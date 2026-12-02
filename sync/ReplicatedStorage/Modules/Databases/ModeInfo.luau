@@ -114,14 +114,11 @@ local gamemodes = {
 		-- Ranks = {OVERRIDE}
 		IntensityCurve = {
 			{
-				-- INTENSITY LEVEL
-				-- It's up to each mode to determine how intensity is calculated
 				Degree = 1, -- Cosmetic
+				Min = 0, -- minimum intensity
+				Max = 1, -- maximum intensity
 
-				Min = 0,
-				Max = 10,
-
-				Regen = 0.01, -- Integrity % given back per second IF no sources of loss
+				Regen = 0.05, -- Integrity % given back per second IF no sources of loss
 
 				-- Genuinely important stuff
 				WarnMultiplier = 1,
@@ -129,28 +126,124 @@ local gamemodes = {
 				DecayMultiplier = 1, -- Integrity damage
 				DamageMultiplier = 1, -- Player damage
 				GroupPercent = 0.3, -- % (0-1) of hazards spawned per group
-				-- Global multiplier for EVERYTHING. USE WITH CAUTION
-				RPMultiplier = 1,
 			},
 			{
-				-- INTENSITY LEVEL
-				-- It's up to each mode to determine how intensity is calculated
+				Degree = 1, -- Cosmetic
+				Min = 1, -- minimum intensity
+				Max = 2, -- maximum intensity
+				Stress = function(original)
+					return (original - 1) * 25 -- 0 to 0.25
+				end,
+				Regen = 0.05, -- Integrity % given back per second IF no sources of loss
+				WarnMultiplier = 0.75,
+				GroupPercent = 0.35,
+			},
+			{
+				Degree = 1, -- Cosmetic
+				Min = 2, -- minimum intensity
+				Max = 4, -- maximum intensity
+				Stress = function(original)
+					return (original - 2) * 25 + 25 -- 0.25 to 0.75
+				end,
+				Regen = 0.035, -- Integrity % given back per second IF no sources of loss
+				WarnMultiplier = 0.5,
+				GroupPercent = 0.4,
+			},
+			{
+				Degree = 1, -- Cosmetic
+				Min = 4, -- minimum intensity
+				Max = 5, -- maximum intensity
+				Stress = function(original)
+					return (original - 4) * 25 + 75 -- 0.75 to 1
+				end,
+				Regen = 0.03, -- Integrity % given back per second IF no sources of loss
+				WarnMultiplier = 0.2,
+				GroupPercent = 0.45,
+			},
+			{
 				Degree = 2, -- Cosmetic
 
-				Min = 10,
-				Regen = 0.01,
+				Min = 5,
+				Max = 7,
+				Stress = function(original)
+					return (original - 5) * 12.5 + 100 -- 1 to 1.25
+				end,
+				Regen = 0.02,
+				
+				WarnMultiplier = 0,
+				GraceMultiplier = 0.9,
+				DecayMultiplier = 1.1, -- Integrity damage
+				DamageMultiplier = 1.2, -- Player damage
+				GroupPercent = 0.6,
+			},
+			{
+				Degree = 3, -- Cosmetic
 
-				-- Genuinely important stuff
-				WarnMultiplier = 0.2,
-				GraceMultiplier = 0.5,
-				DecayMultiplier = 3, -- Integrity damage
-				DamageMultiplier = 3, -- Player damage
+				Min = 7,
+				Max = 8,
+				Regen = 0.015,
+				Stress = function(original)
+					return (original - 7) * 25 + 125 -- 1.25 to 1.5
+				end,
+
+				WarnMultiplier = 0,
+				GraceMultiplier = 0.8,
+				DecayMultiplier = 1.1, -- Integrity damage
+				DamageMultiplier = 1.2, -- Player damage
+				GroupPercent = 0.8,
+			},
+			{
+				Degree = 3, -- Cosmetic
+
+				Min = 8,
+				Max = 10,
+				Regen = 0.01,
+				Stress = function(original)
+					return (original - 8) * 15 + 150 -- 1.5 to 1.8
+				end,
+
+				WarnMultiplier = 0,
+				GraceMultiplier = 0.75,
+				DecayMultiplier = 1.25, -- Integrity damage
+				DamageMultiplier = 1.5, -- Player damage
+				GroupPercent = 1,
+			},
+			{
+				Degree = 3, -- Cosmetic
+
+				Min = 10,
+				Max = 12,
+				Regen = 0.01,
+				Stress = function(original)
+					return (original - 10) * 10 + 180 -- 1.8 to 2
+				end,
+
+				WarnMultiplier = 0,
+				GraceMultiplier = 0.7,
+				DecayMultiplier = 1.35, -- Integrity damage
+				DamageMultiplier = 1.75, -- Player damage
+				GroupPercent = 1,
+			},
+			{
+				Degree = 4, -- Cosmetic
+
+				Min = 12,
+				Regen = 0.01,
+				Stress = function(original)
+					return (original - 10) * 5 + 200 -- 2 + 0.05 per intensity
+				end,
+
+				WarnMultiplier = 0,
+				GraceMultiplier = 0.55,
+				DecayMultiplier = 1.5, -- Integrity damage
+				DamageMultiplier = 2, -- Player damage
 				GroupPercent = 1,
 			},
 			["LimitedRush"] = {
 				Degree = "LimitedRush",
 				
 				Regen = 0,
+				Stress = 0,
 				
 				WarnMultiplier = 0,
 				GraceMultiplier = 999,
@@ -162,6 +255,7 @@ local gamemodes = {
 				Degree = "PowerlessRush",
 
 				Regen = 0,
+				Stress = 0,
 
 				WarnMultiplier = 0,
 				GraceMultiplier = 999,

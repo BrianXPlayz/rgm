@@ -100,7 +100,7 @@ function Tracker.new(plr, gamemode)
 	self.IntensityInfo = self.Info.IntensityCurve[1]
 	self.Intensity = self.IntensityInfo.Min or 0
 	self.CrashReason = nil
-	self.RushVariant = "LR" -- Default unless...
+	self.RushVariant = "LimitedRush" -- Default unless...
 	
 	self.Stats = {}
 	for i = 1, #self.Sections do
@@ -186,6 +186,7 @@ function Tracker:NextSection(origin, done) -- Start the next lap, you know, yadd
 					[self.Section] = self.Stats[self.Section],
 					[self.Section + 1] = self.Stats[self.Section + 1],
 				},
+				RankPoints = self.RankPoints,
 				ID = self.StartTime
 			}
 		)
@@ -209,7 +210,9 @@ function Tracker:NextSection(origin, done) -- Start the next lap, you know, yadd
 				}
 			)
 			-- Stuff like INFINITY WAR
-			self.Handler.OnSectionClear(self.Player)
+			if self.Handler.OnSectionClear then
+				self.Handler.OnSectionClear(self.Player) -- Yielding is fine
+			end
 		end
 	end
 end
@@ -244,11 +247,13 @@ function Tracker:Init()
 		-- Handle passive stuff
 		local tickResults = self.Handler.Update(dt)
 		self.Integrity = math.clamp(self.Integrity + (tickResults.Integrity or 0), 0, 100)
-		self.Power = math.min(
-			self.Sections[self.Section].LevelStop and self.Sections[self.Section].Goal - 0.001 or math.huge,
-			self.Power + (tickResults.Power or 0)
+		-- fixing the power desync there used to be when intensity increased regardless of levelstop
+		local realPowerDelta = math.min(
+			self.Sections[self.Section].LevelStop and (self.Power - (self.Sections[self.Section].Goal - 0.001)) or math.huge,
+			(tickResults.Power or 0)
 		)
-		self.Intensity += (tickResults.Power or 0)
+		self.Power += realPowerDelta
+		self.Intensity += realPowerDelta
 		
 		-- Find intensity curve
 		local rType = self.Sections[self.Section].SectionType
@@ -268,15 +273,21 @@ function Tracker:Init()
 			end
 		end
 		
+		-- Set player stress
+		if typeof(self.IntensityInfo.Stress) == "function" then
+			self.Player.Stress.Value = self.IntensityInfo.Stress(self.Intensity)
+		elseif typeof(self.IntensityInfo.Stress) == "number" then
+			self.Player.Stress.Value = self.IntensityInfo.Stress
+		end
+		
 		-- Check for torikans, etc.
 		if self.Sections[self.Section].Limit and sStats.Time > self.Sections[self.Section].Limit then
 			-- either KABOOM or next section
 			if self.Sections[self.Section].Survival then
 				self:NextSection()
 			else
-				self.Alive = false
-				sStats.Survival = false
-				self:Finalize({})
+				-- AAAAAAAAAAAAAAAAAAAAA
+				self.Integrity = -9999999
 			end
 		end
 		

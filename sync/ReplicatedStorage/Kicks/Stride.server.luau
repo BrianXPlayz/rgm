@@ -252,3 +252,7 @@ end
 
 script.Trigger.OnServerEvent:Connect(onHold)
 script.Release.OnServerEvent:Connect(onRelease)
+
+char:WaitForChild("Humanoid").Died:Connect(function()
+	script:Destroy()
+end)

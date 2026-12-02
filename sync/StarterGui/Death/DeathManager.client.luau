@@ -20,8 +20,6 @@ end
 
 plr.CharacterAdded:Connect(onCharacter)
 
-onCharacter(plr.Character)
-
 function onKaboom(opts)
 	if opts.Reason == "Reactor" then
 		-- kaboom
@@ -32,3 +30,5 @@ function onKaboom(opts)
 	end
 end
 game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("Gamemodes"):WaitForChild("Finished").OnClientEvent:Connect(onKaboom)
+
+onCharacter(plr.Character)
