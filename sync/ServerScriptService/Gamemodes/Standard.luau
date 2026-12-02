@@ -35,15 +35,16 @@ function module.Initiate(tracker)
 	
 	-- Generate everything that the scorer needs to see.
 	local mainThread = nil
+	local subThreads = {}
 	local mainSequence = function()	
 		-- Main sequence
-		task.spawn(function()
+		table.insert(subThreads, task.spawn(function()
 			-- Obstacle chaining
 			while true do
 				local res = handler.ObstacleManager.Chain(plr, 1, 1)
 				task.wait()
 			end
-		end)
+		end))
 	end
 	local start = function()
 		-- Starting sequence
@@ -122,8 +123,8 @@ function module.Initiate(tracker)
 		end
 		
 		-- PLACEHOLDER CODE
-		local class = inst:GetAttribute("Class") or "BrokenPipe"
-		local values = baseValues[class]
+		local class = (inst.PrimaryPart and inst.PrimaryPart:GetAttribute("Class")) or "BrokenPipe"
+		local values = baseValues[class] or baseValues.BrokenPipe
 		tracker:Increment(values.RP)
 		tracker:AddPower(values.Power)
 	end
@@ -136,6 +137,9 @@ function module.Initiate(tracker)
 		sequences[plr] = nil
 		if mainThread then
 			task.cancel(mainThread)
+		end
+		for i, v in pairs(subThreads) do
+			task.cancel(v)
 		end
 		
 		-- AAAAAA

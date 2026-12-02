@@ -1,7 +1,41 @@
 local module = {}
 
-local rankColors = {
-	-- WIP
+local ranks = {
+	["SUPER FIRED"] = {Symbol = "-", Threshold = 0, Order = 1},
+	["FIRED"] = {Symbol = "F-", Threshold = 0.01, Order = 2},
+	["F"] = {Threshold = 1, Order = 3},
+	["F+"] = {Threshold = 2, Order = 4},
+	["D"] = {Threshold = 3, Order = 5},
+	["D+"] = {Threshold = 4, Order = 6},
+	["C"] = {Threshold = 5, Order = 7},
+	["C+"] = {Threshold = 6, Order = 8},
+	["B"] = {Threshold = 7, Order = 9},
+	["B+"] = {Threshold = 8, Order = 10},
+	["A"] = {Threshold = 9, Order = 11},
+	["A+"] = {Threshold = 10, Order = 12},
+	["High A"] = {Symbol = "A^", Threshold = 11, Order = 13},
+	["Peak A"] = {Symbol = "A*", Threshold = 12, Order = 14},
+	["S"] = {Threshold = 13, Order = 15},
+	["S+"] = {Threshold = 14, Order = 16},
+	["High S"] = {Symbol = "S^", Threshold = 15, Order = 17},
+	["Peak S"] = {Symbol = "S*", Threshold = 16, Order = 18},
+	["SS"] = {Threshold = 17, Order = 19},
+	["Professional"] = {Symbol = "P", Threshold = 18, Order = 20},
+	["Professional+"] = {Symbol = "P+", Threshold = 19, Order = 21},
+	["High Professional"] = {Symbol = "P^", Threshold = 20, Order = 22},
+	["Peak Professional"] = {Symbol = "P*", Threshold = 21, Order = 23},
+	["Expert"] = {Symbol = "X", Threshold = 22, Order = 24},
+	["Expert+"] = {Symbol = "X+", Threshold = 23, Order = 25},
+	["High Expert"] = {Symbol = "X^", Threshold = 24, Order = 26},
+	["Peak Expert"] = {Symbol = "X*", Threshold = 25, Order = 27},
+	["Candidate Master"] = {Symbol = "CM", Threshold = 26, Order = 28},
+	["Master"] = {Symbol = "M", Threshold = 27, Order = 29},
+	["Master+"] = {Symbol = "M+", Threshold = 28, Order = 30},
+	["High Master"] = {Symbol = "M^", Threshold = 29, Order = 31},
+	["Peak Master"] = {Symbol = "M*", Threshold = 30, Order = 32},
+	["International Master"] = {Symbol = "IM", Threshold = 31, Order = 33},
+	["International Master+"] = {Symbol = "IM+", Threshold = 32, Order = 34, Survival = true},
+	["Grandmaster"] = {Symbol = "GM", Threshold = 32, Order = 34, Survival = true, License = 33},
 }
 
 function format_int(number, places) -- credit to Bart Kiers
@@ -50,8 +84,8 @@ function formatTime(val)
 	return tostring(mins)..":"..tostring(secs).."."..mString
 end
 
-function module:GetRankColors()
-	return rankColors
+function module:GetRanks(key)
+	return key and ranks[key] or ranks
 end
 
 return module

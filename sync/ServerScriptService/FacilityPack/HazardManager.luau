@@ -725,7 +725,7 @@ function module.Initiate(facility)
 	local hazards = facility:WaitForChild("Hazards")
 	local obst = facility:WaitForChild("Obstacles")
 	
-	function theInst:ToggleHazard(inst, status)
+	function theInst.ToggleHazard(inst, status)
 		if typeof(inst) ~= "Instance" then
 			if type(inst) == "string" then
 				inst = hazards:FindFirstChild(inst) -- Find the instance
@@ -776,7 +776,7 @@ function module.Initiate(facility)
 		end)
 	end
 
-	function theInst:ToggleGroup(name, status)
+	function theInst.ToggleGroup(name, status)
 		local ch = hazards:GetChildren()
 		for i = 1, #ch do
 			if string.sub(ch[i].Name, 1, string.len(name)) == name then -- Starts with the group name
@@ -785,7 +785,7 @@ function module.Initiate(facility)
 		end
 	end
 
-	function theInst:ToggleAllWithKeyword(keyword, status)
+	function theInst.ToggleAllWithKeyword(keyword, status)
 		local ch = hazards:GetChildren()
 		for i = 1, #ch do
 			if string.find(ch[i].Name, keyword) then -- Starts with the group name
@@ -795,7 +795,7 @@ function module.Initiate(facility)
 			end
 		end
 	end
-	function theInst:ToggleAllOfClass(class, status)
+	function theInst.ToggleAllOfClass(class, status)
 		local ch = hazards:GetChildren()
 		for i = 1, #ch do
 			if ch[i]:FindFirstChild("HazardType") and ch[i].HazardType.Value == class then

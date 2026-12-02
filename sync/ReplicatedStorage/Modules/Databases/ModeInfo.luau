@@ -1,57 +1,128 @@
 local module = {}
 
 local gamemodes = {
-	Test = {
-		FullName = "Test",
-		Description = "dev test",
-		Goal = 5,
+	Initiation = {
+		
+	},
+	Standard = {
+		FullName = "Standard",
+		Description = "An evaluation mode. Generate 10 GW, then shut down the reactor.",
+		Goal = 10,
 		Sections = {
 			{
 				Goal = 1,
-				Regen = 100, -- literally cannot die
-				Cool = 30, -- +1 RP if you get it
-				Stale = 40, -- -1 RP if you get it
+				Cool = 50, -- +1 RP if you get it
+				Stale = 100, -- -1 RP if you get it
 				LevelStop = true, -- Must gain power thru action to advance
-				
+
 				PowerGen = 0.015, -- By default, w/o extra from you
 			},
 			{
-				Goal = 5,
-				Cool = 67,
-				Stale = 100,
-				-- When LIMIT is present, survival = true means time until success
-				-- When survival = false, is time limit until failure
+				Goal = 2,
+				Cool = 50, -- +1 RP if you get it
+				Stale = 90, -- -1 RP if you get it
+				LevelStop = true, -- Must gain power thru action to advance
+
+				PowerGen = 0.02, -- By default, w/o extra from you
+			},
+			{
+				Goal = 3,
+				Cool = 45, -- +1 RP if you get it
+				Stale = 85, -- -1 RP if you get it
+				LevelStop = true, -- Must gain power thru action to advance
+
+				PowerGen = 0.02, -- By default, w/o extra from you
+			},
+			{
+				Goal = 4,
+				Cool = 42.5, -- +1 RP if you get it
+				Stale = 80, -- -1 RP if you get it
+				LevelStop = true, -- Must gain power thru action to advance
+
 				PowerGen = 0.025, -- By default, w/o extra from you
 			},
 			{
-				Limit = 60, -- Time limit
-				Survival = true,
+				Goal = 5,
+				Cool = 42.5, -- +1 RP if you get it
+				Stale = 75, -- -1 RP if you get it
+				LevelStop = true, -- Must gain power thru action to advance
+
+				PowerGen = 0.025, -- By default, w/o extra from you
+			},
+			-- REAL ####
+			{
+				Goal = 6,
+				Cool = 40, -- +1 RP if you get it
+				Stale = 65, -- -1 RP if you get it
+				LevelStop = true, -- Must gain power thru action to advance
+
+				PowerGen = 0.025, -- By default, w/o extra from you
+			},
+			{
+				Goal = 7,
+				Cool = 39, -- +1 RP if you get it
+				Stale = 65, -- -1 RP if you get it
+				LevelStop = true, -- Must gain power thru action to advance
+
+				PowerGen = 0.025, -- By default, w/o extra from you
+			},
+			{
+				Goal = 8,
+				Cool = 38, -- +1 RP if you get it
+				Stale = 60, -- -1 RP if you get it
+				LevelStop = true, -- Must gain power thru action to advance
+
+				PowerGen = 0.025, -- By default, w/o extra from you
+			},
+			{
+				Goal = 9,
+				Cool = 38, -- +1 RP if you get it
+				Stale = 60, -- -1 RP if you get it
+				LevelStop = true, -- Must gain power thru action to advance
+
+				PowerGen = 0.025, -- By default, w/o extra from you
+			},
+			{
+				Goal = 10,
+				Cool = 36.7, -- +1 RP if you get it
+				Stale = 55, -- -1 RP if you get it
+				LevelStop = true, -- Must gain power thru action to advance
+
+				PowerGen = 0.02, -- By default, w/o extra from you
+			},
+			-- Credits
+			{
+				Goal = 11,
+				Limit = 30, -- Time limit
+				SectionType = "Rush",
+				Survival = false,
 				-- When LIMIT is present, survival = true means limit = time until success
 				-- When survival = false, is time limit until failure
-				PowerGen = 0.025, -- By default, w/o extra from you
-			}
-		},
-		Ranks = {
-			{
-				Value = "SUPER FIRED",
-				Threshold = 0,
+				PowerGen = 0, -- By default, w/o extra from you
 			},
 			{
-				Value = "GRAND DAD",
-				Threshold = 1,
+				Goal = 12.5,
+				SectionType = "Rush",
+				-- When LIMIT is present, survival = true means limit = time until success
+				-- When survival = false, is time limit until failure
+				PowerGen = 0.05, -- By default, w/o extra from you
 			},
 		},
+		Torikans = {
+			[5] = 420 -- 7 minutes or... let's go faster next time
+		},
+		-- Ranks = {OVERRIDE}
 		IntensityCurve = {
 			{
 				-- INTENSITY LEVEL
 				-- It's up to each mode to determine how intensity is calculated
 				Degree = 1, -- Cosmetic
-				
+
 				Min = 0,
 				Max = 10,
-				
+
 				Regen = 0.01, -- Integrity % given back per second IF no sources of loss
-				
+
 				-- Genuinely important stuff
 				WarnMultiplier = 1,
 				GraceMultiplier = 1,
@@ -76,13 +147,29 @@ local gamemodes = {
 				DamageMultiplier = 3, -- Player damage
 				GroupPercent = 1,
 			},
-		}
-	},
-	Initiation = {
-		
-	},
-	Standard = {
+			["LimitedRush"] = {
+				Degree = "LimitedRush",
+				
+				Regen = 0,
+				
+				WarnMultiplier = 0,
+				GraceMultiplier = 999,
+				DecayMultiplier = 0,
+				DamageMultiplier = 2.5,
+				GroupPercent = 1
+			},
+			["PowerlessRush"] = {
+				Degree = "PowerlessRush",
 
+				Regen = 0,
+
+				WarnMultiplier = 0,
+				GraceMultiplier = 999,
+				DecayMultiplier = 0,
+				DamageMultiplier = 5,
+				GroupPercent = 1
+			}
+		}
 	},
 	Crescendo = {
 

@@ -14,7 +14,12 @@ const Gamemodes = sScriptService:WaitForChild("Gamemodes")
 local DSHandler = require(rStorage:WaitForChild("DataStoreHandler"))
 local RunSettings = require(rStorage:WaitForChild("Modules"):WaitForChild("RunSettings"))
 local ModeInfo = require(rStorage.Modules:WaitForChild("Databases"):WaitForChild("ModeInfo"))
-local IntResolve = require(rStorage:WaitForChild("Modules"):WaitForChild("IntervalResolve"))
+local IntResolve = require(rStorage.Modules:WaitForChild("IntervalResolve"))
+local RankInfo = require(rStorage.Modules:WaitForChild("RankHandler"))
+
+-- Constants
+const rankDefaults = RankInfo:GetRanks()
+
 -- SETUP
 local Tracker = {} -- Discount classes, function exactly the same
 Tracker.__index = Tracker -- Ensures this is a metatable
@@ -56,6 +61,28 @@ function Tracker.new(plr, gamemode)
 	self.Alive = true
 	self.Gamemode = gamemode
 	self.Info = ModeInfo:GetMode(self.Gamemode)
+	if self.Info.Ranks == nil then
+		-- Fill in default ranks
+		self.Info.Ranks = {}
+		for i, v in pairs(rankDefaults) do
+			self.Info.Ranks[v.Order] = {
+				Name = i,
+			}
+			for property, value in pairs(v) do
+				if property == "Order" then
+					continue -- Already set
+				end
+				self.Info.Ranks[v.Order][property] = value
+			end
+		end
+	else
+		-- Fill in default values
+		for i, v in pairs(self.Info.Ranks) do
+			if v.Threshold == nil then
+				v.Threshold = rankDefaults[v.Name].Threshold
+			end
+		end
+	end
 
 	self.Preferences = RunSettings:GetValues(self.Player)
 	self.QuitCriteria = self.Preferences.AutoCrash
@@ -73,6 +100,7 @@ function Tracker.new(plr, gamemode)
 	self.IntensityInfo = self.Info.IntensityCurve[1]
 	self.Intensity = self.IntensityInfo.Min or 0
 	self.CrashReason = nil
+	self.RushVariant = "LR" -- Default unless...
 	
 	self.Stats = {}
 	for i = 1, #self.Sections do
@@ -129,13 +157,12 @@ function Tracker:NextSection(origin, done) -- Start the next lap, you know, yadd
 			self:Finalize({Origin = origin})
 		end
 	else -- Normal update
-		self.Section += 1 -- Increment
-		print(self.Player.Name.." finished Section "..tostring(self.Section - 1))
+		print(self.Player.Name.." finished Section "..tostring(self.Section))
 		
 		-- COOL popup
 		if cStats.Time <= (cInfo.Cool or -1) then
-			self:Increment(1, true)
 			cStats.Cool = true
+			self.RankPoints += 1
 			self.Intensity += 1
 			events.Gamemodes.Scene:FireClient(self.Player, "Split", {
 				Time = cStats.Time,
@@ -145,7 +172,7 @@ function Tracker:NextSection(origin, done) -- Start the next lap, you know, yadd
 		elseif cStats.Time > (cInfo.Stale or math.huge) then
 			-- STALE
 			cStats.Stale = true
-			self:Increment(-0.5, true)
+			self.RankPoints -= 0.5
 			events.Gamemodes.Scene:FireClient(self.Player, "Split", {
 				Time = cStats.Time,
 				Goal = cInfo.Stale,
@@ -156,15 +183,34 @@ function Tracker:NextSection(origin, done) -- Start the next lap, you know, yadd
 		events.Gamemodes.ReliableUpdateData:FireClient(self.Player,
 			{
 				Stats = {
-					[self.Section - 1] = self.Stats[self.Section - 1],
 					[self.Section] = self.Stats[self.Section],
+					[self.Section + 1] = self.Stats[self.Section + 1],
 				},
-				Section = self.Section,
 				ID = self.StartTime
 			}
 		)
 		
-		self:UpdateScore()
+		if self.Info.Torikans and self.Info.Torikans[self.Section] and self.TotalTime > self.Info.Torikans[self.Section] then
+			-- EXCELLENT
+			-- but...
+			-- Let's go [TIME] faster next time
+			
+			self.CrashReason = "Torikan"
+			self:Finalize()
+		else
+			-- Section advance!
+			self.Section += 1
+			self:UpdateScore()
+			
+			events.Gamemodes.ReliableUpdateData:FireClient(self.Player,
+				{
+					Section = self.Section,
+					ID = self.StartTime
+				}
+			)
+			-- Stuff like INFINITY WAR
+			self.Handler.OnSectionClear(self.Player)
+		end
 	end
 end
 
@@ -205,10 +251,20 @@ function Tracker:Init()
 		self.Intensity += (tickResults.Power or 0)
 		
 		-- Find intensity curve
-		for i, group in ipairs(self.Info.IntensityCurve) do
-			if group.Max == nil or self.Intensity < group.Max or i == #self.Info.IntensityCurve then
-				self.IntensityInfo = group
-				break
+		local rType = self.Sections[self.Section].SectionType
+		if rType then
+			if rType == "Rush" then
+				self.IntensityInfo = self.Info.IntensityCurve[self.RushVariant]
+			else
+				self.IntensityInfo = self.Info.IntensityCurve[rType]
+			end
+		else
+			-- Normal calculations
+			for i, group in ipairs(self.Info.IntensityCurve) do
+				if group.Max == nil or self.Intensity < group.Max or i == #self.Info.IntensityCurve then
+					self.IntensityInfo = group
+					break
+				end
 			end
 		end
 		
@@ -332,6 +388,10 @@ function Tracker:Increment(val, noScaling)
 		end
 		
 		val *= self.Sections[self.Section].RPMultiplier or 1
+		
+		if self.IntensityInfo.RPMultiplier then
+			val *= self.IntensityInfo.RPMultiplier
+		end
 	end
 	
 	self.RankPoints += val
@@ -345,9 +405,15 @@ function Tracker:Increment(val, noScaling)
 	self:UpdateScore()
 end
 
-function Tracker:AddPower(val)
+function Tracker:AddPower(val, noScaling)
 	if self.Active == false then -- Prevents post-finish editing
 		return nil
+	end
+
+	if noScaling ~= true then
+		if self.IntensityInfo.PowerMultiplier then
+			val *= self.IntensityInfo.PowerMultiplier
+		end
 	end
 
 	self.Power += val
@@ -356,9 +422,15 @@ function Tracker:AddPower(val)
 	self:UpdateScore()
 end
 
-function Tracker:Damage(val)
+function Tracker:Damage(val, noScaling)
 	if self.Active == false then -- Prevents post-finish editing
 		return nil
+	end
+	
+	if noScaling ~= true then
+		if self.IntensityInfo.DecayMultiplier then
+			val *= self.IntensityInfo.DecayMultiplier
+		end
 	end
 
 	self.Integrity -= val
@@ -469,7 +541,7 @@ function Tracker:Finalize(options) -- Ends everything and finalizes the player's
 
 	-- 全部断掉. (Lao Gan Ma)
 	-- He says, "Disconnect All." Also, buddy, you are NOT Ryoshu. (Brian)
-	if options.Advance == true then -- Also finish the current running section, e.g. shutdown
+	if options.Advance == true and self.Section == #self.Sections then -- Also finish the current running section, e.g. shutdown
 		self:NextSection(options.Origin, true)
 	end
 	local finalStats = self.Stats[self.Section]

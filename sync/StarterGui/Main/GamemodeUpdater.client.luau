@@ -58,13 +58,13 @@ const degrees = {
 		Accent = Color3.new(1, 1, 1)
 	},
 	LimitedRush = {
-		Name = "SP. DEGREE",
+		Name = "LIMITED RUSH",
 		Symbol = "LR",
 		Color = Color3.new(0.392157, 0.392157, 0.392157),
 		Accent = Color3.new(1, 1, 1)
 	},
 	PowerlessRush = {
-		Name = "SP. DEGREE",
+		Name = "POWERLESS RUSH",
 		Symbol = "PR",
 		Color = Color3.new(0, 0, 0),
 		Accent = Color3.new(1, 0, 1)
