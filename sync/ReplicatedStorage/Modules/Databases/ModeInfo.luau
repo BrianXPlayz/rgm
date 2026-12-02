@@ -9,8 +9,8 @@ local gamemodes = {
 			{
 				Goal = 1,
 				Regen = 100, -- literally cannot die
-				Cool = 67, -- +1 RP if you get it
-				Stale = 100, -- -1 RP if you get it
+				Cool = 30, -- +1 RP if you get it
+				Stale = 40, -- -1 RP if you get it
 				LevelStop = true, -- Must gain power thru action to advance
 				
 				PowerGen = 0.015, -- By default, w/o extra from you

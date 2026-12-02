@@ -326,17 +326,20 @@ function ready(startTime, gamemode)
 	playGroup(tweens.UI.Out)
 	playGroup(tweens.Ready.Phase1)
 	for i = 1, 3 do
+		frame.Sounds["switch"..tostring(i)]:Play()
 		popups.Start.ModeDescription["Text"..i].Visible = true
 		task.wait(0.3)
 	end
 	task.wait(0.6)
 	popups.Start.Count.Visible = true
 	playGroup(tweens.Ready.Phase2)
+	frame.Sounds.Ready:Play()
 	repeat
 		task.wait()
 	until game.Workspace:GetServerTimeNow() >= startTime - 0.25
 	playGroup(tweens.Ready.Count)
 	task.wait(0.25)
+	frame.Sounds.Go:Play()
 	playGroup(tweens.UI.In)
 	task.wait(0.75)
 	popups.Start.Visible = false
@@ -373,6 +376,9 @@ end
 events:WaitForChild("Gamemodes"):WaitForChild("Scene").OnClientEvent:Connect(startScene)
 gEvents.Finished.OnClientEvent:Connect(function(opts)
 	playGroup(tweens.UI.Out)
+	frame.Alarms.Abnormal:Stop()
+	frame.Alarms.High:Stop()
+	frame.Alarms.Critical:Stop()
 	if opts.Alive and not opts.Discard then
 		startScene("Clear")
 	end
@@ -417,7 +423,8 @@ function update(theInfo, reliable)
 		if v.Intervals then
 			reconstructedTiming[i] = {
 				Banked = IntResolve.GetTime(v.Intervals, true),
-				Running = (v.Intervals[#v.Intervals] and (v.Intervals[#v.Intervals][2] == nil))
+				Running = (v.Intervals[#v.Intervals] and (v.Intervals[#v.Intervals][2] == nil)),
+				Total = 0
 			}
 		end
 	end
@@ -443,7 +450,9 @@ gEvents:WaitForChild("ModeStarted").OnClientEvent:Connect(reset)
 function mainUpdate(inst)
 	-- Integrity update
 	if runStats.Integrity <= 25 then
-		inst.HP.TextColor3 = Color3.new(1, 0, 0)
+		inst.HP.TextColor3 = Color3.new(1, 0.2, 0.2)
+	else
+		inst.HP.TextColor3 = Color3.new(1, 1, 1)
 	end
 	inst.IntegBG.BackgroundTransparency = math.min(1, runStats.Integrity/50)
 
@@ -475,7 +484,7 @@ end
 function splitUpdate(inst)
 	-- generate shi (hide) per section
 	inst.Power.Text = format_int(runStats.Power or 0, 2).." / "..format_int(runInfo.Goal, 2).." GW"
-	local statsNow = reconstructedTime[runStats.Section]
+	local statsNow = reconstructedTiming[runStats.Section].Total
 	if statsNow and runInfo.Sections[runStats.Section] then
 		inst.TimeLeft.Visible = (runInfo.Sections[runStats.Section].Limit)
 		if runInfo.Sections[runStats.Section].Limit then
@@ -528,9 +537,16 @@ function splitUpdate(inst)
 	end
 end
 
+function integUpdate(inst)
+	inst.Abnormal.BackgroundTransparency = (runStats.Integrity < 50) and 0 or 0.75
+	inst.High.BackgroundTransparency = (runStats.Integrity < 25) and 0 or 0.75
+	inst.Critical.BackgroundTransparency = (runStats.Integrity < 10) and 0 or 0.75
+end
+
 const updateBinds = {
 	Grading = mainUpdate,
 	Splits = splitUpdate,
+	Integrity = integUpdate
 }
 
 function onRunGUI(gui)
@@ -542,18 +558,20 @@ function onRunGUI(gui)
 		cached[gui:GetAttribute("GUIType")] = {}
 	end
 	cached[gui:GetAttribute("GUIType")][gui] = true
-	
-	local function onDest()
-		-- Uncache
-		cached[gui:GetAttribute("GUIType")][gui] = nil
+end
+function onStreamOut(gui)
+	if gui:GetAttribute("GUIType") == nil then
+		return nil
 	end
-	gui.Destroying:Once(onDest)
+	
+	cached[gui:GetAttribute("GUIType")][gui] = nil
 end
 
 for _, gui in pairs(cService:GetTagged("RunGUI")) do
 	onRunGUI(gui)
 end
 cService:GetInstanceAddedSignal("RunGUI"):Connect(onRunGUI)
+cService:GetInstanceRemovedSignal("RunGUI"):Connect(onStreamOut)
 
 -- Hazards update
 local cInstances = {}
@@ -670,6 +688,9 @@ plr.ChildRemoved:Connect(updateFacility)
 
 function tickUpdate(dt)
 	if runStats.Stats == nil then
+		frame.Alarms.Abnormal:Stop()
+		frame.Alarms.High:Stop()
+		frame.Alarms.Critical:Stop()
 		return -- Not in a run
 	end
 
@@ -680,16 +701,26 @@ function tickUpdate(dt)
 		tempSum += v.Banked
 		if v.Running and runStats.Stats[i].Intervals then
 			tempSum += (gst - runStats.Stats[i].Intervals[#runStats.Stats[i].Intervals][1])
+			v.Total = v.Banked + (gst - runStats.Stats[i].Intervals[#runStats.Stats[i].Intervals][1])
+		else
+			v.Total = v.Banked
 		end
 	end
 	reconstructedTime = tempSum
 
+	-- Recheck GUIs
 	for name, list in pairs(cached) do
 		for gui, _ in pairs(list) do
 			updateBinds[name](gui)
 		end
 	end
 	
+	-- Integrity alarms
+	frame.Alarms.Abnormal.Playing = (runStats.Integrity < 50)
+	frame.Alarms.High.Playing = (runStats.Integrity < 25)
+	frame.Alarms.Critical.Playing = (runStats.Integrity < 10)
+	
+	-- Tracking obstacles
 	for inst, _ in pairs(trackedOs) do
 		local tPercent = -1 -- Default to no change
 		if inst.PrimaryPart:GetAttribute("State") == "Warning" then

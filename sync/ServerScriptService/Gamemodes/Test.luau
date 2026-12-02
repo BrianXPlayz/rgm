@@ -11,8 +11,8 @@ local sequences = {} -- [plr] = copy
 
 const baseValues = {
 	BrokenPipe = {
-		Power = 0.1,
-		RP = 0.05,
+		Power = 0.025,
+		RP = 0.025,
 	},
 	Enemy = {
 		
@@ -53,6 +53,8 @@ function module.Initiate(tracker)
 			char.CharacterHandler:WaitForChild("StateManager").SetLastIdle:Fire("Ultimate")
 			task.wait()
 		until char.CharacterState.Value == "Ultimate"
+		facility.StatusScreens.MainScreen.SurfaceGui.Popups.Success.Visible = false
+		facility.StatusScreens.MainScreen.SurfaceGui.Popups.Fail.Visible = false
 
 		local startTime = game.Workspace:GetServerTimeNow() + 2.5
 		events.Gamemodes.Scene:FireClient(plr, "ReadyGo", startTime, tracker.Gamemode)
@@ -60,6 +62,12 @@ function module.Initiate(tracker)
 			task.wait()
 		until game.Workspace:GetServerTimeNow() >= startTime
 		tracker:Resume(startTime)
+		
+		-- IGNITE REACTOR
+		facility.ReactorCore.Inner.Transparency = 0
+		facility.ReactorCore.Shield.Transparency = 0
+		facility.ReactorCore.Inner.CoreHum:Play()
+		facility.ReactorCore.Inner.Ignition:Play()
 
 		repeat
 			char.CharacterHandler:WaitForChild("StateManager").SetState:Fire("Idle")
@@ -94,6 +102,13 @@ function module.Initiate(tracker)
 			retState.Integrity = tracker.IntensityInfo.Regen
 		end
 		
+		-- SET REACTOR STATS
+		facility.ReactorCore.Shield.Transparency = tracker.Integrity/100
+		facility.ReactorCore.Inner.CoreHum.PlaybackSpeed = (
+			tracker.Integrity > 50 and 2 - (tracker.Integrity - 50)/50
+			or 2 + (1 - tracker.Integrity/50) * 18
+		)
+		
 		return retState
 	end
 	local function onClear(inst, p, origin)
@@ -117,6 +132,15 @@ function module.Initiate(tracker)
 		if mainThread then
 			task.cancel(mainThread)
 		end
+		
+		-- AAAAAA
+		facility.ReactorCore.Inner.CoreHum:Stop()
+		facility.ReactorCore.Inner.Explosion:Play()
+		facility.ReactorCore.Inner.FinalExplosion:Play()
+		facility.ReactorCore.Inner.Scream:Play()
+		
+		facility.StatusScreens.MainScreen.SurfaceGui.Popups.Success.Visible = (tracker.Alive)
+		facility.StatusScreens.MainScreen.SurfaceGui.Popups.Fail.Visible = (not tracker.Alive)
 		
 		handler.ObstacleManager.Reset(plr)
 		handler.HazardManager.ToggleGroup("", false)
