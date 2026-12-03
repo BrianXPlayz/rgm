@@ -699,6 +699,9 @@ function module.Restart(plr)
 end
 
 function module.Finalize(plr, opts)
+	if typeof(opts) ~= "table" then
+		opts = {}
+	end
 	if trackers[plr] then
 		trackers[plr]:Finalize(opts)
 	end

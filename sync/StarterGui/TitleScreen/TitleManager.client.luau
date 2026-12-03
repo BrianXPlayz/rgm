@@ -1,0 +1,139 @@
+-- Services
+local plr = game.Players.LocalPlayer
+const ts = game:GetService("TweenService")
+const rStorage = game:GetService("ReplicatedStorage")
+const facilities = game.Workspace:WaitForChild("Facilities")
+
+-- Modules
+local gInfo = require(rStorage:WaitForChild("Modules"):WaitForChild("Databases"):WaitForChild("ModeInfo"))
+
+-- Items
+local gui = script.Parent
+const bpm = 125
+const beatLength = 60/bpm
+local db = false
+
+-- Tweens
+local infoIn = TweenInfo.new(0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.Out)
+local infoOut = TweenInfo.new(0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.In)
+local infoPulse = TweenInfo.new(0.5, Enum.EasingStyle.Linear, Enum.EasingDirection.In, -1, true)
+
+local tweens = {
+	Title = {
+		Flash = ts:Create(gui:WaitForChild("Title"), infoIn, {BackgroundTransparency = 1})
+	}
+}
+
+local promptTween = ts:Create(gui.Title.Prompt, infoPulse, {TextTransparency = 1, TextStrokeTransparency = 1})
+promptTween:Play()
+
+-- Helpers
+function formatTime(val)
+	local mins = math.floor(val/60)
+	local secs = math.fmod(math.floor(val), 60)
+	local msec = math.fmod(math.floor(val * 1000), 1000)
+	local mString = tostring(msec)
+
+	if secs < 10 then
+		secs = "0"..tostring(secs)
+	end
+	for i = 1, 2 do
+		if msec < 10^i then
+			mString = "0"..mString
+		end
+	end
+	return tostring(mins)..":"..tostring(secs).."."..mString
+end
+function format_int(number, places) -- credit to Bart Kiers
+	if type(places) == "number" then
+		number = math.floor(number * 10^places)/10^places
+		local cutoffs = places
+		for i = 0, places do
+			if number == math.floor(number * 10^i)/10^i then -- round check
+				cutoffs = places - i
+				break
+			end
+		end
+
+		number = tostring(number)
+		if cutoffs == places then -- add decimal
+			number = number.."."
+		end
+
+		-- Now add zeroes
+		for i = 1, cutoffs do
+			number = number.."0"
+		end
+	end
+
+	local i, j, minus, int, fraction = tostring(number):find('([-]?)(%d+)([.]?%d*)')
+	-- reverse the int-string and append a comma to all blocks of 3 digits
+	int = int:reverse():gsub("(%d%d%d)", "%1,")
+	-- reverse the int-string back remove an optional comma and put the 
+	-- optional minus and fractional part back
+	return minus .. int:reverse():gsub("^,", "") .. fraction
+end
+
+function tween(frameExiting, frameEntering, direction)
+	if db == false then
+		task.spawn(function()
+			db = true
+
+			local t1 = ts:Create(frameExiting, infoIn, {Position = direction})
+			local t2 = ts:Create(frameEntering, infoIn, {Position = UDim2.fromScale(0, 0)})
+
+			if frameEntering:FindFirstChild("Tween") and frameEntering.Tween:FindFirstChild("TweenIn") then
+				frameEntering.Tween.TweenIn:Fire()
+				frameEntering.Position = UDim2.fromScale(0, 0)
+			else
+				frameEntering.Position = UDim2.new(direction.X.Scale * -1, direction.X.Offset * -1, direction.Y.Scale * -1, direction.Y.Offset * -1)
+				t2:Play()
+			end
+			frameEntering.Visible = true
+
+			if frameExiting:FindFirstChild("Tween") and frameExiting.Tween:FindFirstChild("TweenOut") then
+				frameExiting.Tween.TweenOut:Fire()
+			else
+				t1:Play()
+			end
+			task.wait(0.4)
+			frameExiting.Visible = false
+			frameExiting.Position = UDim2.fromScale(0, 0)
+			db = false
+		end)
+	end
+end
+
+-- Main functionality
+function preTitle()
+	gui.Title.Position = UDim2.fromScale(0, 0)
+	gui.Title.Visible = true
+	gui.Title.ClickDetect.Visible = false
+	gui.Title.BackgroundColor3 = Color3.new(0, 0, 0)
+	gui.Title.BackgroundTransparency = 1
+	gui.Title.Prompt.Visible = false
+	
+	gui.Title.Heading.Text = ""
+	gui.Title.Subheading.Text = ""
+	task.wait(beatLength)
+	gui.Title.Heading.Text = "R"
+	gui.Title.Subheading.Text = "REACTOR"
+	task.wait(beatLength)
+	gui.Title.Heading.Text = "RG:"
+	gui.Title.Subheading.Text = "REACTOR GRANDMASTERS:"
+	task.wait(beatLength)
+	gui.Title.Heading.Text = "RG:P"
+	gui.Title.Subheading.Text = "REACTOR GRANDMASTERS: POWERFUL PULSE"
+	task.wait(beatLength)
+	
+	gui.Title.BackgroundColor3 = Color3.new(1, 1, 1)
+	tweens.Title.Flash:Play()
+	gui.Title.ClickDetect.Visible = true
+	gui.Title.Prompt.Visible = true
+end
+
+script.Start.Event:Connect(preTitle)
+
+function mainScreen()
+	
+end

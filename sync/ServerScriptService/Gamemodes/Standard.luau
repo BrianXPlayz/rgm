@@ -124,8 +124,8 @@ function module.Initiate(tracker)
 		end
 		
 		-- PLACEHOLDER CODE
-		local class = (inst.PrimaryPart and inst.PrimaryPart:GetAttribute("Class")) or "BrokenPipe"
-		local values = baseValues[class] or baseValues.BrokenPipe
+		local class = (inst.PrimaryPart and inst.PrimaryPart:GetAttribute("Class")) or "PipeLeak"
+		local values = baseValues[class] or baseValues.PipeLeak
 		tracker:Increment(values.RP)
 		tracker:AddPower(values.Power)
 	end

@@ -407,8 +407,14 @@ function module.Initiate(facility)
 	end
 	
 	local function onClear(credit, inst)
+		if typeof(inst) ~= "Instance" then
+			return nil -- Not an instance therefore not an obstacle
+		end
 		if inst.PrimaryPart == nil or inst.PrimaryPart:GetAttribute("State") == "Idle" then
 			return nil -- Not clearable
+		end
+		if inst.Parent ~= obstacles then
+			return nil -- WRONG
 		end
 		
 		if inst.PrimaryPart:GetAttribute("Target") and credit then
