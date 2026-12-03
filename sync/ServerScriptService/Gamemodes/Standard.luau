@@ -10,7 +10,7 @@ local trackers = Scorer:GetLink()
 local sequences = {} -- [plr] = copy
 
 const baseValues = {
-	BrokenPipe = {
+	PipeLeak = {
 		Power = 0.025,
 		RP = 0.025,
 	},
@@ -36,15 +36,16 @@ function module.Initiate(tracker)
 	-- Generate everything that the scorer needs to see.
 	local mainThread = nil
 	local subThreads = {}
+	local terminate = false
 	local mainSequence = function()	
 		-- Main sequence
-		table.insert(subThreads, task.spawn(function()
+		task.spawn(function()
 			-- Obstacle chaining
-			while true do
+			while not terminate do
 				local res = handler.ObstacleManager.Chain(plr, 1, 1)
 				task.wait()
 			end
-		end))
+		end)
 	end
 	local start = function()
 		-- Starting sequence
@@ -156,6 +157,8 @@ function module.Initiate(tracker)
 			task.cancel(v)
 		end
 		
+		terminate = true
+		
 		-- AAAAAA
 		facility.ReactorCore.Inner.CoreHum:Stop()
 		if tracker.Integrity <= 0 then
@@ -167,8 +170,7 @@ function module.Initiate(tracker)
 		facility.StatusScreens.MainScreen.SurfaceGui.Popups.Success.Visible = (tracker.Alive)
 		facility.StatusScreens.MainScreen.SurfaceGui.Popups.Fail.Visible = (not tracker.Alive)
 		
-		handler.ObstacleManager.Reset(plr)
-		handler.HazardManager.ToggleGroup("", false)
+		facilityPack.Reset(facility)
 	end
 	local returnSequence = {
 		Start = start,

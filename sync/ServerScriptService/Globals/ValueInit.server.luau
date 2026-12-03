@@ -9,22 +9,25 @@ local CollectionService = game:GetService("CollectionService")
 
 local CharPack = ServerStorage:WaitForChild("CharPack")
 
---// MODULES
+-- Modules
 local ProfileStore = require(script.Parent.ProfileStore)
 local modules = game:GetService("ServerScriptService"):WaitForChild("Modules")
 local bullet = require(ReplicatedStorage.Modules.Buffers)
 local DSHandler = require(ReplicatedStorage.DataStoreHandler)
 local Scorer = require(modules.Parent.Scorer)
---// STATE
+-- State
 local initiated = {}
 local initiating = {}
 
---// LOGGER
-local function log(system, msg, plr)
-	print(("[Server:%s] %s -> %s"):format(system, msg, plr and plr.Name or "global"))
+-- Logger
+function log(system, msg, plr)
+	print(string.format(
+		"[Server: %*] %* > %*",
+		system, msg, plr and plr.Name or "global"
+	))
 end
 
---// CONFIG
+-- Config
 local initValues = {
 	{Name = "HitTeam", Value = "Players", Type = "StringValue"},
 	{Name = "Flow", Value = 100, Type = "NumberValue"},
@@ -38,7 +41,7 @@ local seals = {
 	"Dash", "Kicks"
 }
 
---// COLLISIONS + GLOBAL INIT
+-- Collisions, global init
 const KEEP_FOLDERS = {
 	Audio = true,
 	Terrain = true,
@@ -48,7 +51,7 @@ const KEEP_FOLDERS = {
 }
 local facilities = {}
 local facilityTemplate = Instance.new("Model")
-local function setupGlobals()
+function setupGlobals()
 	log("Init", "Setting up collision groups", nil)
 
 	if not PhysicsService:IsCollisionGroupRegistered("Characters") then
@@ -96,9 +99,11 @@ end
 
 setupGlobals()
 
---// PLAYER VALUES
-local function setupPlayerValues(plr)
+function setupPlayerValues(plr)
 	log("Player", "Creating values", plr)
+
+	-- By now the player SHOULD have a facility, so...
+	
 
 	for _, data in ipairs(initValues) do
 		if not plr:FindFirstChild(data.Name) then
@@ -121,8 +126,8 @@ local function setupPlayerValues(plr)
 	end
 end
 
---// CHARACTER SYSTEM
-local function setupCharacter(plr, char)
+-- Character values
+function setupCharacter(plr, char)
 	if not char then return end
 
 	log("Character", "Init", plr)
@@ -161,8 +166,8 @@ local function setupCharacter(plr, char)
 	end
 end
 
---// LOADOUT SYSTEM
-local function setupLoadout(plr, char)
+-- """loadouts"""
+function setupLoadout(plr, char)
 	log("Loadout", "Loading", plr)
 
 	-- temp
@@ -181,8 +186,8 @@ function onMouse(plr, pos)
 end
 ReplicatedStorage:WaitForChild("Events"):WaitForChild("MousePos").OnServerEvent:Connect(onMouse)
 
---// PLAYER INIT
-local function onAdded(plr)
+-- Player values
+function onAdded(plr)
 	if table.find(initiating, plr) then return end
 	table.insert(initiating, plr)
 
@@ -197,23 +202,7 @@ local function onAdded(plr)
 		return
 	end
 
-	setupPlayerValues(plr)
-	
-	plr.CharacterAdded:Connect(function(char)
-		setupCharacter(plr, char)
-		setupLoadout(plr, char)
-		
-		local target = game.Workspace.Facilities:FindFirstChild(plr.Name)
-		if target then
-			plr:RequestStreamAroundAsync(target.WorldPivot.Position, 3000)
-			char:MoveTo(target:FindFirstChildOfClass("SpawnLocation").Position)
-		end
-	end)
-	plr.CharacterRemoving:Connect(function(char)
-		char:Destroy()
-	end)
-	
-	-- Generate facility
+	-- Generate a facility
 	local lowest = 1
 	for i = 1, 12 do
 		if facilities[i] == nil or facilities[i].Parent == nil then
@@ -227,9 +216,26 @@ local function onAdded(plr)
 		-4500 + (3000 * ((lowest - 1) % 4)),
 		0,
 		-3000 + (3000 * math.floor((lowest - 1) / 4))
-	)))
+		)))
 	clone.Name = plr.Name
 	clone.Parent = game.Workspace.Facilities
+	
+	
+	setupPlayerValues(plr)
+	
+	plr.CharacterAdded:Connect(function(char)
+		setupCharacter(plr, char)
+		setupLoadout(plr, char)
+		
+		local target = game.Workspace.Facilities:FindFirstChild(plr:FindFirstChild("VersusID") and plr.VersusID.Value or plr.Name)
+		if target then
+			plr:RequestStreamAroundAsync(target.WorldPivot.Position, 3000)
+			char:MoveTo(target:FindFirstChildOfClass("SpawnLocation").Position)
+		end
+	end)
+	plr.CharacterRemoving:Connect(function(char)
+		char:Destroy()
+	end)
 	
 	plr:LoadCharacterAsync()
 

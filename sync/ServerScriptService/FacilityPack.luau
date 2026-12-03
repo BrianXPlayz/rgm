@@ -31,6 +31,15 @@ function module.Initiate(facility)
 	return handlers[facility]
 end
 
+function module.Reset(facility)
+	if facility.Parent ~= Facilities then return end
+	if handlers[facility] then return handlers[facility] end
+	
+	for i, v in handlers[facility] do
+		v.Reset()
+	end
+end
+
 function module:Get(facility)
 	return handlers[facility]
 end

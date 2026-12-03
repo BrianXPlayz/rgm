@@ -249,7 +249,7 @@ function Tracker:Init()
 		self.Integrity = math.clamp(self.Integrity + (tickResults.Integrity or 0), 0, 100)
 		-- fixing the power desync there used to be when intensity increased regardless of levelstop
 		local realPowerDelta = math.min(
-			self.Sections[self.Section].LevelStop and (self.Power - (self.Sections[self.Section].Goal - 0.001)) or math.huge,
+			self.Sections[self.Section].LevelStop and ((self.Sections[self.Section].Goal - 0.001) - self.Power) or math.huge,
 			(tickResults.Power or 0)
 		)
 		self.Power += realPowerDelta
@@ -685,18 +685,26 @@ function module.StartRun(plr: Instance, gamemode, ...)
 end
 
 function module.Restart(plr)
-	if not trackers[plr] then
+	if not trackers[plr] and not cache[plr] then
 		return -- Nothing to restart
 	end
 	
-	local mode = trackers[plr].Gamemode
-	trackers[plr]:Finalize({Instant = true, Discard = true})
-	trackers[plr]:Destroy()
-	events.Gamemodes.Restarting:FireClient(plr)
-	module.StartRun(plr, mode)
+	if trackers[plr] then
+		-- Restart a live copy
+		local mode = trackers[plr].Gamemode
+		trackers[plr]:Finalize({Instant = true, Discard = true})
+		trackers[plr]:Destroy()
+		events.Gamemodes.Restarting:FireClient(plr)
+		module.StartRun(plr, mode)
+	else
+		-- Restart a description of what once was
+		local mode = cache[plr].Gamemode
+		events.Gamemodes.Restarting:FireClient(plr)
+		module.StartRun(plr, mode)
+	end
 end
 
-function module.Finalize(plr)
+function module.Finalize(plr, opts)
 	if trackers[plr] then
 		trackers[plr]:Finalize()
 	end
@@ -728,6 +736,11 @@ events.Gamemodes.StartRequest.OnServerEvent:Connect(function(plr, ...)
 end)
 events.Gamemodes.RestartRequest.OnServerEvent:Connect(function(plr, ...)
 	module.Restart(plr, ...)
+end)
+events.Gamemodes.QuitRequest.OnServerEvent:Connect(function(plr, opts)
+	opts.Discard = true -- if you QUIT, you likely don't want a saved result
+	opts.Instant = true -- nor do you want massive load time
+	module.Finalize(plr, opts)
 end)
 
 return module

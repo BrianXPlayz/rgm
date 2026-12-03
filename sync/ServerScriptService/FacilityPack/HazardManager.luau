@@ -780,7 +780,7 @@ function module.Initiate(facility)
 		local ch = hazards:GetChildren()
 		for i = 1, #ch do
 			if string.sub(ch[i].Name, 1, string.len(name)) == name then -- Starts with the group name
-				theInst:ToggleHazard(ch[i], status)
+				theInst.ToggleHazard(ch[i], status)
 			end
 		end
 	end
@@ -790,7 +790,7 @@ function module.Initiate(facility)
 		for i = 1, #ch do
 			if string.find(ch[i].Name, keyword) then -- Starts with the group name
 				task.spawn(function()
-					theInst:ToggleHazard(ch[i], status)
+					theInst.ToggleHazard(ch[i], status)
 				end)
 			end
 		end
@@ -800,10 +800,14 @@ function module.Initiate(facility)
 		for i = 1, #ch do
 			if ch[i]:FindFirstChild("HazardType") and ch[i].HazardType.Value == class then
 				task.spawn(function()
-					theInst:ToggleHazard(ch[i], status)
+					theInst.ToggleHazard(ch[i], status)
 				end)
 			end
 		end
+	end
+	
+	function theInst.Reset()
+		theInst.ToggleGroup("", false)
 	end
 	
 	-- After the player leaves

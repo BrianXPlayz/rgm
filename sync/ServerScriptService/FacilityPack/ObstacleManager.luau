@@ -181,6 +181,7 @@ function module.Initiate(facility)
 		local class = classes[pPart:GetAttribute("Class")]
 		if class == nil then
 			warn("Obstacle "..inst.Name.." is an invalid class, "..pPart:GetAttribute("Class"))
+			return
 		end
 		
 		local aMult, dMult
@@ -415,6 +416,13 @@ function module.Initiate(facility)
 				and inst.PrimaryPart:GetAttribute("Target") ~= credit.UserId then
 				return nil -- Not the owner
 			end
+		end
+		
+		if credit.Character == nil or credit.Character.PrimaryPart == nil then
+			return nil
+		end
+		if (inst.PrimaryPart.Position - credit.Character.PrimaryPart.Position).Magnitude > 90 then
+			return nil -- Failed the sanity check
 		end
 		
 		local origin = inst.PrimaryPart:GetAttribute("State")
