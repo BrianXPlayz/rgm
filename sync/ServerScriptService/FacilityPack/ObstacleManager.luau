@@ -180,7 +180,7 @@ function module.Initiate(facility)
 		end
 		local class = classes[pPart:GetAttribute("Class")]
 		if class == nil then
-			warn("Obstacle "..inst.Name.." is an invalid class, "..pPart:GetAttribute("Class"))
+			warn("Obstacle "..inst.Name.." is an invalid class, "..tostring(pPart:GetAttribute("Class")))
 			return
 		end
 		

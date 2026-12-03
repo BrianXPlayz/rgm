@@ -99,11 +99,14 @@ end
 
 setupGlobals()
 
-function setupPlayerValues(plr)
+function setupPlayerValues(plr, facility)
 	log("Player", "Creating values", plr)
 
 	-- By now the player SHOULD have a facility, so...
-	
+	local fValue = Instance.new("ObjectValue")
+	fValue.Value = facility
+	fValue.Name = "Facility"
+	fValue.Parent = plr
 
 	for _, data in ipairs(initValues) do
 		if not plr:FindFirstChild(data.Name) then
@@ -220,14 +223,13 @@ function onAdded(plr)
 	clone.Name = plr.Name
 	clone.Parent = game.Workspace.Facilities
 	
-	
-	setupPlayerValues(plr)
+	setupPlayerValues(plr, clone)
 	
 	plr.CharacterAdded:Connect(function(char)
 		setupCharacter(plr, char)
 		setupLoadout(plr, char)
 		
-		local target = game.Workspace.Facilities:FindFirstChild(plr:FindFirstChild("VersusID") and plr.VersusID.Value or plr.Name)
+		local target = plr.Facility.Value
 		if target then
 			plr:RequestStreamAroundAsync(target.WorldPivot.Position, 3000)
 			char:MoveTo(target:FindFirstChildOfClass("SpawnLocation").Position)
@@ -258,8 +260,16 @@ function onRemoved(plr)
 			break
 		end
 	end
-	if game.Workspace.Facilities:FindFirstChild(plr.Name) then
-		game.Workspace.Facilities[plr.Name]:Destroy()
+	local facility = game.Workspace.Facilities:FindFirstChild(plr.Name)
+	for i, v in ipairs(Players:GetPlayers()) do
+		-- Reset facility values that used to point at it
+		if v:FindFirstChild("Facility") and v.Facility.Value == facility then
+			v.Facility.Value = game.Workspace.Facilities:FindFirstChild(v.Name)
+		end
+	end
+	-- EXECUTE.
+	if facility then
+		facility:Destroy()
 	end
 end
 Players.PlayerRemoving:Connect(onRemoved)

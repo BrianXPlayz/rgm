@@ -31,12 +31,11 @@ function module.Initiate(facility)
 	return handlers[facility]
 end
 
-function module.Reset(facility)
+function module.Reset(facility, plr)
 	if facility.Parent ~= Facilities then return end
-	if handlers[facility] then return handlers[facility] end
 	
 	for i, v in handlers[facility] do
-		v.Reset()
+		if type(v) == "table" and v.Reset then v.Reset(plr) end
 	end
 end
 

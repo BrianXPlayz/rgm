@@ -664,23 +664,26 @@ function trackObstacle(inst, key)
 end
 
 function updateFacility()
-	local key = plr:FindFirstChild("VersusID") and plr.VersusID.Value or plr.Name
-	if facility and key == facility.Name then
-		return
+	local key = plr:WaitForChild("Facility").Value
+	if key then -- ONLY override if facility hasn't been wiped
+		facility = key
 	end
-	
-	facility = game.Workspace.Facilities:FindFirstChild(key)
 	
 	-- Remove stuff from ye olde facility
 	for _, inst in ipairs(oConnections) do
 		inst:Disconnect()
-		inst = nil
-	end
-	for _, inst in pairs(trackedOs) do
-		inst = nil
 	end
 	for _, inst in pairs(cInstances) do
 		inst:Destroy()
+	end
+	
+	-- Didn't catch this at first.
+	table.clear(oConnections)
+	table.clear(trackedOs)
+	table.clear(cInstances)
+	
+	if not facility then
+		return
 	end
 	
 	for _, obst in pairs(facility.Obstacles:GetDescendants()) do
@@ -692,10 +695,8 @@ function updateFacility()
 end
 
 -- Initial tracking
-game.Workspace:WaitForChild("Facilities"):WaitForChild(plr.Name)
 updateFacility()
-plr.ChildAdded:Connect(updateFacility)
-plr.ChildRemoved:Connect(updateFacility)
+plr:WaitForChild("Facility"):GetPropertyChangedSignal("Value"):Connect(updateFacility)
 
 function tickUpdate(dt)
 	if runStats.Stats == nil or runStats.Alive == false then

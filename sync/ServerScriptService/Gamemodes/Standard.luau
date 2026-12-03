@@ -170,7 +170,7 @@ function module.Initiate(tracker)
 		facility.StatusScreens.MainScreen.SurfaceGui.Popups.Success.Visible = (tracker.Alive)
 		facility.StatusScreens.MainScreen.SurfaceGui.Popups.Fail.Visible = (not tracker.Alive)
 		
-		facilityPack.Reset(facility)
+		facilityPack.Reset(facility, plr)
 	end
 	local returnSequence = {
 		Start = start,

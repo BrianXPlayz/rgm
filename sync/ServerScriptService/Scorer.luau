@@ -48,9 +48,6 @@ end
 function Tracker.new(plr, gamemode)
 	local self = setmetatable({}, Tracker)
 
-	if plr:FindFirstChild("Survived") then
-		plr.Survived:Destroy()
-	end
 
 	self.Player = plr
 	self.Comment = ""
@@ -594,12 +591,6 @@ function Tracker:Finalize(options) -- Ends everything and finalizes the player's
 		self.Ranked = false
 	end
 
-	-- Add "SURVIVED!" tag
-	local tag = Instance.new("BoolValue")
-	tag.Name = "Survived"
-	tag.Value = self.Alive
-	tag.Parent = self.Player
-
 	if self.Alive then
 		print(self.Player.Name.." has finished! Final RP: "..tostring(self.RankPoints))
 	else
@@ -614,8 +605,10 @@ function Tracker:Finalize(options) -- Ends everything and finalizes the player's
 	-- Set the run DATE
 	self.Date = DateTime.now().UnixTimestamp
 
-	-- Then the run ACCURACY and RANK
 	if options.Instant == true then
+		-- NOTE! This could cause problems down the line
+		cache[self.Player] = {Gamemode = self.Gamemode}
+		self:Destroy()
 		return nil
 	end
 	
@@ -637,6 +630,8 @@ function Tracker:Finalize(options) -- Ends everything and finalizes the player's
 	)
 
 	if options.Discard == true then -- Score discarded for reasons
+		cache[self.Player] = {Gamemode = self.Gamemode}
+		self:Destroy()
 		return nil
 	end
 
@@ -693,7 +688,6 @@ function module.Restart(plr)
 		-- Restart a live copy
 		local mode = trackers[plr].Gamemode
 		trackers[plr]:Finalize({Instant = true, Discard = true})
-		trackers[plr]:Destroy()
 		events.Gamemodes.Restarting:FireClient(plr)
 		module.StartRun(plr, mode)
 	else
@@ -706,7 +700,7 @@ end
 
 function module.Finalize(plr, opts)
 	if trackers[plr] then
-		trackers[plr]:Finalize()
+		trackers[plr]:Finalize(opts)
 	end
 end
 
