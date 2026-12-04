@@ -6,6 +6,8 @@ local gamemodes = {
 	},
 	Standard = {
 		FullName = "Standard",
+		Shortened = "STDARD",
+		Order = 1,
 		Description = "An evaluation mode. Generate 10 GW, then shut down the reactor.",
 		Goal = 10,
 		Sections = {
