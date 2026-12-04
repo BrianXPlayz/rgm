@@ -6996,7 +6996,17 @@
         {
           "name": "Modules",
           "className": "Folder",
-          "guid": "12773"
+          "guid": "12773",
+          "children": [
+            {
+              "name": "ScoreHandler",
+              "className": "ModuleScript",
+              "guid": "1506574",
+              "filePaths": [
+                "sync/ServerScriptService/Modules/ScoreHandler.luau"
+              ]
+            }
+          ]
         },
         {
           "name": "Scorer",
@@ -10623,7 +10633,33 @@
         {
           "name": "Menus",
           "className": "ScreenGui",
-          "guid": "27393"
+          "guid": "27393",
+          "children": [
+            {
+              "name": "ModePreview",
+              "className": "Frame",
+              "guid": "1506172",
+              "children": [
+                {
+                  "name": "BottomVig",
+                  "className": "Frame",
+                  "guid": "1506177"
+                },
+                {
+                  "name": "TopVig",
+                  "className": "Frame",
+                  "guid": "1506178",
+                  "children": [
+                    {
+                      "name": "UIGradient",
+                      "className": "UIGradient",
+                      "guid": "1506189"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "name": "Music",
@@ -11351,6 +11387,79 @@
                       "guid": "13163",
                       "children": [
                         {
+                          "name": "ModeTemplate",
+                          "className": "TextButton",
+                          "guid": "1505899",
+                          "children": [
+                            {
+                              "name": "Lamp",
+                              "className": "Frame",
+                              "guid": "1505908",
+                              "children": [
+                                {
+                                  "name": "UIStroke",
+                                  "className": "UIStroke",
+                                  "guid": "1505915"
+                                },
+                                {
+                                  "name": "Value",
+                                  "className": "TextLabel",
+                                  "guid": "1505910"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "ModeName",
+                              "className": "TextLabel",
+                              "guid": "1505901",
+                              "children": [
+                                {
+                                  "name": "UIStroke",
+                                  "className": "UIStroke",
+                                  "guid": "1505906"
+                                },
+                                {
+                                  "name": "UIStroke",
+                                  "className": "UIStroke",
+                                  "guid": "1505916"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "UIGradient",
+                              "className": "UIGradient",
+                              "guid": "1505903"
+                            },
+                            {
+                              "name": "UIStroke",
+                              "className": "UIStroke",
+                              "guid": "1505914"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "ModeTemplate",
+                          "className": "TextButton",
+                          "guid": "1505909",
+                          "children": [
+                            {
+                              "name": "Description",
+                              "className": "TextLabel",
+                              "guid": "1505912"
+                            },
+                            {
+                              "name": "ModeName",
+                              "className": "TextLabel",
+                              "guid": "1505911"
+                            },
+                            {
+                              "name": "UIGradient",
+                              "className": "UIGradient",
+                              "guid": "1505913"
+                            }
+                          ]
+                        },
+                        {
                           "name": "UIPageLayout",
                           "className": "UIPageLayout",
                           "guid": "28849"
@@ -11456,6 +11565,11 @@
                 "sync/StarterGui/TitleScreen/TitleManager.client.luau"
               ],
               "children": [
+                {
+                  "name": "End",
+                  "className": "BindableEvent",
+                  "guid": "1506264"
+                },
                 {
                   "name": "ModeTemplate",
                   "className": "TextButton",

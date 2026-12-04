@@ -7,6 +7,8 @@ const RunService = game:GetService("RunService")
 
 -- Modules
 local gInfo = require(rStorage:WaitForChild("Modules"):WaitForChild("Databases"):WaitForChild("ModeInfo"))
+local rInfo = require(rStorage.Modules:WaitForChild("RankHandler"))
+const ranks = rInfo:GetRanks()
 
 -- Items
 local gui = script.Parent
@@ -131,6 +133,15 @@ function cameraTween(dt)
 end
 
 -- Main functionality
+function endTitle()
+	if tConnect then
+		tConnect:Disconnect()
+		tConnect = nil
+	end
+	gui.Enabled = false
+end
+script.End.Event:Connect(endTitle)
+
 function preTitle()
 	gui.Title.Position = UDim2.fromScale(0, 0)
 	gui.Title.Visible = true
@@ -184,10 +195,39 @@ function start(screen)
 end
 script.Start.Event:Connect(start)
 
-function endTitle()
-	if tConnect then
-		tConnect:Disconnect()
-		tConnect = nil
-	end
+gui.MainMenu.Content.Options.Play.Activated:Connect(function()
+	tween(gui.MainMenu, gui.Title, UDim2.fromScale(1, 0))
+end)
+gui.MainMenu.Content.Options.Back.Activated:Connect(function()
+	tween(gui.MainMenu, gui.Title, UDim2.fromScale(-1, 0))
+end)
+
+gui.ModeSelect.Content.Back.Activated:Connect(function()
+	tween(gui.ModeSelect, gui.MainMenu, UDim2.fromScale(-1, 0))
+end)
+
+gui.ModePreview.Content.Back.Activated:Connect(function()
+	tween(gui.ModePreview, gui.ModeSelect, UDim2.fromScale(-1, 0))
+end)
+
+-- Populations (mode info, etc)
+function addMode(id, info)
+	local mClone = script.ModeTemplate:Clone()
+	mClone.Name = id
 	
+	mClone.LayoutOrder = info.Order
+	mClone.ModeName.Text = info.Name
+	mClone.Description.Text = info.Description
+	mClone.UIGradient.Color = info.Colors.Gradient
+	mClone.ModeName.TextColor3 = info.Colors.Heading
+	
+	mClone.Parent = gui.ModeSelect.Content.Modes
+	
+	mClone.Activated:Connect(function()
+		endTitle()
+	end)
+end
+
+for name, stuff in pairs(gInfo:GetModes()) do
+	addMode(name, stuff)
 end

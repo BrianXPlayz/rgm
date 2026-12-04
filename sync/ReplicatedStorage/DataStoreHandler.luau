@@ -5,8 +5,12 @@ local HTTPService = game:GetService("HttpService")
 local messagingService = game:GetService("MessagingService")
 
 local sStorage = game:GetService("ServerStorage")
-local events = game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("Datastore")
+local rStorage = game:GetService("ReplicatedStorage")
+local events = rStorage:WaitForChild("Events"):WaitForChild("Datastore")
 local Players = game:GetService("Players")
+
+-- Modules
+const gamemodeInfo = require(rStorage:WaitForChild("Modules"):WaitForChild("Databases"):WaitForChild("ModeInfo"))
 
 local globalRecords, modeRecords
 
@@ -65,6 +69,7 @@ local keys = {
 	"Lamps",
 	"Badges",
 	"PendingRecords",
+	"LicensedRank"
 }
 
 local tablekeys = {
@@ -91,6 +96,7 @@ local serialized = {
 }
 
 local templates: {[string]: any} = {
+	LicensedRank = 0,
 	Records = {},
 	Lamps = {
 		
@@ -139,13 +145,9 @@ local templates: {[string]: any} = {
 		FastFall = "LeftControl",
 		QuickRetry = "LeftBracket",
 	},
-	PersonalNotes = {
-		""
-	},
 	ListedStats = {
 		Playtime = 0,
 		Resets = 0,
-		HighestRank = 999999,
 	},
 	Badges = {
 		Main = {
@@ -224,6 +226,12 @@ function deepClone(original)
 		end
 	end
 	return clone
+end
+
+-- Populate the lamps & records
+for id, info in pairs(gamemodeInfo:GetModes()) do
+	templates.Records[id] = {}
+	templates.Lamps[id] = 0
 end
 
 -- Returns a SAFE copy of a template value. Templates are module-level tables,

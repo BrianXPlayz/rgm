@@ -9,6 +9,12 @@ local gamemodes = {
 		Shortened = "STDARD",
 		Order = 1,
 		Description = "An evaluation mode. Generate 10 GW, then shut down the reactor.",
+		
+		Colors = {
+			Gradient = ColorSequence.new(Color3.new(0.333333, 1, 0.490196), Color3.new(0.607843, 1, 0.796078)),
+			Heading = Color3.fromRGB(205, 255, 205)
+		},
+		
 		Goal = 10,
 		Sections = {
 			{
@@ -283,6 +289,10 @@ local gamemodes = {
 
 function module:GetMode(name)
 	return gamemodes[name]
+end
+
+function module:GetModes()
+	return gamemodes
 end
 
 return module
