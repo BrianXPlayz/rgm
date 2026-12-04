@@ -3,6 +3,7 @@ local char = plr.Character or plr.CharacterAdded:Wait()
 local frame = script.Parent
 local info = frame.Info
 local surge = frame.Surge
+local CoreGui = game:GetService("StarterGui")
 
 local cValues = require(game:GetService("ReplicatedStorage"):WaitForChild("Modules"):WaitForChild("ValueTables")):GetValue()
 
@@ -94,8 +95,18 @@ game:GetService("RunService").Heartbeat:Connect(onStep)
 local snapshot = game:GetService("Players"):GetUserThumbnailAsync(plr.UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size352x352)
 info.Player.Image = snapshot
 
+function toggleReset(toggleto)
+	repeat 
+		local success = pcall(function() 
+			CoreGui:SetCore("ResetButtonCallback", toggleto) 
+		end)
+		task.wait(0.2)
+	until success == true
+end
+
 function updateEnabled()
 	script.Parent.ServerSyncer.SetBusy:FireServer(char, script.Parent.Enabled)
+	toggleReset(script.Parent.Enabled)
 end
 script.Parent:GetPropertyChangedSignal("Enabled"):Connect(updateEnabled)
 

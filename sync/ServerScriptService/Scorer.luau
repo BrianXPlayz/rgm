@@ -114,7 +114,13 @@ function Tracker.new(plr, gamemode)
 	
 	self.Handler = require(Gamemodes[gamemode]).Initiate(self)
 	
-	self.Player:LoadCharacterAsync()
+	if not self.Player.Character or not self.Player.Character:FindFirstChild("Humanoid") or self.Player.Character.Humanoid.Health == 0 then
+		self.Player:LoadCharacterAsync() -- reset
+	end
+	self.Player.Stress.Value = 0
+	self.Player.Surge.Value = 0
+	
+	self.Player.Character:MoveTo(self.Player.Facility.Value:FindFirstChildOfClass("SpawnLocation").Position)
 	
 	events.Gamemodes.ModeStarted:FireClient(self.Player, self.Gamemode, self.StartTime)
 	

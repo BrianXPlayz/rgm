@@ -3,15 +3,24 @@ local plr = game.Players.LocalPlayer
 const ts = game:GetService("TweenService")
 const rStorage = game:GetService("ReplicatedStorage")
 const facilities = game.Workspace:WaitForChild("Facilities")
+const RunService = game:GetService("RunService")
 
 -- Modules
 local gInfo = require(rStorage:WaitForChild("Modules"):WaitForChild("Databases"):WaitForChild("ModeInfo"))
 
 -- Items
 local gui = script.Parent
+local camera = game.Workspace.CurrentCamera
 const bpm = 125
 const beatLength = 60/bpm
 local db = false
+
+const blurbs = {
+	"how grandmaster...", "*ball core impressed*", "not even a core game",
+	"YA YA YA YA YA", "COOL!", "water without ice",
+	"PREDICTABO", "certified KONMAI quality", ""
+}
+local pool = table.clone(blurbs)
 
 -- Tweens
 local infoIn = TweenInfo.new(0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.Out)
@@ -21,7 +30,7 @@ local infoPulse = TweenInfo.new(0.5, Enum.EasingStyle.Linear, Enum.EasingDirecti
 local tweens = {
 	Title = {
 		Flash = ts:Create(gui:WaitForChild("Title"), infoIn, {BackgroundTransparency = 1})
-	}
+	},
 }
 
 local promptTween = ts:Create(gui.Title.Prompt, infoPulse, {TextTransparency = 1, TextStrokeTransparency = 1})
@@ -104,6 +113,23 @@ function tween(frameExiting, frameEntering, direction)
 	end
 end
 
+local cRotation = 0
+local tConnect = nil
+function cameraTween(dt)
+	camera = game.Workspace.CurrentCamera
+	camera.CameraType = Enum.CameraType.Scriptable
+	cRotation = (cRotation + dt * 22.5) % 360
+	
+	if plr:FindFirstChild("Facility") == nil or plr.Facility.Value == nil then
+		return -- Nothing this frame
+	end
+	
+	local core = plr.Facility.Value:FindFirstChild("ReactorCore")
+	if core then
+		camera.CFrame = core.Inner.CFrame * CFrame.Angles(0, math.rad(cRotation), 0) * CFrame.new(0, 0, 35)
+	end
+end
+
 -- Main functionality
 function preTitle()
 	gui.Title.Position = UDim2.fromScale(0, 0)
@@ -132,8 +158,36 @@ function preTitle()
 	gui.Title.Prompt.Visible = true
 end
 
-script.Start.Event:Connect(preTitle)
+function mainMenu()
+	local index = math.random(1, #pool)
+	gui.MainMenu.Content.Blurb.Text = pool[index]
+	table.remove(pool, index)
+	
+	if #pool == 0 then
+		-- refresh blurbs
+		pool = table.clone(blurbs)
+	end
+end
 
-function mainScreen()
+-- Navigations
+function start(screen)
+	gui.Enabled = true
+	if tConnect == nil then
+		tConnect = RunService.Heartbeat:Connect(cameraTween)
+	end
+	
+	if screen == "MainMenu" then
+		tween(gui.Title, gui.MainMenu, UDim2.fromScale(1, 0))
+	else
+		preTitle()
+	end
+end
+script.Start.Event:Connect(start)
+
+function endTitle()
+	if tConnect then
+		tConnect:Disconnect()
+		tConnect = nil
+	end
 	
 end
