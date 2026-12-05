@@ -20,18 +20,19 @@ local db = false
 const blurbs = {
 	"how grandmaster...", "*ball core impressed*", "not even a core game",
 	"YA YA YA YA YA", "COOL!", "water without ice",
-	"PREDICTABO", "certified KONMAI quality", ""
+	"PREDICTABO", "certified KONMAI quality", "never missed a beat"
 }
 local pool = table.clone(blurbs)
 
 -- Tweens
 local infoIn = TweenInfo.new(0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.Out)
 local infoOut = TweenInfo.new(0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.In)
+local infoLine = TweenInfo.new(0.5, Enum.EasingStyle.Linear, Enum.EasingDirection.In)
 local infoPulse = TweenInfo.new(0.5, Enum.EasingStyle.Linear, Enum.EasingDirection.In, -1, true)
 
 local tweens = {
 	Title = {
-		Flash = ts:Create(gui:WaitForChild("Title"), infoIn, {BackgroundTransparency = 1})
+		Flash = ts:Create(gui:WaitForChild("Title"), infoLine, {BackgroundTransparency = 1})
 	},
 }
 
@@ -147,7 +148,7 @@ function preTitle()
 	gui.Title.Visible = true
 	gui.Title.ClickDetect.Visible = false
 	gui.Title.BackgroundColor3 = Color3.new(0, 0, 0)
-	gui.Title.BackgroundTransparency = 1
+	gui.Title.BackgroundTransparency = 0
 	gui.Title.Prompt.Visible = false
 	
 	gui.Title.Heading.Text = ""
@@ -164,6 +165,7 @@ function preTitle()
 	task.wait(beatLength)
 	
 	gui.Title.BackgroundColor3 = Color3.new(1, 1, 1)
+	task.wait(0.25)
 	tweens.Title.Flash:Play()
 	gui.Title.ClickDetect.Visible = true
 	gui.Title.Prompt.Visible = true
@@ -188,26 +190,28 @@ function start(screen)
 	end
 	
 	if screen == "MainMenu" then
-		tween(gui.Title, gui.MainMenu, UDim2.fromScale(1, 0))
+		tween(gui.Title, gui.MainMenu, UDim2.fromScale(-1, 0))
 	else
 		preTitle()
 	end
 end
 script.Start.Event:Connect(start)
 
+gui.Title.ClickDetect.Activated:Connect(function()
+	tween(gui.Title, gui.MainMenu, UDim2.fromScale(-1, 0))
+	mainMenu()
+end)
+
 gui.MainMenu.Content.Options.Play.Activated:Connect(function()
-	tween(gui.MainMenu, gui.Title, UDim2.fromScale(1, 0))
+	tween(gui.MainMenu, gui.ModeSelect, UDim2.fromScale(-1, 0))
 end)
 gui.MainMenu.Content.Options.Back.Activated:Connect(function()
-	tween(gui.MainMenu, gui.Title, UDim2.fromScale(-1, 0))
+	tween(gui.MainMenu, gui.Title, UDim2.fromScale(1, 0))
 end)
 
 gui.ModeSelect.Content.Back.Activated:Connect(function()
-	tween(gui.ModeSelect, gui.MainMenu, UDim2.fromScale(-1, 0))
-end)
-
-gui.ModePreview.Content.Back.Activated:Connect(function()
-	tween(gui.ModePreview, gui.ModeSelect, UDim2.fromScale(-1, 0))
+	tween(gui.ModeSelect, gui.MainMenu, UDim2.fromScale(1, 0))
+	mainMenu()
 end)
 
 -- Populations (mode info, etc)

@@ -168,6 +168,8 @@ function module.Initiate(facility)
 	local chaining = {}
 	local cancelRequests = {}
 	
+	local SUSpicion = {}
+	
 	-- LITERALLY everything is in here
 	function retState.ToggleObstacle(inst, state, plr)
 		if inst.PrimaryPart == nil then
@@ -406,28 +408,47 @@ function module.Initiate(facility)
 		retState.ToggleMultiple(obstacles:GetDescendants(), false)
 	end
 	
+	local function sus(credit)
+		-- Rate limit
+		SUSpicion[credit] += 1
+		task.wait(0.25)
+		SUSpicion[credit] -= 1
+	end
+	
 	local function onClear(credit, inst)
-		if typeof(inst) ~= "Instance" then
+		if SUSpicion[credit] == nil then
+			SUSpicion[credit] = 0
+		elseif SUSpicion[credit] >= 20 then
+			return nil -- rate limited
+		end
+		
+		if typeof(inst) ~= "Instance" or inst.ClassName ~= "Model" then
+			task.spawn(sus, credit)
 			return nil -- Not an instance therefore not an obstacle
 		end
 		if inst.PrimaryPart == nil or inst.PrimaryPart:GetAttribute("State") == "Idle" then
+			task.spawn(sus, credit)
 			return nil -- Not clearable
 		end
-		if inst.Parent ~= obstacles then
+		if inst.Parent.Parent ~= obstacles then
+			task.spawn(sus, credit)
 			return nil -- WRONG
 		end
 		
 		if inst.PrimaryPart:GetAttribute("Target") and credit then
 			if inst.PrimaryPart:GetAttribute("Target") ~= 0
 				and inst.PrimaryPart:GetAttribute("Target") ~= credit.UserId then
+				task.spawn(sus, credit)
 				return nil -- Not the owner
 			end
 		end
 		
 		if credit.Character == nil or credit.Character.PrimaryPart == nil then
+			task.spawn(sus, credit)
 			return nil
 		end
 		if (inst.PrimaryPart.Position - credit.Character.PrimaryPart.Position).Magnitude > 90 then
+			task.spawn(sus, credit)
 			return nil -- Failed the sanity check
 		end
 		

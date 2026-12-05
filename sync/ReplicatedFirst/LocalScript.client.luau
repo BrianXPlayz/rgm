@@ -95,8 +95,5 @@ gui.Frame.Content.Heading.Text = "All done!"
 fadeOut:Play()
 task.wait(2)
 gui.Frame.Visible = false
-toggleReset(true)
-plr.PlayerGui.Main.Enabled = true
-fadeIn:Play()
-task.wait(1)
+plr.PlayerGui.TitleScreen.TitleManager.Start:Fire()
 gui:Destroy()

@@ -1079,7 +1079,7 @@ function module.VerifyPlayer(plr, data) -- Modernizes ALL datastores for the pla
 				end
 				for tKey, value in pairs(target) do
 					table.insert(currentQuery, tKey)
-					if type(reference) == "table" or table.find(safeIterables, key) then
+					if type(reference) == "table" and table.find(safeIterables, key) then
 						if reference[tKey] == nil and type(value) == "table" then
 							setTableValue(plr, key, currentQuery, reference[tKey])
 						elseif type(value) == "table" and table.find(safeIterables, key) then
@@ -1321,7 +1321,7 @@ function module.SetWorldRecord(modeName, obj)
 		table.insert(originalList, currentRanking, obj)
 
 		while #originalList > 100 do -- Remove outdated records until only 100 remain
-			table.remove(originalList)
+			table.remove(originalList, #originalList)
 		end
 		returnState.WorldRank = if currentRanking <= 100 then currentRanking else false
 		return originalList

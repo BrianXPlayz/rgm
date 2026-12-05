@@ -16,6 +16,7 @@ local RunSettings = require(rStorage:WaitForChild("Modules"):WaitForChild("RunSe
 local ModeInfo = require(rStorage.Modules:WaitForChild("Databases"):WaitForChild("ModeInfo"))
 local IntResolve = require(rStorage.Modules:WaitForChild("IntervalResolve"))
 local RankInfo = require(rStorage.Modules:WaitForChild("RankHandler"))
+local RecordHandler = require(sScriptService:WaitForChild("Modules"):WaitForChild("RecordHandler"))
 
 -- Constants
 const rankDefaults = RankInfo:GetRanks()
@@ -650,13 +651,20 @@ function Tracker:Finalize(options) -- Ends everything and finalizes the player's
 	clone.Connections = nil
 	clone.Active = nil
 	clone.Running = nil
+	clone.QuitCriteria = nil
+	clone.IntensityInfo = nil
 	for i, v in pairs(clone.Stats) do
 		v.Intervals = nil
 	end
 	
 	-- Submit
 	cache[self.Player] = clone
-	-- actual leaderboard submit here
+	local success, msg = pcall(function()
+		RecordHandler.SubmitScore(self.Player, deepClone(clone))
+	end)
+	if not success then
+		warn(msg)
+	end
 	
 	-- And the Tracker cast itself off the highest cliff in all of Greece.
 	-- Sing with me, sing for the year
