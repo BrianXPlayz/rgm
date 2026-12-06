@@ -185,6 +185,10 @@ end
 -- Navigations
 function start(screen)
 	gui.Enabled = true
+	gui.Title.Visible = false
+	gui.MainMenu.Visible = false
+	gui.ModeSelect.Visible = false
+	
 	if tConnect == nil then
 		tConnect = RunService.Heartbeat:Connect(cameraTween)
 	end

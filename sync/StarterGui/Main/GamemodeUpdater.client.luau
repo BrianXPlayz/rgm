@@ -785,3 +785,8 @@ end
 game:GetService("RunService").Heartbeat:Connect(tickUpdate)
 
 playGroup(tweens.UI.Out)
+plr:WaitForChild("InRun").Changed:Connect(function()
+	if plr.InRun.Value == false then
+		playGroup(tweens.UI.Out)
+	end
+end)
