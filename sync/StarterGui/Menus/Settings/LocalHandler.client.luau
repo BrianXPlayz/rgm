@@ -69,7 +69,7 @@ function onInput(obj) -- Change a keybind.
 		inputFrame.Actions.Visible = false
 		inputFrame.Keybinds.New.Visible = false
 		inputFrame.Conflicts.Visible = false
-		inputFrame.Keybinds.Old.Text = obj.Option.Frame.Value.Text
+		inputFrame.Keybinds.Old.Text = obj.Option.TriggerButton.Text
 		-- Wait for an input
 		bind, processed = uis.InputBegan:Wait()
 		local kCode = bind.KeyCode
@@ -88,7 +88,7 @@ function onInput(obj) -- Change a keybind.
 		-- Strikethrough and reveal
 		inputFrame.Keybinds.New.Text = kCode.Name
 		inputFrame.Keybinds.New.Visible = true
-		inputFrame.Keybinds.Old.Text = "<s>"..obj.Option.Frame.Value.Text.."</s>"
+		inputFrame.Keybinds.Old.Text = "<s>"..obj.Option.TriggerButton.Text.."</s>"
 		inputFrame.Actions.Visible = true
 		-- Find conflicts
 		local text = "NO CONFLICTS"
@@ -96,7 +96,7 @@ function onInput(obj) -- Change a keybind.
 			if frame.ClassName ~= "Frame" then
 				continue
 			end
-			if frame.Option.Frame.Value.Text == kCode.Name then
+			if frame.Option.TriggerButton.Text == kCode.Name then
 				if text == "NO CONFLICTS" then
 					text = "CONFLICTS WITH "
 				end
@@ -290,14 +290,9 @@ for i, ch in ipairs(lists:GetChildren()) do
 	initFrame(ch)
 end
 
--- special binds
-lists:WaitForChild("Advanced"):WaitForChild("Rewind"):WaitForChild("Option"):WaitForChild("TriggerButton").Activated:Connect(function()
-	if plr.Character then
-		plr.Character.Humanoid.Health = -99
-		script.Parent.Tween.TweenOut:Fire()
-	end
-end)
+-- choices link
 
+-- special binds
 game:GetService("Players").PlayerRemoving:Connect(function(tar)
 	if tar == plr and request then
 		sHandler.Update:FireServer(request.Category, request.Key, request.Old)

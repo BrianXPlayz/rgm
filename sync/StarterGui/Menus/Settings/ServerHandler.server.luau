@@ -107,7 +107,7 @@ function updateAll(p, key, val)
 			obj = clone -- Updates instantly w/o another O(n) search
 		end
 		-- Update the text to reflect current value
-		obj.Option.Frame.Value.Text = value
+		obj.Option.TriggerButton.Text = value
 	end
 	local ch = keyFrame:GetChildren()
 	for i = 1, #ch do
