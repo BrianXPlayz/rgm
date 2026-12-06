@@ -268,14 +268,31 @@ end
 
 function ready(startTime, gamemode)
 	startTime = startTime or game.Workspace:GetServerTimeNow() + 2.5
+	script.Parent.Enabled = true
 	
 	task.spawn(function()
 		-- Workspace UI
 		local tempTweens = {}
+		game.Workspace.CurrentCamera.CameraType = Enum.CameraType.Scriptable
+		table.insert(tempTweens,
+			ts:Create(game.Workspace.CurrentCamera, TweenInfo.new(1.5, Enum.EasingStyle.Quart, Enum.EasingDirection.InOut),
+				{
+					CFrame = CFrame.new(
+						facility.SpawnLocation.CFrame * Vector3.new(0, 20, 40),
+						facility.StatusScreens.MainScreen.Position
+					)
+				}
+			)
+		)
+		tempTweens[1]:Play()
 		local sScreen = facility.StatusScreens.MainScreen:WaitForChild("SurfaceGui")
 		sScreen.Popups.Idle.Visible = true
 		task.wait(1.5)
 		sScreen.Popups.Idle.Visible = false
+		game.Workspace.CurrentCamera.CameraType = Enum.CameraType.Custom
+		task.spawn(function()
+			game.Workspace.CurrentCamera.CameraSubject = (plr.Character or plr.CharacterAdded:Wait()):WaitForChild("Humanoid")
+		end)
 		
 		-- READY
 		sScreen.Popups.Ready.Circle.Size = UDim2.fromScale(0, 0)
@@ -283,7 +300,7 @@ function ready(startTime, gamemode)
 		table.insert(tempTweens, 
 			ts:Create(sScreen.Popups.Ready.Circle, TweenInfo.new(0.5, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Size = UDim2.fromScale(0.8, 0.8)})
 		)
-		tempTweens[1]:Play()
+		tempTweens[2]:Play()
 		repeat
 			task.wait()
 		until game.Workspace:GetServerTimeNow() >= startTime - 0.25

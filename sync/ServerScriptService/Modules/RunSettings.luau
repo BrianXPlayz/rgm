@@ -5,14 +5,10 @@ local TPService = game:GetService("TeleportService")
 
 local schema = {
 	AutoCrash = {},
-	Difficulty = "Standard",
-	StrideMode = false,
 	Unranked = false
 }
 local validation = {
 	AutoCrash = "table",
-	Difficulty = "string",
-	StrideMode = "boolean",
 	Unranked = "boolean"
 }
 

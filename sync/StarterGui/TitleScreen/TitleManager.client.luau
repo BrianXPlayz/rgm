@@ -220,7 +220,7 @@ function addMode(id, info)
 	mClone.Name = id
 	
 	mClone.LayoutOrder = info.Order
-	mClone.ModeName.Text = info.Name
+	mClone.ModeName.Text = info.FullName
 	mClone.Description.Text = info.Description
 	mClone.UIGradient.Color = info.Colors.Gradient
 	mClone.ModeName.TextColor3 = info.Colors.Heading
@@ -228,10 +228,12 @@ function addMode(id, info)
 	mClone.Parent = gui.ModeSelect.Content.Modes
 	
 	mClone.Activated:Connect(function()
-		endTitle()
+		plr.PlayerGui.Menus.Handler.PreviewMode:Fire(id)
 	end)
 end
 
 for name, stuff in pairs(gInfo:GetModes()) do
 	addMode(name, stuff)
 end
+
+rStorage.Events.Gamemodes.Scene.OnClientEvent:Connect(endTitle)

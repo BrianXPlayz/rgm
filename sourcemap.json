@@ -3480,14 +3480,6 @@
               ]
             },
             {
-              "name": "RunSettings",
-              "className": "ModuleScript",
-              "guid": "14964",
-              "filePaths": [
-                "sync/ReplicatedStorage/Modules/RunSettings.luau"
-              ]
-            },
-            {
               "name": "ValueTables",
               "className": "ModuleScript",
               "guid": "14960",
@@ -4993,39 +4985,260 @@
           "guid": "12758",
           "children": [
             {
-              "name": "SettingTemplate",
+              "name": "BoolTemplate",
               "className": "Frame",
-              "guid": "12979",
+              "guid": "3805227",
               "children": [
                 {
-                  "name": "Description",
-                  "className": "TextLabel",
-                  "guid": "28133"
-                },
-                {
-                  "name": "Heading",
-                  "className": "TextLabel",
-                  "guid": "28132"
-                },
-                {
-                  "name": "Toggle",
-                  "className": "TextButton",
-                  "guid": "27971",
+                  "name": "Option",
+                  "className": "Frame",
+                  "guid": "3805229",
                   "children": [
                     {
-                      "name": "Off",
-                      "className": "ImageLabel",
-                      "guid": "13054"
+                      "name": "TriggerButton",
+                      "className": "TextButton",
+                      "guid": "3805245",
+                      "children": [
+                        {
+                          "name": "On",
+                          "className": "ImageLabel",
+                          "guid": "3805242"
+                        },
+                        {
+                          "name": "UIStroke",
+                          "className": "UIStroke",
+                          "guid": "3805266"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "Text",
+                  "className": "Frame",
+                  "guid": "3805228",
+                  "children": [
+                    {
+                      "name": "Description",
+                      "className": "TextLabel",
+                      "guid": "3805250"
                     },
                     {
-                      "name": "On",
-                      "className": "ImageLabel",
-                      "guid": "13053"
+                      "name": "Heading",
+                      "className": "TextLabel",
+                      "guid": "3805249"
                     },
                     {
-                      "name": "UIStroke",
-                      "className": "UIStroke",
-                      "guid": "28477"
+                      "name": "UIListLayout",
+                      "className": "UIListLayout",
+                      "guid": "3805259"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "DropdownOption",
+              "className": "TextButton",
+              "guid": "3805248",
+              "children": [
+                {
+                  "name": "TextLabel",
+                  "className": "TextLabel",
+                  "guid": "3805258"
+                },
+                {
+                  "name": "UIPadding",
+                  "className": "UIPadding",
+                  "guid": "3805265"
+                }
+              ]
+            },
+            {
+              "name": "DropdownTemplate",
+              "className": "Frame",
+              "guid": "3805230",
+              "children": [
+                {
+                  "name": "Option",
+                  "className": "Frame",
+                  "guid": "3805232",
+                  "children": [
+                    {
+                      "name": "Dropdown",
+                      "className": "Frame",
+                      "guid": "3805234",
+                      "children": [
+                        {
+                          "name": "Context",
+                          "className": "Frame",
+                          "guid": "3805235",
+                          "children": [
+                            {
+                              "name": "UIListLayout",
+                              "className": "UIListLayout",
+                              "guid": "3805261"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "UIStroke",
+                          "className": "UIStroke",
+                          "guid": "3805268"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Frame",
+                      "className": "Frame",
+                      "guid": "3805233",
+                      "children": [
+                        {
+                          "name": "ImageLabel",
+                          "className": "ImageLabel",
+                          "guid": "3805243"
+                        },
+                        {
+                          "name": "TextLabel",
+                          "className": "TextLabel",
+                          "guid": "3805253"
+                        },
+                        {
+                          "name": "UIPadding",
+                          "className": "UIPadding",
+                          "guid": "3805264"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TriggerButton",
+                      "className": "TextButton",
+                      "guid": "3805246",
+                      "children": [
+                        {
+                          "name": "UIStroke",
+                          "className": "UIStroke",
+                          "guid": "3805267"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "Text",
+                  "className": "Frame",
+                  "guid": "3805231",
+                  "children": [
+                    {
+                      "name": "Description",
+                      "className": "TextLabel",
+                      "guid": "3805252"
+                    },
+                    {
+                      "name": "Heading",
+                      "className": "TextLabel",
+                      "guid": "3805251"
+                    },
+                    {
+                      "name": "UIListLayout",
+                      "className": "UIListLayout",
+                      "guid": "3805260"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "InputTemplate",
+              "className": "Frame",
+              "guid": "3805236",
+              "children": [
+                {
+                  "name": "Option",
+                  "className": "Frame",
+                  "guid": "3805237",
+                  "children": [
+                    {
+                      "name": "TextBox",
+                      "className": "TextBox",
+                      "guid": "3805244",
+                      "children": [
+                        {
+                          "name": "UIStroke",
+                          "className": "UIStroke",
+                          "guid": "3805269"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "Text",
+                  "className": "Frame",
+                  "guid": "3805238",
+                  "children": [
+                    {
+                      "name": "Description",
+                      "className": "TextLabel",
+                      "guid": "3805255"
+                    },
+                    {
+                      "name": "Heading",
+                      "className": "TextLabel",
+                      "guid": "3805254"
+                    },
+                    {
+                      "name": "UIListLayout",
+                      "className": "UIListLayout",
+                      "guid": "3805262"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "KeybindTemplate",
+              "className": "Frame",
+              "guid": "3805239",
+              "children": [
+                {
+                  "name": "Option",
+                  "className": "Frame",
+                  "guid": "3805241",
+                  "children": [
+                    {
+                      "name": "TriggerButton",
+                      "className": "TextButton",
+                      "guid": "3805247",
+                      "children": [
+                        {
+                          "name": "UIStroke",
+                          "className": "UIStroke",
+                          "guid": "3805270"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "Text",
+                  "className": "Frame",
+                  "guid": "3805240",
+                  "children": [
+                    {
+                      "name": "Description",
+                      "className": "TextLabel",
+                      "guid": "3805257"
+                    },
+                    {
+                      "name": "Heading",
+                      "className": "TextLabel",
+                      "guid": "3805256"
+                    },
+                    {
+                      "name": "UIListLayout",
+                      "className": "UIListLayout",
+                      "guid": "3805263"
                     }
                   ]
                 }
@@ -7004,6 +7217,14 @@
               "guid": "15031",
               "filePaths": [
                 "sync/ServerScriptService/Modules/RecordHandler.luau"
+              ]
+            },
+            {
+              "name": "RunSettings",
+              "className": "ModuleScript",
+              "guid": "3807060",
+              "filePaths": [
+                "sync/ServerScriptService/Modules/RunSettings.luau"
               ]
             }
           ]
@@ -10636,6 +10857,21 @@
           "guid": "27154",
           "children": [
             {
+              "name": "Handler",
+              "className": "LocalScript",
+              "guid": "3804992",
+              "filePaths": [
+                "sync/StarterGui/Menus/Handler.client.luau"
+              ],
+              "children": [
+                {
+                  "name": "PreviewMode",
+                  "className": "BindableEvent",
+                  "guid": "3805076"
+                }
+              ]
+            },
+            {
               "name": "ModePreview",
               "className": "Frame",
               "guid": "12917",
@@ -10691,13 +10927,32 @@
                     },
                     {
                       "name": "Play",
-                      "className": "TextButton",
-                      "guid": "27957",
+                      "className": "Frame",
+                      "guid": "3807772",
                       "children": [
                         {
-                          "name": "UIStroke",
-                          "className": "UIStroke",
-                          "guid": "28452"
+                          "name": "Button",
+                          "className": "TextButton",
+                          "guid": "27957",
+                          "children": [
+                            {
+                              "name": "UIStroke",
+                              "className": "UIStroke",
+                              "guid": "28452"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "Pulse",
+                          "className": "Frame",
+                          "guid": "3808151",
+                          "children": [
+                            {
+                              "name": "UIStroke",
+                              "className": "UIStroke",
+                              "guid": "3808152"
+                            }
+                          ]
                         }
                       ]
                     },
@@ -10996,14 +11251,9 @@
                               "guid": "2455791"
                             },
                             {
-                              "name": "UIListLayout",
-                              "className": "UIListLayout",
-                              "guid": "2455794"
-                            },
-                            {
                               "name": "UIPadding",
                               "className": "UIPadding",
-                              "guid": "2455795"
+                              "guid": "2455792"
                             }
                           ]
                         },
@@ -11015,12 +11265,12 @@
                             {
                               "name": "UIListLayout",
                               "className": "UIListLayout",
-                              "guid": "2455798"
+                              "guid": "2455794"
                             },
                             {
                               "name": "UIPadding",
                               "className": "UIPadding",
-                              "guid": "2455799"
+                              "guid": "2455795"
                             }
                           ]
                         },
@@ -11055,18 +11305,25 @@
                               "name": "UIPadding",
                               "className": "UIPadding",
                               "guid": "2455788"
-                            },
-                            {
-                              "name": "UIPadding",
-                              "className": "UIPadding",
-                              "guid": "2455792"
                             }
                           ]
                         },
                         {
                           "name": "Keybinds",
                           "className": "ScrollingFrame",
-                          "guid": "2455797"
+                          "guid": "2455797",
+                          "children": [
+                            {
+                              "name": "UIListLayout",
+                              "className": "UIListLayout",
+                              "guid": "2455798"
+                            },
+                            {
+                              "name": "UIPadding",
+                              "className": "UIPadding",
+                              "guid": "2455799"
+                            }
+                          ]
                         }
                       ]
                     },
@@ -11274,266 +11531,6 @@
                     "sync/StarterGui/Menus/Settings/ServerHandler.server.luau"
                   ],
                   "children": [
-                    {
-                      "name": "BoolTemplate",
-                      "className": "Frame",
-                      "guid": "2455273",
-                      "children": [
-                        {
-                          "name": "Option",
-                          "className": "Frame",
-                          "guid": "2455275",
-                          "children": [
-                            {
-                              "name": "TriggerButton",
-                              "className": "TextButton",
-                              "guid": "2455281",
-                              "children": [
-                                {
-                                  "name": "On",
-                                  "className": "ImageLabel",
-                                  "guid": "2455277"
-                                },
-                                {
-                                  "name": "UIStroke",
-                                  "className": "UIStroke",
-                                  "guid": "2455301"
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "name": "Text",
-                          "className": "Frame",
-                          "guid": "2455274",
-                          "children": [
-                            {
-                              "name": "Description",
-                              "className": "TextLabel",
-                              "guid": "2455290"
-                            },
-                            {
-                              "name": "Heading",
-                              "className": "TextLabel",
-                              "guid": "2455289"
-                            },
-                            {
-                              "name": "UIListLayout",
-                              "className": "UIListLayout",
-                              "guid": "2455295"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "name": "DropdownOption",
-                      "className": "TextButton",
-                      "guid": "2455188",
-                      "children": [
-                        {
-                          "name": "TextLabel",
-                          "className": "TextLabel",
-                          "guid": "2455189"
-                        },
-                        {
-                          "name": "UIPadding",
-                          "className": "UIPadding",
-                          "guid": "2455190"
-                        }
-                      ]
-                    },
-                    {
-                      "name": "DropdownTemplate",
-                      "className": "Frame",
-                      "guid": "2455261",
-                      "children": [
-                        {
-                          "name": "Option",
-                          "className": "Frame",
-                          "guid": "2455263",
-                          "children": [
-                            {
-                              "name": "Dropdown",
-                              "className": "Frame",
-                              "guid": "2455265",
-                              "children": [
-                                {
-                                  "name": "Context",
-                                  "className": "Frame",
-                                  "guid": "2455266",
-                                  "children": [
-                                    {
-                                      "name": "UIListLayout",
-                                      "className": "UIListLayout",
-                                      "guid": "2455292"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "name": "UIStroke",
-                                  "className": "UIStroke",
-                                  "guid": "2455298"
-                                }
-                              ]
-                            },
-                            {
-                              "name": "Frame",
-                              "className": "Frame",
-                              "guid": "2455264",
-                              "children": [
-                                {
-                                  "name": "ImageLabel",
-                                  "className": "ImageLabel",
-                                  "guid": "2455276"
-                                },
-                                {
-                                  "name": "TextLabel",
-                                  "className": "TextLabel",
-                                  "guid": "2455284"
-                                },
-                                {
-                                  "name": "UIPadding",
-                                  "className": "UIPadding",
-                                  "guid": "2455296"
-                                }
-                              ]
-                            },
-                            {
-                              "name": "TriggerButton",
-                              "className": "TextButton",
-                              "guid": "2455279",
-                              "children": [
-                                {
-                                  "name": "UIStroke",
-                                  "className": "UIStroke",
-                                  "guid": "2455297"
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "name": "Text",
-                          "className": "Frame",
-                          "guid": "2455262",
-                          "children": [
-                            {
-                              "name": "Description",
-                              "className": "TextLabel",
-                              "guid": "2455283"
-                            },
-                            {
-                              "name": "Heading",
-                              "className": "TextLabel",
-                              "guid": "2455282"
-                            },
-                            {
-                              "name": "UIListLayout",
-                              "className": "UIListLayout",
-                              "guid": "2455291"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "name": "InputTemplate",
-                      "className": "Frame",
-                      "guid": "2455267",
-                      "children": [
-                        {
-                          "name": "Option",
-                          "className": "Frame",
-                          "guid": "2455268",
-                          "children": [
-                            {
-                              "name": "TextBox",
-                              "className": "TextBox",
-                              "guid": "2455278",
-                              "children": [
-                                {
-                                  "name": "UIStroke",
-                                  "className": "UIStroke",
-                                  "guid": "2455299"
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "name": "Text",
-                          "className": "Frame",
-                          "guid": "2455269",
-                          "children": [
-                            {
-                              "name": "Description",
-                              "className": "TextLabel",
-                              "guid": "2455286"
-                            },
-                            {
-                              "name": "Heading",
-                              "className": "TextLabel",
-                              "guid": "2455285"
-                            },
-                            {
-                              "name": "UIListLayout",
-                              "className": "UIListLayout",
-                              "guid": "2455293"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "name": "KeybindTemplate",
-                      "className": "Frame",
-                      "guid": "2455270",
-                      "children": [
-                        {
-                          "name": "Option",
-                          "className": "Frame",
-                          "guid": "2455272",
-                          "children": [
-                            {
-                              "name": "TriggerButton",
-                              "className": "TextButton",
-                              "guid": "2455280",
-                              "children": [
-                                {
-                                  "name": "UIStroke",
-                                  "className": "UIStroke",
-                                  "guid": "2455300"
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "name": "Text",
-                          "className": "Frame",
-                          "guid": "2455271",
-                          "children": [
-                            {
-                              "name": "Description",
-                              "className": "TextLabel",
-                              "guid": "2455288"
-                            },
-                            {
-                              "name": "Heading",
-                              "className": "TextLabel",
-                              "guid": "2455287"
-                            },
-                            {
-                              "name": "UIListLayout",
-                              "className": "UIListLayout",
-                              "guid": "2455294"
-                            }
-                          ]
-                        }
-                      ]
-                    },
                     {
                       "name": "SetPlayer",
                       "className": "RemoteEvent",
@@ -11791,7 +11788,676 @@
         {
           "name": "Popups",
           "className": "ScreenGui",
-          "guid": "2457153"
+          "guid": "2457153",
+          "children": [
+            {
+              "name": "PopupHandler",
+              "className": "LocalScript",
+              "guid": "2457154",
+              "filePaths": [
+                "sync/StarterGui/Popups/PopupHandler.client.luau"
+              ],
+              "children": [
+                {
+                  "name": "Choice",
+                  "className": "TextButton",
+                  "guid": "2461678",
+                  "children": [
+                    {
+                      "name": "Caption",
+                      "className": "TextLabel",
+                      "guid": "2461679"
+                    },
+                    {
+                      "name": "Icon",
+                      "className": "ImageLabel",
+                      "guid": "2461677"
+                    },
+                    {
+                      "name": "UIFlexItem",
+                      "className": "UIFlexItem",
+                      "guid": "2461680"
+                    },
+                    {
+                      "name": "UIListLayout",
+                      "className": "UIListLayout",
+                      "guid": "2461681"
+                    },
+                    {
+                      "name": "UIStroke",
+                      "className": "UIStroke",
+                      "guid": "2461682"
+                    }
+                  ]
+                },
+                {
+                  "name": "Container",
+                  "className": "Frame",
+                  "guid": "2461755",
+                  "children": [
+                    {
+                      "name": "Choice",
+                      "className": "Frame",
+                      "guid": "2461761",
+                      "children": [
+                        {
+                          "name": "Choices",
+                          "className": "Frame",
+                          "guid": "2461766",
+                          "children": [
+                            {
+                              "name": "UIListLayout",
+                              "className": "UIListLayout",
+                              "guid": "2461785"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "Content",
+                          "className": "Frame",
+                          "guid": "2461762",
+                          "children": [
+                            {
+                              "name": "Image",
+                              "className": "ImageLabel",
+                              "guid": "2461768"
+                            },
+                            {
+                              "name": "Text",
+                              "className": "Frame",
+                              "guid": "2461763",
+                              "children": [
+                                {
+                                  "name": "UIFlexItem",
+                                  "className": "UIFlexItem",
+                                  "guid": "2461774"
+                                },
+                                {
+                                  "name": "UIListLayout",
+                                  "className": "UIListLayout",
+                                  "guid": "2461784"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "UIGradient",
+                              "className": "UIGradient",
+                              "guid": "2461778"
+                            },
+                            {
+                              "name": "UIListLayout",
+                              "className": "UIListLayout",
+                              "guid": "2461783"
+                            },
+                            {
+                              "name": "UIPadding",
+                              "className": "UIPadding",
+                              "guid": "2461787"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "DividerB",
+                          "className": "Frame",
+                          "guid": "2461765",
+                          "children": [
+                            {
+                              "name": "UIGradient",
+                              "className": "UIGradient",
+                              "guid": "2461780"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "DividerT",
+                          "className": "Frame",
+                          "guid": "2461764",
+                          "children": [
+                            {
+                              "name": "UIGradient",
+                              "className": "UIGradient",
+                              "guid": "2461779"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "Heading",
+                          "className": "TextLabel",
+                          "guid": "2461772"
+                        },
+                        {
+                          "name": "UIScale",
+                          "className": "UIScale",
+                          "guid": "2461789"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Generic",
+                      "className": "Frame",
+                      "guid": "2461756",
+                      "children": [
+                        {
+                          "name": "Content",
+                          "className": "Frame",
+                          "guid": "2461757",
+                          "children": [
+                            {
+                              "name": "Image",
+                              "className": "ImageLabel",
+                              "guid": "2461767"
+                            },
+                            {
+                              "name": "Text",
+                              "className": "Frame",
+                              "guid": "2461758",
+                              "children": [
+                                {
+                                  "name": "UIFlexItem",
+                                  "className": "UIFlexItem",
+                                  "guid": "2461773"
+                                },
+                                {
+                                  "name": "UIListLayout",
+                                  "className": "UIListLayout",
+                                  "guid": "2461782"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "UIGradient",
+                              "className": "UIGradient",
+                              "guid": "2461775"
+                            },
+                            {
+                              "name": "UIListLayout",
+                              "className": "UIListLayout",
+                              "guid": "2461781"
+                            },
+                            {
+                              "name": "UIPadding",
+                              "className": "UIPadding",
+                              "guid": "2461786"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "DividerB",
+                          "className": "Frame",
+                          "guid": "2461760",
+                          "children": [
+                            {
+                              "name": "UIGradient",
+                              "className": "UIGradient",
+                              "guid": "2461777"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "DividerT",
+                          "className": "Frame",
+                          "guid": "2461759",
+                          "children": [
+                            {
+                              "name": "UIGradient",
+                              "className": "UIGradient",
+                              "guid": "2461776"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "ExitButton",
+                          "className": "TextButton",
+                          "guid": "2461770"
+                        },
+                        {
+                          "name": "Heading",
+                          "className": "TextLabel",
+                          "guid": "2461771"
+                        },
+                        {
+                          "name": "UIScale",
+                          "className": "UIScale",
+                          "guid": "2461788"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Tween",
+                      "className": "LocalScript",
+                      "guid": "2461769",
+                      "filePaths": [
+                        "sync/StarterGui/Popups/PopupHandler/Container/Tween.client.luau"
+                      ],
+                      "children": [
+                        {
+                          "name": "TweenIn",
+                          "className": "BindableEvent",
+                          "guid": "2461754"
+                        },
+                        {
+                          "name": "TweenOut",
+                          "className": "BindableEvent",
+                          "guid": "2461753"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "InputContainer",
+                  "className": "Frame",
+                  "guid": "2462489",
+                  "children": [
+                    {
+                      "name": "Generic",
+                      "className": "Frame",
+                      "guid": "2462490",
+                      "children": [
+                        {
+                          "name": "Confirm",
+                          "className": "TextButton",
+                          "guid": "2462500",
+                          "children": [
+                            {
+                              "name": "Icon",
+                              "className": "ImageLabel",
+                              "guid": "2462496"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "Content",
+                          "className": "Frame",
+                          "guid": "2462491",
+                          "children": [
+                            {
+                              "name": "Image",
+                              "className": "ImageLabel",
+                              "guid": "2462495"
+                            },
+                            {
+                              "name": "Text",
+                              "className": "Frame",
+                              "guid": "2462492",
+                              "children": [
+                                {
+                                  "name": "UIFlexItem",
+                                  "className": "UIFlexItem",
+                                  "guid": "2462502"
+                                },
+                                {
+                                  "name": "UIListLayout",
+                                  "className": "UIListLayout",
+                                  "guid": "2462507"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "UIGradient",
+                              "className": "UIGradient",
+                              "guid": "2462503"
+                            },
+                            {
+                              "name": "UIListLayout",
+                              "className": "UIListLayout",
+                              "guid": "2462506"
+                            },
+                            {
+                              "name": "UIPadding",
+                              "className": "UIPadding",
+                              "guid": "2462508"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "DividerB",
+                          "className": "Frame",
+                          "guid": "2462494",
+                          "children": [
+                            {
+                              "name": "UIGradient",
+                              "className": "UIGradient",
+                              "guid": "2462505"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "DividerT",
+                          "className": "Frame",
+                          "guid": "2462493",
+                          "children": [
+                            {
+                              "name": "UIGradient",
+                              "className": "UIGradient",
+                              "guid": "2462504"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "ExitButton",
+                          "className": "TextButton",
+                          "guid": "2462499"
+                        },
+                        {
+                          "name": "Heading",
+                          "className": "TextLabel",
+                          "guid": "2462501"
+                        },
+                        {
+                          "name": "TextBox",
+                          "className": "TextBox",
+                          "guid": "2462498"
+                        },
+                        {
+                          "name": "UIScale",
+                          "className": "UIScale",
+                          "guid": "2462509"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Tween",
+                      "className": "LocalScript",
+                      "guid": "2462497",
+                      "filePaths": [
+                        "sync/StarterGui/Popups/PopupHandler/InputContainer/Tween.client.luau"
+                      ],
+                      "children": [
+                        {
+                          "name": "TweenIn",
+                          "className": "BindableEvent",
+                          "guid": "2462488"
+                        },
+                        {
+                          "name": "TweenOut",
+                          "className": "BindableEvent",
+                          "guid": "2462487"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "ItemReplace",
+                  "className": "Frame",
+                  "guid": "2457220",
+                  "children": [
+                    {
+                      "name": "Frame",
+                      "className": "Frame",
+                      "guid": "2457221",
+                      "children": [
+                        {
+                          "name": "Background",
+                          "className": "ImageLabel",
+                          "guid": "2457224",
+                          "children": [
+                            {
+                              "name": "UIGradient",
+                              "className": "UIGradient",
+                              "guid": "2457225"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "BackgroundTint",
+                          "className": "Frame",
+                          "guid": "2457226"
+                        },
+                        {
+                          "name": "Button",
+                          "className": "Frame",
+                          "guid": "2457261",
+                          "children": [
+                            {
+                              "name": "Frame",
+                              "className": "Frame",
+                              "guid": "2457262",
+                              "children": [
+                                {
+                                  "name": "ImageLabel",
+                                  "className": "ImageLabel",
+                                  "guid": "2457264"
+                                },
+                                {
+                                  "name": "TextLabel",
+                                  "className": "TextLabel",
+                                  "guid": "2457265"
+                                },
+                                {
+                                  "name": "UIStroke",
+                                  "className": "UIStroke",
+                                  "guid": "2457263"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Frame",
+                              "className": "Frame",
+                              "guid": "2457266",
+                              "children": [
+                                {
+                                  "name": "ImageLabel",
+                                  "className": "ImageLabel",
+                                  "guid": "2457268"
+                                },
+                                {
+                                  "name": "TextLabel",
+                                  "className": "TextLabel",
+                                  "guid": "2457269"
+                                },
+                                {
+                                  "name": "UIStroke",
+                                  "className": "UIStroke",
+                                  "guid": "2457267"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "name": "Content",
+                          "className": "Frame",
+                          "guid": "2457228",
+                          "children": [
+                            {
+                              "name": "Arrow",
+                              "className": "Frame",
+                              "guid": "2457254",
+                              "children": [
+                                {
+                                  "name": "Frame",
+                                  "className": "Frame",
+                                  "guid": "2457256"
+                                },
+                                {
+                                  "name": "Frame",
+                                  "className": "Frame",
+                                  "guid": "2457257"
+                                },
+                                {
+                                  "name": "ImageLabel",
+                                  "className": "ImageLabel",
+                                  "guid": "2457255"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Box1",
+                              "className": "Frame",
+                              "guid": "2457232",
+                              "children": [
+                                {
+                                  "name": "AttackCooldown",
+                                  "className": "TextLabel",
+                                  "guid": "2457240"
+                                },
+                                {
+                                  "name": "BaseDamage",
+                                  "className": "TextLabel",
+                                  "guid": "2457235"
+                                },
+                                {
+                                  "name": "FlowConsumption",
+                                  "className": "TextLabel",
+                                  "guid": "2457239"
+                                },
+                                {
+                                  "name": "Name",
+                                  "className": "TextLabel",
+                                  "guid": "2457233"
+                                },
+                                {
+                                  "name": "SPGain",
+                                  "className": "TextLabel",
+                                  "guid": "2457236"
+                                },
+                                {
+                                  "name": "Text",
+                                  "className": "TextLabel",
+                                  "guid": "2457237"
+                                },
+                                {
+                                  "name": "Text",
+                                  "className": "TextLabel",
+                                  "guid": "2457238"
+                                },
+                                {
+                                  "name": "Text",
+                                  "className": "TextLabel",
+                                  "guid": "2457241"
+                                },
+                                {
+                                  "name": "Text",
+                                  "className": "TextLabel",
+                                  "guid": "2457242"
+                                },
+                                {
+                                  "name": "Type",
+                                  "className": "TextLabel",
+                                  "guid": "2457234"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Box2",
+                              "className": "Frame",
+                              "guid": "2457243",
+                              "children": [
+                                {
+                                  "name": "AttackCooldown",
+                                  "className": "TextLabel",
+                                  "guid": "2457251"
+                                },
+                                {
+                                  "name": "BaseDamage",
+                                  "className": "TextLabel",
+                                  "guid": "2457246"
+                                },
+                                {
+                                  "name": "FlowConsumption",
+                                  "className": "TextLabel",
+                                  "guid": "2457250"
+                                },
+                                {
+                                  "name": "Name",
+                                  "className": "TextLabel",
+                                  "guid": "2457244"
+                                },
+                                {
+                                  "name": "SPGain",
+                                  "className": "TextLabel",
+                                  "guid": "2457247"
+                                },
+                                {
+                                  "name": "Text",
+                                  "className": "TextLabel",
+                                  "guid": "2457248"
+                                },
+                                {
+                                  "name": "Text",
+                                  "className": "TextLabel",
+                                  "guid": "2457249"
+                                },
+                                {
+                                  "name": "Text",
+                                  "className": "TextLabel",
+                                  "guid": "2457252"
+                                },
+                                {
+                                  "name": "Text",
+                                  "className": "TextLabel",
+                                  "guid": "2457253"
+                                },
+                                {
+                                  "name": "Type",
+                                  "className": "TextLabel",
+                                  "guid": "2457245"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "TextLabel1",
+                              "className": "TextLabel",
+                              "guid": "2457230"
+                            },
+                            {
+                              "name": "TextLabel2",
+                              "className": "TextLabel",
+                              "guid": "2457231"
+                            },
+                            {
+                              "name": "UIPadding",
+                              "className": "UIPadding",
+                              "guid": "2457229"
+                            },
+                            {
+                              "name": "Warning",
+                              "className": "Frame",
+                              "guid": "2457258",
+                              "children": [
+                                {
+                                  "name": "ImageLabel",
+                                  "className": "ImageLabel",
+                                  "guid": "2457259"
+                                },
+                                {
+                                  "name": "TextLabel",
+                                  "className": "TextLabel",
+                                  "guid": "2457260"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "name": "Title",
+                          "className": "TextLabel",
+                          "guid": "2457223"
+                        },
+                        {
+                          "name": "UIScale",
+                          "className": "UIScale",
+                          "guid": "2457222"
+                        },
+                        {
+                          "name": "UIStroke",
+                          "className": "UIStroke",
+                          "guid": "2457227"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "PopText",
+                  "className": "TextLabel",
+                  "guid": "2458204"
+                }
+              ]
+            }
+          ]
         },
         {
           "name": "Results",
@@ -12122,141 +12788,6 @@
               ]
             },
             {
-              "name": "ModePreview",
-              "className": "Frame",
-              "guid": "12952",
-              "children": [
-                {
-                  "name": "BottomVig",
-                  "className": "Frame",
-                  "guid": "12957",
-                  "children": [
-                    {
-                      "name": "UIGradient",
-                      "className": "UIGradient",
-                      "guid": "28299"
-                    }
-                  ]
-                },
-                {
-                  "name": "Content",
-                  "className": "Frame",
-                  "guid": "12953",
-                  "children": [
-                    {
-                      "name": "Back",
-                      "className": "TextButton",
-                      "guid": "27969",
-                      "children": [
-                        {
-                          "name": "Frame",
-                          "className": "Frame",
-                          "guid": "12954"
-                        },
-                        {
-                          "name": "TextLabel",
-                          "className": "TextLabel",
-                          "guid": "28118"
-                        },
-                        {
-                          "name": "UIGradient",
-                          "className": "UIGradient",
-                          "guid": "28297"
-                        }
-                      ]
-                    },
-                    {
-                      "name": "Description",
-                      "className": "TextLabel",
-                      "guid": "28117"
-                    },
-                    {
-                      "name": "Heading",
-                      "className": "TextLabel",
-                      "guid": "28116"
-                    },
-                    {
-                      "name": "Play",
-                      "className": "TextButton",
-                      "guid": "27970",
-                      "children": [
-                        {
-                          "name": "UIStroke",
-                          "className": "UIStroke",
-                          "guid": "28469"
-                        }
-                      ]
-                    },
-                    {
-                      "name": "Preferences",
-                      "className": "ScrollingFrame",
-                      "guid": "27217",
-                      "children": [
-                        {
-                          "name": "UIListLayout",
-                          "className": "UIListLayout",
-                          "guid": "28330"
-                        },
-                        {
-                          "name": "UIPadding",
-                          "className": "UIPadding",
-                          "guid": "28361"
-                        }
-                      ]
-                    },
-                    {
-                      "name": "Timeline",
-                      "className": "Frame",
-                      "guid": "12955",
-                      "children": [
-                        {
-                          "name": "Content",
-                          "className": "ScrollingFrame",
-                          "guid": "27216",
-                          "children": [
-                            {
-                              "name": "UIListLayout",
-                              "className": "UIListLayout",
-                              "guid": "28329"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "Line",
-                          "className": "Frame",
-                          "guid": "12956",
-                          "children": [
-                            {
-                              "name": "UIGradient",
-                              "className": "UIGradient",
-                              "guid": "28298"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "name": "UIScale",
-                      "className": "UIScale",
-                      "guid": "28387"
-                    }
-                  ]
-                },
-                {
-                  "name": "TopVig",
-                  "className": "Frame",
-                  "guid": "12958",
-                  "children": [
-                    {
-                      "name": "UIGradient",
-                      "className": "UIGradient",
-                      "guid": "28300"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
               "name": "ModeSelect",
               "className": "Frame",
               "guid": "12943",
@@ -12317,108 +12848,6 @@
                       "className": "Frame",
                       "guid": "12947",
                       "children": [
-                        {
-                          "name": "ModeTemplate",
-                          "className": "TextButton",
-                          "guid": "27966",
-                          "children": [
-                            {
-                              "name": "Description",
-                              "className": "TextLabel",
-                              "guid": "28107"
-                            },
-                            {
-                              "name": "Lamp",
-                              "className": "Frame",
-                              "guid": "12948",
-                              "children": [
-                                {
-                                  "name": "UIStroke",
-                                  "className": "UIStroke",
-                                  "guid": "28460"
-                                },
-                                {
-                                  "name": "Value",
-                                  "className": "TextLabel",
-                                  "guid": "28105"
-                                }
-                              ]
-                            },
-                            {
-                              "name": "ModeName",
-                              "className": "TextLabel",
-                              "guid": "28106",
-                              "children": [
-                                {
-                                  "name": "UIStroke",
-                                  "className": "UIStroke",
-                                  "guid": "28461"
-                                }
-                              ]
-                            },
-                            {
-                              "name": "UIGradient",
-                              "className": "UIGradient",
-                              "guid": "28294"
-                            },
-                            {
-                              "name": "UIStroke",
-                              "className": "UIStroke",
-                              "guid": "28459"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "ModeTemplate",
-                          "className": "TextButton",
-                          "guid": "27967",
-                          "children": [
-                            {
-                              "name": "Description",
-                              "className": "TextLabel",
-                              "guid": "28110"
-                            },
-                            {
-                              "name": "Lamp",
-                              "className": "Frame",
-                              "guid": "12949",
-                              "children": [
-                                {
-                                  "name": "UIStroke",
-                                  "className": "UIStroke",
-                                  "guid": "28463"
-                                },
-                                {
-                                  "name": "Value",
-                                  "className": "TextLabel",
-                                  "guid": "28108"
-                                }
-                              ]
-                            },
-                            {
-                              "name": "ModeName",
-                              "className": "TextLabel",
-                              "guid": "28109",
-                              "children": [
-                                {
-                                  "name": "UIStroke",
-                                  "className": "UIStroke",
-                                  "guid": "28464"
-                                }
-                              ]
-                            },
-                            {
-                              "name": "UIGradient",
-                              "className": "UIGradient",
-                              "guid": "28295"
-                            },
-                            {
-                              "name": "UIStroke",
-                              "className": "UIStroke",
-                              "guid": "28462"
-                            }
-                          ]
-                        },
                         {
                           "name": "UIPageLayout",
                           "className": "UIPageLayout",

@@ -1,9 +1,13 @@
-local DSHandler = require(game:GetService("ReplicatedStorage"):WaitForChild("DataStoreHandler"))
-local dataEvents = game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("Datastore")
+local rStorage = game:GetService("ReplicatedStorage")
+
+local DSHandler = require(rStorage:WaitForChild("DataStoreHandler"))
+local dataEvents = rStorage:WaitForChild("Events"):WaitForChild("Datastore")
 local plr = nil
 
 local scrollFrame = script.Parent:WaitForChild("Frame"):WaitForChild("Page")
 local keyFrame = scrollFrame:WaitForChild("Keybinds")
+
+local uiBin = rStorage:WaitForChild("UIDatabase")
 
 -- Connections
 function onPlr(value)
@@ -51,13 +55,13 @@ function updateAll(p, key, val)
 					local clone = nil
 					if type(range) == "table" then
 						if range["Minimum"] ~= nil then
-							clone = script.InputTemplate:Clone()
+							clone = uiBin.InputTemplate:Clone()
 							clone:SetAttribute("Minimum", range["Minimum"])
 							clone:SetAttribute("Maximum", range["Maximum"])
 						else
-							clone = script.DropdownTemplate:Clone()
+							clone = uiBin.DropdownTemplate:Clone()
 							for i, ch in pairs(range) do
-								local opt = script.DropdownOption:Clone()
+								local opt = uiBin.DropdownOption:Clone()
 								opt.Name = i
 								if tonumber(i) then
 									opt.LayoutOrder = tonumber(i)
@@ -67,7 +71,7 @@ function updateAll(p, key, val)
 							end
 						end
 					else
-						clone = script.BoolTemplate:Clone()
+						clone = uiBin.BoolTemplate:Clone()
 					end
 					clone.Name = name
 					clone.Text.Heading.Text = longhand
@@ -100,7 +104,7 @@ function updateAll(p, key, val)
 	for name, value in pairs(binds) do
 		local obj = keyFrame:FindFirstChild(name)
 		if obj == nil then
-			local clone = script.KeybindTemplate:Clone() -- Make new thing
+			local clone = uiBin.KeybindTemplate:Clone() -- Make new thing
 			clone.Name = name
 			clone.Text.Heading.Text = DSHandler:GetSettingName(name)
 			clone.Parent = keyFrame

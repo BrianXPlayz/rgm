@@ -12,11 +12,11 @@ const Gamemodes = sScriptService:WaitForChild("Gamemodes")
 
 -- Modules
 local DSHandler = require(rStorage:WaitForChild("DataStoreHandler"))
-local RunSettings = require(rStorage:WaitForChild("Modules"):WaitForChild("RunSettings"))
+local RunSettings = require(sScriptService:WaitForChild("Modules"):WaitForChild("RunSettings"))
 local ModeInfo = require(rStorage.Modules:WaitForChild("Databases"):WaitForChild("ModeInfo"))
 local IntResolve = require(rStorage.Modules:WaitForChild("IntervalResolve"))
 local RankInfo = require(rStorage.Modules:WaitForChild("RankHandler"))
-local RecordHandler = require(sScriptService:WaitForChild("Modules"):WaitForChild("RecordHandler"))
+local RecordHandler = require(sScriptService.Modules:WaitForChild("RecordHandler"))
 
 -- Constants
 const rankDefaults = RankInfo:GetRanks()

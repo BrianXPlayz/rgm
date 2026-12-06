@@ -30,7 +30,7 @@ function doDialogue(heading, text, choices, image, color, overlap, timeout)
 	if tostring(heading) == nil then
 		heading = "Notice"
 	end
-	heading = tostring(heading):upper()
+	heading = tostring(heading)
 	
 	local origin = os.clock()
 	
@@ -167,7 +167,7 @@ function getInput(heading, text, rType, image, color, overlap, frameType, timeou
 	if tostring(heading) == nil then
 		heading = "Notice"
 	end
-	heading = tostring(heading):upper()
+	heading = tostring(heading)
 	
 	local origin = os.clock()
 	
