@@ -1,9 +1,10 @@
 local module = {}
 
 local gamemodes = {
+	--[[
 	Initiation = {
 		
-	},
+	},]]
 	Standard = {
 		FullName = "Standard",
 		Shortened = "STDARD",
@@ -273,6 +274,7 @@ local gamemodes = {
 			}
 		}
 	},
+	--[[
 	Crescendo = {
 
 	},
@@ -284,7 +286,7 @@ local gamemodes = {
 	},
 	Pacer = {
 
-	},
+	},]]
 }
 
 function module:GetMode(name)

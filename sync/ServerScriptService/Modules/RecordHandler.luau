@@ -22,6 +22,8 @@ function module.SubmitScore(plr, info, old)
 	end
 	
 	-- Prevent data loss
+	info.Player = plr.UserId -- For datastore purposes
+	
 	local id = HTTPService:GenerateGUID(false)
 	if not old then
 		DSHandler.UpdateValue(plr, "PendingRecords", function(existing)
@@ -35,8 +37,6 @@ function module.SubmitScore(plr, info, old)
 	end
 	
 	local returnState = {}
-	
-	info.Player = plr.UserId -- For datastore purposes
 	
 	-- Trimming layers
 	if not SaveSections then

@@ -680,7 +680,15 @@ function module.Initiate(facility)
 			if inst:FindFirstChild("TweenTargets") then
 				for i, v in ipairs(inst.TweenTargets:GetChildren()) do
 					if oPositions[inst[v.Name]] then
-						inst[v.Name].CFrame = oPositions[inst[v.Name]]
+						task.spawn(function()
+							local tween = ts:Create(inst[v.Name],
+								TweenInfo.new((inst:FindFirstChild("TweenTime") and inst.TweenTime.Value) or 0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+								{CFrame = oPositions[inst[v.Name]]}
+							)
+							tween:Play()
+							tween.Completed:Wait()
+							tween:Destroy()
+						end)
 					end
 				end
 			end
@@ -694,9 +702,6 @@ function module.Initiate(facility)
 			-- Disable effects
 			if inst:FindFirstChild("Debris") then
 				for i, v in ipairs(inst.Debris:GetDescendants()) do
-					if v:IsA("BasePart") then
-						v.Transparency = 1
-					end
 					if v:IsA("ParticleEmitter") then
 						v.Enabled = false
 					end
@@ -733,7 +738,7 @@ function module.Initiate(facility)
 				return nil -- Not an instance
 			end
 		end
-		if not inst or (inst.Parent ~= hazards and inst.Parent ~= obst) then
+		if not inst or (inst.Parent ~= hazards and inst.Parent.Parent ~= obst) then
 			return nil -- Invalid hazard
 		end
 		-- more typechecks

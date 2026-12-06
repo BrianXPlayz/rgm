@@ -5,6 +5,8 @@ const sStorage = game:GetService("ServerStorage")
 const rStorage = game:GetService("ReplicatedStorage")
 const events = rStorage:WaitForChild("Events")
 const sScriptService = game:GetService("ServerScriptService")
+const Players = game:GetService("Players")
+
 const Scorer = require(sScriptService:WaitForChild("Scorer"))
 
 -- VERY IMPORTANT: Adjacency Matrix (?)
@@ -168,6 +170,8 @@ function module.Initiate(facility)
 	local chaining = {}
 	local cancelRequests = {}
 	
+	local fPack = require(script.Parent):Get(facility)
+	
 	local SUSpicion = {}
 	
 	-- LITERALLY everything is in here
@@ -214,12 +218,14 @@ function module.Initiate(facility)
 					-- WRONG PERSON
 					return
 				end
+				fPack.HazardManager.ToggleHazard(inst, false)
 			end
 			pPart:SetAttribute("Target", nil)
 			pPart:SetAttribute("State", "Idle")
 			pPart:SetAttribute("StartTime", nil)
 			pPart:SetAttribute("ActiveTime", nil)
 			pPart:SetAttribute("DamageTime", nil)
+			
 			active[inst] = nil
 		end
 	end
@@ -361,7 +367,9 @@ function module.Initiate(facility)
 			
 			if state == "Warning" then
 				if st >= inst.PrimaryPart:GetAttribute("ActiveTime") then
+					-- Starts sapping power
 					inst.PrimaryPart:SetAttribute("State", "Activated")
+					fPack.HazardManager.ToggleHazard(inst, true)
 				end
 			elseif state == "Activated" then
 				if st >= inst.PrimaryPart:GetAttribute("DamageTime") then
@@ -457,6 +465,11 @@ function module.Initiate(facility)
 		retState.ToggleObstacle(inst, false, credit)
 	end
 	table.insert(connections, facility:WaitForChild("Events"):WaitForChild("ObstacleTrigger").OnServerEvent:Connect(onClear))
+	
+	table.insert(connections, Players.PlayerRemoving:Connect(function(plr)
+		SUSpicion[plr] = nil
+		chains[plr] = nil
+	end))
 	
 	-- After the player leaves
 	local function cleanup()

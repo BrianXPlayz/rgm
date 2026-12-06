@@ -749,6 +749,7 @@ events.Gamemodes.RestartRequest.OnServerEvent:Connect(function(plr, ...)
 	module.Restart(plr, ...)
 end)
 events.Gamemodes.QuitRequest.OnServerEvent:Connect(function(plr, opts)
+	opts = typeof(opts) == "table" and opts or {}
 	opts.Discard = true -- if you QUIT, you likely don't want a saved result
 	opts.Instant = true -- nor do you want massive load time
 	module.Finalize(plr, opts)
