@@ -337,12 +337,10 @@ function onInput(key, processed)
 
 	-- GUI quick key checks
 	if processed == false then
-		if inputCode == keybinds["OpenClipboard"] then
-			plr.PlayerGui:WaitForChild("Clipboard"):WaitForChild("Tween"):WaitForChild("TweenIn"):Fire()
-		elseif inputCode == keybinds["OpenSettings"] then
+		if inputCode == keybinds["OpenSettings"] then
 			plr.PlayerGui:WaitForChild("Menus"):WaitForChild("Settings"):WaitForChild("Tween"):WaitForChild("TweenIn"):Fire()
-		elseif inputCode == keybinds["ExtendedBackpack"] then
-			-- plr.PlayerGui:WaitForChild("Backpack"):WaitForChild("Backpack"):WaitForChild("ShowOthers"):WaitForChild("Toggle"):Fire()
+		elseif inputCode == keybinds["Pause"] then
+			plr.PlayerGui:WaitForChild("Menus"):WaitForChild("Pause"):WaitForChild("Tween"):WaitForChild("TweenIn"):Fire()
 		end
 	end
 

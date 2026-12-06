@@ -10889,6 +10889,18 @@
                   ]
                 },
                 {
+                  "name": "BottomVig",
+                  "className": "Frame",
+                  "guid": "6606715",
+                  "children": [
+                    {
+                      "name": "UIGradient",
+                      "className": "UIGradient",
+                      "guid": "6606716"
+                    }
+                  ]
+                },
+                {
                   "name": "Content",
                   "className": "Frame",
                   "guid": "12918",
@@ -11020,6 +11032,52 @@
                       "name": "UIGradient",
                       "className": "UIGradient",
                       "guid": "28287"
+                    }
+                  ]
+                },
+                {
+                  "name": "TopVig",
+                  "className": "Frame",
+                  "guid": "6606717",
+                  "children": [
+                    {
+                      "name": "UIGradient",
+                      "className": "UIGradient",
+                      "guid": "6606718"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Pause",
+              "className": "Frame",
+              "guid": "6606693",
+              "children": [
+                {
+                  "name": "Content",
+                  "className": "Frame",
+                  "guid": "6606984",
+                  "children": [
+                    {
+                      "name": "Outline",
+                      "className": "Frame",
+                      "guid": "6606994"
+                    }
+                  ]
+                },
+                {
+                  "name": "Tween",
+                  "className": "LocalScript",
+                  "guid": "6606757",
+                  "filePaths": [
+                    "sync/StarterGui/Menus/Pause/Tween.client.luau"
+                  ],
+                  "children": [
+                    {
+                      "name": "TweenOut",
+                      "className": "BindableEvent",
+                      "guid": "6606755"
                     }
                   ]
                 }

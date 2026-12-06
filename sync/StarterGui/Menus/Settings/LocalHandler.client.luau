@@ -285,12 +285,28 @@ function initFrame(fObj)
 	end
 end
 
-lists.ChildAdded:Connect(initFrame)
 for i, ch in ipairs(lists:GetChildren()) do
 	initFrame(ch)
 end
+lists.ChildAdded:Connect(initFrame)
 
 -- choices link
+function setChoice(obj)
+	if obj.ClassName ~= "TextButton" then
+		return
+	end
+	
+	obj.Activated:Connect(function()
+		for i, v in ipairs(lists:GetChildren()) do
+			v.Visible = (v.Name == obj.Name)
+		end
+	end)
+end
+
+for i, ch in ipairs(gui.Frame.Choices:GetChildren()) do
+	setChoice(ch)
+end
+gui.Frame.Choices.ChildAdded:Connect(setChoice)
 
 -- special binds
 game:GetService("Players").PlayerRemoving:Connect(function(tar)

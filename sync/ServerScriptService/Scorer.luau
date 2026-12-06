@@ -124,6 +124,7 @@ function Tracker.new(plr, gamemode)
 	self.Player.Character:MoveTo(self.Player.Facility.Value:FindFirstChildOfClass("SpawnLocation").Position)
 	
 	events.Gamemodes.ModeStarted:FireClient(self.Player, self.Gamemode, self.StartTime)
+	self.Player.InRun.Value = true
 	
 	task.spawn(function() -- So the thread doesn't yield.
 		self:Init()
@@ -547,6 +548,10 @@ function Tracker:Finalize(options) -- Ends everything and finalizes the player's
 	end
 	if self.Active == false then -- Prevents post-finish editing
 		return nil
+	end
+	
+	if self.Player and self.Player:FindFirstChild("InRun") then
+		self.Player.InRun.Value = false
 	end
 
 	if options.Failed == true then

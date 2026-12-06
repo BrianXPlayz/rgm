@@ -34,7 +34,8 @@ local initValues = {
 	{Name = "Surge", Value = 0, Type = "NumberValue"},
 	{Name = "Stress", Value = 0, Type = "NumberValue"},
 	{Name = "RankPoints", Value = 0, Type = "NumberValue"},
-	{Name = "MouseHit", Value = Vector3.zero, Type = "Vector3Value"}
+	{Name = "MouseHit", Value = Vector3.zero, Type = "Vector3Value"},
+	{Name = "InRun", Value = false, Type = "BoolValue"}
 }
 
 local seals = {
