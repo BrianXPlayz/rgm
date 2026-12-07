@@ -7,7 +7,8 @@ local ts = game:GetService("TweenService")
 
 -- Modules
 local gInfo = require(rStorage:WaitForChild("Modules"):WaitForChild("Databases"):WaitForChild("ModeInfo"))
-local IntResolve = require(rStorage:WaitForChild("Modules"):WaitForChild("IntervalResolve"))
+local IntResolve = require(rStorage.Modules:WaitForChild("IntervalResolve"))
+local rBank = require(rStorage.Modules.RankHandler)
 
 -- Models & Elements
 local plr = game:GetService("Players").LocalPlayer
@@ -20,6 +21,7 @@ overlapInfo.FilterType = Enum.RaycastFilterType.Include
 overlapInfo.RespectCanCollide = false
 
 -- Stylesheets
+const ranks = rBank:GetRanks()
 const degrees = {
 	[1] = {
 		Name = "FIRST DEGREE",
@@ -386,6 +388,7 @@ function clear()
 	playGroup(tweens.Clear.Out)
 	task.wait(0.5)
 	popups.Clear.Visible = false
+	plr.PlayerGui.Results.Handler.ShowResult:Fire()
 end
 
 const binds = {
@@ -502,7 +505,7 @@ function mainUpdate(inst)
 	inst.Split.Text = tostring(runStats.Section).."/"..tostring(#runInfo.Sections)
 	
 	-- Rank update
-	inst.Rank.Text = "N/A" -- PLACEHOLDEr
+	inst.Rank.Text = (runStats.Rank and ranks[runStats.Rank] and ranks[runStats.Rank].Symbol) or "-"
 	inst.RValue.Text = string.format(
 		"%*<font size='20'> <b>RP</b></font>",
 		format_int(runStats.RankPoints or 0, 2)

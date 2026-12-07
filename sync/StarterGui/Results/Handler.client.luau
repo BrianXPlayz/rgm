@@ -14,6 +14,8 @@ local uiBank = rStorage.UIDatabase
 local frame = script.Parent:WaitForChild("Frame")
 local rFrame = script.Parent.Frame:WaitForChild("Rank"):WaitForChild("Content")
 
+local storedRes = nil
+
 -- Tweens
 local infoIn = TweenInfo.new(0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.Out)
 local infoOut = TweenInfo.new(0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.In)
@@ -118,7 +120,11 @@ function reset()
 	rFrame.Value.Size = UDim2.fromScale(0, 1)
 end
 
-function showRes(object)
+function storeRes(obj)
+	storedRes = obj
+end
+
+function showRes()
 	if showing then return nil end
 	
 	showing = true
@@ -129,10 +135,10 @@ function showRes(object)
 	frame.Visible = true
 	
 	-- Set values
-	rFrame.Value.Text = object.Rank
-	rFrame.Points.Text = format_int(object.RankPoints, 2).." RP"
-	frame.Content.FinalStats.Time.Value.Text = formatTime(object.TotalTime)
-	frame.Content.FinalStats.Power.Value.Text = format_int(object.Power, 2).."GW"
+	rFrame.Value.Text = storedRes.Rank
+	rFrame.Points.Text = format_int(storedRes.RankPoints, 2).." RP"
+	frame.Content.FinalStats.Time.Value.Text = formatTime(storedRes.TotalTime)
+	frame.Content.FinalStats.Power.Value.Text = format_int(storedRes.Power, 2).."GW"
 	
 	-- YOU AER
 	tweenIn()
@@ -146,7 +152,8 @@ function showRes(object)
 	tweens.Rank.In:Play()
 end
 
-Events:WaitForChild("Gamemodes"):WaitForChild("ShowResult").OnClientEvent:Connect(showRes)
+Events:WaitForChild("Gamemodes"):WaitForChild("ShowResult").OnClientEvent:Connect(storeRes)
+script.ShowResult.Event:Connect(showRes)
 
 frame.Content.Continue.Activated:Connect(function()
 	tweenOut()

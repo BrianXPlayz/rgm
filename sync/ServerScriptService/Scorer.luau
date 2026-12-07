@@ -372,6 +372,11 @@ function Tracker:UpdateScore(final) -- Does a full update of the player's score.
 		end
 		temp = rankTable.Value
 	end
+	if temp ~= self.Rank then
+		events.Gamemodes.ReliableUpdateData:FireClient(self.Player,
+			{Rank = temp}
+		)
+	end
 	self.Rank = temp
 	
 	-- Set section based on power generated

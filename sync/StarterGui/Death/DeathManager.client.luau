@@ -16,6 +16,8 @@ function onCharacter(char)
 		black.Parent = gui
 		task.wait(0.1)
 	end
+	task.wait(0.25)
+	plr.PlayerGui.Results.Handler.ShowResult:Fire()
 end
 
 plr.CharacterAdded:Connect(onCharacter)
