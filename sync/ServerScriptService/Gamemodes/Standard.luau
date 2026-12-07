@@ -135,12 +135,14 @@ function module.Initiate(tracker)
 		-- receives the NEW section
 		if tracker.Section == 11 then
 			tracker.RushVariant = (tracker.RankPoints >= 26 and "PowerlessRush") or "LimitedRush"
+			tracker:Pause()
 			print("you're winner")
 			task.wait(3)
 			print("now shut this thing down")
 			task.wait(2)
 			print("NOW")
 			task.wait(2)
+			tracker:Resume()
 			-- it begins.
 		end
 	end

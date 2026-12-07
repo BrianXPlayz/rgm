@@ -511,7 +511,8 @@ end
 
 function splitUpdate(inst)
 	-- generate shi (hide) per section
-	inst.Power.Text = format_int(runStats.Power or 0, 2).." / "..format_int(runInfo.Goal, 2).." GW"
+	inst.Power.Text = format_int(runStats.Power or 0, 2).." / "..format_int(
+		math.max(runInfo.Goal, runInfo.Sections[runStats.Section].Goal), 2).." GW"
 	local statsNow = reconstructedTiming[runStats.Section].Total
 	if statsNow and runInfo.Sections[runStats.Section] then
 		inst.TimeLeft.Visible = (runInfo.Sections[runStats.Section].Limit)

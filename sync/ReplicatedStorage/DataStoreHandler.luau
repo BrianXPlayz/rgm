@@ -110,15 +110,11 @@ local templates: {[string]: any} = {
 			MusicSet = "OST", -- OST or Roblox Default
 		},
 		Gameplay = {
-			ShowDeathTips = true, -- Boolean, if true death tips show on death
 			ParryToTarget = false, -- Boolean, if true parried bullets follow mouse instead
 			AudioOffset = 0, -- Float, in milliseconds (delay between system audio and headphones)
 			HitboxOffset = 0, -- Float, in milliseconds (delay between visual hit and actual hitbox timing)
 			AirdashControl = "Standard",
 			QuickRetryHoldTime = 1,
-		},
-		General = {
-			
 		},
 		Graphics = {
 			ShakeIntensity = 0.15, -- 0 to 1 in intensity (multiplier) 
@@ -126,12 +122,11 @@ local templates: {[string]: any} = {
 		},
 		Advanced = {
 			GUIScale = 1,
-			GUI3D = false,
 			HorizontalScale = false,
 		}
 	},
 	Keybinds = {
-		Kicks = "MouseRightButton",
+		Stride = "MouseRightButton",
 		CameraLock = "LeftAlt",
 		Parry = "F",
 		Pause = "P",
@@ -140,7 +135,6 @@ local templates: {[string]: any} = {
 		Wrench = "Two",
 		Drill = "Three",
 		Saw = "Four",
-		Attack = "MouseLeftButton",
 		Dash = "LeftShift",
 		FastFall = "LeftControl",
 		QuickRetry = "LeftBracket",

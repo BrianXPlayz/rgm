@@ -32,6 +32,25 @@ end
 script.UpdateKeybind.OnServerEvent:Connect(updateKeybind)
 
 -- Main
+local bindOrder = {
+	-- MOVEMENT & COMBAT
+	Dash = 0,
+	Parry = 1,
+	Stride = 2,
+	FastFall = 3,
+	CameraLock = 4,
+	
+	-- TOOLS
+	Hammer = 6,
+	Wrench = 7,
+	Drill = 8,
+	Saw = 9,
+	
+	-- MENUS
+	Pause = 11,
+	OpenSettings = 12,
+	QuickRetry = 13,
+}
 function updateAll(p, key, val)
 	if plr == nil or p ~= plr then
 		return nil -- Not for this player
@@ -111,6 +130,7 @@ function updateAll(p, key, val)
 			obj = clone -- Updates instantly w/o another O(n) search
 		end
 		-- Update the text to reflect current value
+		obj.LayoutOrder = bindOrder[obj.Name]
 		obj.Option.TriggerButton.Text = value
 	end
 	local ch = keyFrame:GetChildren()

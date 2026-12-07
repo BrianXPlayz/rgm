@@ -185,6 +185,7 @@ end
 -- Navigations
 function start(screen)
 	gui.Enabled = true
+	plr.PlayerGui.Main.Enabled = false
 	gui.Title.Visible = false
 	gui.MainMenu.Visible = false
 	gui.ModeSelect.Visible = false

@@ -93,7 +93,7 @@ function onInput(obj) -- Change a keybind.
 		-- Find conflicts
 		local text = "NO CONFLICTS"
 		for name, frame in ipairs(lists.Keybinds:GetChildren()) do
-			if frame.ClassName ~= "Frame" then
+			if frame.ClassName ~= "Frame" or frame:FindFirstChild("Option") == nil then
 				continue
 			end
 			if frame.Option.TriggerButton.Text == kCode.Name then

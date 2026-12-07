@@ -57,6 +57,9 @@ local tool = nil
 local hitParams = RaycastParams.new()
 hitParams.FilterType = Enum.RaycastFilterType.Exclude
 
+local restarting = false
+local resTime = 0
+
 function getHit()
 	-- Custom raycasting
 	local ray = mouse.UnitRay
@@ -134,7 +137,6 @@ end
 rStorage.Events:WaitForChild("KeybindUpdate").OnClientEvent:Connect(bindUpdate)
 
 local ts = game:GetService("TweenService")
-local rStorage = rStorage.CombatItems
 local rParams = RaycastParams.new()
 rParams.FilterType = Enum.RaycastFilterType.Exclude
 
@@ -341,6 +343,8 @@ function onInput(key, processed)
 			plr.PlayerGui:WaitForChild("Menus"):WaitForChild("Settings"):WaitForChild("Tween"):WaitForChild("TweenIn"):Fire()
 		elseif inputCode == keybinds["Pause"] then
 			plr.PlayerGui:WaitForChild("Menus"):WaitForChild("Pause"):WaitForChild("Tween"):WaitForChild("TweenIn"):Fire()
+		elseif inputCode == keybinds["QuickRetry"] and plr:FindFirstChild("InRun") and plr.InRun.Value == true then
+			restarting = true
 		end
 	end
 
@@ -355,7 +359,7 @@ function onInput(key, processed)
 
 	-- Movement checks
 	if processed == false then
-		if inputCode == keybinds["Kicks"] and processed == false and not (seals:FindFirstChild("Kicks") and seals.Kicks.Value == true) then
+		if inputCode == keybinds["Stride"] and processed == false and not (seals:FindFirstChild("Kicks") and seals.Kicks.Value == true) then
 			if currentKicks ~= nil then
 				char = plr.Character
 				if char:FindFirstChild(currentKicks) then
@@ -409,6 +413,10 @@ function stopInput(key, processed)
 	end
 	inputCode = inputCode.Name
 
+	if not processed and inputCode == keybinds["QuickRetry"] then
+		restarting = false
+	end
+
 	-- Jumping update (released)
 	if inputCode == "Space" or inputCode == "ButtonA" or inputCode == "ButtonX" then
 		jumping = false
@@ -419,7 +427,7 @@ function stopInput(key, processed)
 	end
 
 	-- Kicks release (for hold-based abilities, e.g. Slide Soles)
-	if inputCode == keybinds["Kicks"] and not (seals:FindFirstChild("Kicks") and seals.Kicks.Value == true) then
+	if inputCode == keybinds["Stride"] and not (seals:FindFirstChild("Kicks") and seals.Kicks.Value == true) then
 		char = plr.Character
 		if currentKicks ~= nil and char ~= nil and char:FindFirstChild(currentKicks) and char:FindFirstChild(currentKicks):FindFirstChild("Release") then
 			char:FindFirstChild(currentKicks).Release:FireServer()
@@ -458,16 +466,26 @@ end
 plr.CharacterAdded:Connect(charAdd)
 charAdd(char)
 
+-- Heartbeat updates
 function onStep(dt)
-	local hit = getHit()
-	if plr:FindFirstChild("MouseHit") then
-		plr.MouseHit.Value = hit.Position
-		rStorage.Parent:WaitForChild("Events"):WaitForChild("MousePos"):FireServer(hit.Position)
+	-- Autocrash
+	plr.PlayerGui.Menus.QuickRetry.Visible = restarting
+	if restarting and setList.Gameplay and setList.Gameplay.QuickRetryHoldTime then
+		plr.PlayerGui.Menus.SFX.CrashHold.Playing = true
+		plr.PlayerGui.Menus.QuickRetry.Content.Progress.Size = UDim2.new(
+			resTime/setList.Gameplay.QuickRetryHoldTime, 0, 1, 40
+		)
+		resTime += dt
+		
+		if resTime > setList.Gameplay.QuickRetryHoldTime then
+			restarting = false
+			plr.PlayerGui.Menus.SFX.Crash:Play()
+			rStorage.Events.Gamemodes.RestartRequest:FireServer()
+		end
+	else
+		plr.PlayerGui.Menus.SFX.CrashHold.Playing = false
+		resTime = 0
 	end
-	if tool == nil or tool:FindFirstChild("FirePart") == nil then return nil end
-
-	local pos = tool.FirePart.Position
-	tool.SetPos:FireServer(pos, hit) -- Only update positions
 end
 
 game:GetService("RunService").Heartbeat:Connect(onStep)

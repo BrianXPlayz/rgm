@@ -13,7 +13,7 @@ local data = {
 	FNormalMultiplier = 0.9/0.975,
 	-- Hi-Speed Assist
 	LerpFactor = 1,
-	LerpForce = 5000,
+	LerpForce = 10000,
 	-- Momentum Controller
 	MDeadzone = 5,
 	MDecayFactor = 0.95,
@@ -47,40 +47,6 @@ local data = {
 		}
 	},
 	SurgeCap = 400,
-	
-	-- Disaster Section
-	PanelDamageThreshold = 100,
-	PanelPlayerReq = 0.5,
-	ShockwaveDamage = 30,
-	ShockwaveDecay = 0.5,
-	InstantDisasterInfo = {
-		VoteDuration = 60,
-	},
-	
-	-- Mission Section
-	StartSpeedBoosts = {
-		Perfect = 1,
-		Good = 0.6,
-		Okay = 0
-	},
-	StartSPBoosts = {
-		Perfect = 500,
-		Good = 250,
-		Okay = 100
-	},
-	
-	-- UI Section
-	GearColors = {
-		Melee = Color3.fromRGB(255, 84, 84),
-		Ranged = Color3.fromRGB(163, 174, 255),
-		Special = Color3.fromRGB(255, 201, 107),
-		Kicks = Color3.fromRGB(194, 163, 255),
-		Sugarcoater = Color3.fromRGB(85, 255, 127),
-	},
-	
-	-- DFG Section
-	TimeUncapStart = 0.85,
-	TUFactor = 0.04,
 }
 
 function module:GetValue(key)
