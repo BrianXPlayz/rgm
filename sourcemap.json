@@ -14584,12 +14584,12 @@
         {
           "name": "Camera",
           "className": "Camera",
-          "guid": "2943952",
+          "guid": "3536438",
           "children": [
             {
               "name": "EclipseBlastDisplay",
               "className": "Folder",
-              "guid": "3154828"
+              "guid": "3764544"
             }
           ]
         },
