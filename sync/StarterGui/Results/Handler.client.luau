@@ -20,7 +20,6 @@ local storedRes = nil
 -- Tweens
 local infoIn = TweenInfo.new(0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.Out)
 local infoOut = TweenInfo.new(0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.In)
-local infoBoth = TweenInfo.new(0.5, Enum.EasingStyle.Quart, Enum.EasingDirection.InOut)
 local tweens = {
 	Frame = {
 		In = ts:Create(frame, infoIn, {Position = UDim2.fromScale(0, 0)}),
@@ -30,7 +29,7 @@ local tweens = {
 		In = ts:Create(frame.Content, infoIn, {Position = UDim2.fromScale(0.5, 0.5)})
 	},
 	Rank = {
-		In = ts:Create(rFrame, infoBoth, {Position = UDim2.fromScale(1, 0.75), AnchorPoint = Vector2.new(1, 0)}),
+		In = ts:Create(rFrame, infoIn, {Position = UDim2.fromScale(1, 0.75), AnchorPoint = Vector2.new(1, 0)}),
 		
 		Heading = ts:Create(rFrame.Heading, infoOut, {TextTransparency = 0, TextStrokeTransparency = 0, Size = UDim2.new(0, 0, 0.3, 0)}),
 		Points = ts:Create(rFrame.Points, infoOut, {TextTransparency = 0, TextStrokeTransparency = 0, Size = UDim2.new(0, 0, 0.2, 0)}),
@@ -44,6 +43,11 @@ const deathBlurbs = {
 	Placeholder = "Player knocked out in action",
 	Reactor = "Reactor exploded",
 	Torikan = "Time limit led to passive overload on expiry"
+}
+const sTypes = {
+	LimitedRush = "LIMITED RUSH",
+	PowerlessRush = "POWERLESS RUSH",
+	InfinityWar = "INFINITY WAR"
 }
 
 function tweenIn()
@@ -158,14 +162,29 @@ function showRes()
 	
 	local mInfo = modes:GetMode(storedRes.Gamemode)
 	local lastGoal = 0
+	local layoutOrder = 0
 	for i, v in ipairs(storedRes.Stats) do
+		if mInfo.Sections[i].SectionType and not mInfo.Sections[i - 1].SectionType then
+			local divider = uiBank.RushDivider:Clone()
+			divider.LayoutOrder = layoutOrder
+			divider.Parent = frame.Content.Timeline.Content
+			layoutOrder += 1
+		end
+		
 		local section = uiBank.SectionPrev:Clone()
 		section.Name = tostring(i)
-		section.LayoutOrder = i
+		section.LayoutOrder = layoutOrder
 
 		section.Cool.Visible = (v.Cool == true)
 		section.Stale.Visible = (v.Stale == true)
 		section.Limit.Visible = true
+		
+		section.Rush.Visible = (mInfo.Sections[i].SectionType ~= nil)
+		if mInfo.Sections[i].SectionType == "Rush" then
+			section.Rush.Text = sTypes[storedRes.RushVariant]
+		elseif mInfo.Sections[i].SectionType then
+			section.Rush.Text = sTypes[mInfo.Sections[i].SectionType]
+		end
 		
 		section.Info.Goal.Text = "<b>"..format_int(lastGoal, 2).."</b><font size='50'>GW</font>"
 		
@@ -178,25 +197,47 @@ function showRes()
 				section.Stale.Text = "<b>STALE...</b>"
 				section.Info.Icon.BackgroundColor3 = Color3.new(1, 0, 0)
 			end
-			section.Limit.Text = string.format(
-				"<b>%*</b>%*",
-				formatTime(v.Time),
-				(mInfo.Sections[i].Limit and " / "..formatTime(mInfo.Sections[i].Limit)) or ""
-			)
 			section.Description.Visible = false
 		else
 			section.Info.Icon.BackgroundColor3 = Color3.new(0.5, 0.5, 0.5)
 			section.Description.Text = deathBlurbs[storedRes.CrashReason] or deathBlurbs.Placeholder
 		end
 		
+		section.Limit.Text = string.format(
+			"<b>%*</b>%*",
+			(type(v.Time) == "number" and formatTime(v.Time) or "-:--.---"),
+			(mInfo.Sections[i].Limit and " / "..formatTime(mInfo.Sections[i].Limit)) or ""
+		)
+		
+		if mInfo.Sections[i].SectionType == "InfinityWar" then
+			section.Description.Visible = true
+			section.Info.Icon.BackgroundColor3 = Color3.new(0.5, 0, 1)
+			if v.Survival then
+				section.Description.Text = "SURVIVED"
+			end
+		end
+		
 		section.Parent = frame.Content.Timeline.Content
 		
-		if not v.Survival then
+		if not v.Survival or i == storedRes.Section then
+			if i == #mInfo.Sections and v.Survival then
+				local final = uiBank.SectionPrev:Clone()
+				final.LayoutOrder = 999
+				final.Info.Icon.BackgroundColor3 = Color3.new(0, 1, 1)
+				final.Info.Goal.Text = "<b>Run Complete!</b>"
+				final.Description.Text = "You survived!"
+				final.Parent = frame.Content.Timeline.Content
+			elseif storedRes.CrashReason == "Torikan" then
+				section.Description.Visible = true
+				section.Description.Text = deathBlurbs.Torikan
+			end
 			break
 		end
 		if mInfo.Sections[i].Goal then
 			lastGoal = mInfo.Sections[i].Goal
 		end
+		
+		layoutOrder += 1
 	end
 	
 	-- YOU AER
@@ -216,6 +257,7 @@ script.ShowResult.Event:Connect(showRes)
 
 frame.Content.Continue.Activated:Connect(function()
 	tweenOut()
+	plr.PlayerGui.Death.DeathManager.Fadeout:Fire()
 	plr.PlayerGui.TitleScreen.TitleManager.Start:Fire("MainMenu")
 end)
 frame.Content.Restart.Activated:Connect(function()

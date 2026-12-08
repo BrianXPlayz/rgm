@@ -34,3 +34,17 @@ end
 game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("Gamemodes"):WaitForChild("Finished").OnClientEvent:Connect(onKaboom)
 
 onCharacter(plr.Character)
+
+function fadeOut()
+	local ch = script.Parent:GetChildren()
+	for i, v in ipairs(ch) do
+		if v.ClassName == "Frame" then
+			v.BackgroundTransparency = 1
+			if v.Name ~= "kaboom" then
+				v:Destroy()
+			end
+		end
+	end
+end
+
+script.Fadeout.Event:Connect(fadeOut)

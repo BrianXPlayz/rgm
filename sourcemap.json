@@ -5250,26 +5250,14 @@
               ]
             },
             {
+              "name": "RushDivider",
+              "className": "Frame",
+              "guid": "3893379"
+            },
+            {
               "name": "SectionPrev",
               "className": "Frame",
-              "guid": "2064867",
-              "children": [
-                {
-                  "name": "Description",
-                  "className": "TextLabel",
-                  "guid": "2064870"
-                },
-                {
-                  "name": "Limit",
-                  "className": "TextLabel",
-                  "guid": "2065139"
-                },
-                {
-                  "name": "Stale",
-                  "className": "TextLabel",
-                  "guid": "2064873"
-                }
-              ]
+              "guid": "3893479"
             }
           ]
         },
@@ -9866,6 +9854,13 @@
               "guid": "13315",
               "filePaths": [
                 "sync/StarterGui/Death/DeathManager.client.luau"
+              ],
+              "children": [
+                {
+                  "name": "Fadeout",
+                  "className": "BindableEvent",
+                  "guid": "5647163"
+                }
               ]
             },
             {

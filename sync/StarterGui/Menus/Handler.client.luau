@@ -100,15 +100,23 @@ function preMode(mode)
 	end
 	
 	local lastGoal = 0
+	local layoutOrder = 0
 	for i, v in ipairs(tempInfo.Sections) do
+		if v.SectionType and not tempInfo.Sections[i - 1].SectionType then
+			local divider = uiBank.RushDivider:Clone()
+			divider.LayoutOrder = layoutOrder
+			divider.Parent = preview.Timeline.Content
+			layoutOrder += 1
+		end
+		
 		local section = uiBank.SectionPrev:Clone()
 		section.Name = tostring(i)
-		section.LayoutOrder = i
+		section.LayoutOrder = layoutOrder
 		
 		section.Cool.Visible = (v.Cool ~= nil)
 		section.Stale.Visible = (v.Stale ~= nil)
 		section.Limit.Visible = (v.Limit ~= nil)
-		
+		section.Rush.Visible = (v.SectionType == "Rush")
 		section.Info.Goal.Text = "<b>"..format_int(lastGoal, 2).."</b><font size='50'>GW</font>"
 		
 		if v.Cool then
@@ -124,7 +132,7 @@ function preMode(mode)
 					"Survive the time limit, or generate <b>%*</b> GW of additional power, to advance.",
 					format_int((v.Goal or lastGoal) - lastGoal, 2)
 				)
-				lClone.Info.Icon.BackgroundColor3 = Color3.new(1, 1, 0)
+				section.Info.Icon.BackgroundColor3 = Color3.new(1, 1, 0)
 			else
 				section.Limit.Text = "<b>LIMIT</b>: "..formatTime(v.Limit)
 				section.Description.Text = string.format(
@@ -132,7 +140,7 @@ function preMode(mode)
 					format_int((v.Goal or lastGoal) - lastGoal, 2),
 					formatTime(v.Limit)
 				)
-				lClone.Info.Icon.BackgroundColor3 = Color3.new(1, 0, 0)
+				section.Info.Icon.BackgroundColor3 = Color3.new(1, 0, 0)
 			end
 		else
 			section.Description.Text = string.format(
@@ -141,11 +149,18 @@ function preMode(mode)
 			)
 		end
 		
+		if v.SectionType == "InfinityWar" then
+			section.Description.Text = "See it for yourself."
+			section.Info.Icon.BackgroundColor3 = Color3.new(0.5, 0, 1)
+		end
+		
 		section.Parent = preview.Timeline.Content
 		
 		if v.Goal then
 			lastGoal = v.Goal
 		end
+		
+		layoutOrder += 1
 	end
 	
 	local lClone = uiBank.SectionPrev:Clone()
@@ -153,8 +168,9 @@ function preMode(mode)
 	lClone.Info.Icon.BackgroundColor3 = Color3.new(0, 1, 1)
 	lClone.LayoutOrder = 999
 	lClone.Info.Goal.Text = "<b>"..format_int(lastGoal, 2).."</b><font size='50'>GW</font>"
-	lClone.Description = "The reactor shuts down and your shift ends in a success!"
+	lClone.Description.Text = "The reactor shuts down and your shift ends in a success!"
 	
+	lClone.Parent = preview.Timeline.Content
 	-- WIP: preferences (once I actually get to them)
 end
 

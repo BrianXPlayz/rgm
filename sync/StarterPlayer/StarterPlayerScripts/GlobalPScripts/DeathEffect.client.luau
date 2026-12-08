@@ -106,6 +106,15 @@ Player.CharacterAdded:Connect(function(Character)
 			wait(0.25)
 			wait(1)
 			RunService:UnbindFromRenderStep("DeathCameraMovement")
+			if CurrentTB then CurrentTB:Destroy() end
+			if CurrentTCC then
+				task.spawn(function()
+					local TweenCCNormal = TweenService:Create(CurrentTCC, TweenInfo.new(1, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, 0, false, 0), {TintColor = Color3.fromRGB(255,255,255), Brightness = 0, Saturation = 0})
+					TweenCCNormal:Play()
+					wait(1)
+					CurrentTCC:Destroy()
+				end)
+			end
 		else
 			Player.PlayerGui.Death.Enabled = true
 		end
