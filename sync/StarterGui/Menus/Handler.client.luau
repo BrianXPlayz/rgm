@@ -92,7 +92,70 @@ function preMode(mode)
 	preview.Heading.Text = tempInfo.FullName
 	preview.Description.Text = tempInfo.FullName
 	
-	-- WIP: timeline, preferences (once I actually get to them)
+	-- Generate a timeline
+	for i, v in preview.Timeline.Content:GetChildren() do
+		if v.ClassName == "Frame" then
+			v:Destroy()
+		end
+	end
+	
+	local lastGoal = 0
+	for i, v in ipairs(tempInfo.Sections) do
+		local section = uiBank.SectionPrev:Clone()
+		section.Name = tostring(i)
+		section.LayoutOrder = i
+		
+		section.Cool.Visible = (v.Cool ~= nil)
+		section.Stale.Visible = (v.Stale ~= nil)
+		section.Limit.Visible = (v.Limit ~= nil)
+		
+		section.Info.Goal.Text = "<b>"..format_int(lastGoal, 2).."</b><font size='50'>GW</font>"
+		
+		if v.Cool then
+			section.Cool.Text = "<b>COOL</b>: "..formatTime(v.Cool)
+		end
+		if v.Stale then
+			section.Stale.Text = "<b>STALE</b>: "..formatTime(v.Stale)
+		end
+		if v.Limit then
+			if v.Survival then
+				section.Limit.Text = "<b>SURVIVE</b> "..formatTime(v.Limit).." TO ADVANCE"
+				section.Description.Text = string.format(
+					"Survive the time limit, or generate <b>%*</b> GW of additional power, to advance.",
+					format_int((v.Goal or lastGoal) - lastGoal, 2)
+				)
+				lClone.Info.Icon.BackgroundColor3 = Color3.new(1, 1, 0)
+			else
+				section.Limit.Text = "<b>LIMIT</b>: "..formatTime(v.Limit)
+				section.Description.Text = string.format(
+					"Generate <b>%*</b> GW of additional power in %* seconds.",
+					format_int((v.Goal or lastGoal) - lastGoal, 2),
+					formatTime(v.Limit)
+				)
+				lClone.Info.Icon.BackgroundColor3 = Color3.new(1, 0, 0)
+			end
+		else
+			section.Description.Text = string.format(
+				"Generate <b>%*</b> GW of additional power.",
+				format_int((v.Goal or lastGoal) - lastGoal, 2)
+			)
+		end
+		
+		section.Parent = preview.Timeline.Content
+		
+		if v.Goal then
+			lastGoal = v.Goal
+		end
+	end
+	
+	local lClone = uiBank.SectionPrev:Clone()
+	lClone.Name = "Goal"
+	lClone.Info.Icon.BackgroundColor3 = Color3.new(0, 1, 1)
+	lClone.LayoutOrder = 999
+	lClone.Info.Goal.Text = "<b>"..format_int(lastGoal, 2).."</b><font size='50'>GW</font>"
+	lClone.Description = "The reactor shuts down and your shift ends in a success!"
+	
+	-- WIP: preferences (once I actually get to them)
 end
 
 function undoMode()

@@ -8,6 +8,7 @@ const ts = game:GetService("TweenService")
 
 -- Modules
 local ranks = require(Modules.RankHandler)
+local modes = require(Modules.Databases.ModeInfo)
 local uiBank = rStorage.UIDatabase
 
 -- Frames
@@ -36,7 +37,14 @@ local tweens = {
 		Value = ts:Create(rFrame.Value, infoOut, {TextTransparency = 0, TextStrokeTransparency = 0, Size = UDim2.new(0, 0, 0.5, 0)}),
 	}
 }
+
+-- Values
 local showing = false
+const deathBlurbs = {
+	Placeholder = "Player knocked out in action",
+	Reactor = "Reactor exploded",
+	Torikan = "Time limit led to passive overload on expiry"
+}
 
 function tweenIn()
 	tweens.Frame.Out:Cancel()
@@ -126,6 +134,7 @@ end
 
 function showRes()
 	if showing then return nil end
+	if not storedRes then return nil end
 	
 	showing = true
 	
@@ -139,6 +148,56 @@ function showRes()
 	rFrame.Points.Text = format_int(storedRes.RankPoints, 2).." RP"
 	frame.Content.FinalStats.Time.Value.Text = formatTime(storedRes.TotalTime)
 	frame.Content.FinalStats.Power.Value.Text = format_int(storedRes.Power, 2).."GW"
+	
+	-- Section stats
+	for i, v in ipairs(frame.Content.Timeline.Content:GetChildren()) do
+		if v.ClassName == "Frame" then
+			v:Destroy()
+		end
+	end
+	
+	local mInfo = modes:GetMode(storedRes.Gamemode)
+	local lastGoal = 0
+	for i, v in ipairs(storedRes.Stats) do
+		local section = uiBank.SectionPrev:Clone()
+		section.Name = tostring(i)
+		section.LayoutOrder = i
+
+		section.Cool.Visible = (v.Cool == true)
+		section.Stale.Visible = (v.Stale == true)
+		section.Limit.Visible = true
+		
+		section.Info.Goal.Text = "<b>"..format_int(lastGoal, 2).."</b><font size='50'>GW</font>"
+		
+		if v.Survival then
+			section.Info.Icon.BackgroundColor3 = Color3.new(1, 1, 0)
+			if v.Cool then
+				section.Cool.Text = "<b>COOL!</b>"
+				section.Info.Icon.BackgroundColor3 = Color3.new(0, 1, 0)
+			elseif v.Stale then
+				section.Stale.Text = "<b>STALE...</b>"
+				section.Info.Icon.BackgroundColor3 = Color3.new(1, 0, 0)
+			end
+			section.Limit.Text = string.format(
+				"<b>%*</b>%*",
+				formatTime(v.Time),
+				(mInfo.Sections[i].Limit and " / "..formatTime(mInfo.Sections[i].Limit)) or ""
+			)
+			section.Description.Visible = false
+		else
+			section.Info.Icon.BackgroundColor3 = Color3.new(0.5, 0.5, 0.5)
+			section.Description.Text = deathBlurbs[storedRes.CrashReason] or deathBlurbs.Placeholder
+		end
+		
+		section.Parent = frame.Content.Timeline.Content
+		
+		if not v.Survival then
+			break
+		end
+		if mInfo.Sections[i].Goal then
+			lastGoal = mInfo.Sections[i].Goal
+		end
+	end
 	
 	-- YOU AER
 	tweenIn()

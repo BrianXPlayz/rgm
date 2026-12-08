@@ -35,7 +35,7 @@ local ranks = {
 	["Peak Master"] = {Symbol = "M*", Threshold = 30, Order = 32},
 	["International Master"] = {Symbol = "IM", Threshold = 31, Order = 33},
 	["International Master+"] = {Symbol = "IM+", Threshold = 32, Order = 34, Survival = true},
-	["Grandmaster"] = {Symbol = "GM", Threshold = 32, Order = 34, Survival = true, License = 33},
+	["Grandmaster"] = {Symbol = "GM", Threshold = 32, Order = 35, Survival = true, License = 33},
 }
 
 function format_int(number, places) -- credit to Bart Kiers

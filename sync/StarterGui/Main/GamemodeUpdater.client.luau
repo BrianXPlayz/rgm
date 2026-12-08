@@ -505,7 +505,7 @@ function mainUpdate(inst)
 	inst.Split.Text = tostring(runStats.Section).."/"..tostring(#runInfo.Sections)
 	
 	-- Rank update
-	inst.Rank.Text = (runStats.Rank and ranks[runStats.Rank] and ranks[runStats.Rank].Symbol) or "-"
+	inst.Rank.Text = (runStats.Rank and ranks[runStats.Rank] and (ranks[runStats.Rank].Symbol or runStats.Rank)) or "-"
 	inst.RValue.Text = string.format(
 		"%*<font size='20'> <b>RP</b></font>",
 		format_int(runStats.RankPoints or 0, 2)

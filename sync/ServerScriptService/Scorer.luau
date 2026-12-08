@@ -99,6 +99,7 @@ function Tracker.new(plr, gamemode)
 	self.Intensity = self.IntensityInfo.Min or 0
 	self.CrashReason = nil
 	self.RushVariant = "LimitedRush" -- Default unless...
+	self.CurrentLicense = DSHandler:GetValue(plr, "LicensedRank")
 	
 	self.Stats = {}
 	for i = 1, #self.Sections do
@@ -367,14 +368,20 @@ function Tracker:UpdateScore(final) -- Does a full update of the player's score.
 	-- Recalculate, based on rank points, your rank
 	local temp = self.Info.Ranks[1]
 	for i, rankTable in ipairs(self.Info.Ranks) do
+		if self.Alive == false and rankTable.Survival then
+			break
+		end
+		if rankTable.License and self.CurrentLicense < rankTable.License then
+			break
+		end
 		if self.RankPoints < rankTable.Threshold then
 			break
 		end
-		temp = rankTable.Value
+		temp = rankTable.Name
 	end
 	if temp ~= self.Rank then
 		events.Gamemodes.ReliableUpdateData:FireClient(self.Player,
-			{Rank = temp}
+			{Rank = temp, ID = self.StartTime}
 		)
 	end
 	self.Rank = temp
@@ -666,6 +673,8 @@ function Tracker:Finalize(options) -- Ends everything and finalizes the player's
 	for i, v in pairs(clone.Stats) do
 		v.Intervals = nil
 	end
+	
+	events.Gamemodes.ShowResult:FireClient(self.Player, clone)
 	
 	-- Submit
 	cache[self.Player] = clone
