@@ -5156,7 +5156,120 @@
             {
               "name": "Indicator",
               "className": "BillboardGui",
-              "guid": "3956927"
+              "guid": "3956927",
+              "children": [
+                {
+                  "name": "Bind",
+                  "className": "TextLabel",
+                  "guid": "3956937",
+                  "children": [
+                    {
+                      "name": "UIStroke",
+                      "className": "UIStroke",
+                      "guid": "3956946"
+                    }
+                  ]
+                },
+                {
+                  "name": "Squares",
+                  "className": "Frame",
+                  "guid": "3956928",
+                  "children": [
+                    {
+                      "name": "Activated",
+                      "className": "Frame",
+                      "guid": "3956932",
+                      "children": [
+                        {
+                          "name": "TextLabel",
+                          "className": "TextLabel",
+                          "guid": "3956936",
+                          "children": [
+                            {
+                              "name": "UIStroke",
+                              "className": "UIStroke",
+                              "guid": "3956943"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "UIGradient",
+                          "className": "UIGradient",
+                          "guid": "3956939"
+                        },
+                        {
+                          "name": "UIStroke",
+                          "className": "UIStroke",
+                          "guid": "3956944"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Damaging",
+                      "className": "Frame",
+                      "guid": "3956931",
+                      "children": [
+                        {
+                          "name": "TextLabel",
+                          "className": "TextLabel",
+                          "guid": "3956935"
+                        },
+                        {
+                          "name": "UIStroke",
+                          "className": "UIStroke",
+                          "guid": "3956942"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "DangerOutline",
+                      "className": "Frame",
+                      "guid": "3956930",
+                      "children": [
+                        {
+                          "name": "UIStroke",
+                          "className": "UIStroke",
+                          "guid": "3956941"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "PressOutline",
+                      "className": "Frame",
+                      "guid": "3956933",
+                      "children": [
+                        {
+                          "name": "UIStroke",
+                          "className": "UIStroke",
+                          "guid": "3956945"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Warning",
+                      "className": "Frame",
+                      "guid": "3956929",
+                      "children": [
+                        {
+                          "name": "TextLabel",
+                          "className": "TextLabel",
+                          "guid": "3956934"
+                        },
+                        {
+                          "name": "UIGradient",
+                          "className": "UIGradient",
+                          "guid": "3956938"
+                        },
+                        {
+                          "name": "UIStroke",
+                          "className": "UIStroke",
+                          "guid": "3956940"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
             },
             {
               "name": "InputTemplate",
@@ -7765,6 +7878,2545 @@
               "guid": "12917",
               "children": [
                 {
+                  "name": "Copy1_1",
+                  "className": "Folder",
+                  "guid": "673599",
+                  "children": [
+                    {
+                      "name": "Archive",
+                      "className": "Folder",
+                      "guid": "672646",
+                      "children": [
+                        {
+                          "name": "EclipseFXScene",
+                          "className": "Folder",
+                          "guid": "673115"
+                        },
+                        {
+                          "name": "EclipseNavigationOrigin",
+                          "className": "Folder",
+                          "guid": "672647",
+                          "children": [
+                            {
+                              "name": "000001",
+                              "className": "StringValue",
+                              "guid": "672648"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "EclipsePhysicsSetup",
+                          "className": "Folder",
+                          "guid": "673117",
+                          "children": [
+                            {
+                              "name": "MotionOptions",
+                              "className": "Folder",
+                              "guid": "673118",
+                              "children": [
+                                {
+                                  "name": "000001",
+                                  "className": "StringValue",
+                                  "guid": "673119"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "name": "EclipseSubtitles",
+                          "className": "Folder",
+                          "guid": "673111",
+                          "children": [
+                            {
+                              "name": "EclipseEvents",
+                              "className": "Folder",
+                              "guid": "673112",
+                              "children": [
+                                {
+                                  "name": "FaceChannels",
+                                  "className": "StringValue",
+                                  "guid": "673113"
+                                },
+                                {
+                                  "name": "FaceKeys",
+                                  "className": "StringValue",
+                                  "guid": "673114"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "name": "EclipseTrackOrganization",
+                          "className": "Folder",
+                          "guid": "672649",
+                          "children": [
+                            {
+                              "name": "Item1",
+                              "className": "Folder",
+                              "guid": "672650",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672654"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672656"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672655"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672651"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672653"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672652"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item10",
+                              "className": "Folder",
+                              "guid": "672709",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672713"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672715"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672714"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672710"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672712"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672711"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item11",
+                              "className": "Folder",
+                              "guid": "672716",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672720"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672722"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672721"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672717"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672719"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672718"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item12",
+                              "className": "Folder",
+                              "guid": "672723",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672727"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672729"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672728"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672724"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672726"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672725"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item13",
+                              "className": "Folder",
+                              "guid": "672730",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672734"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672736"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672735"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672731"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672733"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672732"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item14",
+                              "className": "Folder",
+                              "guid": "672737",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672741"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672743"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672742"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672738"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672740"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672739"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item15",
+                              "className": "Folder",
+                              "guid": "672744",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672747"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672749"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672748"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672745"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672746"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item16",
+                              "className": "Folder",
+                              "guid": "672750",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672754"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672756"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672755"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672751"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672753"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672752"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item17",
+                              "className": "Folder",
+                              "guid": "672757",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672761"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672763"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672762"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672758"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672760"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672759"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item18",
+                              "className": "Folder",
+                              "guid": "672764",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672768"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672770"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672769"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672765"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672767"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672766"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item19",
+                              "className": "Folder",
+                              "guid": "672771",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672775"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672777"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672776"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672772"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672774"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672773"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item2",
+                              "className": "Folder",
+                              "guid": "672657",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672661"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672663"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672662"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672658"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672660"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672659"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item20",
+                              "className": "Folder",
+                              "guid": "672778",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672782"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672784"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672783"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672779"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672781"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672780"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item21",
+                              "className": "Folder",
+                              "guid": "672785",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672789"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672791"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672790"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672786"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672788"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672787"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item22",
+                              "className": "Folder",
+                              "guid": "672792",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672796"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672798"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672797"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672793"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672795"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672794"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item23",
+                              "className": "Folder",
+                              "guid": "672799",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672802"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672804"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672803"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672800"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672801"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item24",
+                              "className": "Folder",
+                              "guid": "672805",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672809"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672811"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672810"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672806"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672808"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672807"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item25",
+                              "className": "Folder",
+                              "guid": "672812",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672816"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672818"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672817"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672813"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672815"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672814"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item26",
+                              "className": "Folder",
+                              "guid": "672819",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672823"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672824"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672820"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672822"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672821"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item27",
+                              "className": "Folder",
+                              "guid": "672825",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672829"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672831"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672830"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672826"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672828"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672827"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item28",
+                              "className": "Folder",
+                              "guid": "672832",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672836"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672838"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672837"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672833"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672835"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672834"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item29",
+                              "className": "Folder",
+                              "guid": "672839",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672843"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672845"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672844"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672840"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672842"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672841"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item3",
+                              "className": "Folder",
+                              "guid": "672664",
+                              "children": [
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672665"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672666"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item30",
+                              "className": "Folder",
+                              "guid": "672846",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672850"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672852"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672851"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672847"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672849"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672848"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item31",
+                              "className": "Folder",
+                              "guid": "672853",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672857"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672859"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672858"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672854"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672856"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672855"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item32",
+                              "className": "Folder",
+                              "guid": "672860",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672864"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672866"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672865"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672861"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672863"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672862"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item33",
+                              "className": "Folder",
+                              "guid": "672867",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672871"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672873"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672872"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672868"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672870"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672869"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item34",
+                              "className": "Folder",
+                              "guid": "672874",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672878"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672879"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672875"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672877"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672876"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item35",
+                              "className": "Folder",
+                              "guid": "672880",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672884"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672886"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672885"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672881"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672883"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672882"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item36",
+                              "className": "Folder",
+                              "guid": "672887",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672890"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672892"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672891"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672888"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672889"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item37",
+                              "className": "Folder",
+                              "guid": "672893",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672897"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672899"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672898"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672894"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672896"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672895"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item38",
+                              "className": "Folder",
+                              "guid": "672900",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672904"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672906"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672905"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672901"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672903"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672902"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item39",
+                              "className": "Folder",
+                              "guid": "672907",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672911"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672913"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672912"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672908"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672910"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672909"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item4",
+                              "className": "Folder",
+                              "guid": "672667",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672671"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672673"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672672"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672668"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672670"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672669"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item40",
+                              "className": "Folder",
+                              "guid": "672914",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672918"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672920"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672919"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672915"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672917"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672916"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item41",
+                              "className": "Folder",
+                              "guid": "672921",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672925"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672927"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672926"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672922"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672924"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672923"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item42",
+                              "className": "Folder",
+                              "guid": "672928",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672932"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672934"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672933"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672929"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672931"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672930"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item43",
+                              "className": "Folder",
+                              "guid": "672935",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672939"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672941"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672940"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672936"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672938"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672937"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item44",
+                              "className": "Folder",
+                              "guid": "672942",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672946"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672948"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672947"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672943"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672945"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672944"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item45",
+                              "className": "Folder",
+                              "guid": "672949",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672953"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672955"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672954"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672950"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672952"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672951"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item46",
+                              "className": "Folder",
+                              "guid": "672956",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672960"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672962"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672961"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672957"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672959"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672958"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item47",
+                              "className": "Folder",
+                              "guid": "672963",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672967"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672969"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672968"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672964"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672966"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672965"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item48",
+                              "className": "Folder",
+                              "guid": "672970",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672974"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672976"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672975"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672971"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672973"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672972"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item49",
+                              "className": "Folder",
+                              "guid": "672977",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672981"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672983"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672982"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672978"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672980"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672979"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item5",
+                              "className": "Folder",
+                              "guid": "672674",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672678"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672680"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672679"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672675"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672677"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672676"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item50",
+                              "className": "Folder",
+                              "guid": "672984",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672988"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672990"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672989"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672985"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672987"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672986"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item51",
+                              "className": "Folder",
+                              "guid": "672991",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672995"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672997"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672996"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672992"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672994"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672993"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item52",
+                              "className": "Folder",
+                              "guid": "672998",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "673002"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "673004"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673003"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672999"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "673001"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673000"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item53",
+                              "className": "Folder",
+                              "guid": "673005",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "673009"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "673011"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673010"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "673006"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "673008"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673007"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item54",
+                              "className": "Folder",
+                              "guid": "673012",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "673016"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "673018"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673017"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "673013"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "673015"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673014"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item55",
+                              "className": "Folder",
+                              "guid": "673019",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "673023"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "673025"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673024"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "673020"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "673022"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673021"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item56",
+                              "className": "Folder",
+                              "guid": "673026",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "673030"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "673032"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673031"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "673027"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "673029"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673028"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item57",
+                              "className": "Folder",
+                              "guid": "673033",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "673037"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "673039"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673038"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "673034"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "673036"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673035"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item58",
+                              "className": "Folder",
+                              "guid": "673040",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "673044"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "673046"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673045"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "673041"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "673043"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673042"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item59",
+                              "className": "Folder",
+                              "guid": "673047",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "673051"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "673053"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673052"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "673048"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "673050"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673049"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item6",
+                              "className": "Folder",
+                              "guid": "672681",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672685"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672687"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672686"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672682"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672684"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672683"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item60",
+                              "className": "Folder",
+                              "guid": "673054",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "673058"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "673060"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673059"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "673055"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "673057"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673056"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item61",
+                              "className": "Folder",
+                              "guid": "673061",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "673065"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "673067"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673066"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "673062"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "673064"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673063"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item62",
+                              "className": "Folder",
+                              "guid": "673068",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "673072"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "673074"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673073"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "673069"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "673071"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673070"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item63",
+                              "className": "Folder",
+                              "guid": "673075",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "673079"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "673081"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673080"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "673076"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "673078"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673077"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item64",
+                              "className": "Folder",
+                              "guid": "673082",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "673086"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "673088"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673087"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "673083"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "673085"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673084"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item65",
+                              "className": "Folder",
+                              "guid": "673089",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "673093"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "673095"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673094"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "673090"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "673092"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673091"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item66",
+                              "className": "Folder",
+                              "guid": "673096",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "673100"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "673102"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673101"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "673097"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "673099"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673098"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item67",
+                              "className": "Folder",
+                              "guid": "673103",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "673107"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "673109"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673108"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "673104"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "673106"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "673105"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item7",
+                              "className": "Folder",
+                              "guid": "672688",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672692"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672694"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672693"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672689"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672691"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672690"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item8",
+                              "className": "Folder",
+                              "guid": "672695",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672699"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672701"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672700"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672696"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672698"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672697"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Item9",
+                              "className": "Folder",
+                              "guid": "672702",
+                              "children": [
+                                {
+                                  "name": "Parent",
+                                  "className": "ObjectValue",
+                                  "guid": "672706"
+                                },
+                                {
+                                  "name": "ParentPath",
+                                  "className": "StringValue",
+                                  "guid": "672708"
+                                },
+                                {
+                                  "name": "ParentRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672707"
+                                },
+                                {
+                                  "name": "Target",
+                                  "className": "ObjectValue",
+                                  "guid": "672703"
+                                },
+                                {
+                                  "name": "TargetPath",
+                                  "className": "StringValue",
+                                  "guid": "672705"
+                                },
+                                {
+                                  "name": "TargetRig",
+                                  "className": "ObjectValue",
+                                  "guid": "672704"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "name": "Rigs",
+                          "className": "Folder",
+                          "guid": "673120",
+                          "children": [
+                            {
+                              "name": "Rig",
+                              "className": "Folder",
+                              "guid": "673121",
+                              "children": [
+                                {
+                                  "name": "Rig",
+                                  "className": "ObjectValue",
+                                  "guid": "673596"
+                                },
+                                {
+                                  "name": "RigGamePath",
+                                  "className": "StringValue",
+                                  "guid": "673597"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
                   "name": "LegacySettings",
                   "className": "Folder",
                   "guid": "12918"
@@ -7775,6 +10427,11 @@
                   "guid": "660597"
                 }
               ]
+            },
+            {
+              "name": "EclipseSubtitleTrack",
+              "className": "Folder",
+              "guid": "673110"
             }
           ]
         },
@@ -14426,13 +17083,395 @@
         {
           "name": "StarterCharacterScripts",
           "className": "StarterCharacterScripts",
-          "guid": "27926"
+          "guid": "27926",
+          "children": [
+            {
+              "name": "Animate",
+              "className": "LocalScript",
+              "guid": "1294396",
+              "filePaths": [
+                "sync/StarterPlayer/StarterCharacterScripts/Animate.client.luau"
+              ],
+              "children": [
+                {
+                  "name": "cheer",
+                  "className": "StringValue",
+                  "guid": "1754625",
+                  "children": [
+                    {
+                      "name": "CheerAnim",
+                      "className": "Animation",
+                      "guid": "1754585"
+                    }
+                  ]
+                },
+                {
+                  "name": "climb",
+                  "className": "StringValue",
+                  "guid": "1754626",
+                  "children": [
+                    {
+                      "name": "ClimbAnim",
+                      "className": "Animation",
+                      "guid": "1754586"
+                    }
+                  ]
+                },
+                {
+                  "name": "dance",
+                  "className": "StringValue",
+                  "guid": "1754627",
+                  "children": [
+                    {
+                      "name": "Animation1",
+                      "className": "Animation",
+                      "guid": "1754587",
+                      "children": [
+                        {
+                          "name": "Weight",
+                          "className": "NumberValue",
+                          "guid": "1754614"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Animation2",
+                      "className": "Animation",
+                      "guid": "1754588",
+                      "children": [
+                        {
+                          "name": "Weight",
+                          "className": "NumberValue",
+                          "guid": "1754615"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Animation3",
+                      "className": "Animation",
+                      "guid": "1754589",
+                      "children": [
+                        {
+                          "name": "Weight",
+                          "className": "NumberValue",
+                          "guid": "1754616"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "dance2",
+                  "className": "StringValue",
+                  "guid": "1754628",
+                  "children": [
+                    {
+                      "name": "Animation1",
+                      "className": "Animation",
+                      "guid": "1754590",
+                      "children": [
+                        {
+                          "name": "Weight",
+                          "className": "NumberValue",
+                          "guid": "1754617"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Animation2",
+                      "className": "Animation",
+                      "guid": "1754591",
+                      "children": [
+                        {
+                          "name": "Weight",
+                          "className": "NumberValue",
+                          "guid": "1754618"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Animation3",
+                      "className": "Animation",
+                      "guid": "1754592",
+                      "children": [
+                        {
+                          "name": "Weight",
+                          "className": "NumberValue",
+                          "guid": "1754619"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "dance3",
+                  "className": "StringValue",
+                  "guid": "1754629",
+                  "children": [
+                    {
+                      "name": "Animation1",
+                      "className": "Animation",
+                      "guid": "1754593",
+                      "children": [
+                        {
+                          "name": "Weight",
+                          "className": "NumberValue",
+                          "guid": "1754620"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Animation2",
+                      "className": "Animation",
+                      "guid": "1754594",
+                      "children": [
+                        {
+                          "name": "Weight",
+                          "className": "NumberValue",
+                          "guid": "1754621"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Animation3",
+                      "className": "Animation",
+                      "guid": "1754595",
+                      "children": [
+                        {
+                          "name": "Weight",
+                          "className": "NumberValue",
+                          "guid": "1754622"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "fall",
+                  "className": "StringValue",
+                  "guid": "1754630",
+                  "children": [
+                    {
+                      "name": "FallAnim",
+                      "className": "Animation",
+                      "guid": "1754596"
+                    }
+                  ]
+                },
+                {
+                  "name": "idle",
+                  "className": "StringValue",
+                  "guid": "1754631",
+                  "children": [
+                    {
+                      "name": "Animation1",
+                      "className": "Animation",
+                      "guid": "1754597",
+                      "children": [
+                        {
+                          "name": "Weight",
+                          "className": "NumberValue",
+                          "guid": "1754623"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Animation2",
+                      "className": "Animation",
+                      "guid": "1754598",
+                      "children": [
+                        {
+                          "name": "Weight",
+                          "className": "NumberValue",
+                          "guid": "1754624"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "jump",
+                  "className": "StringValue",
+                  "guid": "1754632",
+                  "children": [
+                    {
+                      "name": "JumpAnim",
+                      "className": "Animation",
+                      "guid": "1754599"
+                    }
+                  ]
+                },
+                {
+                  "name": "laugh",
+                  "className": "StringValue",
+                  "guid": "1754633",
+                  "children": [
+                    {
+                      "name": "LaughAnim",
+                      "className": "Animation",
+                      "guid": "1754600"
+                    }
+                  ]
+                },
+                {
+                  "name": "mood",
+                  "className": "StringValue",
+                  "guid": "1754634",
+                  "children": [
+                    {
+                      "name": "Animation1",
+                      "className": "Animation",
+                      "guid": "1754601"
+                    }
+                  ]
+                },
+                {
+                  "name": "PlayEmote",
+                  "className": "BindableFunction",
+                  "guid": "1754612"
+                },
+                {
+                  "name": "point",
+                  "className": "StringValue",
+                  "guid": "1754635",
+                  "children": [
+                    {
+                      "name": "PointAnim",
+                      "className": "Animation",
+                      "guid": "1754602"
+                    }
+                  ]
+                },
+                {
+                  "name": "run",
+                  "className": "StringValue",
+                  "guid": "1754636",
+                  "children": [
+                    {
+                      "name": "RunAnim",
+                      "className": "Animation",
+                      "guid": "1754603"
+                    }
+                  ]
+                },
+                {
+                  "name": "ScaleDampeningPercent",
+                  "className": "NumberValue",
+                  "guid": "1754613"
+                },
+                {
+                  "name": "sit",
+                  "className": "StringValue",
+                  "guid": "1754637",
+                  "children": [
+                    {
+                      "name": "SitAnim",
+                      "className": "Animation",
+                      "guid": "1754604"
+                    }
+                  ]
+                },
+                {
+                  "name": "swim",
+                  "className": "StringValue",
+                  "guid": "1754638",
+                  "children": [
+                    {
+                      "name": "Swim",
+                      "className": "Animation",
+                      "guid": "1754605"
+                    }
+                  ]
+                },
+                {
+                  "name": "swimidle",
+                  "className": "StringValue",
+                  "guid": "1754639",
+                  "children": [
+                    {
+                      "name": "SwimIdle",
+                      "className": "Animation",
+                      "guid": "1754606"
+                    }
+                  ]
+                },
+                {
+                  "name": "toollunge",
+                  "className": "StringValue",
+                  "guid": "1754640",
+                  "children": [
+                    {
+                      "name": "ToolLungeAnim",
+                      "className": "Animation",
+                      "guid": "1754607"
+                    }
+                  ]
+                },
+                {
+                  "name": "toolnone",
+                  "className": "StringValue",
+                  "guid": "1754641",
+                  "children": [
+                    {
+                      "name": "ToolNoneAnim",
+                      "className": "Animation",
+                      "guid": "1754608"
+                    }
+                  ]
+                },
+                {
+                  "name": "toolslash",
+                  "className": "StringValue",
+                  "guid": "1754642",
+                  "children": [
+                    {
+                      "name": "ToolSlashAnim",
+                      "className": "Animation",
+                      "guid": "1754609"
+                    }
+                  ]
+                },
+                {
+                  "name": "walk",
+                  "className": "StringValue",
+                  "guid": "1754643",
+                  "children": [
+                    {
+                      "name": "WalkAnim",
+                      "className": "Animation",
+                      "guid": "1754610"
+                    }
+                  ]
+                },
+                {
+                  "name": "wave",
+                  "className": "StringValue",
+                  "guid": "1754644",
+                  "children": [
+                    {
+                      "name": "WaveAnim",
+                      "className": "Animation",
+                      "guid": "1754611"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "name": "StarterPlayerScripts",
           "className": "StarterPlayerScripts",
           "guid": "27927",
           "children": [
+            {
+              "name": "AnimateEnemies",
+              "className": "LocalScript",
+              "guid": "2218935",
+              "filePaths": [
+                "sync/StarterPlayer/StarterPlayerScripts/AnimateEnemies.client.luau"
+              ]
+            },
             {
               "name": "GlobalPScripts",
               "className": "Folder",
@@ -15334,12 +18373,12 @@
         {
           "name": "Camera",
           "className": "Camera",
-          "guid": "374867",
+          "guid": "242102",
           "children": [
             {
               "name": "EclipseBlastDisplay",
               "className": "Folder",
-              "guid": "656508"
+              "guid": "656127"
             }
           ]
         },
@@ -15696,6 +18735,1758 @@
           "name": "Floor",
           "className": "Part",
           "guid": "26756"
+        },
+        {
+          "name": "Generic",
+          "className": "Model",
+          "guid": "2216130",
+          "children": [
+            {
+              "name": "Animate",
+              "className": "LocalScript",
+              "guid": "2216307",
+              "filePaths": [
+                "sync/Workspace/Generic/Animate.client.luau"
+              ],
+              "children": [
+                {
+                  "name": "cheer",
+                  "className": "StringValue",
+                  "guid": "2216320",
+                  "children": [
+                    {
+                      "name": "CheerAnim",
+                      "className": "Animation",
+                      "guid": "2216279"
+                    }
+                  ]
+                },
+                {
+                  "name": "climb",
+                  "className": "StringValue",
+                  "guid": "2216321",
+                  "children": [
+                    {
+                      "name": "ClimbAnim",
+                      "className": "Animation",
+                      "guid": "2216280"
+                    }
+                  ]
+                },
+                {
+                  "name": "dance",
+                  "className": "StringValue",
+                  "guid": "2216322",
+                  "children": [
+                    {
+                      "name": "Animation1",
+                      "className": "Animation",
+                      "guid": "2216281",
+                      "children": [
+                        {
+                          "name": "Weight",
+                          "className": "NumberValue",
+                          "guid": "2216308"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Animation2",
+                      "className": "Animation",
+                      "guid": "2216282",
+                      "children": [
+                        {
+                          "name": "Weight",
+                          "className": "NumberValue",
+                          "guid": "2216309"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Animation3",
+                      "className": "Animation",
+                      "guid": "2216283",
+                      "children": [
+                        {
+                          "name": "Weight",
+                          "className": "NumberValue",
+                          "guid": "2216310"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "dance2",
+                  "className": "StringValue",
+                  "guid": "2216323",
+                  "children": [
+                    {
+                      "name": "Animation1",
+                      "className": "Animation",
+                      "guid": "2216284",
+                      "children": [
+                        {
+                          "name": "Weight",
+                          "className": "NumberValue",
+                          "guid": "2216311"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Animation2",
+                      "className": "Animation",
+                      "guid": "2216285",
+                      "children": [
+                        {
+                          "name": "Weight",
+                          "className": "NumberValue",
+                          "guid": "2216312"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Animation3",
+                      "className": "Animation",
+                      "guid": "2216286",
+                      "children": [
+                        {
+                          "name": "Weight",
+                          "className": "NumberValue",
+                          "guid": "2216313"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "dance3",
+                  "className": "StringValue",
+                  "guid": "2216324",
+                  "children": [
+                    {
+                      "name": "Animation1",
+                      "className": "Animation",
+                      "guid": "2216287",
+                      "children": [
+                        {
+                          "name": "Weight",
+                          "className": "NumberValue",
+                          "guid": "2216314"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Animation2",
+                      "className": "Animation",
+                      "guid": "2216288",
+                      "children": [
+                        {
+                          "name": "Weight",
+                          "className": "NumberValue",
+                          "guid": "2216315"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Animation3",
+                      "className": "Animation",
+                      "guid": "2216289",
+                      "children": [
+                        {
+                          "name": "Weight",
+                          "className": "NumberValue",
+                          "guid": "2216316"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "fall",
+                  "className": "StringValue",
+                  "guid": "2216325",
+                  "children": [
+                    {
+                      "name": "FallAnim",
+                      "className": "Animation",
+                      "guid": "2216290"
+                    }
+                  ]
+                },
+                {
+                  "name": "idle",
+                  "className": "StringValue",
+                  "guid": "2216326",
+                  "children": [
+                    {
+                      "name": "Animation1",
+                      "className": "Animation",
+                      "guid": "2216291",
+                      "children": [
+                        {
+                          "name": "Weight",
+                          "className": "NumberValue",
+                          "guid": "2216317"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Animation2",
+                      "className": "Animation",
+                      "guid": "2216292",
+                      "children": [
+                        {
+                          "name": "Weight",
+                          "className": "NumberValue",
+                          "guid": "2216318"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "jump",
+                  "className": "StringValue",
+                  "guid": "2216327",
+                  "children": [
+                    {
+                      "name": "JumpAnim",
+                      "className": "Animation",
+                      "guid": "2216293"
+                    }
+                  ]
+                },
+                {
+                  "name": "laugh",
+                  "className": "StringValue",
+                  "guid": "2216328",
+                  "children": [
+                    {
+                      "name": "LaughAnim",
+                      "className": "Animation",
+                      "guid": "2216294"
+                    }
+                  ]
+                },
+                {
+                  "name": "mood",
+                  "className": "StringValue",
+                  "guid": "2216341",
+                  "children": [
+                    {
+                      "name": "Animation1",
+                      "className": "Animation",
+                      "guid": "2216340"
+                    }
+                  ]
+                },
+                {
+                  "name": "PlayEmote",
+                  "className": "BindableFunction",
+                  "guid": "2216306"
+                },
+                {
+                  "name": "point",
+                  "className": "StringValue",
+                  "guid": "2216329",
+                  "children": [
+                    {
+                      "name": "PointAnim",
+                      "className": "Animation",
+                      "guid": "2216295"
+                    }
+                  ]
+                },
+                {
+                  "name": "run",
+                  "className": "StringValue",
+                  "guid": "2216335",
+                  "children": [
+                    {
+                      "name": "RunAnim",
+                      "className": "Animation",
+                      "guid": "2216301"
+                    }
+                  ]
+                },
+                {
+                  "name": "ScaleDampeningPercent",
+                  "className": "NumberValue",
+                  "guid": "2216319"
+                },
+                {
+                  "name": "sit",
+                  "className": "StringValue",
+                  "guid": "2216330",
+                  "children": [
+                    {
+                      "name": "SitAnim",
+                      "className": "Animation",
+                      "guid": "2216296"
+                    }
+                  ]
+                },
+                {
+                  "name": "swim",
+                  "className": "StringValue",
+                  "guid": "2216336",
+                  "children": [
+                    {
+                      "name": "Swim",
+                      "className": "Animation",
+                      "guid": "2216302"
+                    }
+                  ]
+                },
+                {
+                  "name": "swimidle",
+                  "className": "StringValue",
+                  "guid": "2216337",
+                  "children": [
+                    {
+                      "name": "SwimIdle",
+                      "className": "Animation",
+                      "guid": "2216303"
+                    }
+                  ]
+                },
+                {
+                  "name": "toollunge",
+                  "className": "StringValue",
+                  "guid": "2216331",
+                  "children": [
+                    {
+                      "name": "ToolLungeAnim",
+                      "className": "Animation",
+                      "guid": "2216297"
+                    }
+                  ]
+                },
+                {
+                  "name": "toolnone",
+                  "className": "StringValue",
+                  "guid": "2216332",
+                  "children": [
+                    {
+                      "name": "ToolNoneAnim",
+                      "className": "Animation",
+                      "guid": "2216298"
+                    }
+                  ]
+                },
+                {
+                  "name": "toolslash",
+                  "className": "StringValue",
+                  "guid": "2216333",
+                  "children": [
+                    {
+                      "name": "ToolSlashAnim",
+                      "className": "Animation",
+                      "guid": "2216299"
+                    }
+                  ]
+                },
+                {
+                  "name": "walk",
+                  "className": "StringValue",
+                  "guid": "2216338",
+                  "children": [
+                    {
+                      "name": "WalkAnim",
+                      "className": "Animation",
+                      "guid": "2216304"
+                    }
+                  ]
+                },
+                {
+                  "name": "wave",
+                  "className": "StringValue",
+                  "guid": "2216334",
+                  "children": [
+                    {
+                      "name": "WaveAnim",
+                      "className": "Animation",
+                      "guid": "2216300"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Body Colors",
+              "className": "BodyColors",
+              "guid": "2216738"
+            },
+            {
+              "name": "BrownCharmerHair",
+              "className": "Accessory",
+              "guid": "2216353",
+              "children": [
+                {
+                  "name": "Handle",
+                  "className": "MeshPart",
+                  "guid": "2216356",
+                  "children": [
+                    {
+                      "name": "AccessoryRigidConstraint",
+                      "className": "RigidConstraint",
+                      "guid": "34089"
+                    },
+                    {
+                      "name": "AccessoryWeld",
+                      "className": "Weld",
+                      "guid": "2216736"
+                    },
+                    {
+                      "name": "HairAttachment",
+                      "className": "Attachment",
+                      "guid": "2216354",
+                      "children": [
+                        {
+                          "name": "OriginalPosition",
+                          "className": "Vector3Value",
+                          "guid": "2216737"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "OriginalSize",
+                      "className": "Vector3Value",
+                      "guid": "2216735"
+                    }
+                  ]
+                },
+                {
+                  "name": "ThumbnailCamera",
+                  "className": "Camera",
+                  "guid": "2216355"
+                }
+              ]
+            },
+            {
+              "name": "Head",
+              "className": "MeshPart",
+              "guid": "2216663",
+              "children": [
+                {
+                  "name": "AvatarPartScaleType",
+                  "className": "StringValue",
+                  "guid": "2216664"
+                },
+                {
+                  "name": "FaceCenterAttachment",
+                  "className": "Attachment",
+                  "guid": "2216660",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216732"
+                    }
+                  ]
+                },
+                {
+                  "name": "FaceControls",
+                  "className": "FaceControls",
+                  "guid": "2216662"
+                },
+                {
+                  "name": "FaceFrontAttachment",
+                  "className": "Attachment",
+                  "guid": "2216657",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216729"
+                    }
+                  ]
+                },
+                {
+                  "name": "HairAttachment",
+                  "className": "Attachment",
+                  "guid": "2216659",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216731"
+                    }
+                  ]
+                },
+                {
+                  "name": "HatAttachment",
+                  "className": "Attachment",
+                  "guid": "2216658",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216730"
+                    }
+                  ]
+                },
+                {
+                  "name": "HeadWrapTarget",
+                  "className": "WrapTarget",
+                  "guid": "2216665"
+                },
+                {
+                  "name": "HumanoidRootPartNoCollision",
+                  "className": "NoCollisionConstraint",
+                  "guid": "2216673"
+                },
+                {
+                  "name": "LeftUpperArmNoCollision",
+                  "className": "NoCollisionConstraint",
+                  "guid": "2216689"
+                },
+                {
+                  "name": "Neck",
+                  "className": "AnimationConstraint",
+                  "guid": "2216694"
+                },
+                {
+                  "name": "NeckBallSocket",
+                  "className": "BallSocketConstraint",
+                  "guid": "2216695"
+                },
+                {
+                  "name": "NeckRigAttachment",
+                  "className": "Attachment",
+                  "guid": "2216661",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216733"
+                    }
+                  ]
+                },
+                {
+                  "name": "OriginalSize",
+                  "className": "Vector3Value",
+                  "guid": "2216728"
+                },
+                {
+                  "name": "RightUpperArmNoCollision",
+                  "className": "NoCollisionConstraint",
+                  "guid": "2216690"
+                }
+              ]
+            },
+            {
+              "name": "Humanoid",
+              "className": "Humanoid",
+              "guid": "2216114",
+              "children": [
+                {
+                  "name": "Animator",
+                  "className": "Animator",
+                  "guid": "2216342"
+                },
+                {
+                  "name": "BodyDepthScale",
+                  "className": "NumberValue",
+                  "guid": "2216670"
+                },
+                {
+                  "name": "BodyHeightScale",
+                  "className": "NumberValue",
+                  "guid": "2216669"
+                },
+                {
+                  "name": "BodyProportionScale",
+                  "className": "NumberValue",
+                  "guid": "2216667"
+                },
+                {
+                  "name": "BodyTypeScale",
+                  "className": "NumberValue",
+                  "guid": "2216666"
+                },
+                {
+                  "name": "BodyWidthScale",
+                  "className": "NumberValue",
+                  "guid": "2216668"
+                },
+                {
+                  "name": "HeadScale",
+                  "className": "NumberValue",
+                  "guid": "2216671"
+                },
+                {
+                  "name": "HumanoidDescription",
+                  "className": "HumanoidDescription",
+                  "guid": "2216343",
+                  "children": [
+                    {
+                      "name": "AccessoryDescription",
+                      "className": "AccessoryDescription",
+                      "guid": "2216350"
+                    },
+                    {
+                      "name": "BodyPartDescription",
+                      "className": "BodyPartDescription",
+                      "guid": "2216344"
+                    },
+                    {
+                      "name": "BodyPartDescription",
+                      "className": "BodyPartDescription",
+                      "guid": "2216345"
+                    },
+                    {
+                      "name": "BodyPartDescription",
+                      "className": "BodyPartDescription",
+                      "guid": "2216346"
+                    },
+                    {
+                      "name": "BodyPartDescription",
+                      "className": "BodyPartDescription",
+                      "guid": "2216347"
+                    },
+                    {
+                      "name": "BodyPartDescription",
+                      "className": "BodyPartDescription",
+                      "guid": "2216348"
+                    },
+                    {
+                      "name": "BodyPartDescription",
+                      "className": "BodyPartDescription",
+                      "guid": "2216349"
+                    }
+                  ]
+                },
+                {
+                  "name": "Status",
+                  "className": "Status",
+                  "guid": "2216226"
+                }
+              ]
+            },
+            {
+              "name": "HumanoidRootPart",
+              "className": "Part",
+              "guid": "2216146",
+              "children": [
+                {
+                  "name": "OriginalSize",
+                  "className": "Vector3Value",
+                  "guid": "2216148"
+                },
+                {
+                  "name": "RootAttachment",
+                  "className": "Attachment",
+                  "guid": "2216065",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216724"
+                    }
+                  ]
+                },
+                {
+                  "name": "RootRigAttachment",
+                  "className": "Attachment",
+                  "guid": "2216064",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216147"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "LeftFoot",
+              "className": "MeshPart",
+              "guid": "2216567",
+              "children": [
+                {
+                  "name": "AvatarPartScaleType",
+                  "className": "StringValue",
+                  "guid": "2216573"
+                },
+                {
+                  "name": "LeftAnkle",
+                  "className": "AnimationConstraint",
+                  "guid": "2216716"
+                },
+                {
+                  "name": "LeftAnkleBallSocket",
+                  "className": "BallSocketConstraint",
+                  "guid": "2216717"
+                },
+                {
+                  "name": "LeftAnkleRigAttachment",
+                  "className": "Attachment",
+                  "guid": "2216553",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216583"
+                    }
+                  ]
+                },
+                {
+                  "name": "LeftFoot",
+                  "className": "WrapTarget",
+                  "guid": "2216597"
+                },
+                {
+                  "name": "LeftFootAttachment",
+                  "className": "Attachment",
+                  "guid": "2216554",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216584"
+                    }
+                  ]
+                },
+                {
+                  "name": "OriginalSize",
+                  "className": "Vector3Value",
+                  "guid": "2216585"
+                }
+              ]
+            },
+            {
+              "name": "LeftHand",
+              "className": "MeshPart",
+              "guid": "2216621",
+              "children": [
+                {
+                  "name": "AvatarPartScaleType",
+                  "className": "StringValue",
+                  "guid": "2216627"
+                },
+                {
+                  "name": "LeftGripAttachment",
+                  "className": "Attachment",
+                  "guid": "2216607",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216639"
+                    }
+                  ]
+                },
+                {
+                  "name": "LeftHand",
+                  "className": "WrapTarget",
+                  "guid": "2216653"
+                },
+                {
+                  "name": "LeftWrist",
+                  "className": "AnimationConstraint",
+                  "guid": "2216702"
+                },
+                {
+                  "name": "LeftWristBallSocket",
+                  "className": "BallSocketConstraint",
+                  "guid": "2216703"
+                },
+                {
+                  "name": "LeftWristRigAttachment",
+                  "className": "Attachment",
+                  "guid": "2216606",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216638"
+                    }
+                  ]
+                },
+                {
+                  "name": "OriginalSize",
+                  "className": "Vector3Value",
+                  "guid": "2216640"
+                }
+              ]
+            },
+            {
+              "name": "LeftLowerArm",
+              "className": "MeshPart",
+              "guid": "2216620",
+              "children": [
+                {
+                  "name": "AvatarPartScaleType",
+                  "className": "StringValue",
+                  "guid": "2216626"
+                },
+                {
+                  "name": "LeftElbow",
+                  "className": "AnimationConstraint",
+                  "guid": "2216700"
+                },
+                {
+                  "name": "LeftElbowBallSocket",
+                  "className": "BallSocketConstraint",
+                  "guid": "2216701"
+                },
+                {
+                  "name": "LeftElbowRigAttachment",
+                  "className": "Attachment",
+                  "guid": "2216604",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216635"
+                    }
+                  ]
+                },
+                {
+                  "name": "LeftLowerArm",
+                  "className": "WrapTarget",
+                  "guid": "2216652"
+                },
+                {
+                  "name": "LeftWristRigAttachment",
+                  "className": "Attachment",
+                  "guid": "2216605",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216636"
+                    }
+                  ]
+                },
+                {
+                  "name": "OriginalSize",
+                  "className": "Vector3Value",
+                  "guid": "2216637"
+                }
+              ]
+            },
+            {
+              "name": "LeftLowerLeg",
+              "className": "MeshPart",
+              "guid": "2216566",
+              "children": [
+                {
+                  "name": "AvatarPartScaleType",
+                  "className": "StringValue",
+                  "guid": "2216572"
+                },
+                {
+                  "name": "LeftAnkleRigAttachment",
+                  "className": "Attachment",
+                  "guid": "2216552",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216581"
+                    }
+                  ]
+                },
+                {
+                  "name": "LeftKnee",
+                  "className": "AnimationConstraint",
+                  "guid": "2216714"
+                },
+                {
+                  "name": "LeftKneeBallSocket",
+                  "className": "BallSocketConstraint",
+                  "guid": "2216715"
+                },
+                {
+                  "name": "LeftKneeRigAttachment",
+                  "className": "Attachment",
+                  "guid": "2216551",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216580"
+                    }
+                  ]
+                },
+                {
+                  "name": "LeftLowerLeg",
+                  "className": "WrapTarget",
+                  "guid": "2216596"
+                },
+                {
+                  "name": "OriginalSize",
+                  "className": "Vector3Value",
+                  "guid": "2216582"
+                }
+              ]
+            },
+            {
+              "name": "LeftUpperArm",
+              "className": "MeshPart",
+              "guid": "2216619",
+              "children": [
+                {
+                  "name": "AvatarPartScaleType",
+                  "className": "StringValue",
+                  "guid": "2216625"
+                },
+                {
+                  "name": "LeftElbowRigAttachment",
+                  "className": "Attachment",
+                  "guid": "2216602",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216632"
+                    }
+                  ]
+                },
+                {
+                  "name": "LeftHandNoCollision",
+                  "className": "NoCollisionConstraint",
+                  "guid": "2216675"
+                },
+                {
+                  "name": "LeftShoulder",
+                  "className": "AnimationConstraint",
+                  "guid": "2216696"
+                },
+                {
+                  "name": "LeftShoulderAttachment",
+                  "className": "Attachment",
+                  "guid": "2216603",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216633"
+                    }
+                  ]
+                },
+                {
+                  "name": "LeftShoulderBallSocket",
+                  "className": "BallSocketConstraint",
+                  "guid": "2216697"
+                },
+                {
+                  "name": "LeftShoulderRigAttachment",
+                  "className": "Attachment",
+                  "guid": "2216601",
+                  "children": [
+                    {
+                      "name": "JointRotation",
+                      "className": "Attachment",
+                      "guid": "2216699",
+                      "children": [
+                        {
+                          "name": "OriginalPosition",
+                          "className": "Vector3Value",
+                          "guid": "2216734"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216631"
+                    }
+                  ]
+                },
+                {
+                  "name": "LeftUpperArm",
+                  "className": "WrapTarget",
+                  "guid": "2216651"
+                },
+                {
+                  "name": "OriginalSize",
+                  "className": "Vector3Value",
+                  "guid": "2216634"
+                }
+              ]
+            },
+            {
+              "name": "LeftUpperLeg",
+              "className": "MeshPart",
+              "guid": "2216565",
+              "children": [
+                {
+                  "name": "AvatarPartScaleType",
+                  "className": "StringValue",
+                  "guid": "2216571"
+                },
+                {
+                  "name": "LeftFootNoCollision",
+                  "className": "NoCollisionConstraint",
+                  "guid": "2216682"
+                },
+                {
+                  "name": "LeftHip",
+                  "className": "AnimationConstraint",
+                  "guid": "2216712"
+                },
+                {
+                  "name": "LeftHipBallSocket",
+                  "className": "BallSocketConstraint",
+                  "guid": "2216713"
+                },
+                {
+                  "name": "LeftHipRigAttachment",
+                  "className": "Attachment",
+                  "guid": "2216549",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216577"
+                    }
+                  ]
+                },
+                {
+                  "name": "LeftKneeRigAttachment",
+                  "className": "Attachment",
+                  "guid": "2216550",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216578"
+                    }
+                  ]
+                },
+                {
+                  "name": "LeftUpperLeg",
+                  "className": "WrapTarget",
+                  "guid": "2216595"
+                },
+                {
+                  "name": "OriginalSize",
+                  "className": "Vector3Value",
+                  "guid": "2216579"
+                },
+                {
+                  "name": "RightUpperLegNoCollision",
+                  "className": "NoCollisionConstraint",
+                  "guid": "2216678"
+                }
+              ]
+            },
+            {
+              "name": "LowerTorso",
+              "className": "MeshPart",
+              "guid": "2216450",
+              "children": [
+                {
+                  "name": "AvatarPartScaleType",
+                  "className": "StringValue",
+                  "guid": "2216454"
+                },
+                {
+                  "name": "LeftHipRigAttachment",
+                  "className": "Attachment",
+                  "guid": "2216424",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216469"
+                    }
+                  ]
+                },
+                {
+                  "name": "LeftLowerLegNoCollision",
+                  "className": "NoCollisionConstraint",
+                  "guid": "2216685"
+                },
+                {
+                  "name": "LeftUpperArmNoCollision",
+                  "className": "NoCollisionConstraint",
+                  "guid": "2216674"
+                },
+                {
+                  "name": "LowerTorso",
+                  "className": "WrapTarget",
+                  "guid": "2216494"
+                },
+                {
+                  "name": "OriginalSize",
+                  "className": "Vector3Value",
+                  "guid": "2216474"
+                },
+                {
+                  "name": "RightHipRigAttachment",
+                  "className": "Attachment",
+                  "guid": "2216425",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216470"
+                    }
+                  ]
+                },
+                {
+                  "name": "RightLowerLegNoCollision",
+                  "className": "NoCollisionConstraint",
+                  "guid": "2216686"
+                },
+                {
+                  "name": "RightUpperArmNoCollision",
+                  "className": "NoCollisionConstraint",
+                  "guid": "2216676"
+                },
+                {
+                  "name": "Root",
+                  "className": "AnimationConstraint",
+                  "guid": "2216691"
+                },
+                {
+                  "name": "RootRigAttachment",
+                  "className": "Attachment",
+                  "guid": "2216422",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216467"
+                    }
+                  ]
+                },
+                {
+                  "name": "WaistBackAttachment",
+                  "className": "Attachment",
+                  "guid": "2216428",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216473"
+                    }
+                  ]
+                },
+                {
+                  "name": "WaistCenterAttachment",
+                  "className": "Attachment",
+                  "guid": "2216426",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216471"
+                    }
+                  ]
+                },
+                {
+                  "name": "WaistFrontAttachment",
+                  "className": "Attachment",
+                  "guid": "2216427",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216472"
+                    }
+                  ]
+                },
+                {
+                  "name": "WaistRigAttachment",
+                  "className": "Attachment",
+                  "guid": "2216423",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216468"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Pants",
+              "className": "Pants",
+              "guid": "2216352"
+            },
+            {
+              "name": "RightFoot",
+              "className": "MeshPart",
+              "guid": "2216515",
+              "children": [
+                {
+                  "name": "AvatarPartScaleType",
+                  "className": "StringValue",
+                  "guid": "2216521"
+                },
+                {
+                  "name": "OriginalSize",
+                  "className": "Vector3Value",
+                  "guid": "2216533"
+                },
+                {
+                  "name": "RightAnkle",
+                  "className": "AnimationConstraint",
+                  "guid": "2216722"
+                },
+                {
+                  "name": "RightAnkleBallSocket",
+                  "className": "BallSocketConstraint",
+                  "guid": "2216723"
+                },
+                {
+                  "name": "RightAnkleRigAttachment",
+                  "className": "Attachment",
+                  "guid": "2216501",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216531"
+                    }
+                  ]
+                },
+                {
+                  "name": "RightFoot",
+                  "className": "WrapTarget",
+                  "guid": "2216545"
+                },
+                {
+                  "name": "RightFootAttachment",
+                  "className": "Attachment",
+                  "guid": "2216502",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216532"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "RightHand",
+              "className": "MeshPart",
+              "guid": "2216377",
+              "children": [
+                {
+                  "name": "AvatarPartScaleType",
+                  "className": "StringValue",
+                  "guid": "2216383"
+                },
+                {
+                  "name": "OriginalSize",
+                  "className": "Vector3Value",
+                  "guid": "2216396"
+                },
+                {
+                  "name": "RightGripAttachment",
+                  "className": "Attachment",
+                  "guid": "2216363",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216395"
+                    }
+                  ]
+                },
+                {
+                  "name": "RightHand",
+                  "className": "WrapTarget",
+                  "guid": "2216409"
+                },
+                {
+                  "name": "RightWrist",
+                  "className": "AnimationConstraint",
+                  "guid": "2216710"
+                },
+                {
+                  "name": "RightWristBallSocket",
+                  "className": "BallSocketConstraint",
+                  "guid": "2216711"
+                },
+                {
+                  "name": "RightWristRigAttachment",
+                  "className": "Attachment",
+                  "guid": "2216362",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216394"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "RightLowerArm",
+              "className": "MeshPart",
+              "guid": "2216376",
+              "children": [
+                {
+                  "name": "AvatarPartScaleType",
+                  "className": "StringValue",
+                  "guid": "2216382"
+                },
+                {
+                  "name": "OriginalSize",
+                  "className": "Vector3Value",
+                  "guid": "2216393"
+                },
+                {
+                  "name": "RightElbow",
+                  "className": "AnimationConstraint",
+                  "guid": "2216708"
+                },
+                {
+                  "name": "RightElbowBallSocket",
+                  "className": "BallSocketConstraint",
+                  "guid": "2216709"
+                },
+                {
+                  "name": "RightElbowRigAttachment",
+                  "className": "Attachment",
+                  "guid": "2216360",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216391"
+                    }
+                  ]
+                },
+                {
+                  "name": "RightLowerArm",
+                  "className": "WrapTarget",
+                  "guid": "2216408"
+                },
+                {
+                  "name": "RightWristRigAttachment",
+                  "className": "Attachment",
+                  "guid": "2216361",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216392"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "RightLowerLeg",
+              "className": "MeshPart",
+              "guid": "2216514",
+              "children": [
+                {
+                  "name": "AvatarPartScaleType",
+                  "className": "StringValue",
+                  "guid": "2216520"
+                },
+                {
+                  "name": "OriginalSize",
+                  "className": "Vector3Value",
+                  "guid": "2216530"
+                },
+                {
+                  "name": "RightAnkleRigAttachment",
+                  "className": "Attachment",
+                  "guid": "2216500",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216529"
+                    }
+                  ]
+                },
+                {
+                  "name": "RightKnee",
+                  "className": "AnimationConstraint",
+                  "guid": "2216720"
+                },
+                {
+                  "name": "RightKneeBallSocket",
+                  "className": "BallSocketConstraint",
+                  "guid": "2216721"
+                },
+                {
+                  "name": "RightKneeRigAttachment",
+                  "className": "Attachment",
+                  "guid": "2216499",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216528"
+                    }
+                  ]
+                },
+                {
+                  "name": "RightLowerLeg",
+                  "className": "WrapTarget",
+                  "guid": "2216544"
+                }
+              ]
+            },
+            {
+              "name": "RightUpperArm",
+              "className": "MeshPart",
+              "guid": "2216375",
+              "children": [
+                {
+                  "name": "AvatarPartScaleType",
+                  "className": "StringValue",
+                  "guid": "2216381"
+                },
+                {
+                  "name": "OriginalSize",
+                  "className": "Vector3Value",
+                  "guid": "2216390"
+                },
+                {
+                  "name": "RightElbowRigAttachment",
+                  "className": "Attachment",
+                  "guid": "2216358",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216388"
+                    }
+                  ]
+                },
+                {
+                  "name": "RightHandNoCollision",
+                  "className": "NoCollisionConstraint",
+                  "guid": "2216677"
+                },
+                {
+                  "name": "RightShoulder",
+                  "className": "AnimationConstraint",
+                  "guid": "2216704"
+                },
+                {
+                  "name": "RightShoulderAttachment",
+                  "className": "Attachment",
+                  "guid": "2216359",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216389"
+                    }
+                  ]
+                },
+                {
+                  "name": "RightShoulderBallSocket",
+                  "className": "BallSocketConstraint",
+                  "guid": "2216705"
+                },
+                {
+                  "name": "RightShoulderRigAttachment",
+                  "className": "Attachment",
+                  "guid": "2216357",
+                  "children": [
+                    {
+                      "name": "JointRotation",
+                      "className": "Attachment",
+                      "guid": "2216707",
+                      "children": [
+                        {
+                          "name": "OriginalPosition",
+                          "className": "Vector3Value",
+                          "guid": "2216727"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216387"
+                    }
+                  ]
+                },
+                {
+                  "name": "RightUpperArm",
+                  "className": "WrapTarget",
+                  "guid": "2216407"
+                }
+              ]
+            },
+            {
+              "name": "RightUpperLeg",
+              "className": "MeshPart",
+              "guid": "2216513",
+              "children": [
+                {
+                  "name": "AvatarPartScaleType",
+                  "className": "StringValue",
+                  "guid": "2216519"
+                },
+                {
+                  "name": "OriginalSize",
+                  "className": "Vector3Value",
+                  "guid": "2216527"
+                },
+                {
+                  "name": "RightFootNoCollision",
+                  "className": "NoCollisionConstraint",
+                  "guid": "2216680"
+                },
+                {
+                  "name": "RightHip",
+                  "className": "AnimationConstraint",
+                  "guid": "2216718"
+                },
+                {
+                  "name": "RightHipBallSocket",
+                  "className": "BallSocketConstraint",
+                  "guid": "2216719"
+                },
+                {
+                  "name": "RightHipRigAttachment",
+                  "className": "Attachment",
+                  "guid": "2216497",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216525"
+                    }
+                  ]
+                },
+                {
+                  "name": "RightKneeRigAttachment",
+                  "className": "Attachment",
+                  "guid": "2216498",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216526"
+                    }
+                  ]
+                },
+                {
+                  "name": "RightUpperLeg",
+                  "className": "WrapTarget",
+                  "guid": "2216543"
+                }
+              ]
+            },
+            {
+              "name": "Shirt",
+              "className": "Shirt",
+              "guid": "2216351"
+            },
+            {
+              "name": "UpperTorso",
+              "className": "MeshPart",
+              "guid": "2216449",
+              "children": [
+                {
+                  "name": "AvatarPartScaleType",
+                  "className": "StringValue",
+                  "guid": "2216453"
+                },
+                {
+                  "name": "BodyBackAttachment",
+                  "className": "Attachment",
+                  "guid": "2216418",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216462"
+                    }
+                  ]
+                },
+                {
+                  "name": "BodyFrontAttachment",
+                  "className": "Attachment",
+                  "guid": "2216417",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216461"
+                    }
+                  ]
+                },
+                {
+                  "name": "HumanoidRootPartNoCollision",
+                  "className": "NoCollisionConstraint",
+                  "guid": "2216672"
+                },
+                {
+                  "name": "LeftCollarAttachment",
+                  "className": "Attachment",
+                  "guid": "2216419",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216463"
+                    }
+                  ]
+                },
+                {
+                  "name": "LeftLowerArmNoCollision",
+                  "className": "NoCollisionConstraint",
+                  "guid": "2216687"
+                },
+                {
+                  "name": "LeftLowerLegNoCollision",
+                  "className": "NoCollisionConstraint",
+                  "guid": "2216683"
+                },
+                {
+                  "name": "LeftShoulderRigAttachment",
+                  "className": "Attachment",
+                  "guid": "2216415",
+                  "children": [
+                    {
+                      "name": "JointRotation",
+                      "className": "Attachment",
+                      "guid": "2216698",
+                      "children": [
+                        {
+                          "name": "OriginalPosition",
+                          "className": "Vector3Value",
+                          "guid": "2216725"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216459"
+                    }
+                  ]
+                },
+                {
+                  "name": "LeftUpperLegNoCollision",
+                  "className": "NoCollisionConstraint",
+                  "guid": "2216681"
+                },
+                {
+                  "name": "NeckAttachment",
+                  "className": "Attachment",
+                  "guid": "2216421",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216465"
+                    }
+                  ]
+                },
+                {
+                  "name": "NeckRigAttachment",
+                  "className": "Attachment",
+                  "guid": "2216414",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216458"
+                    }
+                  ]
+                },
+                {
+                  "name": "OriginalSize",
+                  "className": "Vector3Value",
+                  "guid": "2216466"
+                },
+                {
+                  "name": "RightCollarAttachment",
+                  "className": "Attachment",
+                  "guid": "2216420",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216464"
+                    }
+                  ]
+                },
+                {
+                  "name": "RightLowerArmNoCollision",
+                  "className": "NoCollisionConstraint",
+                  "guid": "2216688"
+                },
+                {
+                  "name": "RightLowerLegNoCollision",
+                  "className": "NoCollisionConstraint",
+                  "guid": "2216684"
+                },
+                {
+                  "name": "RightShoulderRigAttachment",
+                  "className": "Attachment",
+                  "guid": "2216416",
+                  "children": [
+                    {
+                      "name": "JointRotation",
+                      "className": "Attachment",
+                      "guid": "2216706",
+                      "children": [
+                        {
+                          "name": "OriginalPosition",
+                          "className": "Vector3Value",
+                          "guid": "2216726"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216460"
+                    }
+                  ]
+                },
+                {
+                  "name": "RightUpperLegNoCollision",
+                  "className": "NoCollisionConstraint",
+                  "guid": "2216679"
+                },
+                {
+                  "name": "UpperTorso",
+                  "className": "WrapTarget",
+                  "guid": "2216493"
+                },
+                {
+                  "name": "Waist",
+                  "className": "AnimationConstraint",
+                  "guid": "2216692"
+                },
+                {
+                  "name": "WaistBallSocket",
+                  "className": "BallSocketConstraint",
+                  "guid": "2216693"
+                },
+                {
+                  "name": "WaistRigAttachment",
+                  "className": "Attachment",
+                  "guid": "2216413",
+                  "children": [
+                    {
+                      "name": "OriginalPosition",
+                      "className": "Vector3Value",
+                      "guid": "2216457"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "name": "Hallway",
@@ -86087,6 +90878,11 @@
                       "name": "OriginalSize",
                       "className": "Vector3Value",
                       "guid": "29255"
+                    },
+                    {
+                      "name": "TouchInterest",
+                      "className": "TouchTransmitter",
+                      "guid": "31567"
                     }
                   ]
                 }
@@ -86209,11 +91005,6 @@
               "className": "Humanoid",
               "guid": "13254",
               "children": [
-                {
-                  "name": "Animator",
-                  "className": "Animator",
-                  "guid": "12429"
-                },
                 {
                   "name": "BodyDepthScale",
                   "className": "NumberValue",
