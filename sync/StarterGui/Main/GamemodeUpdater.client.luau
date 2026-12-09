@@ -19,6 +19,12 @@ local frame = script.Parent
 local popups = script.Parent:WaitForChild("Popups")
 
 -- Stylesheets
+const beepTones = {
+	Hammer = 1, -- C
+	Wrench = 1.26, -- E
+	Drill = 1.5, -- G
+	Saw = 1.89 -- B
+}
 const ranks = rBank:GetRanks()
 const degrees = {
 	[1] = {
@@ -616,10 +622,16 @@ function input(inst)
 	
 	facility.Events.ObstacleTrigger:FireServer(inst)
 end
-function playSound(sound, parent)
+function playSound(sound, parent, opts)
 	task.spawn(function()
 		local s = sound:Clone()
 		s.Parent = parent
+		if opts then
+			if opts.PlaybackSpeed then
+				s.PlaybackSpeed = opts.PlaybackSpeed
+			end
+		end
+		
 		s.Playing = true
 		task.wait(s.TimeLength)
 		s:Destroy()
@@ -676,6 +688,7 @@ function trackObstacle(inst, key)
 	end
 	
 	local lastState = pPart:GetAttribute("State")
+	local toolType = nil
 	
 	done[1].Completed:Connect(function()
 		if done[1].PlaybackState == Enum.PlaybackState.Completed then
@@ -695,6 +708,7 @@ function trackObstacle(inst, key)
 		wPart.Squares.DangerOutline.Visible = (state == "Damaging")
 		if state ~= "Damaging" then
 			resetTweens(pulse)
+			wPart.Squares.DangerOutline.UIStroke.Thickness = 4
 			wPart.Squares.DangerOutline.Size = UDim2.new(2/3, 0, 2/3, 0)
 		else
 			playGroup(pulse)
@@ -711,19 +725,18 @@ function trackObstacle(inst, key)
 			playGroup(done)
 		end
 		
-		lastState = state
-		
-		if runInfo and runInfo.Sections[runStats.Section].SeismicShift then
-			-- Scrambled eggs
-			pPart.Prompt.KeyboardKeyCode = Enum.KeyCode:FromName(
-				keybinds[toolTypes[math.random(1, #toolTypes)]]
-			)
-		else
-			pPart.Prompt.KeyboardKeyCode = Enum.KeyCode:FromName(
-				keybinds[pPart:GetAttribute("Tool") or "Saw"]
-			)
+		if lastState == "Idle" or lastState == nil then
+			if runInfo and runInfo.Sections[runStats.Section].SeismicShift then
+				-- Scrambled eggs
+				toolType = toolTypes[math.random(1, #toolTypes)]
+			else
+				toolType = pPart:GetAttribute("Tool") or "Saw"
+			end
+			pPart.Prompt.KeyboardKeyCode = Enum.KeyCode:FromName(keybinds[toolType])
+			wPart.Bind.Text = uis:GetStringForKeyCode(pPart.Prompt.KeyboardKeyCode, Enum.KeyCodeStringFormat.Abbreviated)
 		end
-		wPart.Bind.Text = uis:GetStringForKeyCode(pPart.Prompt.KeyboardKeyCode, Enum.KeyCodeStringFormat.Abbreviated)
+		
+		lastState = state
 		
 		-- Warn/active times
 		wPart.Squares.Activated.Visible = (state == "Activated")
@@ -744,7 +757,9 @@ function trackObstacle(inst, key)
 		if showing then
 			resetTweens(contract)
 			playGroup(expand)
-			playSound(game.Workspace.Audio.Hazards.LockOn, pPart)
+			playSound(game.Workspace.Audio.Hazards.LockOn, pPart, {
+				PlaybackSpeed = beepTones[toolType]
+			})
 		else
 			resetTweens(expand)
 			playGroup(contract)
