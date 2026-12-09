@@ -483,7 +483,6 @@ function mainUpdate(inst)
 		inst.HP.TextColor3 = Color3.new(1, 1, 1)
 	end
 	inst.IntegBG.BackgroundTransparency = math.min(1, runStats.Integrity/50)
-	frame.Vignettes.Integrity.ImageTransparency = math.clamp(runStats.Integrity/50 - 0.1, 0, 1)
 
 	local rawInteg = format_int(runStats.Integrity, 2)
 	local rawTime = formatTime(reconstructedTime)
@@ -639,23 +638,50 @@ function trackObstacle(inst, key)
 	local wPart = uiBank.Indicator:Clone()
 	wPart.Parent = inst:WaitForChild("WarnPart")
 	table.insert(cInstances, wPart)
-	local pulse = ts:Create(wPart:WaitForChild("Squares"):WaitForChild("DangerOutline"), infoPulse, {
-		Size = UDim2.new(1, 0, 1, 0)
-	})
-	local done = ts:Create(wPart.Squares:WaitForChild("PressOutline"), infoIn, {
-		Size = UDim2.new(1, 0, 1, 0)
-	})
+	local pulse = {
+		ts:Create(wPart:WaitForChild("Squares"):WaitForChild("DangerOutline"), infoPulse, {
+			Size = UDim2.new(1, 0, 1, 0)
+		}), 
+		ts:Create(wPart.Squares.DangerOutline.UIStroke, infoPulse, {
+			Thickness = 0
+		})
+	}
+	local done = {
+		ts:Create(wPart.Squares:WaitForChild("PressOutline"), infoIn, {
+			Size = UDim2.new(1, 0, 1, 0)
+		}),
+		ts:Create(wPart.Squares.PressOutline.UIStroke, infoIn, {
+			Thickness = 0
+		})
+	}
 	
-	local expand = ts:Create(wPart.Squares, infoIn, {
-		Size = UDim2.fromScale(0.6, 0.6),
-		Rotation = 45
-	})
-	local contract = ts:Create(wPart.Squares, infoIn, {
-		Size = UDim2.fromScale(0.5, 0.5),
-		Rotation = 0
-	})
+	local expand = {
+		ts:Create(wPart.Squares, infoIn, {
+			Size = UDim2.fromScale(0.6, 0.6),
+			Rotation = 45
+		})
+	}
+	local contract = {
+		ts:Create(wPart.Squares, infoIn, {
+			Size = UDim2.fromScale(0.5, 0.5),
+			Rotation = 0
+		})
+	}
+	
+	for i, v in ipairs(wPart.Squares:GetChildren()) do
+		if v:FindFirstChild("UIGradient") then
+			table.insert(expand, ts:Create(v.UIGradient, infoIn, {Rotation = -45}))
+			table.insert(contract, ts:Create(v.UIGradient, infoIn, {Rotation = 0}))
+		end
+	end
 	
 	local lastState = pPart:GetAttribute("State")
+	
+	done[1].Completed:Connect(function()
+		if done[1].PlaybackState == Enum.PlaybackState.Completed then
+			wPart.Squares.PressOutline.Visible = false
+		end
+	end)
 	
 	local function stateChange()
 		local state = pPart:GetAttribute("State")
@@ -668,18 +694,21 @@ function trackObstacle(inst, key)
 		-- Danger pulse
 		wPart.Squares.DangerOutline.Visible = (state == "Damaging")
 		if state ~= "Damaging" then
-			pulse:Cancel()
+			resetTweens(pulse)
 			wPart.Squares.DangerOutline.Size = UDim2.new(2/3, 0, 2/3, 0)
 		else
-			pulse:Play()
+			playGroup(pulse)
 		end
 		
 		trackedOs[inst] = (state ~= "Idle" and true or nil)
 		inst.PrimaryPart.Prompt.Enabled = (state ~= "Idle")
 		
 		if lastState ~= "Idle" and state == "Idle" then
+			wPart.Squares.PressOutline.Visible = true
 			wPart.Squares.PressOutline.Size = UDim2.fromScale(2/3, 2/3)
-			done:Play()
+			wPart.Squares.PressOutline.UIStroke.Thickness = 4
+			resetTweens(done)
+			playGroup(done)
 		end
 		
 		lastState = state
@@ -694,7 +723,7 @@ function trackObstacle(inst, key)
 				keybinds[pPart:GetAttribute("Tool") or "Saw"]
 			)
 		end
-		wPart.Bind.Text = pPart.Prompt.KeyboardKeyCode.Name
+		wPart.Bind.Text = uis:GetStringForKeyCode(pPart.Prompt.KeyboardKeyCode, Enum.KeyCodeStringFormat.Abbreviated)
 		
 		-- Warn/active times
 		wPart.Squares.Activated.Visible = (state == "Activated")
@@ -713,12 +742,12 @@ function trackObstacle(inst, key)
 		wPart.Bind.Visible = showing
 		
 		if showing then
-			contract:Pause()
-			expand:Play()
+			resetTweens(contract)
+			playGroup(expand)
 			playSound(game.Workspace.Audio.Hazards.LockOn, pPart)
 		else
-			expand:Pause()
-			contract:Play()
+			resetTweens(expand)
+			playGroup(contract)
 		end
 	end
 	
@@ -773,10 +802,11 @@ updateFacility()
 plr:WaitForChild("Facility"):GetPropertyChangedSignal("Value"):Connect(updateFacility)
 
 function tickUpdate(dt)
-	if runStats.Stats == nil or runStats.Alive == false then
+	if not plr:FindFirstChild("InRun") or plr.InRun.Value == false or runStats == nil or runStats.Stats == nil then
 		frame.Alarms.Abnormal:Stop()
 		frame.Alarms.High:Stop()
 		frame.Alarms.Critical:Stop()
+		frame.Vignettes.Integrity.ImageTransparency = 1
 		return -- Not in a run
 	end
 
@@ -805,6 +835,7 @@ function tickUpdate(dt)
 	frame.Alarms.Abnormal.Playing = (runStats.Alive ~= false) and (runStats.Integrity < 50)
 	frame.Alarms.High.Playing = (runStats.Alive ~= false) and (runStats.Integrity < 25)
 	frame.Alarms.Critical.Playing = (runStats.Alive ~= false) and (runStats.Integrity < 10)
+	frame.Vignettes.Integrity.ImageTransparency = math.clamp(runStats.Integrity/50 - 0.1, 0, 1)
 	
 	-- Tracking obstacles
 	for inst, _ in pairs(trackedOs) do
@@ -820,7 +851,31 @@ function tickUpdate(dt)
 		end
 		
 		if tPercent >= 0 then
-			inst.WarnPart.Indicator.Squares[inst.PrimaryPart:GetAttribute("State")].Progress.Size = UDim2.fromScale(tPercent, 1)
+			local progress = inst.WarnPart.Indicator.Squares[inst.PrimaryPart:GetAttribute("State")]
+			local cosSign = math.sign(math.cos(math.rad(progress.UIGradient.Rotation)))
+			local sinSign = math.sign(math.sin(math.rad(progress.UIGradient.Rotation)))
+			
+			progress.UIGradient.Offset = Vector2.new(
+				(-0.5 + tPercent) * cosSign,
+				(-0.5 + tPercent) * sinSign
+			)
+			--[[
+			Let's break this down. The UIGradient X/Y moves along the axis of the square
+			When the tween for square & ui gradient both play
+			the UI Gradient's direction then is along the X/Y we know.
+			Offset is measured in side lengths of the square.
+			Let theta be the angle of the square
+			
+			Imagine the square rotated. You want to travel from 1 corner to the opposite one.
+			The distance you has to go is, in the square's coordinate system,
+			exactly 1 unit across and 1 unit up.
+			So from the center, the coordinates of the corners-
+			relative to the square- are (-0.5, -0.5) and (0.5, 0.5).
+			
+			BUT, going from "bottom left" to "top right" isn't always going from
+			cartesian left to cartesian right! So we determine which 2 corners
+			to ACTUALLY move from using sin and cos.
+			]]
 		end
 	end
 	

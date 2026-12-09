@@ -112,7 +112,7 @@ function Tracker.new(plr, gamemode)
 	end
 
 	self.Date = nil
-	self.Rank = "SUPER FIRED" -- in case of unfinished
+	self.Rank = "SUPER FIRED!!!!!!!!!" -- in case of unfinished
 	
 	self.Handler = require(Gamemodes[gamemode]).Initiate(self)
 	

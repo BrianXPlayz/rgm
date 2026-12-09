@@ -6,6 +6,7 @@ local plr = nil
 
 local scrollFrame = script.Parent:WaitForChild("Frame"):WaitForChild("Page")
 local keyFrame = scrollFrame:WaitForChild("Keybinds")
+local uis = game:GetService("UserInputService")
 
 local uiBin = rStorage:WaitForChild("UIDatabase")
 
@@ -131,7 +132,7 @@ function updateAll(p, key, val)
 		end
 		-- Update the text to reflect current value
 		obj.LayoutOrder = bindOrder[obj.Name]
-		obj.Option.TriggerButton.Text = value
+		obj.Option.TriggerButton.Text = uis:GetStringForKeyCode(value, Enum.KeyCodeStringFormat.Abbreviated)
 	end
 	local ch = keyFrame:GetChildren()
 	for i = 1, #ch do

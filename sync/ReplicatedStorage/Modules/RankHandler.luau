@@ -1,8 +1,8 @@
 local module = {}
 
 local ranks = {
-	["SUPER FIRED"] = {Symbol = "-", Threshold = 0, Order = 1},
-	["FIRED"] = {Symbol = "F-", Threshold = 0.01, Order = 2},
+	["SUPER FIRED!!!!!!!!!"] = {Symbol = "-", Threshold = 0, Order = 1},
+	["FIRED!!!!!!"] = {Symbol = "F-", Threshold = 0.01, Order = 2},
 	["F"] = {Threshold = 1, Order = 3},
 	["F+"] = {Threshold = 2, Order = 4},
 	["D"] = {Threshold = 3, Order = 5},
