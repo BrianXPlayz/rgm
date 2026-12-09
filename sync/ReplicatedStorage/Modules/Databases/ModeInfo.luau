@@ -287,6 +287,75 @@ local gamemodes = {
 	Pacer = {
 
 	},]]
+	Quattuorial = {
+		FullName = "QUATTUORIAL",
+		Shortened = "QTRL",
+		Order = 1,
+		Description = "What... the... Good luck. Power generation is off.",
+		Unlisted = true, -- Won't contribute to your License
+		
+		Colors = {
+			Gradient = ColorSequence.new(Color3.new(0.443137, 0.333333, 1), Color3.new(1, 0.737255, 0.607843)),
+			Heading = Color3.fromRGB(255, 0, 0)
+		},
+
+		Goal = 10,
+		Sections = {
+			{
+				Goal = 1,
+				Survival = true,
+				Limit = 30,
+				
+				PowerGen = 0, -- By default, w/o extra from you
+			},
+			{
+				Goal = 2,
+				Survival = true,
+				Limit = 18,
+
+				PowerGen = 0, -- By default, w/o extra from you
+			},
+			{
+				Goal = 3,
+				Survival = true,
+				Limit = 28,
+
+				PowerGen = 0, -- By default, w/o extra from you
+			},
+			{
+				Goal = 4,
+				Survival = true,
+				Limit = 22,
+
+				PowerGen = 0, -- By default, w/o extra from you
+			},
+			-- ONE MORE SET
+			{
+				Goal = 12.5,
+				SectionType = "Rush",
+				Survival = true,
+				Limit = 11,
+				PowerGen = 0, -- By default, w/o extra from you
+			},
+		},
+		-- Ranks = {OVERRIDE}
+		IntensityCurve = {
+			{
+				Degree = 6, -- Cosmetic
+				Min = 0, -- minimum intensity
+				Max = 1, -- maximum intensity
+
+				Regen = 0.05, -- Integrity % given back per second IF no sources of loss
+
+				-- Genuinely important stuff
+				WarnMultiplier = 1,
+				GraceMultiplier = 1,
+				DecayMultiplier = 1, -- Integrity damage
+				DamageMultiplier = 1, -- Player damage
+				GroupPercent = 1, -- % (0-1) of hazards spawned per group
+			},
+		}
+	},
 }
 
 function module:GetMode(name)

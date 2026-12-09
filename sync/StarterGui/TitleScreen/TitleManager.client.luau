@@ -228,7 +228,7 @@ function addMode(id, info)
 	mClone.Name = id
 	
 	mClone.LayoutOrder = info.Order
-	mClone.ModeName.Text = info.FullName
+	mClone.ModeName.Text = info.FullName:upper()
 	mClone.Description.Text = info.Description
 	mClone.UIGradient.Color = info.Colors.Gradient
 	mClone.ModeName.TextColor3 = info.Colors.Heading

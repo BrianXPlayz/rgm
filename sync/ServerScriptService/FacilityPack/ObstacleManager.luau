@@ -157,7 +157,8 @@ const classes = {
 		
 		ActiveDrain = 0,
 		DamagingDrain = 0
-	}
+	},
+	
 }
 
 const states = {
