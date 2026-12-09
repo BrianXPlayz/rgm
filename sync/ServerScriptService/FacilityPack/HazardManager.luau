@@ -606,8 +606,10 @@ function module.Initiate(facility)
 				if inst:FindFirstChild("Sounds") then
 					if inst.Sounds:FindFirstChild("WarnPart") then
 						for i, v in ipairs(inst.Sounds.WarnPart:GetChildren()) do
-							v:Play()
-							task.delay(inst.WarnTime.Value, function() v:Stop() end)
+							if v:IsA("Sound") then
+								v:Play()
+								task.delay(inst.WarnTime.Value, function() v:Stop() end)
+							end
 						end
 					end
 				end
@@ -618,7 +620,9 @@ function module.Initiate(facility)
 			if inst:FindFirstChild("Sounds") then
 				if inst.Sounds:FindFirstChild("BreakPart") then
 					for i, v in ipairs(inst.Sounds.BreakPart:GetChildren()) do
-						v:Play()
+						if v:IsA("Sound") then
+							v:Play()
+						end
 					end
 				end
 			end
@@ -670,9 +674,13 @@ function module.Initiate(facility)
 		else
 			-- Play sound effects
 			if inst:FindFirstChild("Sounds") then
-				if inst.Sounds:FindFirstChild("RegenPart") then
-					for i, v in ipairs(inst.Sounds.RegenPart:GetChildren()) do
-						v:Play()
+				for i, v in ipairs(inst.Sounds:GetDescendants()) do
+					if v:IsA("Sound") then
+						if v.Parent.Name == "RegenPart" then
+							v:Play()
+						else
+							v:Stop()
+						end
 					end
 				end
 			end

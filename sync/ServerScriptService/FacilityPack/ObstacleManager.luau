@@ -132,7 +132,7 @@ const classes = {
 		WarnTime = 2,
 		ActiveTime = 7.5,
 		DamageRate = true, -- Damage is dealt PER SECOND
-		Damage = 2.5, -- Per second. Otherwise a 1-time decrease
+		Damage = 2, -- Per second. Otherwise a 1-time decrease
 		
 		ActiveDrain = 0.025, -- % of total power gen
 		DamagingDrain = 0.05, -- % of total power gen
@@ -148,12 +148,13 @@ const classes = {
 		ActiveDrain = 0.035,
 		DamagingDrain = 0.1,
 	},
-	ExplosiveRocks = {
+	FloorPanel = {
 		Tool = "Drill",
 		
 		WarnTime = 2.5,
 		ActiveTime = 5,
-		Damage = 25,
+		DamageRate = true,
+		Damage = 1.5,
 		
 		ActiveDrain = 0,
 		DamagingDrain = 0
@@ -164,7 +165,7 @@ const classes = {
 		WarnTime = 1.5,
 		ActiveTime = 10,
 		DamageRate = true,
-		Damage = 4,
+		Damage = 3,
 
 		ActiveDrain = 0.01,
 		DamagingDrain = 0.05

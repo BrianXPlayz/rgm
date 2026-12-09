@@ -4,21 +4,19 @@ local events = rStorage:WaitForChild("Events")
 local gEvents = events:WaitForChild("Gamemodes")
 local cService = game:GetService("CollectionService")
 local ts = game:GetService("TweenService")
+local uis = game:GetService("UserInputService")
 
 -- Modules
 local gInfo = require(rStorage:WaitForChild("Modules"):WaitForChild("Databases"):WaitForChild("ModeInfo"))
 local IntResolve = require(rStorage.Modules:WaitForChild("IntervalResolve"))
 local rBank = require(rStorage.Modules.RankHandler)
+local uiBank = rStorage.UIDatabase
 
 -- Models & Elements
 local plr = game:GetService("Players").LocalPlayer
 local facility = nil
 local frame = script.Parent
 local popups = script.Parent:WaitForChild("Popups")
-
-local overlapInfo = OverlapParams.new()
-overlapInfo.FilterType = Enum.RaycastFilterType.Include
-overlapInfo.RespectCanCollide = false
 
 -- Stylesheets
 const ranks = rBank:GetRanks()
@@ -619,6 +617,15 @@ function input(inst)
 	
 	facility.Events.ObstacleTrigger:FireServer(inst)
 end
+function playSound(sound, parent)
+	task.spawn(function()
+		local s = sound:Clone()
+		s.Parent = parent
+		s.Playing = true
+		task.wait(s.TimeLength)
+		s:Destroy()
+	end)
+end
 
 function trackObstacle(inst, key)
 	if inst.ClassName ~= "Model" then
@@ -629,34 +636,53 @@ function trackObstacle(inst, key)
 	end
 	
 	local pPart = inst.PrimaryPart
-	local wPart = script.Indicator:Clone()
+	local wPart = uiBank.Indicator:Clone()
 	wPart.Parent = inst:WaitForChild("WarnPart")
 	table.insert(cInstances, wPart)
-	local pulse = ts:Create(wPart:WaitForChild("DangerOutline"), infoPulse, {
+	local pulse = ts:Create(wPart:WaitForChild("Squares"):WaitForChild("DangerOutline"), infoPulse, {
+		Size = UDim2.new(1, 0, 1, 0)
+	})
+	local done = ts:Create(wPart.Squares:WaitForChild("PressOutline"), infoIn, {
 		Size = UDim2.new(1, 0, 1, 0)
 	})
 	
-	overlapInfo:AddToFilter(inst.PrimaryPart)
+	local expand = ts:Create(wPart.Squares, infoIn, {
+		Size = UDim2.fromScale(0.6, 0.6),
+		Rotation = 45
+	})
+	local contract = ts:Create(wPart.Squares, infoIn, {
+		Size = UDim2.fromScale(0.5, 0.5),
+		Rotation = 0
+	})
+	
+	local lastState = pPart:GetAttribute("State")
 	
 	local function stateChange()
-		if pPart:GetAttribute("Target") ~= nil and pPart:GetAttribute("Target") ~= 0 and pPart:GetAttribute("Target") ~= plr.UserId then
-			trackedOs[inst] = nil
-			return -- Targeting someone else
-		end
 		local state = pPart:GetAttribute("State")
+		
+		if pPart:GetAttribute("Target") ~= nil and pPart:GetAttribute("Target") ~= 0 and pPart:GetAttribute("Target") ~= plr.UserId then
+			lastState = "Idle"
+			state = "Idle" -- Shortcut for turning it all off
+		end
+		
 		-- Danger pulse
-		wPart.DangerOutline.Visible = (state == "Damaging")
+		wPart.Squares.DangerOutline.Visible = (state == "Damaging")
 		if state ~= "Damaging" then
 			pulse:Cancel()
-			wPart.DangerOutline.Size = UDim2.new(2/3, 0, 2/3, 0)
+			wPart.Squares.DangerOutline.Size = UDim2.new(2/3, 0, 2/3, 0)
 		else
 			pulse:Play()
 		end
 		
 		trackedOs[inst] = (state ~= "Idle" and true or nil)
 		inst.PrimaryPart.Prompt.Enabled = (state ~= "Idle")
-		inst.PrimaryPart.Prompt.ObjectText = tostring(pPart:GetAttribute("Tool"))
-		inst.PrimaryPart.Prompt.ActionText = "Repair"
+		
+		if lastState ~= "Idle" and state == "Idle" then
+			wPart.Squares.PressOutline.Size = UDim2.fromScale(2/3, 2/3)
+			done:Play()
+		end
+		
+		lastState = state
 		
 		if runInfo and runInfo.Sections[runStats.Section].SeismicShift then
 			-- Scrambled eggs
@@ -668,17 +694,41 @@ function trackObstacle(inst, key)
 				keybinds[pPart:GetAttribute("Tool") or "Saw"]
 			)
 		end
-		if state == "Idle" then
-			wPart.Enabled = false
-			return -- All done
-		end
+		wPart.Bind.Text = pPart.Prompt.KeyboardKeyCode.Name
 		
 		-- Warn/active times
-		wPart.Activated.Visible = (state == "Activated")
-		wPart.Warning.Visible = (state == "Warning")
-		wPart.Damaging.Visible = (state == "Damaging")
-		wPart.Enabled = true
+		wPart.Squares.Activated.Visible = (state == "Activated")
+		wPart.Squares.Warning.Visible = (state == "Warning")
+		wPart.Squares.Damaging.Visible = (state == "Damaging")
 	end
+	
+	local function promptChange(showing)
+		for i, v in ipairs(wPart.Squares:GetDescendants()) do
+			if v:IsA("TextLabel") then
+				-- The ?, !, and !!
+				v.Visible = (not showing)
+			end
+		end
+		
+		wPart.Bind.Visible = showing
+		
+		if showing then
+			contract:Pause()
+			expand:Play()
+			playSound(game.Workspace.Audio.Hazards.LockOn, pPart)
+		else
+			expand:Pause()
+			contract:Play()
+		end
+	end
+	
+	table.insert(oConnections, pPart:WaitForChild("Prompt").PromptShown:Connect(function()
+		promptChange(true)
+	end))
+	table.insert(oConnections, pPart:WaitForChild("Prompt").PromptHidden:Connect(function()
+		promptChange(false)
+	end))
+	
 	table.insert(oConnections, pPart:GetAttributeChangedSignal("State"):Connect(stateChange))
 	table.insert(oConnections, pPart:WaitForChild("Prompt").Triggered:Connect(function()
 		input(inst)
@@ -770,7 +820,7 @@ function tickUpdate(dt)
 		end
 		
 		if tPercent >= 0 then
-			inst.WarnPart.Indicator[inst.PrimaryPart:GetAttribute("State")].Progress.Size = UDim2.fromScale(tPercent, 1)
+			inst.WarnPart.Indicator.Squares[inst.PrimaryPart:GetAttribute("State")].Progress.Size = UDim2.fromScale(tPercent, 1)
 		end
 	end
 	
