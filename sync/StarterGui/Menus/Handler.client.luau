@@ -90,7 +90,7 @@ function preMode(mode)
 	tweens.Preview.In:Play()
 	
 	preview.Heading.Text = tempInfo.FullName
-	preview.Description.Text = tempInfo.FullName
+	preview.Description.Text = tempInfo.Description
 	
 	-- Generate a timeline
 	for i, v in preview.Timeline.Content:GetChildren() do

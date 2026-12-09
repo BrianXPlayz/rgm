@@ -127,7 +127,7 @@ const edges = {
 const classes = {
 	-- [ClassName] = {Warning, Active}
 	PipeLeak = {
-		Tool = "Saw", -- What tool is needed to clear (ignored in seismic shuffle)
+		Tool = "Hammer", -- What tool is needed to clear (ignored in seismic shuffle)
 	
 		WarnTime = 2,
 		ActiveTime = 7.5,
@@ -136,6 +136,27 @@ const classes = {
 		
 		ActiveDrain = 0.025, -- % of total power gen
 		DamagingDrain = 0.05, -- % of total power gen
+	},
+	FuseBox = {
+		Tool = "Wrench",
+		
+		WarnTime = 1,
+		ActiveTime = 5,
+		DamageRate = true,
+		Damage = 1,
+		
+		ActiveDrain = 0.01,
+		DamagingDrain = 0.02,
+	},
+	ExplosiveRocks = {
+		Tool = "Drill",
+		
+		WarnTime = 2.5,
+		ActiveTime = 5,
+		Damage = 25,
+		
+		ActiveDrain = 0,
+		DamagingDrain = 0
 	}
 }
 

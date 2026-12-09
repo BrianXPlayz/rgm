@@ -148,6 +148,7 @@ function showRes()
 	frame.Visible = true
 	
 	-- Set values
+	frame.Content.Mode.Text = storedRes.Gamemode
 	rFrame.Value.Text = storedRes.Rank
 	rFrame.Points.Text = format_int(storedRes.RankPoints, 2).." RP"
 	frame.Content.FinalStats.Time.Value.Text = formatTime(storedRes.TotalTime)

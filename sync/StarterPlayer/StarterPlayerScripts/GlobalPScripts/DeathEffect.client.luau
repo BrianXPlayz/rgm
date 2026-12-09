@@ -100,18 +100,16 @@ Player.CharacterAdded:Connect(function(Character)
 			end)
 			local TweenCCBlack = TweenService:Create(TemporaryCC, TweenInfo.new(6), {TintColor = Color3.fromRGB(0,0,0), Brightness = -2.5})
 			local TweenBlurHide = TweenService:Create(TemporaryBlur, TweenInfo.new(4), {Size = 60})
-			wait(2.5)
-			TweenCCBlack:Play()
-			TweenBlurHide:Play()
-			wait(0.25)
-			wait(1)
 			RunService:UnbindFromRenderStep("DeathCameraMovement")
+			
+			CurrentTB = Lighting:FindFirstChild("TemporaryBlurDE")
+			CurrentTCC = Lighting:FindFirstChild("TemporaryCCDE")
 			if CurrentTB then CurrentTB:Destroy() end
 			if CurrentTCC then
 				task.spawn(function()
-					local TweenCCNormal = TweenService:Create(CurrentTCC, TweenInfo.new(1, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, 0, false, 0), {TintColor = Color3.fromRGB(255,255,255), Brightness = 0, Saturation = 0})
+					local TweenCCNormal = TweenService:Create(CurrentTCC, TweenInfo.new(0.25, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, 0, false, 0), {TintColor = Color3.fromRGB(255,255,255), Brightness = 0, Saturation = 0})
 					TweenCCNormal:Play()
-					wait(1)
+					wait(0.25)
 					CurrentTCC:Destroy()
 				end)
 			end

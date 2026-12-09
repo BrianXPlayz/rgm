@@ -270,7 +270,9 @@ function onRemoved(plr)
 	end
 	-- EXECUTE.
 	if facility then
-		facility:Destroy()
+		task.delay(1, function()
+			facility:Destroy()
+		end)
 	end
 end
 Players.PlayerRemoving:Connect(onRemoved)
