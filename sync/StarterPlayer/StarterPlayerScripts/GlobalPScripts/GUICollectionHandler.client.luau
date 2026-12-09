@@ -60,8 +60,6 @@ end)
 -- object tagged while the inset was momentarily 0 gets corrected instead of stuck at 0.
 gService:GetPropertyChangedSignal("TopbarInset"):Connect(applyAllInsets)
 
--- Initiate tooltips
-script.Tooltips.Parent = plr.PlayerGui
 
 function ScaleApply()
 	local DeltaX = game:GetService("Workspace").CurrentCamera.ViewportSize.X / 1920
@@ -101,3 +99,5 @@ function onUpdate(key, tablekey, value)
 end
 
 events:WaitForChild("Datastore"):WaitForChild("OnUpdateClient").OnClientEvent:Connect(onUpdate)
+
+-- TODO: Tooltips

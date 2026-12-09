@@ -624,6 +624,9 @@ function trackObstacle(inst, key)
 	if inst.ClassName ~= "Model" then
 		return -- Not an obstacle
 	end
+	if inst.Parent.Parent ~= facility.Obstacles then
+		return -- Something nested inside or on the wrong layer otherwise
+	end
 	
 	local pPart = inst.PrimaryPart
 	local wPart = script.Indicator:Clone()

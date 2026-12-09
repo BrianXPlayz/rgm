@@ -136,7 +136,7 @@ function preMode(mode)
 			else
 				section.Limit.Text = "<b>LIMIT</b>: "..formatTime(v.Limit)
 				section.Description.Text = string.format(
-					"Generate <b>%*</b> GW of additional power in %* seconds.",
+					"Generate <b>%*</b> GW of additional power in %*.",
 					format_int((v.Goal or lastGoal) - lastGoal, 2),
 					formatTime(v.Limit)
 				)
