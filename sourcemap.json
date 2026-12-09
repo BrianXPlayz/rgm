@@ -9376,92 +9376,181 @@
               "guid": "1617571",
               "children": [
                 {
+                  "name": "FuseBox",
+                  "className": "Model",
+                  "guid": "2677602",
+                  "children": [
+                    {
+                      "name": "ActualModel",
+                      "className": "Folder",
+                      "guid": "2677592"
+                    },
+                    {
+                      "name": "Debris",
+                      "className": "Folder",
+                      "guid": "2677590"
+                    }
+                  ]
+                },
+                {
                   "name": "PipeLeakLeft",
                   "className": "Model",
-                  "guid": "1617750",
+                  "guid": "2677601",
                   "children": [
+                    {
+                      "name": "Debounce",
+                      "className": "BoolValue",
+                      "guid": "2677578"
+                    },
                     {
                       "name": "Enabled",
                       "className": "BoolValue",
-                      "guid": "1617746"
+                      "guid": "2677579"
+                    },
+                    {
+                      "name": "Sounds",
+                      "className": "Folder",
+                      "guid": "2677588"
+                    },
+                    {
+                      "name": "TweenPart",
+                      "className": "Part",
+                      "guid": "2677621"
+                    },
+                    {
+                      "name": "WarnPart",
+                      "className": "Part",
+                      "guid": "2677619"
                     }
                   ]
                 },
                 {
                   "name": "PipeLeakRight",
                   "className": "Model",
-                  "guid": "1617623",
+                  "guid": "2677600",
                   "children": [
-                    {
-                      "name": "Debounce",
-                      "className": "BoolValue",
-                      "guid": "1617618"
-                    },
-                    {
-                      "name": "Debounce",
-                      "className": "BoolValue",
-                      "guid": "1618036"
-                    },
                     {
                       "name": "Debris",
                       "className": "Folder",
-                      "guid": "1617620",
+                      "guid": "2677584",
                       "children": [
+                        {
+                          "name": "Emitter",
+                          "className": "Part",
+                          "guid": "2677611",
+                          "children": [
+                            {
+                              "name": "WeldConstraint",
+                              "className": "WeldConstraint",
+                              "guid": "2677714"
+                            }
+                          ]
+                        },
                         {
                           "name": "Pipe",
                           "className": "Part",
-                          "guid": "1617626"
-                        }
-                      ]
-                    },
-                    {
-                      "name": "Enabled",
-                      "className": "BoolValue",
-                      "guid": "1618044"
-                    },
-                    {
-                      "name": "HazardType",
-                      "className": "StringValue",
-                      "guid": "1617637"
-                    },
-                    {
-                      "name": "HazardType",
-                      "className": "StringValue",
-                      "guid": "1618056"
-                    },
-                    {
-                      "name": "Sounds",
-                      "className": "Folder",
-                      "guid": "1618052",
-                      "children": [
-                        {
-                          "name": "BreakPart",
-                          "className": "Part",
-                          "guid": "1618053",
+                          "guid": "2677612",
                           "children": [
                             {
-                              "name": "Break2",
-                              "className": "Sound",
-                              "guid": "1618054"
-                            },
-                            {
-                              "name": "Loop",
-                              "className": "Sound",
-                              "guid": "1618055"
+                              "name": "PointLight",
+                              "className": "PointLight",
+                              "guid": "2677674"
                             }
                           ]
                         }
                       ]
                     },
                     {
-                      "name": "WarnPart",
-                      "className": "Part",
-                      "guid": "1617628"
+                      "name": "Enabled",
+                      "className": "BoolValue",
+                      "guid": "2677577"
                     },
                     {
-                      "name": "WarnPart",
+                      "name": "TweenTargets",
+                      "className": "Folder",
+                      "guid": "2677585"
+                    },
+                    {
+                      "name": "TweenTime",
+                      "className": "NumberValue",
+                      "guid": "2677607"
+                    }
+                  ]
+                },
+                {
+                  "name": "ReliefValve",
+                  "className": "Model",
+                  "guid": "2677605",
+                  "children": [
+                    {
+                      "name": "ClearPart",
                       "className": "Part",
-                      "guid": "1618047"
+                      "guid": "2677668"
+                    },
+                    {
+                      "name": "ConnectPipe",
+                      "className": "Part",
+                      "guid": "2677659"
+                    },
+                    {
+                      "name": "Debounce",
+                      "className": "BoolValue",
+                      "guid": "2677582"
+                    },
+                    {
+                      "name": "Enabled",
+                      "className": "BoolValue",
+                      "guid": "2677583"
+                    },
+                    {
+                      "name": "HazardType",
+                      "className": "StringValue",
+                      "guid": "2677692"
+                    },
+                    {
+                      "name": "Hitbox",
+                      "className": "Part",
+                      "guid": "2677655"
+                    },
+                    {
+                      "name": "MainPipe",
+                      "className": "Part",
+                      "guid": "2677657"
+                    },
+                    {
+                      "name": "Ring",
+                      "className": "Part",
+                      "guid": "2677660"
+                    },
+                    {
+                      "name": "Ring",
+                      "className": "Part",
+                      "guid": "2677661"
+                    },
+                    {
+                      "name": "Rock",
+                      "className": "Part",
+                      "guid": "2677666"
+                    },
+                    {
+                      "name": "Sounds",
+                      "className": "Folder",
+                      "guid": "2677595"
+                    },
+                    {
+                      "name": "Turny",
+                      "className": "Model",
+                      "guid": "2677606"
+                    },
+                    {
+                      "name": "ValveConnect",
+                      "className": "Part",
+                      "guid": "2677662"
+                    },
+                    {
+                      "name": "ValveConnectInner",
+                      "className": "Part",
+                      "guid": "2677665"
                     }
                   ]
                 }
@@ -84300,6 +84389,11 @@
                       ]
                     },
                     {
+                      "name": "ClearPart",
+                      "className": "Part",
+                      "guid": "2673015"
+                    },
+                    {
                       "name": "Debris",
                       "className": "Folder",
                       "guid": "1618037",
@@ -84357,6 +84451,11 @@
                   "className": "Model",
                   "guid": "15095",
                   "children": [
+                    {
+                      "name": "ClearPart",
+                      "className": "Part",
+                      "guid": "2669831"
+                    },
                     {
                       "name": "Debounce",
                       "className": "BoolValue",
@@ -84426,10 +84525,103 @@
                   ]
                 },
                 {
+                  "name": "PipeLeakRight",
+                  "className": "Model",
+                  "guid": "2659991",
+                  "children": [
+                    {
+                      "name": "ClearPart",
+                      "className": "Part",
+                      "guid": "2669048"
+                    },
+                    {
+                      "name": "Debounce",
+                      "className": "BoolValue",
+                      "guid": "2659992"
+                    },
+                    {
+                      "name": "Debris",
+                      "className": "Folder",
+                      "guid": "2659993",
+                      "children": [
+                        {
+                          "name": "Emitter",
+                          "className": "Part",
+                          "guid": "2659994",
+                          "children": [
+                            {
+                              "name": "Leak",
+                              "className": "ParticleEmitter",
+                              "guid": "2659996"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Enabled",
+                      "className": "BoolValue",
+                      "guid": "2660000"
+                    },
+                    {
+                      "name": "HazardType",
+                      "className": "StringValue",
+                      "guid": "2660012"
+                    },
+                    {
+                      "name": "Hitbox",
+                      "className": "Part",
+                      "guid": "2660001"
+                    },
+                    {
+                      "name": "Sounds",
+                      "className": "Folder",
+                      "guid": "2660008"
+                    },
+                    {
+                      "name": "TweenPart",
+                      "className": "Part",
+                      "guid": "2660006"
+                    },
+                    {
+                      "name": "TweenTargets",
+                      "className": "Folder",
+                      "guid": "2660004"
+                    },
+                    {
+                      "name": "TweenTime",
+                      "className": "NumberValue",
+                      "guid": "2660007"
+                    },
+                    {
+                      "name": "WarnPart",
+                      "className": "Part",
+                      "guid": "2660003"
+                    }
+                  ]
+                },
+                {
                   "name": "ReliefValve",
                   "className": "Model",
                   "guid": "2140617",
                   "children": [
+                    {
+                      "name": "Axle",
+                      "className": "Part",
+                      "guid": "2161574",
+                      "children": [
+                        {
+                          "name": "SurfaceGui",
+                          "className": "SurfaceGui",
+                          "guid": "2185623"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "ClearPart",
+                      "className": "Part",
+                      "guid": "2675707"
+                    },
                     {
                       "name": "ConnectPipe",
                       "className": "Part",
@@ -84487,20 +84679,39 @@
                       "guid": "2151544"
                     },
                     {
+                      "name": "Rock",
+                      "className": "Part",
+                      "guid": "2176476"
+                    },
+                    {
                       "name": "Sounds",
                       "className": "Folder",
-                      "guid": "2140625"
+                      "guid": "2140625",
+                      "children": [
+                        {
+                          "name": "BreakPart",
+                          "className": "Part",
+                          "guid": "2186953",
+                          "children": [
+                            {
+                              "name": "Break2",
+                              "className": "Sound",
+                              "guid": "2140627"
+                            },
+                            {
+                              "name": "Loop",
+                              "className": "Sound",
+                              "guid": "2140628"
+                            }
+                          ]
+                        }
+                      ]
                     },
                     {
                       "name": "Turny",
                       "className": "Model",
                       "guid": "2163733",
                       "children": [
-                        {
-                          "name": "Axle",
-                          "className": "Part",
-                          "guid": "2161574"
-                        },
                         {
                           "name": "HSupport",
                           "className": "Part",
@@ -84510,6 +84721,11 @@
                               "name": "SurfaceGui",
                               "className": "SurfaceGui",
                               "guid": "2163893"
+                            },
+                            {
+                              "name": "WeldConstraint",
+                              "className": "WeldConstraint",
+                              "guid": "2185426"
                             }
                           ]
                         },
@@ -84529,20 +84745,44 @@
                                   "guid": "2166183"
                                 }
                               ]
+                            },
+                            {
+                              "name": "WeldConstraint",
+                              "className": "WeldConstraint",
+                              "guid": "2185489"
                             }
                           ]
                         },
                         {
                           "name": "Wheel",
                           "className": "MeshPart",
-                          "guid": "2167608"
+                          "guid": "2167608",
+                          "children": [
+                            {
+                              "name": "WeldConstraint",
+                              "className": "WeldConstraint",
+                              "guid": "2185359"
+                            }
+                          ]
                         }
                       ]
                     },
                     {
                       "name": "TweenTargets",
                       "className": "Folder",
-                      "guid": "2140619"
+                      "guid": "2140619",
+                      "children": [
+                        {
+                          "name": "Axle",
+                          "className": "Part",
+                          "guid": "2185622"
+                        },
+                        {
+                          "name": "Rock",
+                          "className": "Part",
+                          "guid": "2181515"
+                        }
+                      ]
                     },
                     {
                       "name": "TweenTime",
@@ -84554,6 +84794,11 @@
                       "className": "Part",
                       "guid": "2159970",
                       "children": [
+                        {
+                          "name": "Loop",
+                          "className": "Sound",
+                          "guid": "2187514"
+                        },
                         {
                           "name": "SurfaceGui",
                           "className": "SurfaceGui",

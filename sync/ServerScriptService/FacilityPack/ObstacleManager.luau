@@ -145,8 +145,8 @@ const classes = {
 		DamageRate = true,
 		Damage = 1,
 		
-		ActiveDrain = 0.01,
-		DamagingDrain = 0.02,
+		ActiveDrain = 0.035,
+		DamagingDrain = 0.1,
 	},
 	ExplosiveRocks = {
 		Tool = "Drill",
@@ -158,7 +158,17 @@ const classes = {
 		ActiveDrain = 0,
 		DamagingDrain = 0
 	},
-	
+	ReliefValve = {
+		Tool = "Saw",
+
+		WarnTime = 1.5,
+		ActiveTime = 10,
+		DamageRate = true,
+		Damage = 4,
+
+		ActiveDrain = 0.01,
+		DamagingDrain = 0.05
+	},
 }
 
 const states = {
@@ -335,7 +345,7 @@ function module.Initiate(facility)
 					end
 				end)
 				table.insert(connections, waitOnComp)
-				task.wait(0.15)
+				task.wait(0.25)
 				if cancelRequests[plr] then
 					break
 				end
