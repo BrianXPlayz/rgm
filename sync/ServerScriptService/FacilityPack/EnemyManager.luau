@@ -6,9 +6,12 @@ const rStorage = game:GetService("ReplicatedStorage")
 const sScriptService = game:GetService("ServerScriptService")
 const events = rStorage:WaitForChild("Events")
 const CollectionService = game:GetService("CollectionService")
+const PathfindingService = game:GetService("PathfindingService")
 
 const Scorer = require(sScriptService:WaitForChild("Scorer"))
 local link = Scorer:GetLink()
+
+const enemyInfo = require(rStorage:WaitForChild("Modules"):WaitForChild("Databases"):WaitForChild("CombatInfo")):GetEnemyInfo()
 
 -- Storages
 const Audio = game.Workspace:WaitForChild("Audio")
@@ -18,7 +21,64 @@ local eFolder = sStorage:WaitForChild("NPCs")
 -- Enemy logics
 local enemySteps = {
 	["Generic"] = function(inst, info)
+		-- Aggressively home in on the target. When in range, do an attack.
+		if info.Target == nil or info.Target.PrimaryPart == nil then
+			-- No longer needed
+			inst.CharacterHandler.Died:Fire()
+			return
+		end
+		if inst.PrimaryPart == nil then
+			return -- wat dhe he
+		end
 		
+		local dist = (inst.PrimaryPart.Position - info.Target.PrimaryPart.Position).Magnitude
+		if dist > enemyInfo.Generic.Stats.HomingRange then
+			info.Path = nil
+			info.LastPos = nil
+			info.LastLock = 0
+			info.StepNum = 0
+			return -- nothin
+		end
+		
+		-- Calculate a path to 
+		if not info.PathInfo then
+			info.PathInfo = PathfindingService:CreatePath()
+		end
+		if not info.Path then
+			-- Show an effect to show enemy has locked on
+		end
+		if os.clock() - info.LastLock >= 0.25 then
+			-- Update path
+			info.LastLock = os.clock()
+			if info.LastPos == nil or (info.Target.PrimaryPart.Position - info.LastPos).Magnitude > 15 then
+				info.Path = info.PathInfo:ComputeAsync(inst.PrimaryPart.Position, info.Target.PrimaryPart.Position)
+				info.LastPos = info.Target.PrimaryPart.Position
+				info.Waypoints = info.Path:GetWaypoints()
+				info.StepNum = 0
+			end
+			
+			-- Update move direction
+			for i, v in ipairs(info.Waypoints) do
+				if info.StepNum > i then
+					continue -- Already done
+				end
+				
+				-- Check for proximity
+				if (inst.PrimaryPart.Position - v.Position).Magnitude < 1 then
+					-- Its next target is up ahead
+					info.StepNum = i + 1
+					-- Jump if need be
+					if v.Action == Enum.PathWaypointAction.Jump then
+						inst.Humanoid.Jump = true
+						task.defer(function()
+							inst.Humanoid.Jump = false
+						end)
+					end
+				else
+					inst.Humanoid:MoveTo(v.Position)
+				end
+			end
+		end
 	end,
 }
 
@@ -60,7 +120,7 @@ function module.Initiate(facility)
 		
 		enemies[enemy] = {
 			Info = {},
-			Target = plr,
+			Target = plr and plr.Character,
 			Step = enemySteps[actualClass]
 		}
 		

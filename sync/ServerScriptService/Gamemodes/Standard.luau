@@ -18,9 +18,9 @@ const baseValues = {
 }
 const enemyValues = {
 	Generic = {
-		Power = 0.015,
-		RP = 0.015,
-		Heal = 0.005
+		Power = 0.035,
+		RP = 0.05,
+		Heal = 0.02
 	}
 }
 

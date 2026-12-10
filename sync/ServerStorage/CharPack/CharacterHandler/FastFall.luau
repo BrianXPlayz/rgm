@@ -54,8 +54,7 @@ return function()
 		a = clone
 	end
 	local fall = a:LoadAnimation(script.Success)
-	local neutral = a:LoadAnimation(rStorage:WaitForChild("Animations"):WaitForChild("Neutral Dodge"))
-	local dodge = a:LoadAnimation(rStorage.Animations:WaitForChild("Parry Spin"))
+	local dodge = a:LoadAnimation(script.Dodge)
 
 	function toFormatted(timer)
 		local h = 0
@@ -306,7 +305,7 @@ return function()
 			if direction.Magnitude > 0 then
 				pClone.CFrame = CFrame.new(char.PrimaryPart.Position, char.PrimaryPart.Position + direction)
 			else
-				pClone.CFrame = char.PrimaryPart.CFrame * CFrame.Angles(0, math.rad(90), 0)
+				pClone.CFrame = char.PrimaryPart.CFrame
 			end
 			pClone.Parent = char
 			local weld = Instance.new("WeldConstraint")
@@ -358,13 +357,8 @@ return function()
 				activeDAttach = dAttach
 			end
 
-			local anim2 = nil
-			if direction.Magnitude == 0 then
-				anim2 = neutral
-			else
-				anim2 = dodge
-			end
-			anim2:Play(0, 5)
+			local anim2 = dodge
+			anim2:Play(0.05, 5)
 
 			local origin = os.clock()
 			repeat
@@ -381,7 +375,7 @@ return function()
 				char.CharacterHandler.MomentumController.ReduceSpeed:Fire(init, 0.4)
 			end
 			rFlag = false
-			anim2:Stop(0.05)
+			anim2:Stop(0.1)
 
 			particles.Enabled = false
 			task.wait(0.25)

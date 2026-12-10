@@ -2,6 +2,47 @@ local module = {}
 
 local Players = game:GetService("Players")
 
+const enemies = {
+	Generic = {
+		Name = "BCI Raider",
+		Description = "Regular dude. For some reason none of their gear is working, so a few good hits should do it.",
+		
+		-- stylesheet stuff here once finished
+		
+		Stats = {
+			HomingRange = 100,
+			AttackRange = 50,
+			Wallhack = false,
+		},
+		Pathfinding = {
+			
+		},
+		Attacks = {
+			Basic = {
+				Name = "Rushdown",
+				Description = "Exactly what it says. Does pitiful damage.",
+				Tier = 0,
+				Cooldown = 1,
+				
+				Frames = {
+					{Startup = 15, Attacking = 5, Recovery = 30}
+				},
+				Stats = {
+					Damage = 25,
+					Knockback = 40,
+				},
+				-- Effects = {}
+				-- HitObjects = {}
+				-- Variants = {}
+			}
+		}
+	}
+}
+
+const nameToID = {
+	["Headshot Multiplier"] = "HeadshotMulti"
+}
+
 function format_int(number, places) -- credit to Bart Kiers
 	if type(places) == "number" then
 		number = math.floor(number * 10^places)/10^places
@@ -32,7 +73,11 @@ function format_int(number, places) -- credit to Bart Kiers
 	return minus .. int:reverse():gsub("^,", "") .. fraction
 end
 
-function module:CreateHitbox(plr, tool, attack, weldPart, hitNum, variant)
+function module:GetEnemyInfo(name)
+	return enemies[name] or enemies
+end
+
+function module:CreateEnemyHitbox(plr, name, attack, weldPart, hitNum, variant)
 	if plr == nil then
 		return nil -- No player to check for
 	end
@@ -44,26 +89,26 @@ function module:CreateHitbox(plr, tool, attack, weldPart, hitNum, variant)
 		char = plr.Character
 	end
 	
-	local item = items[tool]
-	if item == nil or item["Attacks"][attack] == nil then
+	local enemy = enemies[name]
+	if enemy == nil or enemy["Attacks"][attack] == nil then
 		return nil -- Invalid attack
 	end
-	if item.Attacks[attack].Hits then -- Hit validation
-		if variant and item.Attacks[attack].Hits[variant] then
-			if hitNum > item.Attacks[attack].Hits[variant] then
+	if enemy.Attacks[attack].Hits then -- Hit validation
+		if variant and enemy.Attacks[attack].Hits[variant] then
+			if hitNum > enemy.Attacks[attack].Hits[variant] then
 				-- Invalid hit number on this variant
 				return nil
 			end
-		elseif hitNum > item.Attacks[attack].Hits then
+		elseif hitNum > enemy.Attacks[attack].Hits then
 			-- Invalid hit number
 			return nil
 		end
 	end
 	
-	local statList = table.clone(item["Stats"])
-	local aStats = item["Attacks"][attack]["Stats"]
+	local statList = table.clone(enemy["Stats"])
+	local aStats = enemy["Attacks"][attack]["Stats"]
 	if variant then -- Attack variant
-		aStats = aStats[variant] or item["Attacks"][attack]["Stats"]
+		aStats = aStats[variant] or enemy["Attacks"][attack]["Stats"]
 	end
 	
 	-- Get addl. stats from the stat table
@@ -90,11 +135,11 @@ function module:CreateHitbox(plr, tool, attack, weldPart, hitNum, variant)
 	
 	-- Make a hitbox
 	local hitObject = "Hitbox"
-	if item["Attacks"][attack].HitObjects then -- The hit object is different
-		if variant and item["Attacks"][attack].HitObjects[variant] and item["Attacks"][attack].HitObjects[variant][hitNum] then
-			hitObject = item["Attacks"][attack].HitObjects[variant][hitNum]
-		elseif item["Attacks"][attack].HitObjects[hitNum] then
-			hitObject = item["Attacks"][attack].HitObjects[hitNum]
+	if enemy["Attacks"][attack].HitObjects then -- The hit object is different
+		if variant and enemy["Attacks"][attack].HitObjects[variant] and enemy["Attacks"][attack].HitObjects[variant][hitNum] then
+			hitObject = enemy["Attacks"][attack].HitObjects[variant][hitNum]
+		elseif enemy["Attacks"][attack].HitObjects[hitNum] then
+			hitObject = enemy["Attacks"][attack].HitObjects[hitNum]
 		end
 	end
 	local hitbox = game:GetService("ReplicatedStorage").CombatItems:FindFirstChild(hitObject)
@@ -158,15 +203,15 @@ function module:CreateHitbox(plr, tool, attack, weldPart, hitNum, variant)
 	hitbox.Owner.Value = plr
 	local origin = hitbox.CFrame
 	
-	if variant and item["Attacks"][attack]["Effects"][variant] then
-		if item["Attacks"][attack]["Effects"][variant] and item["Attacks"][attack]["Effects"][variant][hitNum] then -- Set effects
-			hitbox.SetEffects:Fire(item["Attacks"][attack]["Effects"][variant][hitNum])
-		elseif item["Attacks"][attack]["Effects"] and item["Attacks"][attack]["Effects"][hitNum] then -- Set effects
-			hitbox.SetEffects:Fire(item["Attacks"][attack]["Effects"][hitNum])
+	if variant and enemy["Attacks"][attack]["Effects"][variant] then
+		if enemy["Attacks"][attack]["Effects"][variant] and enemy["Attacks"][attack]["Effects"][variant][hitNum] then -- Set effects
+			hitbox.SetEffects:Fire(enemy["Attacks"][attack]["Effects"][variant][hitNum])
+		elseif enemy["Attacks"][attack]["Effects"] and enemy["Attacks"][attack]["Effects"][hitNum] then -- Set effects
+			hitbox.SetEffects:Fire(enemy["Attacks"][attack]["Effects"][hitNum])
 		end
 	else
-		if item["Attacks"][attack]["Effects"] and item["Attacks"][attack]["Effects"][hitNum] then -- Set effects
-			hitbox.SetEffects:Fire(item["Attacks"][attack]["Effects"][hitNum])
+		if enemy["Attacks"][attack]["Effects"] and enemy["Attacks"][attack]["Effects"][hitNum] then -- Set effects
+			hitbox.SetEffects:Fire(enemy["Attacks"][attack]["Effects"][hitNum])
 		end
 	end
 	
@@ -177,7 +222,7 @@ function module:CreateHitbox(plr, tool, attack, weldPart, hitNum, variant)
 	return hitbox
 end
 
-function module:InitBullet(plr, tool, attack, hitbox, hitNum, variant)
+function module:InitBullet(plr, name, attack, hitbox, hitNum, variant)
 	if plr == nil then
 		return nil -- No player to check for
 	end
@@ -187,37 +232,37 @@ function module:InitBullet(plr, tool, attack, hitbox, hitNum, variant)
 	
 	hitbox.Owner.Value = plr
 
-	local item = items[tool]
-	if item == nil or item["Attacks"][attack] == nil then
+	local enemy = enemies[name]
+	if enemy == nil or enemy["Attacks"][attack] == nil then
 		return nil -- Invalid attack
 	end
-	if item.Attacks[attack].HitObjects then -- Hit object validation
-		if variant and item.Attacks[attack].HitObjects[variant] then
-			if item.Attacks[attack].HitObjects[variant][hitNum] ~= "Bullet" then
+	if enemy.Attacks[attack].HitObjects then -- Hit object validation
+		if variant and enemy.Attacks[attack].HitObjects[variant] then
+			if enemy.Attacks[attack].HitObjects[variant][hitNum] ~= "Bullet" then
 				-- Not a bullet
 				return nil
 			end
-		elseif item.Attacks[attack].HitObjects[hitNum] ~= "Bullet" then
+		elseif enemy.Attacks[attack].HitObjects[hitNum] ~= "Bullet" then
 			-- Not a bullet
 			return nil
 		end
 	end
-	if item.Attacks[attack].Hits then -- Hit validation
-		if variant and item.Attacks[attack].Hits[variant] then
-			if hitNum > item.Attacks[attack].Hits[variant] then
+	if enemy.Attacks[attack].Hits then -- Hit validation
+		if variant and enemy.Attacks[attack].Hits[variant] then
+			if hitNum > enemy.Attacks[attack].Hits[variant] then
 				-- Invalid hit number on this variant
 				return nil
 			end
-		elseif hitNum > item.Attacks[attack].Hits then
+		elseif hitNum > enemy.Attacks[attack].Hits then
 			-- Invalid hit number
 			return nil
 		end
 	end
 
-	local statList = table.clone(item["Stats"])
-	local aStats = item["Attacks"][attack]["Stats"]
+	local statList = table.clone(enemy["Stats"])
+	local aStats = enemy["Attacks"][attack]["Stats"]
 	if variant then -- Attack variant
-		aStats = aStats[variant] or item["Attacks"][attack]["Stats"]
+		aStats = aStats[variant] or enemy["Attacks"][attack]["Stats"]
 	end
 
 	-- Get addl. stats from the stat table
@@ -262,15 +307,15 @@ function module:InitBullet(plr, tool, attack, hitbox, hitNum, variant)
 	hitbox.CanQuery = true
 	hitbox.CanTouch = true
 
-	if variant and item["Attacks"][attack]["Effects"][variant] then
-		if item["Attacks"][attack]["Effects"][variant] and item["Attacks"][attack]["Effects"][variant][hitNum] then -- Set effects
-			hitbox.SetEffects:Fire(item["Attacks"][attack]["Effects"][variant][hitNum])
-		elseif item["Attacks"][attack]["Effects"] and item["Attacks"][attack]["Effects"][hitNum] then -- Set effects
-			hitbox.SetEffects:Fire(item["Attacks"][attack]["Effects"][hitNum])
+	if variant and enemy["Attacks"][attack]["Effects"][variant] then
+		if enemy["Attacks"][attack]["Effects"][variant] and enemy["Attacks"][attack]["Effects"][variant][hitNum] then -- Set effects
+			hitbox.SetEffects:Fire(enemy["Attacks"][attack]["Effects"][variant][hitNum])
+		elseif enemy["Attacks"][attack]["Effects"] and enemy["Attacks"][attack]["Effects"][hitNum] then -- Set effects
+			hitbox.SetEffects:Fire(enemy["Attacks"][attack]["Effects"][hitNum])
 		end
 	else
-		if item["Attacks"][attack]["Effects"] and item["Attacks"][attack]["Effects"][hitNum] then -- Set effects
-			hitbox.SetEffects:Fire(item["Attacks"][attack]["Effects"][hitNum])
+		if enemy["Attacks"][attack]["Effects"] and enemy["Attacks"][attack]["Effects"][hitNum] then -- Set effects
+			hitbox.SetEffects:Fire(enemy["Attacks"][attack]["Effects"][hitNum])
 		end
 	end
 
