@@ -13,9 +13,14 @@ const baseValues = {
 	PipeLeak = {
 		Power = 0.025,
 		RP = 0.025,
+		Heal = 0.01,
 	},
-	Enemy = {
-		
+}
+const enemyValues = {
+	Generic = {
+		Power = 0.015,
+		RP = 0.015,
+		Heal = 0.005
 	}
 }
 
@@ -94,6 +99,8 @@ function module.Initiate(tracker)
 			end
 		end
 		
+		local enemyStats = handler.EnemyManager.Update(dt)
+		
 		-- not in every gamemode but
 		retState.Power = math.max(0, retState.Power)
 		retState.Power *= tracker.Sections[tracker.Section].PowerGen
@@ -128,8 +135,21 @@ function module.Initiate(tracker)
 		local values = baseValues[class] or baseValues.PipeLeak
 		tracker:Increment(values.RP)
 		tracker:AddPower(values.Power)
+		tracker:Damage(values.Heal * -1)
 	end
 	table.insert(connections, facility.Events.ObstacleClear.Event:Connect(onClear))
+	
+	local function onKnockout(inst, p)
+		if p ~= plr then
+			return -- not mine
+		end
+		
+		local class = inst:GetAttribute("MobClass")
+		local values = enemyValues[class] or enemyValues.Generic
+		tracker:Increment(values.RP)
+		tracker:AddPower(values.Power)
+		tracker:Damage(values.Heal * -1)
+	end
 	
 	local function sectionClear()
 		-- receives the NEW section

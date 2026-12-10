@@ -32,10 +32,14 @@ local excludeList = {
 local function ensureCharacterTags()
 	log("Tags", "Init", nil)
 
-	for _, npc in ipairs(NPCFolder:GetChildren()) do
+	for _, npc in ipairs(NPCFolder:GetDescendants()) do
 		if not CollectionService:HasTag(npc, "Character") then
 			CollectionService:AddTag(npc, "Character")
 			log("Tags", "Added", npc)
+		end
+		if not CollectionService:HasTag(npc, "Enemy") then
+			CollectionService:AddTag(npc, "Enemy")
+			log("Tags", "Enemy", npc)
 		end
 	end
 end

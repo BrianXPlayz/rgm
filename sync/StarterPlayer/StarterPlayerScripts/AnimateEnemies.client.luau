@@ -290,7 +290,9 @@ function onChar(Character)
 		
 		local state = Humanoid:GetState()
 		if state == Enum.HumanoidStateType.Running or state == Enum.HumanoidStateType.RunningNoPhysics or state == Enum.HumanoidStateType.Landed then
-			
+			local speed = Character.PrimaryPart.Velocity
+			speed = vector.create(speed.X, 0, speed.Z).Magnitude
+			onRunning(speed)
 		end
 		
 		if (pose == "FreeFall" and jumpAnimTime <= 0) then

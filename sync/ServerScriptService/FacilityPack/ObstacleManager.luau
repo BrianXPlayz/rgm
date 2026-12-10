@@ -130,7 +130,7 @@ const classes = {
 		Tool = "Hammer", -- What tool is needed to clear (ignored in seismic shuffle)
 	
 		WarnTime = 2,
-		ActiveTime = 7.5,
+		ActiveTime = 12.5,
 		DamageRate = true, -- Damage is dealt PER SECOND
 		Damage = 2, -- Per second. Otherwise a 1-time decrease
 		
@@ -141,7 +141,7 @@ const classes = {
 		Tool = "Wrench",
 		
 		WarnTime = 1,
-		ActiveTime = 5,
+		ActiveTime = 8.5,
 		DamageRate = true,
 		Damage = 1,
 		
@@ -152,7 +152,7 @@ const classes = {
 		Tool = "Drill",
 		
 		WarnTime = 2.5,
-		ActiveTime = 5,
+		ActiveTime = 10,
 		DamageRate = true,
 		Damage = 1.5,
 		
@@ -163,7 +163,7 @@ const classes = {
 		Tool = "Saw",
 
 		WarnTime = 1.5,
-		ActiveTime = 10,
+		ActiveTime = 15,
 		DamageRate = true,
 		Damage = 3,
 
@@ -309,6 +309,7 @@ function module.Initiate(facility)
 			end
 
 			local total = {}
+			local enemies = {}
 			-- O(n^??????)
 			for i = 1, #triggers do
 				-- Ugly but it's the only way
@@ -317,6 +318,10 @@ function module.Initiate(facility)
 						continue -- nope
 					end
 					for _, inst in ipairs(obstacles[groupName]:GetChildren()) do
+						if inst.ClassName == "Part" then -- ENEMY spawn point
+							table.insert(enemies, inst)
+							continue
+						end
 						if inst.PrimaryPart:GetAttribute("State") and inst.PrimaryPart:GetAttribute("State") ~= "Idle" then
 							continue -- Only count inactives
 						end
@@ -328,6 +333,8 @@ function module.Initiate(facility)
 			end
 
 			total = skibidiShuffle(total)
+			enemies = skibidiShuffle(enemies)
+			
 			local count = 0
 			local remaining = 0
 			for i, inst in ipairs(total) do
@@ -353,6 +360,19 @@ function module.Initiate(facility)
 				count += 1 -- Only idle counts
 
 				if count >= math.ceil(#total * percent) then
+					break -- Done
+				end
+			end
+			
+			for i, inst in ipairs(enemies) do
+				local targetMob = fPack.EnemyManager.Spawn(inst, plr)
+				remaining += 1
+				
+				targetMob.CharacterHandler.DeathManager.Died:Once(function()
+					remaining -= 1
+				end)
+				
+				if i >= math.ceil(#enemies * percent) then
 					break -- Done
 				end
 			end

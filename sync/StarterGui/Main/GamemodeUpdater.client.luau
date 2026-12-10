@@ -756,12 +756,14 @@ function trackObstacle(inst, key)
 		
 		if showing then
 			resetTweens(contract)
+			resetTweens(expand)
 			playGroup(expand)
 			playSound(game.Workspace.Audio.Hazards.LockOn, pPart, {
 				PlaybackSpeed = beepTones[toolType]
 			})
 		else
 			resetTweens(expand)
+			resetTweens(contract)
 			playGroup(contract)
 		end
 	end

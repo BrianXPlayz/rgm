@@ -128,7 +128,6 @@ local templates: {[string]: any} = {
 	Keybinds = {
 		Stride = "MouseRightButton",
 		CameraLock = "LeftAlt",
-		Parry = "F",
 		Pause = "P",
 		OpenSettings = "RightShift",
 		Hammer = "One",
