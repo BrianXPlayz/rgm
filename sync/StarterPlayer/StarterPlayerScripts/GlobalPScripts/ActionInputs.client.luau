@@ -162,8 +162,8 @@ local lastDash = 0
 local cooldown = 1
 
 local speed = 100 -- Speed of fastfalling
-local dashSpeed = 60 -- Speed of dashing
-local redashSpeed = 85 -- Speed of redash
+local dashSpeed = 30 -- Speed of dashing
+local redashSpeed = 40 -- Speed of redash
 
 function update(old, state)
 	if state == Enum.HumanoidStateType.Freefall or state == Enum.HumanoidStateType.FallingDown then
@@ -210,6 +210,8 @@ function dash(state, override)
 		task.wait()
 	end
 	
+	local currentSpeed = (char.PrimaryPart.AssemblyLinearVelocity * vector.create(1, 0, 1)).Magnitude
+	
 	if midair == true and dodgeUsed == false and override then -- Down
 		if char.CharacterHandler.StateManager.ActionStates.CanCancel.Value == true then
 			if char.CharacterHandler.StateManager.CancelRequestClient:InvokeServer() == false then
@@ -217,7 +219,7 @@ function dash(state, override)
 			end
 		end
 		task.spawn(function()
-			char.CharacterHandler.FastFall.Trigger:FireServer(state, lastPos, true)
+			char.CharacterHandler.FastFall.Trigger:FireServer(lastPos, state, true)
 		end)
 		dodgeUsed = true
 
@@ -265,11 +267,11 @@ function dash(state, override)
 				task.cancel(bRoutine)
 			end
 			task.spawn(function()
-				char.CharacterHandler.FastFall.Trigger:FireServer(state, lastPos, false, true)
+				char.CharacterHandler.FastFall.Trigger:FireServer(lastPos, state, false, true, currentSpeed + redashSpeed)
 			end)
 		else
 			task.spawn(function()
-				char.CharacterHandler.FastFall.Trigger:FireServer(state, lastPos, false)
+				char.CharacterHandler.FastFall.Trigger:FireServer(lastPos, state, false, nil, currentSpeed + dashSpeed)
 			end)
 		end
 
@@ -283,7 +285,7 @@ function dash(state, override)
 		local attach = Instance.new("Attachment")
 		attach.Parent = char.PrimaryPart
 		bVel = Instance.new("LinearVelocity")
-		bVel.VectorVelocity = direction * (lastRedash == rTime and redashSpeed or dashSpeed)
+		bVel.VectorVelocity = direction * (currentSpeed + (lastRedash == rTime and redashSpeed or dashSpeed))
 		bVel.RelativeTo = Enum.ActuatorRelativeTo.World
 		bVel.MaxForce = 100000
 		bVel.Attachment0 = attach

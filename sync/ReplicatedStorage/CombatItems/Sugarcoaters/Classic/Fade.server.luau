@@ -15,30 +15,23 @@ if script.Parent.Parent:FindFirstChild("Humanoid") == nil then
 end
 
 local fading = false
-local fadeoutToken = nil
 
 function fadeout(instant)
 	if fading then return nil end
 	fading = true
-	local myToken = HTTPService:GenerateGUID(false)
-	fadeoutToken = myToken
-	
-	if fadeoutToken ~= myToken then return end -- Refreshed, abort destruction
 	script.Parent.ParryPerfect.CanQuery = false
 	script.Parent.ParryPerfect.CanTouch = false
 	script.Parent.ParrySour.CanQuery = false
 	task.wait(0.5)
-	if fadeoutToken ~= myToken then return end -- Refreshed during wait, abort destruction
 	script.Parent:Destroy()
 end
 
 script.Parent:WaitForChild("DestroyParry").Event:Connect(fadeout)
 
 function refresh()
+	if fading then return nil end
 	script.Parent.Success.Value = false
 	init = 0
-	fading = false
-	fadeoutToken = {} -- Invalidate any pending fadeout
 end
 script.Parent:WaitForChild("Refresh").Event:Connect(refresh)
 

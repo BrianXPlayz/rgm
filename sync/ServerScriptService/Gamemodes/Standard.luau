@@ -18,9 +18,9 @@ const baseValues = {
 }
 const enemyValues = {
 	Generic = {
-		Power = 0.035,
-		RP = 0.05,
-		Heal = 0.02
+		Power = 0.015,
+		RP = 0.025,
+		Heal = 0.01
 	}
 }
 
@@ -150,6 +150,7 @@ function module.Initiate(tracker)
 		tracker:AddPower(values.Power)
 		tracker:Damage(values.Heal * -1)
 	end
+	table.insert(connections, facility.Events.EnemyClear.Event:Connect(onKnockout))
 	
 	local function sectionClear()
 		-- receives the NEW section

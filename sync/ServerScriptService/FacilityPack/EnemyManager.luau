@@ -151,6 +151,13 @@ function module.Initiate(facility)
 		
 		local enemy = enemyPool[math.random(1, #enemyPool)]:Clone()
 		enemy:PivotTo(point.CFrame)
+		
+		for i, v in pairs(enemyInfo[actualClass].Stats) do
+			if enemy:FindFirstChild(i) then
+				enemy[i].Value = v
+			end
+		end
+		
 		enemy.Parent = facility
 
 		enemy.PrimaryPart:SetNetworkOwner(nil)
@@ -172,10 +179,22 @@ function module.Initiate(facility)
 		task.spawn(function()
 			enemy:WaitForChild("CharacterHandler"):WaitForChild("DeathManager"):WaitForChild("Died").Event:Connect(function()
 				enemies[enemy] = nil
+				
+				if enemy:FindFirstChild("CharacterHandler") then
+					local credit = enemy.CharacterHandler.DamageManager.GetLastHit:Invoke()
+					facility.Events.EnemyClear:Fire(enemy, credit and credit.Owner)
+				end
 			end)
 		end)
 		
 		return enemy
+	end
+	
+	function retState.Clear()
+		for i, v in pairs(enemies) do
+			enemies[i] = nil
+			i:Destroy()
+		end
 	end
 	
 	function retState.Update(dt)

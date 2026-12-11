@@ -337,6 +337,14 @@ function module.Initiate(facility)
 			
 			local count = 0
 			local remaining = 0
+			for i, inst in ipairs(enemies) do
+				-- Enemies don't contribute to the count anymore
+				local targetMob = fPack.EnemyManager.Spawn(inst, plr)
+
+				if i >= math.ceil(#enemies * percent) then
+					break -- Done
+				end
+			end
 			for i, inst in ipairs(total) do
 				retState.ToggleObstacle(inst, true, plr)
 				remaining += 1
@@ -360,19 +368,6 @@ function module.Initiate(facility)
 				count += 1 -- Only idle counts
 
 				if count >= math.ceil(#total * percent) then
-					break -- Done
-				end
-			end
-			
-			for i, inst in ipairs(enemies) do
-				local targetMob = fPack.EnemyManager.Spawn(inst, plr)
-				remaining += 1
-				
-				targetMob:WaitForChild("CharacterHandler").DeathManager.Died.Event:Once(function()
-					remaining -= 1
-				end)
-				
-				if i >= math.ceil(#enemies * percent) then
 					break -- Done
 				end
 			end

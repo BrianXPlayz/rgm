@@ -107,7 +107,7 @@ local gamemodes = {
 				Survival = false,
 				-- When LIMIT is present, survival = true means limit = time until success
 				-- When survival = false, is time limit until failure
-				PowerGen = 0, -- By default, w/o extra from you
+				PowerGen = 0.02, -- By default, w/o extra from you
 			},
 			{
 				Goal = 12.5,

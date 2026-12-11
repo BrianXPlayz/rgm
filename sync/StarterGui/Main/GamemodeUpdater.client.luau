@@ -151,13 +151,17 @@ function playGroup(group)
 		v:Play()
 	end
 end
-function resetTweens(group)
+function resetTweens(group, pause)
 	group = group or tweens
 	for i, v in pairs(group) do
 		if typeof(v) == "table" then
 			resetTweens(v)
 		else
-			v:Cancel()
+			if pause then
+				v:Pause()
+			else
+				v:Cancel()
+			end
 		end
 	end
 end
@@ -755,15 +759,17 @@ function trackObstacle(inst, key)
 		wPart.Bind.Visible = showing
 		
 		if showing then
-			resetTweens(contract)
-			resetTweens(expand)
-			playGroup(expand)
+			resetTweens(contract, true)
+			resetTweens(expand, true)
 			playSound(game.Workspace.Audio.Hazards.LockOn, pPart, {
 				PlaybackSpeed = beepTones[toolType]
 			})
+			task.wait()
+			playGroup(expand)
 		else
-			resetTweens(expand)
-			resetTweens(contract)
+			resetTweens(expand, true)
+			resetTweens(contract, true)
+			task.wait()
 			playGroup(contract)
 		end
 	end

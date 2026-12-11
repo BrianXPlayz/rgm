@@ -13,6 +13,8 @@ local CService = game:GetService("CollectionService")
 local rParams = RaycastParams.new()
 rParams.FilterType = Enum.RaycastFilterType.Exclude
 
+const cInfo = require(rStorage.Parent:WaitForChild("Modules"):WaitForChild("Databases"):WaitForChild("CombatInfo"))
+
 return function()
 	-- Initiate keybind
 	if plr ~= nil and plr.Parent == Players then
@@ -46,6 +48,9 @@ return function()
 	local lastDash = 0
 	local cooldown = 1
 	local dashPos = nil
+	
+	local parry = nil
+	local hitbox = nil
 
 	local a = char.Humanoid:FindFirstChild("Animator")
 	if a == nil then
@@ -117,8 +122,31 @@ return function()
 	end
 
 	local ffAttach, ffVel, dAttach, dVel
-
-	function dash(owner, pos, state, override, redash)
+	
+	local function createHitbox(aType, initSpeed)
+		if hitbox and hitbox:FindFirstChild("DisableHitbox") then
+			hitbox.DisableHitbox:Fire()
+		end
+		hitbox = cInfo:CreateEnemyHitbox(plr or char, "Player", aType, char.PrimaryPart)
+		
+		if aType == "DashAttack" then -- PARRY
+			hitbox:SetAttribute("Knockback", initSpeed)
+			hitbox:SetAttribute("Damage", initSpeed * 0.75)
+			if parry and parry.Parent ~= nil and parry.PrimaryPart.CanTouch then
+				parry.Refresh:Fire()
+			else
+				parry = rStorage.Sugarcoaters.Classic:Clone()
+				parry:PivotTo(char.PrimaryPart.CFrame)
+				parry.Parent = char
+				local weld = Instance.new("WeldConstraint")
+				weld.Part0 = parry.PrimaryPart
+				weld.Part1 = char.PrimaryPart
+				weld.Parent = parry.PrimaryPart
+			end
+		end
+	end
+	
+	function dash(owner, pos, state, override, redash, actualSpeed)
 		if pos == nil then
 			pos = char.PrimaryPart.Position
 		end
@@ -129,7 +157,10 @@ return function()
 		if state then
 			update(state)
 		end
-
+		
+		local initSpeed = actualSpeed or char.CharacterHandler.MomentumController.TempSpeed.Value
+		local rawSpeed = char.CharacterHandler.MomentumController.TempSpeed.Value
+		
 		-- Spend 10 Flow, if possible, to additionally gain iframes.
 		-- NPCs use a Flow IntValue on the character if present, otherwise skip.
 		local flowVal = nil
@@ -194,7 +225,10 @@ return function()
 				ffVel.Attachment0 = ffAttach
 				ffVel.Parent = char.PrimaryPart
 			end
-
+			
+			createHitbox("Stomp")
+			local currentHitbox = hitbox
+			
 			local originTime = 0
 			repeat
 				if char:FindFirstChild("Hitstop") and char.Hitstop.Value > 0 then
@@ -208,6 +242,8 @@ return function()
 				ffAttach:Destroy()
 			end
 			fall:Stop(0.3)
+			
+			currentHitbox.DisableHitbox:Fire()
 
 			particles.Enabled = false
 			task.wait(0.25)
@@ -260,6 +296,8 @@ return function()
 			weld.Parent = pClone
 			weld.Part0 = pClone
 			weld.Part1 = char.PrimaryPart
+			
+			local init = char.CharacterHandler.MomentumController.TempSpeed.Value
 
 			char.CharacterHandler.StateManager.SetState:Fire("Dash")
 			if intangible then
@@ -286,13 +324,11 @@ return function()
 				end)
 			end
 
-			local init = char.CharacterHandler.MomentumController.TempSpeed.Value
-
 			-- Ground dodge LinearVelocity. Stored in activeDVel/activeDAttach so a
 			-- subsequent redash can destroy it before it expires naturally.
 			local dAttach, dVel
 			if plr == nil then
-				local dashSpeed = redash and 85 or 60
+				local dashSpeed = actualSpeed
 				dAttach = Instance.new("Attachment")
 				dAttach.Parent = char.PrimaryPart
 				dVel = Instance.new("LinearVelocity")
@@ -307,6 +343,9 @@ return function()
 
 			local anim2 = dodge
 			anim2:Play(0.05, 5)
+
+			createHitbox("DashAttack", initSpeed)
+			local currentHitbox = hitbox
 
 			local originTime = 0
 			repeat
@@ -324,10 +363,12 @@ return function()
 				activeDAttach = nil
 			end
 			if rFlag == false then
-				char.CharacterHandler.MomentumController.ReduceSpeed:Fire(init, 0.4)
+				char.CharacterHandler.MomentumController.ReduceSpeed:Fire(math.max(32, 32 + (rawSpeed - 32) * 0.5), 0.4)
 			end
 			rFlag = false
 			anim2:Stop(0.1)
+			
+			currentHitbox.DisableHitbox:Fire()
 
 			particles.Enabled = false
 			task.wait(0.25)
@@ -363,6 +404,7 @@ return function()
 				-- AND the NPC has enough Flow (mirrors the >= 25 check in ActionInputs).
 				local canRedash = (sinceLastDash <= REDASH_WINDOW and sinceLastRedash >= npcCooldown)
 				local canDodge = (sinceLastDash >= npcCooldown)
+				local initSpeed = char.CharacterHandler.MomentumController.TempSpeed.Value
 
 				if canRedash and char.Flow.Value >= 25 then
 					-- Sync lastDash so dash()'s internal rFlag calculation is correct.
@@ -370,10 +412,10 @@ return function()
 					-- Only npcLastRedash advances; npcLastDash stays as the original
 					-- dodge time so the window check expires correctly next call.
 					npcLastRedash = now
-					dash(char, nil, nil, override, true)
+					dash(char, nil, nil, override, true, initSpeed + 40)
 				elseif canDodge then
 					npcLastDash = now
-					dash(char, nil, nil, override, false)
+					dash(char, nil, nil, override, false, initSpeed + 30)
 				end
 			end
 		end

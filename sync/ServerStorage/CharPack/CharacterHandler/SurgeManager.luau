@@ -238,21 +238,4 @@ return function()
 	end
 
 	script.Popup.Event:Connect(sendPopup)
-
-	-- CHAIN/STREAK TRACKING
-	function onHit(obj)
-		if script.Enabled.Value == false then
-			return
-		end
-		
-		if obj.Lethal == true then
-			plr.Streak.Value = plr.Streak.Value + 1
-		end
-		if obj.Damage > 0 then
-			plr.Chain.Value = plr.Chain.Value + 1
-		end
-	end
-
-	char:WaitForChild("CharacterHandler"):WaitForChild("DamageManager"):WaitForChild("CreditDamage").Event:Connect(onHit)
-
 end

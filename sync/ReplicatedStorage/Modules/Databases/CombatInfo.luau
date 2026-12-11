@@ -3,6 +3,43 @@ local module = {}
 local Players = game:GetService("Players")
 
 const enemies = {
+	Player = {
+		Name = "Player",
+		Stats = {},
+		Attacks = {
+			DashAttack = {
+				Name = "Dash Attack",
+				Description = "Exactly what it says.",
+				Tier = 0,
+				Cooldown = 1,
+
+				Stats = {
+					Hitstun = {0.5},
+					Size = {vector.create(7, 7, 5)},
+					Transparency = {0.5}
+				},
+			},
+			Uppercut = {
+				
+			},
+			Stomp = {
+				Name = "Stomp Attack",
+				Description = "Exactly what it says.",
+				Tier = 0,
+				Cooldown = 1,
+
+				Stats = {
+					Damage = {35},
+					Knockback = {100},
+					KnockbackAngle = {-70},
+					Hitstun = {0.5},
+					Size = {vector.create(8, 5, 8)},
+					Offset = {vector.zero},
+					Transparency = {0.5}
+				},
+			}
+		}
+	},
 	Generic = {
 		Name = "BCI Raider",
 		Description = "Regular dude. For some reason none of their gear is working, so a few good hits should do it.",
@@ -13,6 +50,9 @@ const enemies = {
 			HomingRange = 100,
 			AttackRange = 50,
 			Wallhack = false,
+			
+			Health = 50,
+			MaxHealth = 50,
 		},
 		Pathfinding = {
 			
@@ -28,8 +68,8 @@ const enemies = {
 					{Startup = 15, Attacking = 5, Recovery = 30}
 				},
 				Stats = {
-					Damage = 25,
-					Knockback = 40,
+					Damage = {25},
+					Knockback = {40},
 				},
 				-- Effects = {}
 				-- HitObjects = {}
