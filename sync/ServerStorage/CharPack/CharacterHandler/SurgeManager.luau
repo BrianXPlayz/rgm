@@ -18,6 +18,10 @@ return function()
 
 	local flowPassiveMult = 0.5
 	local flowBonusMult = 0.35 -- From damage doing, etc
+	
+	local currentBracket = {
+		Heal = 0.02, Speed = 0.02, Jump = 0 -- P
+	}
 	-- Rates end
 
 	-- Base values
@@ -128,7 +132,6 @@ return function()
 			end
 
 			if humanoid ~= nil then -- Now, apply effects based on Surge
-			--[[
 			if humanoid:GetState() ~= Enum.HumanoidStateType.Dead then
 				if char:FindFirstChild("HealthBars") then
 					if char.StaminaBars.Value > 0 then
@@ -144,7 +147,6 @@ return function()
 				plr.Surge.Value = 0
 				plr.Flow.Value = 100
 			end
-			]]
 			else
 				plr.Surge.Value = 0
 				plr.Flow.Value = 100
@@ -226,14 +228,8 @@ return function()
 			return
 		end
 		
-		if addChain == nil then
-			addChain = false
-		end
-		if addChain == true then
-			plr.Chain.Value = plr.Chain.Value + 1
-		end
 		if plr.ClassName == "Player" then
-			rStorage.Events.Style.Popup:FireClient(plr, text, color, addChain)
+			rStorage.Events.Style.Popup:FireClient(plr, text, color)
 		end
 	end
 

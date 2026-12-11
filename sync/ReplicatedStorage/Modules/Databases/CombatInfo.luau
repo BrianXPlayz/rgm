@@ -68,14 +68,16 @@ const enemies = {
 				Name = "Rushdown",
 				Description = "Exactly what it says. Does pitiful damage.",
 				Tier = 0,
-				Cooldown = 1,
+				Cooldown = 2,
 				
 				Frames = {
-					{Startup = 15, Attacking = 10, Recovery = 30}
+					{Startup = 30, Attacking = 10, Recovery = 30}
 				},
 				Stats = {
 					Damage = {12.5},
 					Knockback = {40},
+					Hitstun = {0}, -- intentional
+					MercyTime = {0.2},
 				},
 				-- Effects = {}
 				-- HitObjects = {}

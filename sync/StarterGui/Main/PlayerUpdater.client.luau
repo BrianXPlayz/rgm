@@ -41,16 +41,15 @@ function onChar(c)
 	char = c
 	local lastHealth = math.huge
 	local function updateHealth()
-		if not char:FindFirstChild("Health") or char.Health.ClassName ~= "NumberValue" then return end
-
-		info.HealthBar.Text.Text = tostring(math.round(char.Health.Value))
-		info.HealthBar.Value.Size = UDim2.fromScale(char.Health.Value / char.MaxHealth.Value, 1)
+		info.HealthBar.Text.Text = tostring(math.round(char.Humanoid.Health))
+		info.HealthBar.Value.Size = UDim2.fromScale(char.Humanoid.Health / char.Humanoid.MaxHealth, 1)
 	end
 
 	-- Wait for children
 	local function onChild(child)
-		if child.Name == "Health" or child.Name == "MaxHealth" then
-			child.Changed:Connect(updateHealth)
+		if child.Name == "Humanoid" then
+			child:GetPropertyChangedSignal("Health"):Connect(updateHealth)
+			child:GetPropertyChangedSignal("MaxHealth"):Connect(updateHealth)
 			updateHealth()
 		end
 	end

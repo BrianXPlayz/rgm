@@ -289,6 +289,7 @@ return function()
 			if direction.Magnitude > 0 then
 				pClone.CFrame = CFrame.new(char.PrimaryPart.Position, char.PrimaryPart.Position + direction)
 			else
+				initSpeed = 0
 				pClone.CFrame = char.PrimaryPart.CFrame
 			end
 			pClone.Parent = char

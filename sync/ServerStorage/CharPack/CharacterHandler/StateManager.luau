@@ -498,6 +498,10 @@ return function()
 	end
 
 	function hitstun(stunTime, typeOf, info)
+		if stunTime == 0 then
+			return nil
+		end
+		
 		reloadAnims()
 		
 		local noScale = info.Hitbox and info.Hitbox:GetAttribute("NoHitstunScaling")
@@ -744,7 +748,7 @@ return function()
 		kbForce.VectorVelocity = vecto
 
 		local originTime = os.clock()
-		local hitstunFlag = (magnitude >= cValues.HitstunThreshold and hitTeam ~= char.HitTeam.Value)
+		local hitstunFlag = (magnitude >= cValues.HitstunThreshold and hitTeam ~= char.HitTeam.Value and stunTime > 0)
 		
 		if hitstunFlag then
 			-- Hitstun time!

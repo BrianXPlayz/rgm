@@ -130,12 +130,6 @@ function onTouch(hit)
 						char.CharacterHandler.SurgeManager.AddSurge:Fire(30 + hit:GetAttribute("Damage")/3)
 						char.CharacterHandler.SurgeManager.Popup:Fire("<b>+ PERFECT Parry! (Melee)</b>", Color3.new(0, 1, 0), true)
 					end
-					
-					local theTarget = hit.Owner.Value
-					if theTarget and theTarget.Parent == game:GetService("Players") then
-						theTarget = theTarget.Character
-					end
-					hit.DisableHitbox:Fire()
 				end
 				char.CharacterHandler.EffectsManager.Clear:Fire("Stun")
 			else -- SOUR parry
@@ -155,6 +149,18 @@ function onTouch(hit)
 				char.CharacterHandler.EffectsManager.Clear:Fire("Stun")
 			end
 		end
+		
+		local theTarget = hit.Owner.Value
+		if theTarget and theTarget.Parent == game:GetService("Players") then
+			theTarget = theTarget.Character
+		end
+		hit.DisableHitbox:Fire()
+
+		char.Hitstop.Value = math.max(1/3, char.Hitstop.Value)
+		if theTarget then
+			theTarget.Hitstop.Value = math.max(1/3, char.Hitstop.Value)
+		end
+		
 		if hit.Owner.Value == plr then
 			repeat
 				task.wait()

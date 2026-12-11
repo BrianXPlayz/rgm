@@ -20,13 +20,36 @@ local cancelWait = require(rStorage.Modules.CancelWait)
 const Audio = game.Workspace:WaitForChild("Audio")
 local cItems = rStorage:WaitForChild("CombatItems")
 local eFolder = sStorage:WaitForChild("NPCs")
+const warnings = {
+	Red = {
+		Color = Color3.new(1, 0, 0),
+		Sound = Audio.Attacks.RedPing
+	},
+	Blue = {
+		Color = Color3.new(0, 1, 1),
+		Sound = Audio.Attacks.BluePing
+	}
+}
 
+-- Helpers
 function fCancelWait(inst, attack, state)
 	cancelWait(inst,
 		enemyInfo[inst:GetAttribute("MobClass")].Attacks[attack].Frames[1][state] / 60,
 		state
 	)
 	return (inst:FindFirstChild("CharacterState") and inst.CharacterState.Value == state)
+end
+function attackWarn(parent: Instance, color: string)
+	task.spawn(function()
+		parent.AttackWarn.Color = ColorSequence.new(warnings[color].Color)
+		parent.AttackWarn:Emit(1)
+		
+		local s = warnings[color].Sound:Clone()
+		s.Parent = parent
+		s:Play()
+		task.wait(s.TimeLength)
+		s:Destroy()
+	end)
 end
 
 -- Enemy logics
@@ -56,7 +79,7 @@ local enemySteps = {
 			info.Cooldowns = enemyModule:GetEnemyCooldowns("Generic")
 			info.LastUsed = {}
 			for i, v in pairs(info.Cooldowns) do
-				info.LastUsed[i] = 0
+				info.LastUsed[i] = os.clock()
 			end
 		end
 		
@@ -140,8 +163,8 @@ local enemySteps = {
 				info.LastUsed.Basic = os.clock()
 
 				-- Basic attack.
-				inst.Head.AttackWarn:Emit(1)
 				inst.CharacterHandler.StateManager.SetState:Fire("Startup")
+				attackWarn(inst.Head, "Blue")
 				local proceed = fCancelWait(inst, "Basic", "Startup")
 				if not proceed then
 					return -- No cleanup here
@@ -160,7 +183,7 @@ local enemySteps = {
 					rayParams
 				)
 				local hitbox = enemyModule:CreateEnemyHitbox(inst, "Generic", "Basic", inst.PrimaryPart)
-				ts:Create(inst.PrimaryPart, TweenInfo.new(0.1, Enum.EasingStyle.Quint), {
+				ts:Create(inst.PrimaryPart, TweenInfo.new(0.2, Enum.EasingStyle.Sine), {
 					CFrame = CFrame.new(
 						(raycast and raycast.Position or info.Target.PrimaryPart.Position),
 						(raycast and raycast.Position or info.Target.PrimaryPart.Position) + (dist * vector.create(1, 0, 1))

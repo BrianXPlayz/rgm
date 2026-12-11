@@ -32,7 +32,7 @@ local data = {
 	
 	MinHitstop = 0.05,
 	MaxHitstop = 0.25,
-	HitstopMultiplier = 1 / 5, -- 1 frame of hitstop per 5 frames of hitstun
+	HitstopMultiplier = 1 / 4, -- 1 frame of hitstop per 5 frames of hitstun
 	
 	HealthTypes = {
 		"Health", "Block", "Stamina"

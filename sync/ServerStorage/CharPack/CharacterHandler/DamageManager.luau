@@ -310,7 +310,7 @@ return function()
 				loader.SurgeManager.SetSurge:Fire(0)
 				loader.SurgeManager.Enabled.Value = false
 			else
-				loader.SurgeManager.RemoveSurge:Fire(recordeddamage)
+				loader.SurgeManager.RemoveSurge:Fire(recordeddamage * 0.5)
 			end
 
 			if char.Humanoid.Health / char.Humanoid.MaxHealth > 0.2 and (char.Humanoid.Health - recordeddamage) / char.Humanoid.MaxHealth <= 0.2 then -- DANGER popup
@@ -557,7 +557,7 @@ return function()
 
 	function creditDamage(obj)
 		if loader:FindFirstChild("SurgeManager") then
-			local value = obj.Damage * 0.45
+			local value = obj.Damage * 0.1
 			if obj.State == "Startup" then
 				loader.SurgeManager.Popup:Fire("<b>+ COUNTER!</b>", Color3.new(1, 0, 0))
 				value *= 2.5
