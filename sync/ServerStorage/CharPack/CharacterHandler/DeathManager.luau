@@ -1,10 +1,11 @@
+local fired = false
 function onDeath()
+	if fired then return end
 	if script.Parent.Parent:FindFirstChild("Humanoid") == nil then
 		return -- No humanoid, no death
 	end
-	if script.Parent.Parent:FindFirstChild("Attacks") then
-		script.Parent.Parent.Attacks:Destroy() -- Stops attacks
-	end
+	fired = true
+	
 	if script.Parent.Parent.PrimaryPart then
 		script.Parent.Parent.PrimaryPart:SetNetworkOwner(nil)
 	end

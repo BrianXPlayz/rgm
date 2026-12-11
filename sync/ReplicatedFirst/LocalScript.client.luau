@@ -8,7 +8,6 @@ local gui = script.Loading
 gui.Parent = plr.PlayerGui
 
 local fadeIn = ts:Create(gui.Fade, TweenInfo.new(1), {BackgroundTransparency = 0})
-local fadeOut = ts:Create(gui.Fade, TweenInfo.new(1), {BackgroundTransparency = 1})
 
 function toggleReset(toggleto)
 	repeat 
@@ -92,7 +91,7 @@ if connect then
 end
 
 gui.Frame.Content.Heading.Text = "All done!"
-fadeOut:Play()
+fadeIn:Play()
 task.wait(2)
 gui.Frame.Visible = false
 plr.PlayerGui.TitleScreen.TitleManager.Start:Fire()

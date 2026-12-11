@@ -22,7 +22,7 @@ return function()
 
 	-- Base values
 	local baseWalk = 16
-	local baseJP = 31
+	local baseJP = 38
 
 	local last = os.clock()
 	local diff = 0

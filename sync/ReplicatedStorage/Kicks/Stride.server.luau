@@ -179,10 +179,6 @@ function onHold()
 		
 		slideVel.PlaneVelocity *= (brakeDecay ^ (brake * dt))
 		
-		if char.Humanoid.MoveDirection.Magnitude <= 0.01 then
-			return -- No movement, no steering
-		end
-		
 		-- Deadzone 10 deg
 		if math.abs(angle) <= 10 or (math.abs(angle - 180) <= 20 or math.abs(angle + 180) <= 20) then
 			return
@@ -192,7 +188,7 @@ function onHold()
 		end
 		
 		-- Turn rate: 180 deg/sec
-		angle = (angle / math.abs(angle)) * 180 * dt
+		angle = (angle / math.abs(angle)) * 180 * dt * -1
 		if backFlag then
 			angle *= 0.5
 		end

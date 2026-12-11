@@ -16,7 +16,9 @@ const enemies = {
 				Stats = {
 					Hitstun = {0.5},
 					Size = {vector.create(7, 7, 5)},
-					Transparency = {0.5}
+					Transparency = {0.5},
+					Sound = {"rbxassetid://110024396934410"},
+					PitchCorrection = {false},
 				},
 			},
 			Uppercut = {
@@ -30,12 +32,15 @@ const enemies = {
 
 				Stats = {
 					Damage = {35},
-					Knockback = {100},
-					KnockbackAngle = {-70},
+					Knockback = {50},
+					KnockbackAngle = {-20},
+					KnockbackDirectionFixed = {false},
 					Hitstun = {0.5},
 					Size = {vector.create(8, 5, 8)},
 					Offset = {vector.zero},
-					Transparency = {0.5}
+					Transparency = {0.5},
+					Sound = {"rbxassetid://114637695466966"},
+					PitchCorrection = {false},
 				},
 			}
 		}
@@ -50,6 +55,7 @@ const enemies = {
 			HomingRange = 100,
 			AttackRange = 50,
 			Wallhack = false,
+			Reach = 5,
 			
 			Health = 50,
 			MaxHealth = 50,
@@ -65,10 +71,10 @@ const enemies = {
 				Cooldown = 1,
 				
 				Frames = {
-					{Startup = 15, Attacking = 5, Recovery = 30}
+					{Startup = 15, Attacking = 10, Recovery = 30}
 				},
 				Stats = {
-					Damage = {25},
+					Damage = {12.5},
 					Knockback = {40},
 				},
 				-- Effects = {}

@@ -7,22 +7,39 @@ const sScriptService = game:GetService("ServerScriptService")
 const events = rStorage:WaitForChild("Events")
 const CollectionService = game:GetService("CollectionService")
 const PathfindingService = game:GetService("PathfindingService")
+const ts = game:GetService("TweenService")
 
 const Scorer = require(sScriptService:WaitForChild("Scorer"))
 local link = Scorer:GetLink()
 
 const enemyModule = require(rStorage:WaitForChild("Modules"):WaitForChild("Databases"):WaitForChild("CombatInfo"))
 const enemyInfo = enemyModule:GetEnemyInfo()
+local cancelWait = require(rStorage.Modules.CancelWait)
 
 -- Storages
 const Audio = game.Workspace:WaitForChild("Audio")
 local cItems = rStorage:WaitForChild("CombatItems")
 local eFolder = sStorage:WaitForChild("NPCs")
 
--- Helpers
-
+function fCancelWait(inst, attack, state)
+	cancelWait(inst,
+		enemyInfo[inst:GetAttribute("MobClass")].Attacks[attack].Frames[1][state] / 60,
+		state
+	)
+	return (inst:FindFirstChild("CharacterState") and inst.CharacterState.Value == state)
+end
 
 -- Enemy logics
+local rayParams = RaycastParams.new()
+rayParams.FilterType = Enum.RaycastFilterType.Exclude
+rayParams.FilterDescendantsInstances = CollectionService:GetTagged("Enemy")
+
+function updateParams()
+	rayParams.FilterDescendantsInstances = CollectionService:GetTagged("Enemy")
+end
+CollectionService:GetInstanceAddedSignal("Enemy"):Connect(updateParams)
+CollectionService:GetInstanceRemovedSignal("Enemy"):Connect(updateParams)
+
 local enemySteps = {
 	["Generic"] = function(inst, info)
 		-- Aggressively home in on the target. When in range, do an attack.
@@ -110,9 +127,58 @@ local enemySteps = {
 		end
 		
 		-- Attack checks
-		if os.clock() - info.LastUsed.Basic >= info.Cooldowns.Basic then
-			-- Basic attack.
-			
+		if inst.CharacterHandler.StateManager.ActionStates.CanAttack.Value then
+			-- Check for line of sight
+			local dist = (info.Target.PrimaryPart.Position - inst.PrimaryPart.Position)
+			local raycast = game.Workspace:Raycast(
+				inst.PrimaryPart.Position,
+				dist,
+				rayParams
+			)
+			local lineOfSight = enemyInfo.Generic.Stats.Wallhack or not raycast or raycast.Instance.Parent == info.Target
+			if lineOfSight and dist.Magnitude <= enemyInfo.Generic.Stats.HomingRange and os.clock() - info.LastUsed.Basic >= info.Cooldowns.Basic then
+				info.LastUsed.Basic = os.clock()
+
+				-- Basic attack.
+				inst.Head.AttackWarn:Emit(1)
+				inst.CharacterHandler.StateManager.SetState:Fire("Startup")
+				local proceed = fCancelWait(inst, "Basic", "Startup")
+				if not proceed then
+					return -- No cleanup here
+				end
+
+				-- Attack
+				dist = (info.Target.PrimaryPart.Position - inst.PrimaryPart.Position)
+				inst.CharacterHandler.StateManager.SetState:Fire("Attacking")
+				inst:PivotTo(CFrame.new(
+					inst.PrimaryPart.Position,
+					inst.PrimaryPart.Position + (dist * vector.create(1, 0, 1))
+				))
+				local raycast = game.Workspace:Raycast(
+					inst.PrimaryPart.Position,
+					dist,
+					rayParams
+				)
+				local hitbox = enemyModule:CreateEnemyHitbox(inst, "Generic", "Basic", inst.PrimaryPart)
+				ts:Create(inst.PrimaryPart, TweenInfo.new(0.1, Enum.EasingStyle.Quint), {
+					CFrame = CFrame.new(
+						(raycast and raycast.Position or info.Target.PrimaryPart.Position),
+						(raycast and raycast.Position or info.Target.PrimaryPart.Position) + (dist * vector.create(1, 0, 1))
+					) * CFrame.new(0, 0, 1.5)
+				}):Play()
+				local proceed = fCancelWait(inst, "Basic", "Attacking")
+				hitbox.DisableHitbox:Fire()
+				if not proceed then
+					return -- No cleanup here
+				end
+				
+				inst.CharacterHandler.StateManager.SetState:Fire("Recovery")
+				local proceed = fCancelWait(inst, "Basic", "Recovery")
+				if not proceed then
+					return -- No cleanup here
+				end
+				inst.CharacterHandler.StateManager.SetState:Fire("Idle")
+			end
 		end
 	end,
 }
@@ -182,7 +248,7 @@ function module.Initiate(facility)
 				
 				if enemy:FindFirstChild("CharacterHandler") then
 					local credit = enemy.CharacterHandler.DamageManager.GetLastHit:Invoke()
-					facility.Events.EnemyClear:Fire(enemy, credit and credit.Owner)
+					facility.Events.EnemyClear:Fire(enemy, credit and credit.owner)
 				end
 			end)
 		end)
