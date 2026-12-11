@@ -300,9 +300,9 @@ return function()
 					kaboom += (box.AssemblyLinearVelocity * box:GetAttribute("KnockbackPartVelPercent"))
 				end
 				
-				stateManager.Knockback:Fire(kaboom.LookVector, box:GetAttribute("Knockback"), box.HitTeam.Value, stunTime, box:GetAttribute("NoHitstunScaling"))
+				stateManager.Knockback:Fire(kaboom.LookVector, box:GetAttribute("Knockback"), box.HitTeam.Value, stunTime, obj)
 			elseif stunTime then
-				stateManager.Hitstun:Fire(stunTime, "Hitstun", box:GetAttribute("NoHitstunScaling"))
+				stateManager.Hitstun:Fire(stunTime, "Hitstun", obj)
 			end
 		end
 		if loader:FindFirstChild("SurgeManager") then
@@ -337,16 +337,6 @@ return function()
 		if obj.Owner ~= nil then -- There is an owner to credit
 			if obj.Owner.Parent == game:GetService("Players") then -- Owner is a player
 				obj.Owner.Character.CharacterHandler.DamageManager.CreditDamage:Fire(obj)
-				if plr == nil and char:GetAttribute("Immobile") ~= true and char.PrimaryPart and char.PrimaryPart.Anchored == false then -- Character is an NPC
-					task.spawn(function()
-						local connect = game:GetService("RunService").Heartbeat:Connect(function()
-							char.Archivable = true
-							char.PrimaryPart:SetNetworkOwner(obj.Owner)
-						end)
-						task.wait(0.1)
-						connect:Disconnect()
-					end)
-				end
 			else -- Owner is an NPC
 				if obj.Owner:FindFirstChild("CharacterHandler") ~= nil then
 					obj.Owner.CharacterHandler.DamageManager.CreditDamage:Fire(obj)

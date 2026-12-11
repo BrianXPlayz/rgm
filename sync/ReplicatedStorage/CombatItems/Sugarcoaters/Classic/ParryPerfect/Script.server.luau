@@ -4,7 +4,7 @@ local buff = require(game:GetService("ReplicatedStorage").Modules.Buffers)
 local iInfo = require(game:GetService("ReplicatedStorage").Modules.Databases.CombatInfo)
 
 local plr = game:GetService("Players"):GetPlayerFromCharacter(char)
-local start = os.clock()
+local start = 0
 local secondPos = nil
 
 const EFFECT_RADIUS = 2
@@ -70,7 +70,7 @@ function effects(perf, inst)
 end
 
 function refresh()
-	start = os.clock()
+	start = 0
 end
 script.Parent.Parent.Refresh.Event:Connect(refresh)
 
@@ -87,7 +87,7 @@ function onTouch(hit)
 					perfFlag = true
 				end
 			else -- Melee
-				if os.clock() - start <= (0.15) then -- Perfect
+				if start <= (0.15) then -- Perfect
 					perfFlag = true
 				end
 			end
@@ -165,10 +165,15 @@ function onTouch(hit)
 	db[hit] = nil
 end
 
-function update()
+function update(dt)
 	if script.Parent.CanTouch == false then
 		return nil
 	end
+	
+	if char:FindFirstChild("Hitstop") and char.Hitstop.Value <= 0 then
+		start += dt
+	end
+	
 	local parts = game.Workspace:GetPartBoundsInRadius(script.Parent.Position, script.Parent.Size.X/2)
 	for i = 1, #parts do
 		if parts[i]:GetAttributes()["Parryable"] then

@@ -180,7 +180,7 @@ function module.Initiate(facility)
 	
 	function retState.Update(dt)
 		for i, v in pairs(enemies) do
-			if v:FindFirstChild("Hitstop") and v.Hitstop.Value == true then
+			if i:FindFirstChild("Hitstop") and i.Hitstop.Value > 0 then
 				continue -- do nothin
 			end
 			task.spawn(v.Step, i, v.Info)

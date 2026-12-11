@@ -80,82 +80,11 @@ return function()
 
 	local checked = {}
 
-	function update(sta)
-		if char:FindFirstChild("Airborne") and char.Airborne.Value == true then
-			midair = true
-		elseif midair == true then
-			midair = false
-			dodgeUsed = false
-			if plr ~= nil and plr.Parent == Players then
-				kbEvents.UpdateProperty:FireClient(plr, "Fast Fall", "Ready", true)
-			end
-			if string.find(char.CharacterState.Value, "Fall") ~= nil then
-				char.CharacterHandler.StateManager.SetState:Fire("Idle")
-			end
-		else
-			if string.find(char.CharacterState.Value, "Fall") ~= nil then
-				char.CharacterHandler.StateManager.SetState:Fire("Idle")
-			end
-		end
-		
-		-- GRAZE/PDODGE BAHAVIOR
-		if char:FindFirstChild("Hitstop") and char.Hitstop.Value > 0 then
-			return
-		end
-		
-		local vel = char.PrimaryPart.AssemblyLinearVelocity
-		if loader:FindFirstChild("SurgeManager") and vel.Magnitude > 1 then
-			local PartsInRadius = nil
-			local isPerf = (char.CharacterState.Value == "Fall" or char.CharacterState.Value == "Dash")
-			
-			if dashPos and isPerf then
-				PartsInRadius = game.Workspace:GetPartBoundsInRadius(dashPos, 8)
-			else
-				PartsInRadius = game.Workspace:GetPartBoundsInRadius(char.PrimaryPart.Position, 8)
-			end
-			
-			for _, part in pairs(PartsInRadius) do
-				if not checked[part] and (CService:HasTag(part, "Bullet") or CService:HasTag(part, "Hitbox")) then
-					task.spawn(function()
-						task.wait(part:GetAttribute("MercyTime") + 0.2)
-						if part:FindFirstChild("HitTeam") == nil or part.HitTeam.Value == char.HitTeam.Value or checked[part] or part.CanQuery == false or table.find(part.GetHits:Invoke(), char) then
-							return -- Already hit or blocked
-						end
-
-						checked[part] = true
-						-- stand in vfx/sfx
-						local value = 5
-						if part:GetAttribute("Speed") then
-							value += part:GetAttribute("Speed") / 10
-						else
-							value += part:GetAttribute("Damage") / 2.5
-						end
-						playSound(script.Graze.Normal)
-						if isPerf then -- Perfect dodge!
-							char.CharacterHandler.SurgeManager.Popup:Fire("<b>+ Perfect Dodge!</b>", Color3.new(0, 1, 1), true)
-							value *= 1.5
-							playSound(script.Graze.Perfect)
-							gPart.Center.Perfect:Emit(1)
-						else
-							char.CharacterHandler.SurgeManager.Popup:Fire("+ Graze!", Color3.new(0.8, 1, 1), true)
-							gPart.Center.Normal:Emit(1)
-						end
-						char.CharacterHandler.SurgeManager.AddSurge:Fire(value)
-						task.wait(part:GetAttribute("Debounce"))
-						checked[part] = nil -- multigraze is OK
-					end)
-				end
-			end
-		end
-	end
-
-	game:GetService("RunService").Heartbeat:Connect(update)
-
 	function wb(p)
 		if plr ~= p then
 			return nil
 		end
-		if lastDash - os.clock() >= 1 then
+		if os.clock() - lastDash >= 1 then
 			return nil -- Illegitimate request
 		end
 		char.CharacterHandler.SurgeManager.AddSurge:Fire(50)
@@ -193,6 +122,10 @@ return function()
 		if pos == nil then
 			pos = char.PrimaryPart.Position
 		end
+		while char.Hitstop.Value > 0 do
+			task.wait()
+		end
+		
 		if state then
 			update(state)
 		end
@@ -262,7 +195,14 @@ return function()
 				ffVel.Parent = char.PrimaryPart
 			end
 
-			task.wait(1/6)
+			local originTime = 0
+			repeat
+				if char:FindFirstChild("Hitstop") and char.Hitstop.Value > 0 then
+					task.wait()
+				else
+					originTime += task.wait()
+				end
+			until originTime >= 1/6
 			if plr == nil then
 				ffVel:Destroy()
 				ffAttach:Destroy()
@@ -368,10 +308,14 @@ return function()
 			local anim2 = dodge
 			anim2:Play(0.05, 5)
 
-			local origin = os.clock()
+			local originTime = 0
 			repeat
-				task.wait()
-			until rFlag or os.clock() - origin >= 1/6
+				if char:FindFirstChild("Hitstop") and char.Hitstop.Value > 0 then
+					task.wait()
+				else
+					originTime += task.wait()
+				end
+			until rFlag or originTime >= 1/6
 			-- Only destroy if a redash hasn't already claimed and replaced it.
 			if activeDVel == dVel and dVel then
 				dVel:Destroy()
@@ -443,4 +387,75 @@ return function()
 			end
 		end)
 	end
+	
+	function update(sta)
+		if char:FindFirstChild("Airborne") and char.Airborne.Value == true then
+			midair = true
+		elseif midair == true then
+			midair = false
+			dodgeUsed = false
+			if plr ~= nil and plr.Parent == Players then
+				kbEvents.UpdateProperty:FireClient(plr, "Fast Fall", "Ready", true)
+			end
+			if string.find(char.CharacterState.Value, "Fall") ~= nil then
+				char.CharacterHandler.StateManager.SetState:Fire("Idle")
+			end
+		else
+			if string.find(char.CharacterState.Value, "Fall") ~= nil then
+				char.CharacterHandler.StateManager.SetState:Fire("Idle")
+			end
+		end
+
+		-- GRAZE/PDODGE BAHAVIOR
+		if char:FindFirstChild("Hitstop") and char.Hitstop.Value > 0 then
+			return
+		end
+
+		local vel = char.PrimaryPart.AssemblyLinearVelocity
+		if loader:FindFirstChild("SurgeManager") and vel.Magnitude > 1 then
+			local PartsInRadius = nil
+			local isPerf = (char.CharacterState.Value == "Fall" or char.CharacterState.Value == "Dash")
+
+			if dashPos and isPerf then
+				PartsInRadius = game.Workspace:GetPartBoundsInRadius(dashPos, 8)
+			else
+				PartsInRadius = game.Workspace:GetPartBoundsInRadius(char.PrimaryPart.Position, 8)
+			end
+
+			for _, part in pairs(PartsInRadius) do
+				if not checked[part] and (CService:HasTag(part, "Bullet") or CService:HasTag(part, "Hitbox")) then
+					task.spawn(function()
+						task.wait(part:GetAttribute("MercyTime") + 0.2)
+						if part:FindFirstChild("HitTeam") == nil or part.HitTeam.Value == char.HitTeam.Value or checked[part] or part.CanQuery == false or table.find(part.GetHits:Invoke(), char) then
+							return -- Already hit or blocked
+						end
+
+						checked[part] = true
+						-- stand in vfx/sfx
+						local value = 5
+						if part:GetAttribute("Speed") then
+							value += part:GetAttribute("Speed") / 10
+						else
+							value += part:GetAttribute("Damage") / 2.5
+						end
+						playSound(script.Graze.Normal)
+						if isPerf then -- Perfect dodge!
+							char.CharacterHandler.SurgeManager.Popup:Fire("<b>+ Perfect Dodge!</b>", Color3.new(0, 1, 1), true)
+							value *= 1.5
+							playSound(script.Graze.Perfect)
+							gPart.Center.Perfect:Emit(1)
+						else
+							char.CharacterHandler.SurgeManager.Popup:Fire("+ Graze!", Color3.new(0.8, 1, 1), true)
+							gPart.Center.Normal:Emit(1)
+						end
+						char.CharacterHandler.SurgeManager.AddSurge:Fire(value)
+						task.wait(part:GetAttribute("Debounce"))
+						checked[part] = nil -- multigraze is OK
+					end)
+				end
+			end
+		end
+	end
+
+	game:GetService("RunService").Heartbeat:Connect(update)
 end

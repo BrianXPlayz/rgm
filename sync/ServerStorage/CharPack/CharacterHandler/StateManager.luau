@@ -10,6 +10,8 @@ return function()
 
 	local rStorage = game:GetService("ReplicatedStorage")
 	local sStorage = game:GetService("ServerStorage")
+	local cService = game:GetService("CollectionService")
+	local Players = game:GetService("Players")
 	local DSHandler = require(rStorage.DataStoreHandler)
 	local cValues = require(rStorage.Modules.ValueTables):GetValue()
 	local cancelWait = require(rStorage.Modules.CancelWait)
@@ -495,9 +497,11 @@ return function()
 		return cancel(target or "Idle")
 	end
 
-	function hitstun(stunTime, typeOf, noScale)
+	function hitstun(stunTime, typeOf, info)
 		reloadAnims()
-
+		
+		local noScale = info.Hitbox and info.Hitbox:GetAttribute("NoHitstunScaling")
+		
 		local track = nil
 		local length = 0
 
@@ -549,6 +553,13 @@ return function()
 				cValues.MaxHitstop
 			)
 			hitstop.Value = math.max(hitstopTime, hitstop.Value)
+			-- Apply back to owner if appl.
+			if info.Owner and info.Hitbox then
+				local char = info.Owner.Parent == Players and info.Owner.Character or info.Owner
+				if char:FindFirstChild("Hitstop") and cService:HasTag(info.Hitbox, "Hitbox") then
+					char.Hitstop.Value = math.max(hitstopTime, char.Hitstop.Value)
+				end
+			end
 			
 			counter.Enabled = true
 			task.spawn(function() -- Threads now only yield until here.
@@ -634,18 +645,29 @@ return function()
 							lf.MaxForce = math.huge
 							lf.Attachment0 = attch
 							lf.VectorVelocity = Vector3.zero
-							originTime = os.clock()
+							originTime = 0
 							repeat
 								char.PrimaryPart.AssemblyLinearVelocity = Vector3.zero
-								task.wait()
-							until os.clock() - originTime >= 0.1
+								if hitstop.Value > 0 then
+									task.wait()
+								else
+									originTime += task.wait()
+								end
+							until originTime >= 0.1
 							lf:Destroy()
 							attch:Destroy()
 						end
 						setState(lastIdle)
 					end
 					trueCombo = false
-					task.wait(1/5)
+					originTime = 0
+					repeat
+						if hitstop.Value > 0 then
+							task.wait()
+						else
+							originTime += task.wait()
+						end
+					until originTime >= 0.2
 					if char.ComboTimes.Value <= oCombo then -- Break combo
 						char.ComboTimes.Value = 0
 						counter.Enabled = false
@@ -659,7 +681,7 @@ return function()
 
 	script.Hitstun.Event:Connect(hitstun)
 
-	function kb(direction, magnitude, hitTeam, hitstunTime, noScale)
+	function kb(direction, magnitude, hitTeam, hitstunTime, info)
 		reloadAnims()
 		if humanoid == nil or char:GetAttribute("Immobile") == true then
 			return nil
@@ -726,7 +748,7 @@ return function()
 		
 		if hitstunFlag then
 			-- Hitstun time!
-			hitstun(stunTime, originalState, noScale)
+			hitstun(stunTime, originalState, info)
 		end
 		
 		task.spawn(function()

@@ -219,27 +219,6 @@ function onTouched(hit, frame, original, sCheck) -- Fires when the bullet touche
 				task.wait(1/30)
 				clone:Destroy()
 			end)
-
-			-- Knockback
-			local stunTime = nil
-			if box:GetAttribute("Hitstun") >= 0 then
-				stunTime = box:GetAttribute("Hitstun")
-			end
-			if box:GetAttribute("Knockback") > 0 and hit.Parent:FindFirstChild("StateManager", true) ~= nil then
-				local dir = nil
-				if box:GetAttribute("KnockbackDirectionFixed")== true then -- When fixed, uses only the direction of the hitbox
-					dir = box.CFrame
-				else
-					local scrNoY = Vector3.new(box.Position.X, 0, box.Position.Z)
-					local primNoY = Vector3.new(hit.Parent.PrimaryPart.Position.X, 0, hit.Parent.PrimaryPart.Position.Z)
-					dir = CFrame.new(scrNoY, primNoY)
-				end
-
-				local kaboom = (dir * CFrame.Angles(math.rad(box:GetAttribute("KnockbackAngle")), 0, 0))
-				hit.Parent.CharacterHandler.StateManager.Knockback:Fire(kaboom.LookVector, box:GetAttribute("Knockback"), box.HitTeam.Value, stunTime, box:GetAttribute("NoHitstunScaling"))
-			elseif stunTime then
-				hit.Parent.CharacterHandler.StateManager.Hitstun:Fire(stunTime, "Hitstun", box:GetAttribute("NoHitstunScaling"))
-			end
 		end
 	end
 

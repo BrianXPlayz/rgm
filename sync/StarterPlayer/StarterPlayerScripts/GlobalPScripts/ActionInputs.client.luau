@@ -205,6 +205,11 @@ function dash(state, override)
 	end
 	
 	local lastPos = char.PrimaryPart.Position
+	
+	while char.Hitstop.Value > 0 do
+		task.wait()
+	end
+	
 	if midair == true and dodgeUsed == false and override then -- Down
 		if char.CharacterHandler.StateManager.ActionStates.CanCancel.Value == true then
 			if char.CharacterHandler.StateManager.CancelRequestClient:InvokeServer() == false then
@@ -231,7 +236,14 @@ function dash(state, override)
 		vel.Attachment0 = attach
 		vel.Parent = char.PrimaryPart
 
-		task.wait(1/6)
+		local originTime = 0
+		repeat
+			if char:FindFirstChild("Hitstop") and char.Hitstop.Value > 0 then
+				task.wait()
+			else
+				originTime += task.wait()
+			end
+		until originTime >= 1/6
 		vel:Destroy()
 		attach:Destroy()
 	elseif (rTime - lastDash >= cooldown or (rTime - lastDash <= 1/6 + 0.2 and rTime - lastRedash >= cooldown)) and (midair == false or override ~= true) then
@@ -307,7 +319,14 @@ function dash(state, override)
 				task.wait()
 			end
 		end)
-		task.wait(1/6)
+		local originTime = 0
+		repeat
+			if char:FindFirstChild("Hitstop") and char.Hitstop.Value > 0 then
+				task.wait()
+			else
+				originTime += task.wait()
+			end
+		until originTime >= 1/6 or rFlag == true
 		if rFlag == true then -- Reset redashing status
 			rFlag = false
 			return nil -- Cleanup already done
