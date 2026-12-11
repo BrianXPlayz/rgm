@@ -12,6 +12,7 @@ return function()
 	local sStorage = game:GetService("ServerStorage")
 	local DSHandler = require(rStorage.DataStoreHandler)
 	local cValues = require(rStorage.Modules.ValueTables):GetValue()
+	local cancelWait = require(rStorage.Modules.CancelWait)
 
 	local kbForce = nil
 	local an = nil
@@ -313,6 +314,10 @@ return function()
 	local db = false
 	local trueCombo = true
 	local bBillboard = nil
+	local hitstop = Instance.new("NumberValue")
+	hitstop.Name = "Hitstop"
+	hitstop.Value = 0
+	hitstop.Parent = char
 
 	function reloadAnims()
 		if humanoid and hitstunTrack then
@@ -352,14 +357,14 @@ return function()
 
 		-- A buffer is necessary. Do every action in order...
 		table.insert(buffers, bufferOrder[name])
-		while script.ActionStates["Can"..name].Value == false do -- Wait until first chance
+		while script.ActionStates["Can"..name].Value == false or hitstop.Value > 0 do -- Wait until first chance
 			task.wait()
 		end
 
 		-- If a buffer becomes unavailable, it needs to be reinputted
-		while script.ActionStates["Can"..name].Value == true do
+		while script.ActionStates["Can"..name].Value == true or hitstop.Value > 0 do
 			-- Check for the lowest order action
-			if math.min(table.unpack(buffers)) == bufferOrder[name] then
+			if math.min(table.unpack(buffers)) == bufferOrder[name] and hitstop.Value <= 0 then
 				-- Remove the action from the buffer, and return true
 				table.remove(buffers, 1)
 				return true
@@ -394,7 +399,7 @@ return function()
 			end
 
 			if state == "Fall" or state == "Dash" then
-				task.wait(10/60)
+				cancelWait(char, 10/60, state)
 				if state == char.CharacterState.Value then -- Failsafe
 					db = false
 					setState(lastIdle)
@@ -497,7 +502,6 @@ return function()
 		local length = 0
 
 		local originTime = os.clock()
-
 		local originalState = nil
 		if typeOf == "Tumbling" then
 			setState("Tumbling")
@@ -537,7 +541,15 @@ return function()
 				hitstunTimer = stunTime
 			end
 			hitstunTimer = math.floor(hitstunTimer * 60)/60 -- Round down to the nearest frame
-
+			
+			-- Check for hitSTOP
+			local hitstopTime = math.clamp(
+				hitstunTimer * cValues.HitstopMultiplier,
+				cValues.MinHitstop,
+				cValues.MaxHitstop
+			)
+			hitstop.Value = math.max(hitstopTime, hitstop.Value)
+			
 			counter.Enabled = true
 			task.spawn(function() -- Threads now only yield until here.
 				local landed = false
@@ -548,6 +560,9 @@ return function()
 				local hConnect = game:GetService("RunService").Heartbeat:Connect(function(frame)
 					if hitstunTimer > last then
 						stunReset = true -- A stronger attack occured
+					end
+					if hitstop.Value > 0 then
+						return -- Don't update while in hitstop
 					end
 					hitstunTimer -= frame
 					last = hitstunTimer
@@ -694,20 +709,37 @@ return function()
 
 		local attch = Instance.new("Attachment")
 		attch.Parent = char:FindFirstChild("HumanoidRootPart")
+		
 		if kbForce then -- Passively stop the previous kbForce
 			kbForce.Enabled = false
 		end
 		kbForce = Instance.new("LinearVelocity")
 		kbForce.Name = "KnockbackForce"
+		kbForce.Enabled = false
 		kbForce.MaxForce = 100000
 		kbForce.Attachment0 = attch
 		kbForce.RelativeTo = Enum.ActuatorRelativeTo.World -- Not making that mistake again
 		kbForce.VectorVelocity = vecto
 
 		local originTime = os.clock()
+		local hitstunFlag = (magnitude >= cValues.HitstunThreshold and hitTeam ~= char.HitTeam.Value)
+		
+		if hitstunFlag then
+			-- Hitstun time!
+			hitstun(stunTime, originalState, noScale)
+		end
+		
 		task.spawn(function()
 			local thisKB = kbForce -- Prevents any conflicts
 			thisKB.Parent = attch.Parent
+			repeat
+				task.wait()
+			until hitstop.Value <= 0
+			if thisKB ~= kbForce then
+				thisKB:Destroy()
+				attch:Destroy()
+				return -- nope.
+			end
 			thisKB.Enabled = true
 			task.wait(0.15)
 			local tween = game:GetService("TweenService"):Create(thisKB, TweenInfo.new(0.1, Enum.EasingStyle.Linear),
@@ -718,11 +750,8 @@ return function()
 			thisKB:Destroy()
 			attch:Destroy()
 		end)
-
-		if magnitude >= cValues.HitstunThreshold and hitTeam ~= char.HitTeam.Value then -- Hitstun!
-			-- Hitstun time!
-			hitstun(stunTime, originalState, noScale)
-
+		
+		if hitstunFlag then -- Hitstun!
 			-- Rotate to match
 			if Vector3.new(vecto.X, 0, vecto.Z).Magnitude > 0 then
 				char.PrimaryPart.CFrame = CFrame.new(char.PrimaryPart.Position, char.PrimaryPart.Position - Vector3.new(vecto.X, 0, vecto.Z))
@@ -764,38 +793,15 @@ return function()
 				smoke.EmissionDirection = Enum.NormalId.Back
 			end
 
-			local line = nil
-			local function visualizeLine(start, dist, toggle)
-				if line then
-					line:Destroy()
-				end
-				line = Instance.new("Part")
-				line.CanCollide = false
-				line.CanTouch = false
-				line.CanQuery = false
-				line.Anchored = true
-				line.Material = Enum.Material.Neon
-				line.Color = Color3.new(1, 0, 0)
-				if toggle then
-					line.Color = Color3.new(0, 1, 0)
-				end
-				line.CFrame = CFrame.new(start + (dist/2), start + dist)
-				line.Size = Vector3.new(0.1, 0.1, dist.Magnitude)
-				line.Parent = game.Workspace
-			end
 			local thisOrigin = originTime
 			repeat
 				local vel = char.PrimaryPart.AssemblyLinearVelocity
-				visualizeLine(char.PrimaryPart.Position, vel, vel.Magnitude > cValues.TumbleThreshold)
 				task.wait()
 			until os.clock() - originTime >= stunTime or char.CharacterState.Value ~= originalState or thisOrigin ~= originTime -- Adaptive wait
 
 			particles.Enabled = false
 			if smoke then
 				smoke.Enabled = false
-			end
-			if line then
-				line:Destroy()
 			end
 
 			task.wait(0.25) -- Wait for preexisting stuff to clear out.
@@ -893,36 +899,43 @@ return function()
 	script.ToggleSeal.Event:Connect(toggleSeal)
 
 	-- Airborne checking
-	function updateAirborne()
-		local state = char.Humanoid:GetState()
-		if state == Enum.HumanoidStateType.Jumping or state == Enum.HumanoidStateType.FallingDown then
-			airborne.Value = true
-		elseif state == Enum.HumanoidStateType.Freefall then
-			-- Backup raycast check for groundedness
-			task.wait(0.2)
-			local res = game.Workspace:Raycast(char.PrimaryPart.Position, vector.create(0, -4, 0), airParams)
-			if res then
-				airborne.Value = false
-			elseif char.Humanoid:GetState() == Enum.HumanoidStateType.Freefall then
-				airborne.Value = true
+	local unstoppedVel = nil
+	local function updateDT(dt)
+		-- Update hitstop
+		if not plr then -- Delegated to the client in ActionInputs for players
+			if hitstop.Value > 0 and not unstoppedVel then
+				-- Save velocity
+				unstoppedVel = char.PrimaryPart.AssemblyLinearVelocity
+				char.PrimaryPart.AssemblyLinearVelocity = vector.zero -- no conveyoring
+			elseif hitstop.Value <= 0 and unstoppedVel then
+				-- Restore velocity
+				char.PrimaryPart.AssemblyLinearVelocity = unstoppedVel
+				unstoppedVel = nil
 			end
-		else
-			airborne.Value = false
+
+			char.PrimaryPart.Anchored = (hitstop.Value > 0) or char:GetAttribute("Immobile")
+		end
+		hitstop.Value = math.max(0, hitstop.Value - dt)
+		
+		-- Update airborne
+		if char:FindFirstChild("Humanoid") and not char:GetAttribute("Immobile") then
+			local state = char.Humanoid:GetState()
+			if state == Enum.HumanoidStateType.Jumping or state == Enum.HumanoidStateType.FallingDown then
+				airborne.Value = true
+			elseif state == Enum.HumanoidStateType.Freefall then
+				-- Backup raycast check for groundedness
+				task.wait(0.2)
+				local res = game.Workspace:Raycast(char.PrimaryPart.Position, vector.create(0, -4, 0), airParams)
+				if res then
+					airborne.Value = false
+				elseif char.Humanoid:GetState() == Enum.HumanoidStateType.Freefall then
+					airborne.Value = true
+				end
+			else
+				airborne.Value = false
+			end
 		end
 	end
-
-	if char:GetAttribute("Immobile") or not humanoid then
-		airborne.Value = false
-	elseif humanoid then -- Airborne detection
-		game:GetService("RunService").Heartbeat:Connect(updateAirborne)
-	else -- No humanoid, but we need to set airborne to false and POSSIBLY wait in case of race conditions
-		airborne.Value = false
-		local airborneBind -- Strange workaround, but it works.
-		airborneBind = char.ChildAdded:Connect(function(child)
-			if child:IsA("Humanoid") then -- Humanoid added
-				game:GetService("RunService").Heartbeat:Connect(updateAirborne)
-				airborneBind:Disconnect()
-			end
-		end)
-	end
+	
+	game:GetService("RunService").Heartbeat:Connect(updateDT)
 end

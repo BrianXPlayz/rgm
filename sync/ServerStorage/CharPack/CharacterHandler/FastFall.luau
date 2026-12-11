@@ -97,22 +97,28 @@ return function()
 				char.CharacterHandler.StateManager.SetState:Fire("Idle")
 			end
 		end
-
+		
 		-- GRAZE/PDODGE BAHAVIOR
+		if char:FindFirstChild("Hitstop") and char.Hitstop.Value > 0 then
+			return
+		end
+		
 		local vel = char.PrimaryPart.AssemblyLinearVelocity
-		if loader:FindFirstChild("SPManager") and vel.Magnitude > 1 then
+		if loader:FindFirstChild("SurgeManager") and vel.Magnitude > 1 then
 			local PartsInRadius = nil
 			local isPerf = (char.CharacterState.Value == "Fall" or char.CharacterState.Value == "Dash")
+			
 			if dashPos and isPerf then
 				PartsInRadius = game.Workspace:GetPartBoundsInRadius(dashPos, 8)
 			else
 				PartsInRadius = game.Workspace:GetPartBoundsInRadius(char.PrimaryPart.Position, 8)
 			end
+			
 			for _, part in pairs(PartsInRadius) do
 				if not checked[part] and (CService:HasTag(part, "Bullet") or CService:HasTag(part, "Hitbox")) then
 					task.spawn(function()
 						task.wait(part:GetAttribute("MercyTime") + 0.2)
-						if part:FindFirstChild("HitTeam") == nil or part.HitTeam.Value == char.HitTeam.Value or checked[part] or part.CanQuery == false or table.find(part.GetHits:Invoke(), plr) then
+						if part:FindFirstChild("HitTeam") == nil or part.HitTeam.Value == char.HitTeam.Value or checked[part] or part.CanQuery == false or table.find(part.GetHits:Invoke(), char) then
 							return -- Already hit or blocked
 						end
 
@@ -126,15 +132,15 @@ return function()
 						end
 						playSound(script.Graze.Normal)
 						if isPerf then -- Perfect dodge!
-							char.CharacterHandler.SPManager.Popup:Fire("<b>+ Perfect Dodge!</b>", Color3.new(0, 1, 1), true)
+							char.CharacterHandler.SurgeManager.Popup:Fire("<b>+ Perfect Dodge!</b>", Color3.new(0, 1, 1), true)
 							value *= 1.5
 							playSound(script.Graze.Perfect)
 							gPart.Center.Perfect:Emit(1)
 						else
-							char.CharacterHandler.SPManager.Popup:Fire("+ Graze!", Color3.new(0.8, 1, 1), true)
+							char.CharacterHandler.SurgeManager.Popup:Fire("+ Graze!", Color3.new(0.8, 1, 1), true)
 							gPart.Center.Normal:Emit(1)
 						end
-						char.CharacterHandler.SPManager.AddSP:Fire(value)
+						char.CharacterHandler.SurgeManager.AddSurge:Fire(value)
 						task.wait(part:GetAttribute("Debounce"))
 						checked[part] = nil -- multigraze is OK
 					end)
@@ -152,8 +158,8 @@ return function()
 		if lastDash - os.clock() >= 1 then
 			return nil -- Illegitimate request
 		end
-		char.CharacterHandler.SPManager.AddSP:Fire(50)
-		char.CharacterHandler.SPManager.Popup:Fire("+ Wallbounce!", Color3.new(0.5, 1, 1), true)
+		char.CharacterHandler.SurgeManager.AddSurge:Fire(50)
+		char.CharacterHandler.SurgeManager.Popup:Fire("+ Wallbounce!", Color3.new(0.5, 1, 1), true)
 	end
 
 	script.Wallbounce.OnServerEvent:Connect(wb)
@@ -203,7 +209,9 @@ return function()
 		if flowVal ~= nil then
 			flowVal.Value = math.max(flowVal.Value - 10, 0)
 		end
-
+		
+		dashPos = pos
+		
 		if override then
 			local pClone = Instance.new("Part")
 			pClone.Size = Vector3.new(4, 5, 2)

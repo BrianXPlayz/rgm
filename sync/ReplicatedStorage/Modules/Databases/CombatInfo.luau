@@ -77,6 +77,17 @@ function module:GetEnemyInfo(name)
 	return enemies[name] or enemies
 end
 
+function module:GetEnemyCooldowns(name)
+	if enemies[name] then
+		local retTable = {}
+		for i, v in pairs(enemies[name].Attacks) do
+			retTable[i] = v.Cooldown
+		end
+		return retTable
+	end
+	return nil
+end
+
 function module:CreateEnemyHitbox(plr, name, attack, weldPart, hitNum, variant)
 	if plr == nil then
 		return nil -- No player to check for

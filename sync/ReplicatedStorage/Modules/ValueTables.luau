@@ -27,8 +27,13 @@ local data = {
 	MaxStun = 2,
 	MinStun = 0.2,
 	SanityForgiveness = 3, -- In studs
-	StunTimeMultiplier = 1 / 60, -- 1 frame per unit
+	StunTimeMultiplier = 1 / 60, -- 1 frame per unit of knockback
 	TumbleThreshold = 60,
+	
+	MinHitstop = 0.05,
+	MaxHitstop = 0.25,
+	HitstopMultiplier = 1 / 5, -- 1 frame of hitstop per 5 frames of hitstun
+	
 	HealthTypes = {
 		"Health", "Block", "Stamina"
 	},

@@ -115,20 +115,20 @@ function onTouch(hit)
 					end
 					
 					-- Restart bullet
-					if char:FindFirstChild("SPManager", true) then
+					if char:FindFirstChild("SurgeManager", true) then
 						if hit.Revive:Invoke() then -- Revenge Parry
-							char.CharacterHandler.SPManager.AddSP:Fire(hit:GetAttribute("Speed")/10)
-							char.CharacterHandler.SPManager.Popup:Fire("<b>- REVENGE Parry! (Projectile) [x0.5 SP]</b>", Color3.new(1, 1, 0), true)
+							char.CharacterHandler.SurgeManager.AddSurge:Fire(hit:GetAttribute("Speed")/10)
+							char.CharacterHandler.SurgeManager.Popup:Fire("<b>- REVENGE Parry! (Projectile) [x0.5 SP]</b>", Color3.new(1, 1, 0), true)
 							script.Parent.Revenge:Play()
 						else
-							char.CharacterHandler.SPManager.AddSP:Fire(hit:GetAttribute("Speed")/5)
-							char.CharacterHandler.SPManager.Popup:Fire("<b>+ PERFECT Parry! (Projectile)</b>", Color3.new(0, 1, 0.7), true)
+							char.CharacterHandler.SurgeManager.AddSurge:Fire(hit:GetAttribute("Speed")/5)
+							char.CharacterHandler.SurgeManager.Popup:Fire("<b>+ PERFECT Parry! (Projectile)</b>", Color3.new(0, 1, 0.7), true)
 						end
 					end
 				else
-					if char:FindFirstChild("SPManager", true) then
-						char.CharacterHandler.SPManager.AddSP:Fire(30 + hit:GetAttribute("Damage")/3)
-						char.CharacterHandler.SPManager.Popup:Fire("<b>+ PERFECT Parry! (Melee)</b>", Color3.new(0, 1, 0), true)
+					if char:FindFirstChild("SurgeManager", true) then
+						char.CharacterHandler.SurgeManager.AddSurge:Fire(30 + hit:GetAttribute("Damage")/3)
+						char.CharacterHandler.SurgeManager.Popup:Fire("<b>+ PERFECT Parry! (Melee)</b>", Color3.new(0, 1, 0), true)
 					end
 					
 					local theTarget = hit.Owner.Value
@@ -140,15 +140,15 @@ function onTouch(hit)
 				char.CharacterHandler.EffectsManager.Clear:Fire("Stun")
 			else -- SOUR parry
 				if hit.Name == "Bullet" and hit:FindFirstChild("DisableHitbox") ~= nil then
-					if char:FindFirstChild("SPManager", true) then
-						char.CharacterHandler.SPManager.AddSP:Fire(hit:GetAttribute("Speed")/10)
-						char.CharacterHandler.SPManager.Popup:Fire("<b>+ Parry! (Projectile)</b>", Color3.new(0.6, 1, 0.88), true)
+					if char:FindFirstChild("SurgeManager", true) then
+						char.CharacterHandler.SurgeManager.AddSurge:Fire(hit:GetAttribute("Speed")/10)
+						char.CharacterHandler.SurgeManager.Popup:Fire("<b>+ Parry! (Projectile)</b>", Color3.new(0.6, 1, 0.88), true)
 					end
 					hit.DisableHitbox:Fire()
 				else
-					if char:FindFirstChild("SPManager", true) then
-						char.CharacterHandler.SPManager.AddSP:Fire(15 + hit:GetAttribute("Damage")/6)
-						char.CharacterHandler.SPManager.Popup:Fire("<b>+ Parry! (Melee)</b>", Color3.new(0.6, 1, 0.6), true)
+					if char:FindFirstChild("SurgeManager", true) then
+						char.CharacterHandler.SurgeManager.AddSurge:Fire(15 + hit:GetAttribute("Damage")/6)
+						char.CharacterHandler.SurgeManager.Popup:Fire("<b>+ Parry! (Melee)</b>", Color3.new(0.6, 1, 0.6), true)
 					end
 					hit.DisableHitbox:Fire()
 				end

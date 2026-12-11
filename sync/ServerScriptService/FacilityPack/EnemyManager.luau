@@ -11,12 +11,16 @@ const PathfindingService = game:GetService("PathfindingService")
 const Scorer = require(sScriptService:WaitForChild("Scorer"))
 local link = Scorer:GetLink()
 
-const enemyInfo = require(rStorage:WaitForChild("Modules"):WaitForChild("Databases"):WaitForChild("CombatInfo")):GetEnemyInfo()
+const enemyModule = require(rStorage:WaitForChild("Modules"):WaitForChild("Databases"):WaitForChild("CombatInfo"))
+const enemyInfo = enemyModule:GetEnemyInfo()
 
 -- Storages
 const Audio = game.Workspace:WaitForChild("Audio")
 local cItems = rStorage:WaitForChild("CombatItems")
 local eFolder = sStorage:WaitForChild("NPCs")
+
+-- Helpers
+
 
 -- Enemy logics
 local enemySteps = {
@@ -24,11 +28,19 @@ local enemySteps = {
 		-- Aggressively home in on the target. When in range, do an attack.
 		if info.Target == nil or info.Target.PrimaryPart == nil then
 			-- No longer needed
-			inst.CharacterHandler.Died:Fire()
+			inst.CharacterHandler.DeathManager.Died:Fire()
 			return
 		end
 		if inst.PrimaryPart == nil then
 			return -- wat dhe he
+		end
+		
+		if info.Cooldowns == nil then
+			info.Cooldowns = enemyModule:GetEnemyCooldowns("Generic")
+			info.LastUsed = {}
+			for i, v in pairs(info.Cooldowns) do
+				info.LastUsed[i] = 0
+			end
 		end
 		
 		local dist = (inst.PrimaryPart.Position - info.Target.PrimaryPart.Position).Magnitude
@@ -42,29 +54,45 @@ local enemySteps = {
 		
 		-- Calculate a path to 
 		if not info.PathInfo then
-			info.PathInfo = PathfindingService:CreatePath()
+			info.PathInfo = PathfindingService:CreatePath(enemyInfo.Generic.Pathfinding)
 		end
 		if not info.Path then
 			-- Show an effect to show enemy has locked on
 		end
-		if os.clock() - info.LastLock >= 0.25 then
+		if not info.LastLock or os.clock() - info.LastLock >= 0.25 then
 			-- Update path
 			info.LastLock = os.clock()
-			if info.LastPos == nil or (info.Target.PrimaryPart.Position - info.LastPos).Magnitude > 15 then
-				info.Path = info.PathInfo:ComputeAsync(inst.PrimaryPart.Position, info.Target.PrimaryPart.Position)
+			if info.LastPos == nil or (info.Target.PrimaryPart.Position - info.LastPos).Magnitude > 10 then
+				info.Path = true
 				info.LastPos = info.Target.PrimaryPart.Position
-				info.Waypoints = info.Path:GetWaypoints()
+				info.PathInfo:ComputeAsync(inst.PrimaryPart.Position, info.Target.PrimaryPart.Position)
+				info.Waypoints = info.PathInfo:GetWaypoints()
+				
+				if info.Waypoints == nil or #info.Waypoints == 0 then
+					-- Direct move
+					info.Waypoints = {PathWaypoint.new(info.LastPos)}
+				end
+				
 				info.StepNum = 0
 			end
-			
-			-- Update move direction
+		end
+		
+		-- Update move direction
+		if info.Waypoints then
 			for i, v in ipairs(info.Waypoints) do
+				-- Check for proximity
+				if i == #info.Waypoints then
+					-- Directly chase CURRENT position
+					inst.Humanoid:MoveTo(info.Target.PrimaryPart.Position)
+					break
+				end
+
 				if info.StepNum > i then
 					continue -- Already done
 				end
-				
-				-- Check for proximity
-				if (inst.PrimaryPart.Position - v.Position).Magnitude < 1 then
+
+				-- More standard checks
+				if ((inst.PrimaryPart.Position - v.Position) * vector.create(1, 0, 1)).Magnitude < 1 then
 					-- Its next target is up ahead
 					info.StepNum = i + 1
 					-- Jump if need be
@@ -76,8 +104,15 @@ local enemySteps = {
 					end
 				else
 					inst.Humanoid:MoveTo(v.Position)
+					break
 				end
 			end
+		end
+		
+		-- Attack checks
+		if os.clock() - info.LastUsed.Basic >= info.Cooldowns.Basic then
+			-- Basic attack.
+			
 		end
 	end,
 }
@@ -100,14 +135,14 @@ function module.Initiate(facility)
 		end
 		
 		-- Find and reset applicable quota
-		local actualClass = "Generic"
+		local actualClass = nil
 		for i, v in ipairs(quotas) do
 			if v.Value >= v.Max then
 				actualClass = i -- Quota met! But is there higher?
 			end
 		end
 		
-		actualClass = classOverride or quotas[actualClass].Name
+		actualClass = classOverride or (actualClass and quotas[actualClass].Name) or "Generic"
 		
 		local enemyPool = eFolder:FindFirstChild(actualClass) and eFolder[actualClass]:GetChildren()
 		if not enemyPool then
@@ -117,10 +152,13 @@ function module.Initiate(facility)
 		local enemy = enemyPool[math.random(1, #enemyPool)]:Clone()
 		enemy:PivotTo(point.CFrame)
 		enemy.Parent = facility
+
+		enemy.PrimaryPart:SetNetworkOwner(nil)
 		
 		enemies[enemy] = {
-			Info = {},
-			Target = plr and plr.Character,
+			Info = {
+				Target = plr and plr.Character,
+			},
 			Step = enemySteps[actualClass]
 		}
 		
@@ -142,6 +180,9 @@ function module.Initiate(facility)
 	
 	function retState.Update(dt)
 		for i, v in pairs(enemies) do
+			if v:FindFirstChild("Hitstop") and v.Hitstop.Value == true then
+				continue -- do nothin
+			end
 			task.spawn(v.Step, i, v.Info)
 		end
 	end

@@ -6,14 +6,14 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local CharPack = ServerStorage:WaitForChild("CharPack")
 local NPCFolder = ServerStorage:WaitForChild("NPCs")
 
-local ATTACK_WARN = ReplicatedStorage:WaitForChild("Particles"):WaitForChild("AttackWarn")
+const ATTACK_WARN = ReplicatedStorage:WaitForChild("Particles"):WaitForChild("AttackWarn")
 
---// LOGGER
-local function log(system, action, inst)
-	print(("[CharacterSystem:%s] %s -> %s"):format(system, action, inst and inst.Name or "nil"))
+-- Logger
+function log(system, action, inst)
+	print(("[CharInitiation / %s] %s -> %s"):format(system, action, inst and inst.Name or "nil"))
 end
 
---// CONFIG
+-- Config
 local hpValues = {
 	Health = {InstType = "NumberValue", Value = 100},
 	HealthBars = {InstType = "IntValue", Value = 1},
@@ -25,14 +25,16 @@ local hpValues = {
 
 local excludeList = {
 	["FastFall"] = true,
-	["SPManager"] = true,
+	["SurgeManager"] = true,
 }
 
---// TAG INIT
-local function ensureCharacterTags()
+-- Initiate tags
+function ensureCharacterTags()
 	log("Tags", "Init", nil)
 
 	for _, npc in ipairs(NPCFolder:GetDescendants()) do
+		if npc.ClassName ~= "Model" then continue end -- Only characters
+		
 		if not CollectionService:HasTag(npc, "Character") then
 			CollectionService:AddTag(npc, "Character")
 			log("Tags", "Added", npc)
@@ -47,16 +49,16 @@ end
 NPCFolder.Changed:Connect(ensureCharacterTags)
 ensureCharacterTags()
 
---// HELPERS
-local function shouldSkipMomentum(inst)
+-- Helpers
+function shouldSkipMomentum(inst)
 	return inst:GetAttribute("Immobile") == true
 		or inst.ClassName ~= "Model"
 		or not inst.PrimaryPart
 		or inst.PrimaryPart.Anchored == true
 end
 
---// SYSTEMS
-local function injectScripts(inst)
+-- Main func
+function injectHandler(inst)
 	log("Scripts", "InjectStart", inst)
 
 	local cHandler = CharPack.CharacterHandler:Clone()
@@ -74,7 +76,7 @@ local function injectScripts(inst)
 	cHandler.Parent = inst
 end
 
-local function applyStats(inst)
+function applyStats(inst)
 	log("Stats", "ApplyStart", inst)
 
 	if inst:GetAttribute("CustomHealth") == true then
@@ -94,7 +96,7 @@ local function applyStats(inst)
 	end
 end
 
-local function applyPhysicsRules(inst)
+function applyPhysicsRules(inst)
 	log("Physics", "ApplyStart", inst)
 
 	for _, child in ipairs(inst:GetChildren()) do
@@ -111,7 +113,7 @@ local function applyPhysicsRules(inst)
 	end
 end
 
-local function addAttackWarn(inst)
+function addAttackWarn(inst)
 	log("FX", "AttackWarnStart", inst)
 
 	if not inst:FindFirstChild("Head") and not inst.PrimaryPart then
@@ -130,16 +132,16 @@ local function addAttackWarn(inst)
 	log("FX", "AttackWarnAdded", inst)
 end
 
---// PIPELINE
-local function setupCharacter(inst)
+function setupCharacter(inst)
 	if CollectionService:HasTag(inst, "Player") then
 		log("Character", "SetupSkipped", inst)
 		return
 	end
 	
 	log("Character", "SetupStart", inst)
-
-	injectScripts(inst)
+	
+	-- Set up everything
+	injectHandler(inst)
 	applyStats(inst)
 	applyPhysicsRules(inst)
 	addAttackWarn(inst)
@@ -151,7 +153,7 @@ local function setupCharacter(inst)
 	log("Character", "SetupComplete", inst)
 end
 
---// SIGNALS
+-- Wiring
 CollectionService:GetInstanceAddedSignal("Character"):Connect(setupCharacter)
 
 for _, inst in ipairs(CollectionService:GetTagged("Character")) do

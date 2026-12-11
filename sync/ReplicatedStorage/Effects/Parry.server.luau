@@ -20,6 +20,9 @@ end
 script.Destroying:Connect(removeClones)
 
 function update(dt) -- Update duration
+	if char:FindFirstChild("Hitstop") and char.Hitstop.Value > 0 then
+		return
+	end
 	script.Duration.Value = script.Duration.Value - dt
 	if script.Duration.Value > script.InitialDuration.Value then
 		script.Duration.Value = script.InitialDuration.Value

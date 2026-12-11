@@ -467,6 +467,7 @@ plr.CharacterAdded:Connect(charAdd)
 charAdd(char)
 
 -- Heartbeat updates
+local unstoppedVel = nil
 function onStep(dt)
 	-- Autocrash
 	plr.PlayerGui.Menus.QuickRetry.Visible = restarting
@@ -485,6 +486,21 @@ function onStep(dt)
 	else
 		plr.PlayerGui.Menus.SFX.CrashHold.Playing = false
 		resTime = 0
+	end
+	
+	-- Hitstop
+	if char and char.PrimaryPart and char:FindFirstChild("Hitstop") then
+		if char.Hitstop.Value > 0 and not unstoppedVel then
+			-- Save velocity
+			unstoppedVel = char.PrimaryPart.AssemblyLinearVelocity
+			char.PrimaryPart.AssemblyLinearVelocity = vector.zero -- no conveyoring
+		elseif char.Hitstop.Value <= 0 and unstoppedVel then
+			-- Restore velocity
+			char.PrimaryPart.AssemblyLinearVelocity = unstoppedVel
+			unstoppedVel = nil
+		end
+
+		char.PrimaryPart.Anchored = (char.Hitstop.Value > 0)
 	end
 end
 

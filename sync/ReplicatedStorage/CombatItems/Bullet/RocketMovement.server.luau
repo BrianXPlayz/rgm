@@ -139,12 +139,16 @@ function onTouched(hit, frame, original, sCheck) -- Fires when the bullet touche
 			state = hit.Parent.CharacterState.Value
 		end
 
-		local origin = os.clock()
+		local origin = 0
 		local paCheck = ((hit.Parent.CharacterHandler.EffectsManager.EffectScripts:FindFirstChild("Parry") ~= nil or hit.Parent:FindFirstChild("Parry") ~= nil) and box:GetAttribute("Parryable") == true) or hit.Parent.CharacterHandler.EffectsManager.EffectScripts:FindFirstChild("Dodge") ~= nil
 		repeat
 			paCheck = ((hit.Parent.CharacterHandler.EffectsManager.EffectScripts:FindFirstChild("Parry") ~= nil or hit.Parent:FindFirstChild("Parry") ~= nil) and box:GetAttribute("Parryable") == true) or hit.Parent.CharacterHandler.EffectsManager.EffectScripts:FindFirstChild("Dodge") ~= nil
-			task.wait()
-		until paCheck == true or os.clock() - origin >= box:GetAttribute("MercyTime") or hit.Parent.CharacterHandler.StateManager.ActionStates.CanDamage.Value == false or pending[hit.Parent] ~= frame
+			if hit.Parent:FindFirstChild("Hitstop") and hit.Parent.Hitstop.Value > 0 then
+				task.wait()
+			else
+				origin += task.wait()
+			end
+		until paCheck == true or origin >= box:GetAttribute("MercyTime") or hit.Parent.CharacterHandler.StateManager.ActionStates.CanDamage.Value == false or pending[hit.Parent] ~= frame
 
 		if (alreadyhit[hit.Parent] ~= nil and frame - alreadyhit[hit.Parent] < box:GetAttribute("Debounce")) then
 			box:SetAttribute("Stopped", false)

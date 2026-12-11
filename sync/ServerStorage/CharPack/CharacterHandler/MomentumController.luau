@@ -40,15 +40,19 @@ function slow(target, duration)
 	until os.clock() - last >= 0.2 or checkSlow == false -- Prevents overlap
 	
 	-- Physics have replicated
-	last = os.clock()
+	last = 0
 	repeat
 		local originalvel = char.PrimaryPart.AssemblyLinearVelocity
 		local velnoy = Vector3.new(originalvel.X, 0, originalvel.Z)
 		if char:FindFirstChild("Humanoid") ~= nil then
 			char:FindFirstChild("Humanoid").WalkSpeed = target
 		end
-		task.wait()
-	until os.clock() - last > duration or checkSlow == false -- Prevents overlap
+		if char:FindFirstChild("Hitstop") and char.Hitstop.Value > 0 then
+			task.wait()
+		else
+			last += task.wait()
+		end
+	until last > duration or checkSlow == false -- Prevents overlap
 	checkSlow = false
 	active = true
 end
@@ -62,6 +66,10 @@ end
 script.CancelSlowdown.Event:Connect(cancelSlow)
 
 function update(diff)
+	if char:FindFirstChild("Hitstop") and char.Hitstop.Value > 0 then
+		return -- Hitstopped
+	end
+	
 	if active == true and char.PrimaryPart ~= nil then -- For the slow function
 		local originalvel = char.PrimaryPart.AssemblyLinearVelocity
 		local velnoy = Vector3.new(originalvel.X, 0, originalvel.Z)

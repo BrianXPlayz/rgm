@@ -273,7 +273,7 @@ function module.Initiate(facility)
 	
 	function retState.Chain(plr, length, percent)
 		if chaining[plr] == true then return end -- Chaining in progress
-		local success, _ = pcall(function()
+		local success, res = pcall(function()
 			chaining[plr] = true
 
 			if chains[plr] == nil then
@@ -368,7 +368,7 @@ function module.Initiate(facility)
 				local targetMob = fPack.EnemyManager.Spawn(inst, plr)
 				remaining += 1
 				
-				targetMob.CharacterHandler.DeathManager.Died:Once(function()
+				targetMob:WaitForChild("CharacterHandler").DeathManager.Died.Event:Once(function()
 					remaining -= 1
 				end)
 				
@@ -395,6 +395,11 @@ function module.Initiate(facility)
 		
 		cancelRequests[plr] = nil
 		chaining[plr] = false
+		
+		if res then
+			warn("ObstacleManager chaining errored: "..res)
+		end
+		
 		return success -- Chain complete. Ready for next.
 	end
 	

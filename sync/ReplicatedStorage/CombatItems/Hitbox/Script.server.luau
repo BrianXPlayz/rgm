@@ -76,13 +76,17 @@ function onTouched(hit, frame) -- Fires when the hitbox touches something, part 
 		state = hit.Parent.CharacterState.Value
 	end
 	
-	local origin = os.clock()
+	local origin = 0
 	local paCheck = ((charHandler.EffectsManager.EffectScripts:FindFirstChild("Parry") ~= nil or hit.Parent:FindFirstChild("Parry") ~= nil) and box:GetAttribute("Parryable") == true) or hit.Parent.CharacterHandler.EffectsManager.EffectScripts:FindFirstChild("Dodge") ~= nil
 	
 	repeat
 		paCheck = ((charHandler.EffectsManager.EffectScripts:FindFirstChild("Parry") ~= nil or hit.Parent:FindFirstChild("Parry") ~= nil) and box:GetAttribute("Parryable") == true) or hit.Parent.CharacterHandler.EffectsManager.EffectScripts:FindFirstChild("Dodge") ~= nil
-		task.wait()
-	until paCheck == true or os.clock() - origin >= box:GetAttribute("MercyTime") or charHandler.StateManager.ActionStates.CanDamage.Value == false
+		if hit.Parent:FindFirstChild("Hitstop") and hit.Parent.Hitstop.Value > 0 then
+			task.wait()
+		else
+			origin += task.wait()
+		end
+	until paCheck == true or origin >= box:GetAttribute("MercyTime") or charHandler.StateManager.ActionStates.CanDamage.Value == false
 
 	if hit.Parent:FindFirstChild("Parry") and box:GetAttribute("Parryable") then
 		-- Parried
@@ -101,9 +105,9 @@ function onTouched(hit, frame) -- Fires when the hitbox touches something, part 
 				if hit.Parent.Parry:FindFirstChild("ParryPerfect") ~= nil then -- Someone will try it.
 					table.insert(effects, {"Guard Break", 4, box:GetAttribute("Damage") * cValues.BreakTimePerDamage})
 					charHandler.EffectsManager.Clear:Fire("Parry")
-					if box.Parent:FindFirstChild("CharacterHandler") and box.Parent.CharacterHandler:FindFirstChild('SPManager') then
-						box.Parent.CharacterHandler.SPManager.Popup:Fire("<b>+ GUARD BREAK!!</b>", Color3.new(0, 0.5, 1))
-						box.Parent.CharacterHandler.SPManager.AddSP:Fire(100)
+					if box.Parent:FindFirstChild("CharacterHandler") and box.Parent.CharacterHandler:FindFirstChild('SurgeManager') then
+						box.Parent.CharacterHandler.SurgeManager.Popup:Fire("<b>+ GUARD BREAK!!</b>", Color3.new(0, 0.5, 1))
+						box.Parent.CharacterHandler.SurgeManager.AddSurge:Fire(100)
 					end
 				end
 			end

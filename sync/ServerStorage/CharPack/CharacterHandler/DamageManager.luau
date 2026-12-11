@@ -299,21 +299,22 @@ return function()
 				if box:GetAttribute("KnockbackPartVelPercent") > 0 then
 					kaboom += (box.AssemblyLinearVelocity * box:GetAttribute("KnockbackPartVelPercent"))
 				end
+				
 				stateManager.Knockback:Fire(kaboom.LookVector, box:GetAttribute("Knockback"), box.HitTeam.Value, stunTime, box:GetAttribute("NoHitstunScaling"))
 			elseif stunTime then
 				stateManager.Hitstun:Fire(stunTime, "Hitstun", box:GetAttribute("NoHitstunScaling"))
 			end
 		end
-		if loader:FindFirstChild("SPManager") then
+		if loader:FindFirstChild("SurgeManager") then
 			if lethal == true then
-				loader.SPManager.SetSP:Fire(0)
-				loader.SPManager.Enabled.Value = false
+				loader.SurgeManager.SetSurge:Fire(0)
+				loader.SurgeManager.Enabled.Value = false
 			else
-				loader.SPManager.RemoveSP:Fire(recordeddamage)
+				loader.SurgeManager.RemoveSurge:Fire(recordeddamage)
 			end
 
 			if char.Humanoid.Health / char.Humanoid.MaxHealth > 0.2 and (char.Humanoid.Health - recordeddamage) / char.Humanoid.MaxHealth <= 0.2 then -- DANGER popup
-				loader.SPManager.Popup:Fire("<b>- Danger!</b>", Color3.new(1, 0, 0))
+				loader.SurgeManager.Popup:Fire("<b>- Danger!</b>", Color3.new(1, 0, 0))
 			end
 		end
 
@@ -565,17 +566,17 @@ return function()
 	end
 
 	function creditDamage(obj)
-		if loader:FindFirstChild("SPManager") then
+		if loader:FindFirstChild("SurgeManager") then
 			local value = obj.Damage * 0.45
 			if obj.State == "Startup" then
-				loader.SPManager.Popup:Fire("<b>+ COUNTER!</b>", Color3.new(1, 0, 0))
+				loader.SurgeManager.Popup:Fire("<b>+ COUNTER!</b>", Color3.new(1, 0, 0))
 				value *= 2.5
 			elseif obj.State == "Recovery" or obj.State == "Attacking" then
-				loader.SPManager.Popup:Fire("<b>+ PUNISH!</b>", Color3.new(1, 0.7, 0))
+				loader.SurgeManager.Popup:Fire("<b>+ PUNISH!</b>", Color3.new(1, 0.7, 0))
 				value *= 2.5
 			end
 
-			loader.SPManager.AddSP:Fire(value)
+			loader.SurgeManager.AddSurge:Fire(value)
 		end
 	end
 
