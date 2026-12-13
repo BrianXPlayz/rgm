@@ -101,7 +101,7 @@ const edges = {
 	EdgeA = {"EdgeA"}, -- ReactorControl - MainLobby
 	EdgeB = {}, -- MainLobby - MiscLabs
 	EdgeC = {}, -- MainLobby - MaintenanceJunction
-	EdgeD = {}, -- MainLobby - FuelLabs
+	EdgeD = {"EdgeD"}, -- MainLobby - FuelLabs
 	EdgeE = {}, -- MiscLabs - SciJunction
 	EdgeF = {}, -- ReacOpsHQ - MaintenanceJunction
 	EdgeG = {}, -- MaintenanceJunction - Cafeteria
@@ -176,6 +176,15 @@ const classes = {
 		WarnTime = 2,
 		
 		ActiveDrain = 0.1,
+	},
+	CeilingPlank = {
+		Tool = "Saw",
+		WarnTime = 1,
+		ActiveTime = 12.5,
+		
+		DamageRate = false,
+		Damage = 30,
+		ActiveDrain = 0
 	}
 }
 
@@ -215,7 +224,7 @@ function module.Initiate(facility)
 	local SUSpicion = {}
 	
 	-- LITERALLY everything is in here
-	function retState.ToggleObstacle(inst, state, plr)
+	function retState.ToggleObstacle(inst, state, plr, failed)
 		if inst.PrimaryPart == nil then
 			return nil
 		end
@@ -262,7 +271,7 @@ function module.Initiate(facility)
 					-- WRONG PERSON
 					return
 				end
-				fPack.HazardManager.ToggleHazard(inst, false)
+				fPack.HazardManager.ToggleHazard(inst, false, failed)
 			end
 			pPart:SetAttribute("Target", nil)
 			pPart:SetAttribute("State", "Idle")
@@ -439,7 +448,7 @@ function module.Initiate(facility)
 				if inst.PrimaryPart:GetAttribute("DamageTime") and st >= inst.PrimaryPart:GetAttribute("DamageTime") then
 					if not class.DamageRate then -- One-off damage
 						rStats[ID].Damage += (class.Damage)
-						retState.ToggleObstacle(inst, false)
+						retState.ToggleObstacle(inst, false, nil, true)
 					else
 						inst.PrimaryPart:SetAttribute("State", "Damaging")
 					end

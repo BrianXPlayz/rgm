@@ -568,7 +568,7 @@ function module.Initiate(facility)
 	end
 	
 	-- GENERIC
-	local function generic(inst, status)
+	local function generic(inst, status, failed)
 		if inst.Debounce.Value == true then
 			if status == true then return end
 			repeat
@@ -725,6 +725,20 @@ function module.Initiate(facility)
 					end
 				end
 			end
+			
+			-- OPTIONAL failure effects
+			if failed and inst:FindFirstChild("FailEffects") then
+				for i, v in ipairs(inst.FailEffects:GetDescendants()) do
+					if v:IsA("ParticleEmitter") then
+						if v:GetAttribute("EmitDelay") then
+							task.wait(v:GetAttribute("EmitDelay"))
+						end
+						v:Emit(v:GetAttribute("EmitCount") or 1)
+					elseif v:IsA("Sound") then
+						v:Play()
+					end
+				end
+			end
 		end
 		inst.Debounce.Value = false
 	end
@@ -738,7 +752,7 @@ function module.Initiate(facility)
 	local hazards = facility:WaitForChild("Hazards")
 	local obst = facility:WaitForChild("Obstacles")
 	
-	function theInst.ToggleHazard(inst, status)
+	function theInst.ToggleHazard(inst, status, failed)
 		if typeof(inst) ~= "Instance" then
 			if type(inst) == "string" then
 				inst = hazards:FindFirstChild(inst) -- Find the instance
@@ -779,10 +793,13 @@ function module.Initiate(facility)
 				until inst.Debounce.Value == false
 			end
 			if binds[inst.HazardType.Value] then
-				binds[inst.HazardType.Value](inst, status)
+				binds[inst.HazardType.Value](inst, status, failed)
 			else -- Generic
 				if inst.Enabled.Value ~= status and inst:FindFirstChildOfClass("Script") then
 					inst.Debounce.Value = true -- Trust it to handle debounces
+				end
+				if inst:FindFirstChild("Failed") then
+					inst.Failed.Value = failed
 				end
 				inst.Enabled.Value = status
 			end
