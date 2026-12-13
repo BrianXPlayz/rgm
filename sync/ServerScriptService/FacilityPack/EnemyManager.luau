@@ -52,11 +52,10 @@ function fTime(inst, attack, state, hitNum, variant)
 	return search and search/60 or 0
 end
 function fCancelWait(inst, attack, state, hitNum, variant)
-	cancelWait(inst,
+	return cancelWait(inst,
 		fTime(inst, attack, state, hitNum, variant),
 		state
 	)
-	return (inst:FindFirstChild("CharacterState") and inst.CharacterState.Value == state)
 end
 function attackWarn(parent: Instance, target: Instance, color: string, timer, state)
 	task.spawn(function()
@@ -88,6 +87,16 @@ function attackWarn(parent: Instance, target: Instance, color: string, timer, st
 		s:Destroy()
 		tele:Destroy()
 	end)
+end
+function predictivePos(inst, target, wTime, rTime, moveTime, state)
+	local proceed = cancelWait(inst, wTime - rTime, state)
+	if not proceed or target.Parent == nil or not target.PrimaryPart then
+		return
+	end
+	
+	local cf = target.PrimaryPart.Position
+	local vel = target.PrimaryPart.AssemblyLinearVelocity
+	return cf + (vel * (rTime + moveTime)) -- Given the current velocity, where WOULD the target be after 0.1 seconds?
 end
 
 -- Enemy logics
@@ -197,7 +206,7 @@ local enemySteps = {
 				rayParams
 			)
 			local lineOfSight = enemyInfo.Generic.Stats.Wallhack or not raycast or raycast.Instance.Parent == info.Target
-			if lineOfSight and dist.Magnitude <= enemyInfo.Generic.Stats.HomingRange and os.clock() - info.LastUsed.Basic >= info.Cooldowns.Basic then
+			if lineOfSight and dist.Magnitude <= enemyInfo.Generic.Stats.AttackRange and os.clock() - info.LastUsed.Basic >= info.Cooldowns.Basic then
 				info.LastUsed.Basic = os.clock()
 
 				-- Basic attack.
@@ -205,13 +214,16 @@ local enemySteps = {
 				attackWarn(inst.Head, info.Target, "Blue", fTime(inst, "Basic", "Startup"))
 				
 				-- Find lock on position
-				local targetCFrame = info.Target.PrimaryPart.CFrame -- Failsafe
+				local targetPos = info.Target.PrimaryPart.Position -- Failsafe
 				task.spawn(function()
-					local reacted = cancelWait(inst, fTime(inst, "Basic", "Startup") - enemyInfo.Generic.Stats.ReactionTime, "Startup")
-					if reacted then
-						-- "Delayed" update
-						targetCFrame = info.Target.PrimaryPart.CFrame
-					end
+					targetPos = predictivePos(
+						inst,
+						info.Target,
+						fTime(inst, "Basic", "Startup"), -- Time until lockin
+						enemyInfo.Generic.Stats.ReactionTime,
+						0.2, -- Time to move to target
+						"Startup"
+					) or targetPos
 				end)
 				local proceed = fCancelWait(inst, "Basic", "Startup")
 				if not proceed then
@@ -219,7 +231,7 @@ local enemySteps = {
 				end
 
 				-- Attack
-				dist = (targetCFrame.Position - inst.PrimaryPart.Position)
+				dist = (targetPos - inst.PrimaryPart.Position)
 				inst.CharacterHandler.StateManager.SetState:Fire("Attacking")
 				inst:PivotTo(CFrame.new(
 					inst.PrimaryPart.Position,
@@ -233,8 +245,8 @@ local enemySteps = {
 				local hitbox = enemyModule:CreateEnemyHitbox(inst, "Generic", "Basic", inst.PrimaryPart)
 				ts:Create(inst.PrimaryPart, TweenInfo.new(0.2, Enum.EasingStyle.Sine), {
 					CFrame = CFrame.new(
-						(raycast and raycast.Position or targetCFrame.Position),
-						(raycast and raycast.Position or targetCFrame.Position) + (dist * vector.create(1, 0, 1))
+						(raycast and raycast.Position or targetPos),
+						(raycast and raycast.Position or targetPos) + (dist * vector.create(1, 0, 1))
 					) * CFrame.new(0, 0, 1.5)
 				}):Play()
 				local proceed = fCancelWait(inst, "Basic", "Attacking")

@@ -47,7 +47,10 @@ function module.Initiate(tracker)
 		task.spawn(function()
 			-- Obstacle chaining
 			while not terminate do
-				local res = handler.ObstacleManager.Chain(plr, 1, 1)
+				local res = handler.ObstacleManager.Chain(plr, 1, tracker.IntensityInfo.GroupPercent or 1)
+				while tracker.Running == false do
+					task.wait()
+				end
 				task.wait()
 			end
 		end)

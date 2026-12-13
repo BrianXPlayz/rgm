@@ -20,7 +20,7 @@ local gamemodes = {
 		Sections = {
 			{
 				Goal = 1,
-				Cool = 50, -- +1 RP if you get it
+				Cool = 60, -- +1 RP if you get it
 				Stale = 100, -- -1 RP if you get it
 				LevelStop = true, -- Must gain power thru action to advance
 

@@ -58,7 +58,6 @@ function onChar(c)
 	for _, child in pairs(char:GetChildren()) do
 		onChild(child)
 	end
-	updateHealth()
 end
 
 local lastFlow = 100

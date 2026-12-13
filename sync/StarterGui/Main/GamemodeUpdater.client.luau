@@ -702,6 +702,9 @@ function trackObstacle(inst, key)
 	
 	local function stateChange()
 		local state = pPart:GetAttribute("State")
+		if not state then
+			state = "Idle"
+		end
 		
 		if pPart:GetAttribute("Target") ~= nil and pPart:GetAttribute("Target") ~= 0 and pPart:GetAttribute("Target") ~= plr.UserId then
 			lastState = "Idle"
@@ -718,7 +721,7 @@ function trackObstacle(inst, key)
 			playGroup(pulse)
 		end
 		
-		trackedOs[inst] = (state ~= "Idle" and true or nil)
+		trackedOs[inst] = ((state ~= "Idle") and true or nil)
 		inst.PrimaryPart.Prompt.Enabled = (state ~= "Idle")
 		
 		if lastState ~= "Idle" and state == "Idle" then
