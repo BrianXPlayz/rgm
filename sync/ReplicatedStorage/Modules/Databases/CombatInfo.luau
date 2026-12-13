@@ -71,7 +71,7 @@ const enemies = {
 				Cooldown = 2,
 				
 				Frames = {
-					{Startup = 30, Attacking = 10, Recovery = 30}
+					{Startup = 60, Attacking = 10, Recovery = 30}
 				},
 				Stats = {
 					Damage = {12.5},

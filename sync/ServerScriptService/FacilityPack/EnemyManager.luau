@@ -32,14 +32,33 @@ const warnings = {
 }
 
 -- Helpers
-function fCancelWait(inst, attack, state)
+function fTime(inst, attack, state, hitNum, variant)
+	local search = enemyInfo[inst:GetAttribute("MobClass")]
+	if not search then return 0 end
+	
+	search = search.Attacks[attack]
+	if not search then return 0 end
+	
+	search = search.Frames
+	if variant then
+		search = search[variant]
+	end
+	if not search then return 0 end
+	
+	search = search[hitNum or 1]
+	if not search then return 0 end
+	
+	search = search[state]
+	return search and search/60 or 0
+end
+function fCancelWait(inst, attack, state, hitNum, variant)
 	cancelWait(inst,
-		enemyInfo[inst:GetAttribute("MobClass")].Attacks[attack].Frames[1][state] / 60,
+		fTime(inst, attack, state, hitNum, variant),
 		state
 	)
 	return (inst:FindFirstChild("CharacterState") and inst.CharacterState.Value == state)
 end
-function attackWarn(parent: Instance, color: string)
+function attackWarn(parent: Instance, target: Instance, color: string, timer, state)
 	task.spawn(function()
 		parent.AttackWarn.Color = ColorSequence.new(warnings[color].Color)
 		parent.AttackWarn:Emit(1)
@@ -47,8 +66,27 @@ function attackWarn(parent: Instance, color: string)
 		local s = warnings[color].Sound:Clone()
 		s.Parent = parent
 		s:Play()
-		task.wait(s.TimeLength)
+		local tele = rStorage.CombatItems.LineTelegraph:Clone()
+		for i, v in ipairs(tele:GetChildren()) do
+			v.Attachment0 = parent.Parent.PrimaryPart.RootAttachment
+			v.Attachment1 = target.PrimaryPart.RootAttachment
+		end
+ 		tele.Edges.Width0 = timer * 2 + 0.2
+		tele.Edges.Width1 = timer * 2 + 0.2
+		tele.Center.Color = parent.AttackWarn.Color
+		tele.Parent = parent.Parent
+		
+		local tween = ts:Create(tele.Edges, TweenInfo.new(timer, Enum.EasingStyle.Linear), {
+			Width0 = 0.2,
+			Width1 = 0.2
+		})
+		tween:Play()
+		
+		cancelWait(parent.Parent, timer, state or "Startup")
+		-- Cleanup
+		tween:Destroy()
 		s:Destroy()
+		tele:Destroy()
 	end)
 end
 
@@ -164,7 +202,7 @@ local enemySteps = {
 
 				-- Basic attack.
 				inst.CharacterHandler.StateManager.SetState:Fire("Startup")
-				attackWarn(inst.Head, "Blue")
+				attackWarn(inst.Head, info.Target, "Blue", fTime(inst, "Basic", "Startup"))
 				local proceed = fCancelWait(inst, "Basic", "Startup")
 				if not proceed then
 					return -- No cleanup here

@@ -310,7 +310,7 @@ return function()
 				loader.SurgeManager.SetSurge:Fire(0)
 				loader.SurgeManager.Enabled.Value = false
 			else
-				loader.SurgeManager.RemoveSurge:Fire(recordeddamage * 0.5)
+				loader.SurgeManager.RemoveSurge:Fire(recordeddamage)
 			end
 
 			if char.Humanoid.Health / char.Humanoid.MaxHealth > 0.2 and (char.Humanoid.Health - recordeddamage) / char.Humanoid.MaxHealth <= 0.2 then -- DANGER popup

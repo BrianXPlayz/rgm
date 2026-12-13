@@ -170,6 +170,13 @@ const classes = {
 		ActiveDrain = 0.01,
 		DamagingDrain = 0.05
 	},
+	FloorWire = {
+		-- mainly player & power damage
+		Tool = "Hammer",
+		WarnTime = 2,
+		
+		ActiveDrain = 0.1,
+	}
 }
 
 const states = {
@@ -240,9 +247,13 @@ function module.Initiate(facility)
 			pPart:SetAttribute("ActiveTime", origin + 
 				class.WarnTime * (aMult or 1)
 			)
-			pPart:SetAttribute("DamageTime", origin + 
-				class.WarnTime * (aMult or 1) + class.ActiveTime * (dMult or 1)
-			)
+			if class.ActiveTime then
+				pPart:SetAttribute("DamageTime", origin + 
+					class.WarnTime * (aMult or 1) + class.ActiveTime * (dMult or 1)
+				)
+			else
+				pPart:SetAttribute("DamageTime", nil)
+			end
 			active[inst] = true
 		else
 			if pPart:GetAttribute("State") ~= "Idle" then
@@ -425,7 +436,7 @@ function module.Initiate(facility)
 					fPack.HazardManager.ToggleHazard(inst, true)
 				end
 			elseif state == "Activated" then
-				if st >= inst.PrimaryPart:GetAttribute("DamageTime") then
+				if inst.PrimaryPart:GetAttribute("DamageTime") and st >= inst.PrimaryPart:GetAttribute("DamageTime") then
 					if not class.DamageRate then -- One-off damage
 						rStats[ID].Damage += (class.Damage)
 						retState.ToggleObstacle(inst, false)

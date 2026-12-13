@@ -868,8 +868,13 @@ function tickUpdate(dt)
 				/(inst.PrimaryPart:GetAttribute("ActiveTime") - inst.PrimaryPart:GetAttribute("StartTime"))
 			tPercent = math.clamp(1 - tPercent, 0, 1)
 		elseif inst.PrimaryPart:GetAttribute("State") == "Activated" then
-			tPercent = (inst.PrimaryPart:GetAttribute("DamageTime") - gst)
-				/(inst.PrimaryPart:GetAttribute("DamageTime") - inst.PrimaryPart:GetAttribute("ActiveTime"))
+			if inst.PrimaryPart:GetAttribute("DamageTime") then
+				tPercent = (inst.PrimaryPart:GetAttribute("DamageTime") - gst)
+					/(inst.PrimaryPart:GetAttribute("DamageTime") - inst.PrimaryPart:GetAttribute("ActiveTime"))
+			else
+				tPercent = 1
+			end
+			
 			tPercent = math.clamp(1 - tPercent, 0, 1)
 		end
 		
