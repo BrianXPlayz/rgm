@@ -203,13 +203,23 @@ local enemySteps = {
 				-- Basic attack.
 				inst.CharacterHandler.StateManager.SetState:Fire("Startup")
 				attackWarn(inst.Head, info.Target, "Blue", fTime(inst, "Basic", "Startup"))
+				
+				-- Find lock on position
+				local targetCFrame = info.Target.PrimaryPart.CFrame -- Failsafe
+				task.spawn(function()
+					local reacted = cancelWait(inst, fTime(inst, "Basic", "Startup") - enemyInfo.Generic.Stats.ReactionTime, "Startup")
+					if reacted then
+						-- "Delayed" update
+						targetCFrame = info.Target.PrimaryPart.CFrame
+					end
+				end)
 				local proceed = fCancelWait(inst, "Basic", "Startup")
 				if not proceed then
 					return -- No cleanup here
 				end
 
 				-- Attack
-				dist = (info.Target.PrimaryPart.Position - inst.PrimaryPart.Position)
+				dist = (targetCFrame.Position - inst.PrimaryPart.Position)
 				inst.CharacterHandler.StateManager.SetState:Fire("Attacking")
 				inst:PivotTo(CFrame.new(
 					inst.PrimaryPart.Position,
@@ -223,8 +233,8 @@ local enemySteps = {
 				local hitbox = enemyModule:CreateEnemyHitbox(inst, "Generic", "Basic", inst.PrimaryPart)
 				ts:Create(inst.PrimaryPart, TweenInfo.new(0.2, Enum.EasingStyle.Sine), {
 					CFrame = CFrame.new(
-						(raycast and raycast.Position or info.Target.PrimaryPart.Position),
-						(raycast and raycast.Position or info.Target.PrimaryPart.Position) + (dist * vector.create(1, 0, 1))
+						(raycast and raycast.Position or targetCFrame.Position),
+						(raycast and raycast.Position or targetCFrame.Position) + (dist * vector.create(1, 0, 1))
 					) * CFrame.new(0, 0, 1.5)
 				}):Play()
 				local proceed = fCancelWait(inst, "Basic", "Attacking")

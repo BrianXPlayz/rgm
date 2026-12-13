@@ -57,6 +57,8 @@ const enemies = {
 			Wallhack = false,
 			Reach = 5,
 			
+			ReactionTime = 0.2,
+			
 			Health = 50,
 			MaxHealth = 50,
 		},
