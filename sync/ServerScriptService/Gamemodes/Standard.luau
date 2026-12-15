@@ -138,7 +138,7 @@ function module.Initiate(tracker)
 		local values = baseValues[class] or baseValues.PipeLeak
 		tracker:Increment(values.RP)
 		tracker:AddPower(values.Power)
-		tracker:Damage(values.Heal * -1)
+		tracker:Damage(values.Heal * -1, true)
 	end
 	table.insert(connections, facility.Events.ObstacleClear.Event:Connect(onClear))
 	
@@ -151,7 +151,7 @@ function module.Initiate(tracker)
 		local values = enemyValues[class] or enemyValues.Generic
 		tracker:Increment(values.RP)
 		tracker:AddPower(values.Power)
-		tracker:Damage(values.Heal * -1)
+		tracker:Damage(values.Heal * -1, true)
 	end
 	table.insert(connections, facility.Events.EnemyClear.Event:Connect(onKnockout))
 	

@@ -18,9 +18,12 @@ function module.Initiate(facility)
 	
 	for i, v in pairs(script:GetChildren()) do
 		if v:IsA("ModuleScript") then
-			pcall(function()
+			local success, mesg = pcall(function()
 				handlers[facility][v.Name] = require(v).Initiate(facility)
 			end)
+			if not success then
+				warn("FacilityPack errored! "..mesg)
+			end
 		end
 	end
 	

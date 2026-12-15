@@ -339,7 +339,7 @@ function module.Initiate(facility)
 		return enemy
 	end
 	
-	function retState.Clear()
+	function retState.Reset()
 		for i, v in pairs(enemies) do
 			enemies[i] = nil
 			i:Destroy()

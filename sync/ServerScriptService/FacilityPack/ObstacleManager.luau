@@ -177,6 +177,19 @@ const classes = {
 		
 		ActiveDrain = 0.1,
 	},
+	Terminal = {
+		Tool = "Wrench",
+		WarnTime = 2.5,
+		ActiveTime = 10,
+		
+		DamageRate = false,
+		Damage = 50,
+		ActiveDrain = 0.05,
+	},
+	Vent = { -- more of a nuisance
+		Tool = "Drill",
+		WarnTime = 1.25,
+	},
 	CeilingPlank = {
 		Tool = "Saw",
 		WarnTime = 1,
@@ -185,7 +198,7 @@ const classes = {
 		DamageRate = false,
 		Damage = 30,
 		ActiveDrain = 0
-	}
+	},
 }
 
 const states = {
