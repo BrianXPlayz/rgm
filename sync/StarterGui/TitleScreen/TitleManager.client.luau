@@ -16,6 +16,7 @@ local camera = game.Workspace.CurrentCamera
 const bpm = 125
 const beatLength = 60/bpm
 local db = false
+local records = {}
 
 const blurbs = {
 	"how grandmaster...", "*ball core impressed*", "not even a core game",
@@ -133,6 +134,26 @@ function cameraTween(dt)
 	end
 end
 
+-- Ranks per mode
+local records = {}
+function onRecords(ta)
+	records = ta
+end
+script.RecordUpdate.OnClientEvent:Connect(onRecords)
+
+function onPageChange()
+	local newPage = gui.ModeSelect.Content.Modes.UIPageLayout.CurrentPage
+	
+	if not records[newPage.Name] or not records[newPage.Name][1] then -- Placeholder
+		gui.ModeSelect.Content.Record.Rank.Text = "N/A"
+		gui.ModeSelect.Content.Record.Time.Text = "Never Played"
+	else
+		gui.ModeSelect.Content.Record.Rank.Text = records[newPage.Name][1].Rank
+		gui.ModeSelect.Content.Record.Time.Text = "IN "..formatTime(records[newPage.Name][1].TotalTime)
+	end
+end
+gui.ModeSelect.Content.Modes.UIPageLayout:GetPropertyChangedSignal("CurrentPage"):Connect(onPageChange)
+
 -- Main functionality
 function endTitle()
 	if tConnect then
@@ -215,6 +236,9 @@ gui.MainMenu.Content.Options.Back.Activated:Connect(function()
 end)
 gui.MainMenu.Content.Options.Settings.Activated:Connect(function()
 	plr.PlayerGui.Menus.Settings.Tween.TweenIn:Fire()
+end)
+gui.MainMenu.Content.Options.Records.Activated:Connect(function()
+	plr.PlayerGui.Menus.Records.Tween.TweenIn:Fire()
 end)
 
 gui.ModeSelect.Content.Back.Activated:Connect(function()

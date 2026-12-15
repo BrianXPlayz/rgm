@@ -192,3 +192,5 @@ end
 script.PreviewMode.Event:Connect(preMode)
 preview.Back.Activated:Connect(undoMode)
 preview.Play.Button.Activated:Connect(playMode)
+
+-- RECORD HANDLING

@@ -15,7 +15,8 @@ const enemies = {
 
 				Stats = {
 					Hitstun = {0.5},
-					Size = {vector.create(7, 7, 5)},
+					Size = {vector.create(7, 7, 7)},
+					Offset = {vector.zero},
 					Transparency = {0.5},
 					Sound = {"rbxassetid://110024396934410"},
 					PitchCorrection = {false},
@@ -31,12 +32,12 @@ const enemies = {
 				Cooldown = 1,
 
 				Stats = {
-					Damage = {35},
+					Damage = {25},
 					Knockback = {50},
 					KnockbackAngle = {-20},
 					KnockbackDirectionFixed = {false},
 					Hitstun = {0.5},
-					Size = {vector.create(8, 5, 8)},
+					Size = {vector.create(12, 5, 12)},
 					Offset = {vector.zero},
 					Transparency = {0.5},
 					Sound = {"rbxassetid://114637695466966"},

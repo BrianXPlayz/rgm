@@ -1,5 +1,15 @@
 local module = {}
 
+-- Services
+const rStorage = game:GetService("ReplicatedStorage")
+const uiBank = rStorage.UIDatabase
+const rService = game:GetService("RunService")
+const uService = game:GetService("UserService")
+const Players = game:GetService("Players")
+
+-- Values
+const isServer = rService:IsServer()
+local userCache = {}
 local ranks = {
 	["SUPER FIRED!!!!!!!!!"] = {Symbol = "-", Threshold = 0, Order = 1},
 	["FIRED!!!!!!"] = {Symbol = "F-", Threshold = 0.01, Order = 2},
@@ -36,6 +46,13 @@ local ranks = {
 	["International Master"] = {Symbol = "IM", Threshold = 31, Order = 33},
 	["International Master+"] = {Symbol = "IM+", Threshold = 32, Order = 34, Survival = true},
 	["Grandmaster"] = {Symbol = "GM", Threshold = 32, Order = 35, Survival = true, License = 33},
+}
+local propFormats = {
+	RankPoints = "%* RP",
+	Power = "%*<font size='40'>GW</font>",
+	TotalTime = "IN %*",
+	Rank = "%*",
+	
 }
 
 function format_int(number, places) -- credit to Bart Kiers
@@ -86,6 +103,72 @@ end
 
 function module:GetRanks(key)
 	return key and ranks[key] or ranks
+end
+
+function module:Cache(info)
+	if type(info) ~= "table" then
+		return
+	end
+	
+	local targets = {}
+	for i, v in ipairs(info) do
+		if v.Player then -- Table of records
+			if userCache[v.Player] == nil then
+				table.insert(targets, v.Player)
+			end
+		elseif type(v) == "number" then -- Table of IDs
+			if userCache[v] == nil then
+				table.insert(targets, v)
+			end
+		end
+	end
+	
+	-- Cache
+	local infos = uService:GetUserInfosByUserIdsAsync(targets)
+	for i, v in pairs(infos) do
+		userCache[v.Id] = v
+	end
+end
+
+function module:GenerateRecord(info, placement)
+	if type(placement) ~= "number" then
+		placement = 0
+	end
+	
+	local clone = uiBank.RecordTemplate:Clone()
+	clone.Placement.Text = "#"..tostring(placement)
+	
+	-- MANUALLY set the username and snapshot of the player.
+	clone.Snapshot.Image = Players:GetUserThumbnailAsync(info.Player, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size180x180)
+	if not userCache[info.Player] then
+		module:Cache({info.Player}) -- just to be safe
+	end
+
+	if userCache[info.Player] then
+		clone.Holder.Text = userCache[info.Player].DisplayName
+	else
+		clone.Holder.Text = "User ID "..tostring(info.Player)
+	end
+
+	-- actually do stuff now
+	for i, v in pairs(propFormats) do
+		if info[i] then
+			-- not the best way to handle this
+			if i == "TotalTime" then
+				clone[i].Text = string.format(v,
+					formatTime(info[i]) or 0
+				)
+			else
+				clone[i].Text = string.format(v,
+					info[i] or 0
+				)
+			end
+		end
+	end
+	
+	clone.LayoutOrder = placement
+	
+	return clone
 end
 
 return module

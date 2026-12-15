@@ -30,7 +30,7 @@ function module.Initiate(tracker)
 		return
 	end
 	
-	local facility = game.Workspace.Facilities:FindFirstChild(plr.Name)
+	local facility = plr.Facility.Value or game.Workspace.Facilities:WaitForChild(plr.Name)
 	if not facility then
 		return
 	end
@@ -74,10 +74,7 @@ function module.Initiate(tracker)
 		tracker:Resume(startTime)
 		
 		-- IGNITE REACTOR
-		facility.ReactorCore.Inner.Transparency = 0
-		facility.ReactorCore.Shield.Transparency = 0
-		facility.ReactorCore.Inner.CoreHum:Play()
-		facility.ReactorCore.Inner.Ignition:Play()
+		handler.ReactorManager.ToggleCore(true)
 
 		repeat
 			char.CharacterHandler:WaitForChild("StateManager").SetState:Fire("Idle")
@@ -186,11 +183,9 @@ function module.Initiate(tracker)
 		terminate = true
 		
 		-- AAAAAA
-		facility.ReactorCore.Inner.CoreHum:Stop()
+		handler.ReactorManager.ToggleCore(false)
 		if tracker.Integrity <= 0 then
-			facility.ReactorCore.Inner.Explosion:Play()
-			facility.ReactorCore.Inner.FinalExplosion:Play()
-			facility.ReactorCore.Inner.Scream:Play()
+			handler.ReactorManager.Explode()
 		end
 		
 		facility.StatusScreens.MainScreen.SurfaceGui.Popups.Success.Visible = (tracker.Alive)

@@ -130,7 +130,7 @@ return function()
 		hitbox = cInfo:CreateEnemyHitbox(plr or char, "Player", aType, char.PrimaryPart)
 		
 		if aType == "DashAttack" then -- PARRY
-			hitbox:SetAttribute("Knockback", initSpeed)
+			hitbox:SetAttribute("Knockback", initSpeed + 20)
 			hitbox:SetAttribute("Damage", initSpeed * 0.75)
 			if parry and parry.Parent ~= nil and parry.PrimaryPart.CanTouch then
 				parry.Refresh:Fire()
