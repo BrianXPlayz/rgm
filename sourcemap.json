@@ -1810,6 +1810,11 @@
               "guid": "13054",
               "children": [
                 {
+                  "name": "DataRequest",
+                  "className": "RemoteFunction",
+                  "guid": "673290"
+                },
+                {
                   "name": "OnUpdate",
                   "className": "BindableEvent",
                   "guid": "12787"
@@ -17421,11 +17426,11 @@
                   ]
                 },
                 {
-                  "name": "Script",
+                  "name": "DataFetcher",
                   "className": "Script",
                   "guid": "672849",
                   "filePaths": [
-                    "sync/StarterGui/Menus/Records/Script.server.luau"
+                    "sync/StarterGui/Menus/Records/DataFetcher.server.luau"
                   ]
                 },
                 {

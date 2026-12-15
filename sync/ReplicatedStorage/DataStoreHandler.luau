@@ -656,7 +656,7 @@ local function withLocks(plr, requests, fn, ...)
 end
 
 -- not sure when we need this but
-function module:CustomOperation(plr, key, oType, opFunc)
+function module.CustomOperation(plr, key, oType, opFunc)
 	if plr == nil or key == nil or table.find(keys, key) == nil then
 		return nil
 	end
@@ -670,7 +670,7 @@ function module:CustomOperation(plr, key, oType, opFunc)
 	end)
 end
 
-function module:ManualCleanup(plr, key, oType, code)
+function module.ManualCleanup(plr, key, oType, code)
 	return cleanup(plr, key, oType, code)
 end
 
@@ -911,7 +911,7 @@ function module.SetTableValue(plr, key, tablekey, value)
 	end)
 end
 
-function module:UpdateTableValue(plr, key, tablekey, updateFunc)
+function module.UpdateTableValue(plr, key, tablekey, updateFunc)
 	if plr == nil or key == nil or table.find(keys, key) == nil or type(templates[key]) ~= "table" then
 		return nil
 	end
@@ -1371,9 +1371,56 @@ function module.SetWorldRecord(modeName, obj)
 	end)
 end
 
+-- Last part: client fetching
+local fakeTokens = {}
+local clientAllowList = {
+	-- ANything other than get
+}
+local clientBlockList = {
+	"GetDirectData"
+}
+local shiftList = {
+	"GetValue", "GetTableValue"
+}
+
+events.DataRequest.OnServerInvoke = function(plr, target: string, ...)
+	-- Readonly access
+	if fakeTokens[plr] == nil then
+		fakeTokens[plr] = {}
+	end
+	-- 50th least recent request must be from 5 seconds ago
+	if fakeTokens[plr][50] and os.clock() - fakeTokens[plr][1] <= 5 then
+		-- Rate limited
+		return nil
+	end
+
+	-- Request was made at os.clock()
+	table.insert(fakeTokens[plr], os.clock())
+	while fakeTokens[plr][1] and fakeTokens[plr][1] <= os.clock() - 5 do
+		-- Remove anything made 5 seconds ago or worse
+		table.remove(fakeTokens[plr], 1)
+	end
+
+	if string.find(target, "Get") == nil and not table.find(clientAllowList, target) then
+		return "nice try lol"
+	end
+	if table.find(clientBlockList, target) then
+		return "nice try lol"
+	end
+
+	if module[target] then
+		if table.find(shiftList, target) then
+			return module[target](module, plr, ...)
+		else
+			return module[target](module, ...)
+		end
+	end
+end
+
 Players.PlayerRemoving:Connect(function(plr)
 	-- End the player's Profile session
 	if Profiles[plr] then
+		fakeTokens[plr] = nil -- Can't rate limit a dead horse
 		local okCount = 0 -- Ticks that no datastore operations have occured on
 		while true do -- Wait until 6 ticks of no busy
 			if threads[plr.Name] == nil or threads[plr.Name].Count == 0 then

@@ -10,6 +10,7 @@ const uiBank = rStorage.UIDatabase
 -- Items
 local gui = script.Parent
 local preview = gui:WaitForChild("ModePreview"):WaitForChild("Content")
+local records = gui:WaitForChild("Records"):WaitForChild("Content")
 local selectedMode = nil
 
 -- Tweens
@@ -194,3 +195,35 @@ preview.Back.Activated:Connect(undoMode)
 preview.Play.Button.Activated:Connect(playMode)
 
 -- RECORD HANDLING
+local recordView = {
+	Mode = "Standard",
+	Scope = "Personal"
+}
+
+function updateRecords(modeChange, scopeChange)
+	
+end
+
+-- wires
+for i, v in pairs(modeInfo:GetModes()) do
+	local clone = script.ModeHeading:Clone()
+	clone.Name = i
+	clone.LayoutOrder = v.Order
+	clone.Frame.BackgroundColor3 = v.Colors.Heading
+	clone.UIGradient.Color = v.Colors.Gradient
+	clone.TextLabel.Text = v.FullName
+	clone.Parent = records.Modes
+	
+	clone.Activated:Connect(function()
+		recordView.Mode = i
+		updateRecords(true)
+	end)
+end
+
+for i, v in pairs(records.Scope:GetChildren()) do
+	if v.ClassName ~= "TextButton" then return end
+	v.Activated:Connect(function()
+		recordView.Scope = v.Name
+		updateRecords(false, true)
+	end)
+end

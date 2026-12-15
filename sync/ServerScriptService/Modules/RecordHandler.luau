@@ -47,7 +47,7 @@ function module.SubmitScore(plr, info, old)
 	local mode = info.Gamemode
 	
 	-- Actually submit score.
-	DSHandler:UpdateTableValue(plr, "Records", mode, function(original)
+	DSHandler.UpdateTableValue(plr, "Records", mode, function(original)
 		-- for loop across the table
 		local index = nil
 		for rank, record in ipairs(original) do
