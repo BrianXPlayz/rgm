@@ -363,6 +363,19 @@ local gamemodes = {
 	},
 }
 
+-- Automations
+for name, val in pairs(gamemodes) do
+	if val.Sections and #val.Sections > 1 then
+		for i, v in ipairs(val.Sections) do
+			if v.SectionType == "Rush" and val.Sections[i - 1].SectionType ~= "Rush" then
+				val.RushGoal = v.Goal
+				break
+			end
+		end
+	end
+end
+
+-- Functions
 function module:GetMode(name)
 	return gamemodes[name]
 end

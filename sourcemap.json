@@ -17366,19 +17366,26 @@
                       "guid": "668964",
                       "children": [
                         {
-                          "name": "UIListLayout",
-                          "className": "UIListLayout",
-                          "guid": "668965"
-                        },
+                          "name": "UIStroke",
+                          "className": "UIStroke",
+                          "guid": "671251"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Refresh",
+                      "className": "TextButton",
+                      "guid": "674166",
+                      "children": [
                         {
-                          "name": "UIPadding",
-                          "className": "UIPadding",
-                          "guid": "669568"
+                          "name": "ImageLabel",
+                          "className": "ImageLabel",
+                          "guid": "674168"
                         },
                         {
                           "name": "UIStroke",
                           "className": "UIStroke",
-                          "guid": "671251"
+                          "guid": "674167"
                         }
                       ]
                     },
@@ -17423,14 +17430,6 @@
                       "className": "UIScale",
                       "guid": "31173"
                     }
-                  ]
-                },
-                {
-                  "name": "DataFetcher",
-                  "className": "Script",
-                  "guid": "672849",
-                  "filePaths": [
-                    "sync/StarterGui/Menus/Records/DataFetcher.server.luau"
                   ]
                 },
                 {

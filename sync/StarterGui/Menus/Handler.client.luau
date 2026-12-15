@@ -6,6 +6,7 @@ local plr = game:GetService("Players").LocalPlayer
 -- Modules
 const modeInfo = require(rStorage.Modules.Databases.ModeInfo)
 const uiBank = rStorage.UIDatabase
+local recordGen = require(rStorage.Modules.RankHandler)
 
 -- Items
 local gui = script.Parent
@@ -199,12 +200,95 @@ local recordView = {
 	Mode = "Standard",
 	Scope = "Personal"
 }
+local rCache = {
+	
+}
+local lastUpdate = {} -- 10 seconds between refreshes
 
 function updateRecords(modeChange, scopeChange)
+	if modeChange then
+		-- Cache in new records if need be
+		if rCache[recordView.Mode] == nil then
+			rCache[recordView.Mode] = {}
+			lastUpdate[recordView.Mode] = 0 -- Instant refresh for NEW mode
+		end
+	end
+	if scopeChange or modeChange then -- Refresh scope
+		-- boolean algebra laws my beloved
+		if recordView.Scope == "Personal" and rCache[recordView.Mode].Personal == nil then
+			rCache[recordView.Mode][recordView.Scope] = rStorage.Events.Datastore.DataRequest:InvokeServer(
+				"GetTableValue", "Records", recordView.Mode
+			)
+		elseif recordView.Scope == "World" then
+			if os.clock() - lastUpdate[recordView.Mode] < 10 then return end -- Ratelimit
+			
+			rCache[recordView.Mode][recordView.Scope] = rStorage.Events.Datastore.DataRequest:InvokeServer(
+				"GetRecords", recordView.Mode
+			)
+		end
+		
+		-- repopulate list
+		if records.Records:FindFirstChild(recordView.Mode) == nil then
+			local fr = Instance.new("Frame")
+			fr.Size = UDim2.fromScale(1, 0)
+			fr.AutomaticSize = Enum.AutomaticSize.Y
+			fr.BackgroundTransparency = 1
+			fr.Name = recordView.Mode
+			local ul = Instance.new("UIListLayout")
+			ul.Padding = UDim.new(0, 10)
+			ul.Parent = fr
+			local uip = Instance.new("UIPadding")
+			uip.PaddingTop = UDim.new(0, 20)
+			uip.PaddingLeft = UDim.new(0, 20)
+			uip.PaddingRight = UDim.new(0, 20)
+			uip.PaddingBottom = UDim.new(0, 20)
+			uip.Parent = fr
+			fr.Parent = records.Records
+		end
+		for i, v in pairs(records.Records[recordView.Mode]:GetChildren()) do
+			if v.ClassName ~= "Frame" then continue end
+			if v:GetAttribute("Scope") == recordView.Scope then
+				v:Destroy()
+			end
+		end
+		
+		if type(rCache[recordView.Mode][recordView.Scope]) == "table" and #rCache[recordView.Mode][recordView.Scope] > 0 then
+			for i, v in ipairs(rCache[recordView.Mode][recordView.Scope]) do
+				local newRec = recordGen:GenerateRecord(v, i)
+				newRec:SetAttribute("Scope", recordView.Scope)
+				newRec.Parent = records.Records[recordView.Mode]
+			end
+		end
+	end
 	
+	-- Make visibility
+	if modeChange then
+		for i, v in ipairs(records.Records:GetChildren()) do
+			if v.ClassName ~= "Frame" then continue end
+
+			v.Visible = (v.Name == recordView.Mode)
+		end
+		for i, v in ipairs(records.Modes:GetChildren()) do
+			if v.ClassName ~= "TextButton" then continue end
+
+			v.BackgroundTransparency = (v.Name == recordView.Mode) and 0 or 0.5
+		end
+	end
+	for i, v in ipairs(records.Records[recordView.Mode]:GetChildren()) do
+		if v.ClassName ~= "Frame" then continue end
+			
+		v.Visible = (v:GetAttribute("Scope") == recordView.Scope)
+	end
 end
 
 -- wires
+rStorage.Events.Datastore.OnUpdateClient.OnClientEvent:Connect(function(key, tk, v)
+	if key == nil then
+		rCache.Personal = rCache.Personal or v.Records
+	elseif key == "Records" and tk then
+		rCache.Personal[tk] = v
+	end
+end)
 for i, v in pairs(modeInfo:GetModes()) do
 	local clone = script.ModeHeading:Clone()
 	clone.Name = i
@@ -215,15 +299,21 @@ for i, v in pairs(modeInfo:GetModes()) do
 	clone.Parent = records.Modes
 	
 	clone.Activated:Connect(function()
+		task.defer(updateRecords, (i ~= recordView.Mode), false)
 		recordView.Mode = i
-		updateRecords(true)
 	end)
 end
 
 for i, v in pairs(records.Scope:GetChildren()) do
-	if v.ClassName ~= "TextButton" then return end
+	if v.ClassName ~= "TextButton" then continue end
 	v.Activated:Connect(function()
+		task.defer(updateRecords, false, (i ~= recordView.Scope))
 		recordView.Scope = v.Name
-		updateRecords(false, true)
 	end)
 end
+
+records.Refresh.Activated:Connect(function()
+	updateRecords(false, true)
+end)
+
+updateRecords(true, true)

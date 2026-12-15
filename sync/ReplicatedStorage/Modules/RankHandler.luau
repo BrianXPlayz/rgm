@@ -8,6 +8,7 @@ const uService = game:GetService("UserService")
 const Players = game:GetService("Players")
 
 -- Values
+const modes = require(rStorage.Modules.Databases.ModeInfo):GetModes()
 const isServer = rService:IsServer()
 local userCache = {}
 local ranks = {
@@ -55,6 +56,20 @@ local propFormats = {
 	
 }
 
+-- Helpers
+function deepClone(v)
+	if type(v) ~= "table" then return v end
+	
+	local nTab = {}
+	for i, val in pairs(v) do
+		if type(val) == "table" then
+			nTab[i] = deepClone(val)
+		else
+			nTab[i] = val
+		end
+	end
+	return nTab
+end
 function format_int(number, places) -- credit to Bart Kiers
 	if type(places) == "number" then
 		number = math.floor(number * 10^places)/10^places
@@ -112,7 +127,7 @@ function module:Cache(info)
 	
 	local targets = {}
 	for i, v in ipairs(info) do
-		if v.Player then -- Table of records
+		if typeof(v) == "table" and v.Player then -- Table of records
 			if userCache[v.Player] == nil then
 				table.insert(targets, v.Player)
 			end
@@ -151,19 +166,37 @@ function module:GenerateRecord(info, placement)
 	end
 
 	-- actually do stuff now
+	local actualTable = deepClone(info)
+	actualTable.Rank = ranks[info.Rank] and ranks[info.Rank].Symbol or info.Rank
+	if not ranks[info.Rank] then
+		warn("Unknown rank: "..tostring(info.Rank))
+	end
 	for i, v in pairs(propFormats) do
-		if info[i] then
+		if actualTable[i] then
 			-- not the best way to handle this
 			if i == "TotalTime" then
 				clone[i].Text = string.format(v,
-					formatTime(info[i]) or 0
+					formatTime(actualTable[i]) or 0
 				)
 			else
+				if type(actualTable[i]) == "number" then
+					actualTable[i] = format_int(actualTable[i], 2)
+				end
 				clone[i].Text = string.format(v,
-					info[i] or 0
+					actualTable[i] or 0
 				)
 			end
 		end
+	end
+	
+	-- green or orange line
+	if modes[info.Gamemode].RushGoal and info.Power >= modes[info.Gamemode].RushGoal then
+		clone.Power.TextColor3 = Color3.new(1, 1, 0)
+		clone.TotalTime.TextColor3 = Color3.new(1, 1, 0)
+	end
+	if info.Power >= modes[info.Gamemode].Goal then
+		clone.Power.TextColor3 = Color3.new(0, 1, 0.5)
+		clone.TotalTime.TextColor3 = Color3.new(0, 1, 0.5)
 	end
 	
 	clone.LayoutOrder = placement
