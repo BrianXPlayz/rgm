@@ -82,7 +82,7 @@ function onTouch(hit)
 			script.Parent.Parent.Success.Value = true
 			local dist = (hit.Position - script.Parent.Position).Magnitude
 			local perfFlag = false
-			if hit.Name == "Bullet" and hit:FindFirstChild("Disable") ~= nil then -- Projectile
+			if hit.Name == "Bullet" and hit:FindFirstChild("DisableHiitbox") ~= nil then -- Projectile
 				if dist > 1.5 then -- Perfect
 					perfFlag = true
 				end
@@ -130,6 +130,7 @@ function onTouch(hit)
 						char.CharacterHandler.SurgeManager.AddSurge:Fire(30 + hit:GetAttribute("Damage")/3)
 						char.CharacterHandler.SurgeManager.Popup:Fire("<b>+ PERFECT Parry! (Melee)</b>", Color3.new(0, 1, 0), true)
 					end
+					hit.DisableHitbox:Fire()
 				end
 				char.CharacterHandler.EffectsManager.Clear:Fire("Stun")
 			else -- SOUR parry
@@ -154,7 +155,6 @@ function onTouch(hit)
 		if theTarget and theTarget.Parent == game:GetService("Players") then
 			theTarget = theTarget.Character
 		end
-		hit.DisableHitbox:Fire()
 
 		char.Hitstop.Value = math.max(1/3, char.Hitstop.Value)
 		if theTarget then

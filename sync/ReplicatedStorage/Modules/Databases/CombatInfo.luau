@@ -102,8 +102,8 @@ const enemies = {
 
 			ReactionTime = 0.1,
 
-			Health = 100,
-			MaxHealth = 100,
+			Health = 75,
+			MaxHealth = 75,
 		},
 		Pathfinding = {
 
@@ -144,8 +144,8 @@ const enemies = {
 
 			ReactionTime = 0.3,
 
-			Health = 200,
-			MaxHealth = 200,
+			Health = 100,
+			MaxHealth = 100,
 		},
 		Pathfinding = {
 
@@ -207,6 +207,45 @@ const enemies = {
 			}
 		}
 	},
+	Sapper = {
+		Name = "Anonymous Lunatic",
+		Description = "REACTIVATES an obstacle- and if there is none, INSTANTLY MAKES ONE WORSE. Then, fights you.",
+
+		-- stylesheet stuff here once finished
+
+		Stats = {
+			HomingRange = 150,
+			AttackRange = 50,
+			Wallhack = false,
+			Reach = 5,
+
+			ReactionTime = 0.1,
+
+			Health = 75,
+			MaxHealth = 75,
+		},
+		Pathfinding = {
+
+		},
+		Attacks = {
+			Basic = {
+				Name = "Rushdown",
+				Description = "Exactly what it says. Does pitiful damage.",
+				Tier = 0,
+				Cooldown = 1,
+
+				Frames = {
+					{Startup = 60, Attacking = 10, Recovery = 10},
+				},
+				Stats = {
+					Damage = {20},
+					Knockback = {30},
+					Hitstun = {0.5}, -- intentional
+					MercyTime = {0.2},
+				},
+			}
+		}
+	}
 }
 
 const nameToID = {

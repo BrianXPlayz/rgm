@@ -113,10 +113,10 @@ function pathFind(inst, info, target)
 	if not info.LastLock or os.clock() - info.LastLock >= 0.25 then
 		-- Update path
 		info.LastLock = os.clock()
-		if info.LastPos == nil or (info.Target.PrimaryPart.Position - info.LastPos).Magnitude > 10 then
+		if info.LastPos == nil or (target - info.LastPos).Magnitude > 10 then
 			info.Path = true
-			info.LastPos = info.Target.PrimaryPart.Position
-			info.PathInfo:ComputeAsync(inst.PrimaryPart.Position, info.Target.PrimaryPart.Position)
+			info.LastPos = target
+			info.PathInfo:ComputeAsync(inst.PrimaryPart.Position, target)
 			info.Waypoints = info.PathInfo:GetWaypoints()
 
 			if info.Waypoints == nil or #info.Waypoints == 0 then
@@ -134,7 +134,7 @@ function pathFind(inst, info, target)
 			-- Check for proximity
 			if i == #info.Waypoints then
 				-- Directly chase CURRENT position
-				inst.Humanoid:MoveTo(info.Target.PrimaryPart.Position)
+				inst.Humanoid:MoveTo(target)
 				break
 			end
 
@@ -187,6 +187,7 @@ end
 -- Enemy logics
 local rayParams = RaycastParams.new()
 rayParams.FilterType = Enum.RaycastFilterType.Exclude
+rayParams.RespectCanCollide = true
 rayParams.FilterDescendantsInstances = CollectionService:GetTagged("Enemy")
 
 function updateParams()
@@ -326,7 +327,7 @@ local enemySteps = {
 
 		if dist.Magnitude < enemyInfo.Sniper.Stats.AttackRange then -- RETREAT
 			-- wip
-			pathFind(inst, info, inst.PrimaryPart.Position - dist.Unit * 50)
+			pathFind(inst, info, inst.PrimaryPart.Position + dist.Unit * 50)
 		else -- Advance
 			pathFind(inst, info, info.Target.PrimaryPart.Position)
 		end
@@ -360,7 +361,9 @@ local enemySteps = {
 		end
 	end,
 	["Sapper"] = function(inst, info)
-		
+		if info.Sapped then -- my job is done
+			genSequence(inst, info)
+		end
 	end,
 }
 
