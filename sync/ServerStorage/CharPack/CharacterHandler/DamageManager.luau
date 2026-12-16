@@ -296,7 +296,7 @@ return function()
 					end
 				end
 				local kaboom = (dir * CFrame.Angles(math.rad(box:GetAttribute("KnockbackAngle")), 0, 0))
-				if box:GetAttribute("KnockbackPartVelPercent") > 0 then
+				if (box:GetAttribute("KnockbackPartVelPercent") or 0) > 0 then
 					kaboom += (box.AssemblyLinearVelocity * box:GetAttribute("KnockbackPartVelPercent"))
 				end
 				

@@ -109,7 +109,7 @@ function onTouched(hit, frame, original, sCheck) -- Fires when the bullet touche
 	local currEntity = hit
 	local hitFlag = false -- If an entity was hit
 	repeat
-		if currEntity.Parent:FindFirstChild("DamageManager", true) ~= nil then
+		if currEntity.Parent:FindFirstChild("CharacterHandler") ~= nil then
 			entity = currEntity.Parent
 			break
 		end
@@ -125,7 +125,7 @@ function onTouched(hit, frame, original, sCheck) -- Fires when the bullet touche
 		end
 	end
 	
-	if hit.Parent:FindFirstChild("DamageManager", true) and (pending[hit.Parent] == nil or pending[hit.Parent] > frame) then -- Entity checks
+	if hit.Parent:FindFirstChild("CharacterHandler") and (pending[hit.Parent] == nil or pending[hit.Parent] > frame) then -- Entity checks
 		if (hit.Parent.HitTeam.Value ~= script.Parent.HitTeam.Value and box:GetAttribute("HitEnemies") == false) or (hit.Parent.HitTeam.Value == script.Parent.HitTeam.Value and box:GetAttribute("HitTeammates") == false) then -- Hit an enemy AND HitEnemies off or hit a teammate AND HitTeammates off
 			box:SetAttribute("Stopped", false)
 			force.Enabled = true
@@ -194,7 +194,7 @@ function onTouched(hit, frame, original, sCheck) -- Fires when the bullet touche
 				clone.Parent = box
 			end
 
-			hit.Parent:FindFirstChild("DamageManager", true).TakeDamage:Fire({
+			hit.Parent.CharacterHandler.DamageManager.TakeDamage:Fire({
 				Instance = box,
 				Damage = damageValue,
 				HitPart = hit,

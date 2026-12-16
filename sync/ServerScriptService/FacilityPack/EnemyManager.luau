@@ -31,6 +31,9 @@ const warnings = {
 	}
 }
 
+-- CONFIG
+const testingVariety = true
+
 -- Helpers
 function fTime(inst, attack, state, hitNum, variant)
 	local search = enemyInfo[inst:GetAttribute("MobClass")]
@@ -57,6 +60,16 @@ function fCancelWait(inst, attack, state, hitNum, variant)
 		state
 	)
 end
+function playSound(parent, sound)
+	task.spawn(function()
+		local clone = sound:Clone()
+		clone.Parent = parent
+		clone:Play()
+		task.wait(clone.TimeLength)
+		clone:Destroy()
+	end)
+end
+
 function attackWarn(parent: Instance, target: Instance, color: string, timer, state)
 	task.spawn(function()
 		parent.AttackWarn.Color = ColorSequence.new(warnings[color].Color)
@@ -88,15 +101,87 @@ function attackWarn(parent: Instance, target: Instance, color: string, timer, st
 		tele:Destroy()
 	end)
 end
+function pathFind(inst, info, target)
+	-- edit in place
+	-- Calculate a path to 
+	if not info.PathInfo then
+		info.PathInfo = PathfindingService:CreatePath(enemyInfo.Generic.Pathfinding)
+	end
+	if not info.Path then
+		-- Show an effect to show enemy has locked on
+	end
+	if not info.LastLock or os.clock() - info.LastLock >= 0.25 then
+		-- Update path
+		info.LastLock = os.clock()
+		if info.LastPos == nil or (info.Target.PrimaryPart.Position - info.LastPos).Magnitude > 10 then
+			info.Path = true
+			info.LastPos = info.Target.PrimaryPart.Position
+			info.PathInfo:ComputeAsync(inst.PrimaryPart.Position, info.Target.PrimaryPart.Position)
+			info.Waypoints = info.PathInfo:GetWaypoints()
+
+			if info.Waypoints == nil or #info.Waypoints == 0 then
+				-- Direct move
+				info.Waypoints = {PathWaypoint.new(info.LastPos)}
+			end
+
+			info.StepNum = 0
+		end
+	end
+
+	-- Update move direction
+	if info.Waypoints then
+		for i, v in ipairs(info.Waypoints) do
+			-- Check for proximity
+			if i == #info.Waypoints then
+				-- Directly chase CURRENT position
+				inst.Humanoid:MoveTo(info.Target.PrimaryPart.Position)
+				break
+			end
+
+			if info.StepNum > i then
+				continue -- Already done
+			end
+
+			-- More standard checks
+			if ((inst.PrimaryPart.Position - v.Position) * vector.create(1, 0, 1)).Magnitude < 1 then
+				-- Its next target is up ahead
+				info.StepNum = i + 1
+				-- Jump if need be
+				if v.Action == Enum.PathWaypointAction.Jump then
+					inst.Humanoid.Jump = true
+					task.defer(function()
+						inst.Humanoid.Jump = false
+					end)
+				end
+			else
+				inst.Humanoid:MoveTo(v.Position)
+				break
+			end
+		end
+	end
+end
 function predictivePos(inst, target, wTime, rTime, moveTime, state)
 	local proceed = cancelWait(inst, wTime - rTime, state)
-	if not proceed or target.Parent == nil or not target.PrimaryPart then
+	if not proceed then
 		return
 	end
 	
-	local cf = target.PrimaryPart.Position
-	local vel = target.PrimaryPart.AssemblyLinearVelocity
-	return cf + (vel * (rTime + moveTime)) -- Given the current velocity, where WOULD the target be after 0.1 seconds?
+	local vel = vector.zero
+	if typeof(target) == "Instance" then
+		if target.ClassName == "Model" then
+			if target.PrimaryPart then
+				vel = target.PrimaryPart.AssemblyLinearVelocity
+			end
+			target = target.PrimaryPart.Position or target:GetPivot().Position
+		elseif target:IsA("BasePart") then
+			vel = target.AssemblyLinearVelocity
+			target = target.Position
+		else
+			return
+		end
+	end
+	
+	return target + (vel * (rTime + moveTime)) -- Given the current velocity, where WOULD the target be after 0.1 seconds?
 end
 
 -- Enemy logics
@@ -110,122 +195,74 @@ end
 CollectionService:GetInstanceAddedSignal("Enemy"):Connect(updateParams)
 CollectionService:GetInstanceRemovedSignal("Enemy"):Connect(updateParams)
 
-local enemySteps = {
-	["Generic"] = function(inst, info)
-		-- Aggressively home in on the target. When in range, do an attack.
-		if info.Target == nil or info.Target.PrimaryPart == nil then
-			-- No longer needed
-			inst.CharacterHandler.DeathManager.Died:Fire()
+function genSequence(inst, info)
+	-- generic homing enemy
+	local class = inst:GetAttribute("MobClass")
+	
+	-- Aggressively home in on the target. When in range, do an attack.
+	local dist = (inst.PrimaryPart.Position - info.Target.PrimaryPart.Position).Magnitude
+	if dist > enemyInfo[class].Stats.HomingRange then
+		info.Path = nil
+		info.LastPos = nil
+		info.LastLock = 0
+		info.StepNum = 0
+		return -- nothin
+	end
+
+	pathFind(inst, info, info.Target.PrimaryPart.Position)
+
+	-- Attack checks
+	if inst.CharacterHandler.StateManager.ActionStates.CanAttack.Value and os.clock() - info.LastUsed.Basic >= info.Cooldowns.Basic then
+		-- ??? attacks in a row
+		local dist = (info.Target.PrimaryPart.Position - inst.PrimaryPart.Position)
+		local raycast = game.Workspace:Raycast(
+			inst.PrimaryPart.Position,
+			dist,
+			rayParams
+		)
+		local lineOfSight = enemyInfo[class].Stats.Wallhack or not raycast or raycast.Instance.Parent == info.Target
+
+		if not lineOfSight then
 			return
 		end
-		if inst.PrimaryPart == nil then
-			return -- wat dhe he
-		end
-		
-		if info.Cooldowns == nil then
-			info.Cooldowns = enemyModule:GetEnemyCooldowns("Generic")
-			info.LastUsed = {}
-			for i, v in pairs(info.Cooldowns) do
-				info.LastUsed[i] = os.clock()
-			end
-		end
-		
-		local dist = (inst.PrimaryPart.Position - info.Target.PrimaryPart.Position).Magnitude
-		if dist > enemyInfo.Generic.Stats.HomingRange then
-			info.Path = nil
-			info.LastPos = nil
-			info.LastLock = 0
-			info.StepNum = 0
-			return -- nothin
-		end
-		
-		-- Calculate a path to 
-		if not info.PathInfo then
-			info.PathInfo = PathfindingService:CreatePath(enemyInfo.Generic.Pathfinding)
-		end
-		if not info.Path then
-			-- Show an effect to show enemy has locked on
-		end
-		if not info.LastLock or os.clock() - info.LastLock >= 0.25 then
-			-- Update path
-			info.LastLock = os.clock()
-			if info.LastPos == nil or (info.Target.PrimaryPart.Position - info.LastPos).Magnitude > 10 then
-				info.Path = true
-				info.LastPos = info.Target.PrimaryPart.Position
-				info.PathInfo:ComputeAsync(inst.PrimaryPart.Position, info.Target.PrimaryPart.Position)
-				info.Waypoints = info.PathInfo:GetWaypoints()
-				
-				if info.Waypoints == nil or #info.Waypoints == 0 then
-					-- Direct move
-					info.Waypoints = {PathWaypoint.new(info.LastPos)}
-				end
-				
-				info.StepNum = 0
-			end
-		end
-		
-		-- Update move direction
-		if info.Waypoints then
-			for i, v in ipairs(info.Waypoints) do
-				-- Check for proximity
-				if i == #info.Waypoints then
-					-- Directly chase CURRENT position
-					inst.Humanoid:MoveTo(info.Target.PrimaryPart.Position)
-					break
-				end
 
-				if info.StepNum > i then
-					continue -- Already done
-				end
+		info.LastUsed.Basic = os.clock()
 
-				-- More standard checks
-				if ((inst.PrimaryPart.Position - v.Position) * vector.create(1, 0, 1)).Magnitude < 1 then
-					-- Its next target is up ahead
-					info.StepNum = i + 1
-					-- Jump if need be
-					if v.Action == Enum.PathWaypointAction.Jump then
-						inst.Humanoid.Jump = true
-						task.defer(function()
-							inst.Humanoid.Jump = false
-						end)
-					end
-				else
-					inst.Humanoid:MoveTo(v.Position)
-					break
-				end
-			end
-		end
-		
-		-- Attack checks
-		if inst.CharacterHandler.StateManager.ActionStates.CanAttack.Value then
+		for i = 1, (enemyInfo[class].Attacks.Basic.Hits or 1) do
 			-- Check for line of sight
-			local dist = (info.Target.PrimaryPart.Position - inst.PrimaryPart.Position)
-			local raycast = game.Workspace:Raycast(
+			dist = (info.Target.PrimaryPart.Position - inst.PrimaryPart.Position)
+			raycast = game.Workspace:Raycast(
 				inst.PrimaryPart.Position,
 				dist,
 				rayParams
 			)
-			local lineOfSight = enemyInfo.Generic.Stats.Wallhack or not raycast or raycast.Instance.Parent == info.Target
-			if lineOfSight and dist.Magnitude <= enemyInfo.Generic.Stats.AttackRange and os.clock() - info.LastUsed.Basic >= info.Cooldowns.Basic then
-				info.LastUsed.Basic = os.clock()
-
+			lineOfSight = enemyInfo[class].Stats.Wallhack or not raycast or raycast.Instance.Parent == info.Target
+			local parryable = (enemyInfo[class].Attacks.Basic.Stats.Parryable == nil or enemyInfo[class].Attacks.Basic.Stats.Parryable[i] ~= false)
+			if lineOfSight then
 				-- Basic attack.
 				inst.CharacterHandler.StateManager.SetState:Fire("Startup")
-				attackWarn(inst.Head, info.Target, "Blue", fTime(inst, "Basic", "Startup"))
-				
+				if not parryable then
+					inst.CharacterHandler.EffectsManager.Inflict:Fire("Dodge", 1, fTime(inst, "Basic", "Startup", i))
+				end
+				attackWarn(
+					inst.Head, info.Target,
+					parryable and "Blue" or "Red",
+					fTime(inst, "Basic", "Startup", i)
+				)
+
 				-- Find lock on position
 				local targetPos = info.Target.PrimaryPart.Position -- Failsafe
 				task.spawn(function()
 					targetPos = predictivePos(
 						inst,
 						info.Target,
-						fTime(inst, "Basic", "Startup"), -- Time until lockin
-						enemyInfo.Generic.Stats.ReactionTime,
+						fTime(inst, "Basic", "Startup", i), -- Time until lockin
+						enemyInfo[class].Stats.ReactionTime,
 						0.2, -- Time to move to target
 						"Startup"
 					) or targetPos
 				end)
-				local proceed = fCancelWait(inst, "Basic", "Startup")
+				local proceed = fCancelWait(inst, "Basic", "Startup", i)
 				if not proceed then
 					return -- No cleanup here
 				end
@@ -236,33 +273,94 @@ local enemySteps = {
 				inst:PivotTo(CFrame.new(
 					inst.PrimaryPart.Position,
 					inst.PrimaryPart.Position + (dist * vector.create(1, 0, 1))
-				))
+					))
 				local raycast = game.Workspace:Raycast(
 					inst.PrimaryPart.Position,
 					dist,
 					rayParams
 				)
-				local hitbox = enemyModule:CreateEnemyHitbox(inst, "Generic", "Basic", inst.PrimaryPart)
+				local hitbox = enemyModule:CreateEnemyHitbox(inst, class, "Basic", inst.PrimaryPart, i)
 				ts:Create(inst.PrimaryPart, TweenInfo.new(0.2, Enum.EasingStyle.Sine), {
 					CFrame = CFrame.new(
 						(raycast and raycast.Position or targetPos),
 						(raycast and raycast.Position or targetPos) + (dist * vector.create(1, 0, 1))
 					) * CFrame.new(0, 0, 1.5)
 				}):Play()
-				local proceed = fCancelWait(inst, "Basic", "Attacking")
+				local proceed = fCancelWait(inst, "Basic", "Attacking", i)
 				hitbox.DisableHitbox:Fire()
 				if not proceed then
 					return -- No cleanup here
 				end
-				
+
 				inst.CharacterHandler.StateManager.SetState:Fire("Recovery")
-				local proceed = fCancelWait(inst, "Basic", "Recovery")
+				local proceed = fCancelWait(inst, "Basic", "Recovery", i)
 				if not proceed then
 					return -- No cleanup here
 				end
-				inst.CharacterHandler.StateManager.SetState:Fire("Idle")
+			end
+
+			if i == enemyInfo[class].Attacks.Basic.Hits or 1 then
+				info.LastUsed.Basic = os.clock()
 			end
 		end
+		if inst.CharacterState.Value == "Recovery" then
+			inst.CharacterHandler.StateManager.SetState:Fire("Idle")
+		end
+	end
+end
+
+local enemySteps = {
+	["Generic"] = genSequence,
+	["Rusher"] = genSequence,
+	["Tank"] = genSequence,
+	["Sniper"] = function(inst, info)
+		-- Keep a preferred distance of [AttackRange] or higher. Quickly retreat if in range
+		local dist = (inst.PrimaryPart.Position - info.Target.PrimaryPart.Position) * vector.create(1, 0, 1)
+		if dist.Magnitude > enemyInfo.Sniper.Stats.HomingRange then
+			info.Path = nil
+			info.LastPos = nil
+			info.LastLock = 0
+			info.StepNum = 0
+			return -- nothin
+		end
+
+		if dist.Magnitude < enemyInfo.Sniper.Stats.AttackRange then -- RETREAT
+			-- wip
+			pathFind(inst, info, inst.PrimaryPart.Position - dist.Unit * 50)
+		else -- Advance
+			pathFind(inst, info, info.Target.PrimaryPart.Position)
+		end
+		
+		if inst.CharacterHandler.StateManager.ActionStates.CanAttack.Value and os.clock() - info.LastUsed.Basic >= info.Cooldowns.Basic then
+			-- ??? attacks in a row
+			local dist = (info.Target.PrimaryPart.Position - inst.PrimaryPart.Position)
+			local raycast = game.Workspace:Raycast(
+				inst.PrimaryPart.Position,
+				dist,
+				rayParams
+			)
+			local lineOfSight = enemyInfo.Sniper.Stats.Wallhack or not raycast or raycast.Instance.Parent == info.Target
+
+			if not lineOfSight then
+				return
+			end
+
+			info.LastUsed.Basic = os.clock()
+			playSound(inst.PrimaryPart, Audio.Attacks.Shot)
+			
+			local gun = rStorage.CombatItems.Bullet:Clone()
+			gun.CFrame = CFrame.new(
+				inst.RightHand.Position,
+				raycast.Position or inst.PrimaryPart.Position
+			) * CFrame.Angles(0, math.rad(90), 0)
+			gun.Shape = Enum.PartType.Ball
+			gun.Material = Enum.Material.Neon
+			gun.Color = Color3.new(1, 0, 0)
+			enemyModule:InitBullet(inst, "Sniper", "Basic", gun)
+		end
+	end,
+	["Sapper"] = function(inst, info)
+		
 	end,
 }
 
@@ -275,7 +373,16 @@ function module.Initiate(facility)
 	local enemies = {}
 	local quotas = {
 		-- Defaults to Generic
+		{Name = "Rusher", Value = 0, Max = 3}, -- THREE attacks in a row, glass cannon
+		{Name = "Tank", Value = 0, Max = 5}, -- Attacks must be EVADED, then countered
+		{Name = "Sniper", Value = 0, Max = 7}, -- Projectile attacks. Parry them back
+		{Name = "Sapper", Value = 0, Max = 10}, -- Enables an obstacle if allowed to get to one uninterrupted for 5 seconds, then behaves as Generic.
 	}
+	if testingVariety then
+		for i, v in ipairs(quotas) do
+			v.Max = 1
+		end
+	end
 	
 	-- Module functions
 	function retState.Spawn(point, plr, classOverride)
@@ -289,6 +396,10 @@ function module.Initiate(facility)
 			if v.Value >= v.Max then
 				actualClass = i -- Quota met! But is there higher?
 			end
+		end
+		
+		if actualClass then
+			quotas[actualClass].Value -= quotas[actualClass].Max
 		end
 		
 		actualClass = classOverride or (actualClass and quotas[actualClass].Name) or "Generic"
@@ -326,7 +437,7 @@ function module.Initiate(facility)
 		end
 		
 		task.spawn(function()
-			enemy:WaitForChild("CharacterHandler"):WaitForChild("DeathManager"):WaitForChild("Died").Event:Connect(function()
+			enemy:WaitForChild("CharacterHandler"):WaitForChild("DeathManager"):WaitForChild("Died").Event:Once(function()
 				enemies[enemy] = nil
 				
 				if enemy:FindFirstChild("CharacterHandler") then
@@ -344,6 +455,10 @@ function module.Initiate(facility)
 			enemies[i] = nil
 			i:Destroy()
 		end
+		
+		for i, v in pairs(quotas) do
+			v.Value = 0
+		end
 	end
 	
 	function retState.Update(dt)
@@ -351,6 +466,24 @@ function module.Initiate(facility)
 			if i:FindFirstChild("Hitstop") and i.Hitstop.Value > 0 then
 				continue -- do nothin
 			end
+			
+			if v.Info.Target == nil or v.Info.Target.PrimaryPart == nil then
+				-- No longer needed
+				i.CharacterHandler.DeathManager.Died:Fire()
+				continue
+			end
+			if i.PrimaryPart == nil then
+				continue -- wat dhe he
+			end
+
+			if v.Info.Cooldowns == nil then
+				v.Info.Cooldowns = enemyModule:GetEnemyCooldowns(i:GetAttribute("MobClass"))
+				v.Info.LastUsed = {}
+				for name, value in pairs(v.Info.Cooldowns) do
+					v.Info.LastUsed[name] = os.clock()
+				end
+			end
+			
 			task.spawn(v.Step, i, v.Info)
 		end
 	end

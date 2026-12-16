@@ -302,10 +302,18 @@ end
 
 -- wires
 rStorage.Events.Datastore.OnUpdateClient.OnClientEvent:Connect(function(key, tk, v)
+	local allPersonal = nil
 	if key == nil then
-		rCache.Personal = rCache.Personal or v.Records
+		allPersonal = v.Records
 	elseif key == "Records" and tk then
-		rCache.Personal[tk] = v
+		allPersonal = {[tk] = v}
+	end
+	
+	if type(allPersonal) == "table" then
+		for name, value in pairs(allPersonal) do
+			rCache[name] = rCache[name] or {}
+			rCache[name]["Personal"] = value
+		end
 	end
 end)
 for i, v in pairs(modeInfo:GetModes()) do

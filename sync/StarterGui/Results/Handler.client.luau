@@ -16,6 +16,7 @@ local frame = script.Parent:WaitForChild("Frame")
 local rFrame = script.Parent.Frame:WaitForChild("Rank"):WaitForChild("Content")
 
 local storedRes = nil
+local storedPlace = nil
 
 -- Tweens
 local infoIn = TweenInfo.new(0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.Out)
@@ -132,8 +133,9 @@ function reset()
 	rFrame.Value.Size = UDim2.fromScale(0, 1)
 end
 
-function storeRes(obj)
+function storeRes(obj, effects)
 	storedRes = obj
+	storedPlace = effects
 end
 
 function showRes()
@@ -159,6 +161,12 @@ function showRes()
 		if v.ClassName == "Frame" then
 			v:Destroy()
 		end
+	end
+	
+	frame.Content.Rankings.Visible = (storedPlace ~= nil)
+	if storedPlace then
+		frame.Content.Rankings.Personal.Value.Text = storedPlace.PersonalRank and "#"..tostring(storedPlace.PersonalRank) or "--"
+		frame.Content.Rankings.World.Value.Text = storedPlace.WorldRank and "#"..tostring(storedPlace.WorldRank) or "--"
 	end
 	
 	local mInfo = modes:GetMode(storedRes.Gamemode)

@@ -194,6 +194,10 @@ end
 rStorage.Events:WaitForChild("Datastore"):WaitForChild("OnUpdateClient").OnClientEvent:Connect(dataUpdate)
 
 function formatTime(val)
+	local nFlag = (val < 0 and "-" or "")
+	if val < 0 then
+		val = math.abs(val)
+	end
 	local mins = math.floor(val/60)
 	local secs = math.fmod(math.floor(val), 60)
 	local msec = math.fmod(math.floor(val * 1000), 1000)
@@ -207,7 +211,7 @@ function formatTime(val)
 			mString = "0"..mString
 		end
 	end
-	return tostring(mins)..":"..tostring(secs).."."..mString
+	return nFlag..tostring(mins)..":"..tostring(secs).."."..mString
 end
 function format_int(number, places) -- credit to Bart Kiers
 	if type(places) == "number" then

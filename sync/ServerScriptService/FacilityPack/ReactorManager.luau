@@ -29,9 +29,6 @@ function toggleCore(core, state)
 			if v:IsA("ParticleEmitter") then
 				v.Enabled = false
 			end
-			if v:IsA("Sound") then
-				v:Stop()
-			end
 		end
 	end
 end

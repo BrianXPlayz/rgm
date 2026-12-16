@@ -157,10 +157,16 @@ function module.Initiate(tracker)
 		if tracker.Section == 11 then
 			tracker.RushVariant = (tracker.RankPoints >= 26 and "PowerlessRush") or "LimitedRush"
 			tracker:Pause()
+			handler.ObstacleManager.CancelChain(plr)
 			print("you're winner")
 			task.wait(3)
 			print("now shut this thing down")
 			task.wait(2)
+			if tracker.RushVariant == "PowerlessRush" then
+				handler.Lights.LightsOff()
+			else
+				handler.Lights.LightsOn(Color3.new(0.25, 0.25, 0.25))
+			end
 			print("NOW")
 			task.wait(2)
 			tracker:Resume()

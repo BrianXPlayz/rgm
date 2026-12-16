@@ -71,7 +71,7 @@ function module.SubmitScore(plr, info, old)
 		if index == nil then
 			index = #original + 1
 		end
-		returnState.PersonalRank = index
+		returnState.PersonalRank = (index <= 20 and index) or false
 		
 		table.insert(original, index, info)
 		

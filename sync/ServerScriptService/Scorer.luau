@@ -258,6 +258,14 @@ function Tracker:Init()
 			self.Sections[self.Section].LevelStop and ((self.Sections[self.Section].Goal - 0.001) - self.Power) or math.huge,
 			(tickResults.Power or 0)
 		)
+		
+		if self.Section == #self.Sections then
+			-- Can't go above goal
+			realPowerDelta = math.min(realPowerDelta,
+				self.Sections[self.Section].Goal - self.Power
+			)
+		end
+		
 		self.Power += realPowerDelta
 		self.Intensity += realPowerDelta
 		
@@ -674,16 +682,16 @@ function Tracker:Finalize(options) -- Ends everything and finalizes the player's
 		v.Intervals = nil
 	end
 	
-	events.Gamemodes.ShowResult:FireClient(self.Player, clone)
-	
 	-- Submit
 	cache[self.Player] = clone
-	local success, msg = pcall(function()
-		RecordHandler.SubmitScore(self.Player, deepClone(clone))
+	local success, result = pcall(function()
+		return RecordHandler.SubmitScore(self.Player, deepClone(clone))
 	end)
 	if not success then
-		warn(msg)
+		warn(result)
 	end
+	
+	events.Gamemodes.ShowResult:FireClient(self.Player, clone, success and result)
 	
 	-- And the Tracker cast itself off the highest cliff in all of Greece.
 	-- Sing with me, sing for the year
@@ -718,6 +726,9 @@ function module.Restart(plr)
 	end
 	
 	if trackers[plr] then
+		if trackers[plr].TotalTime == 0 then
+			return -- Hasn't even started
+		end
 		-- Restart a live copy
 		local mode = trackers[plr].Gamemode
 		trackers[plr]:Finalize({Instant = true, Discard = true})

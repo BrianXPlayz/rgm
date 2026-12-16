@@ -71,10 +71,10 @@ const enemies = {
 				Name = "Rushdown",
 				Description = "Exactly what it says. Does pitiful damage.",
 				Tier = 0,
-				Cooldown = 2,
+				Cooldown = 0.5,
 				
 				Frames = {
-					{Startup = 60, Attacking = 10, Recovery = 30}
+					{Startup = 45, Attacking = 10, Recovery = 30}
 				},
 				Stats = {
 					Damage = {12.5},
@@ -87,7 +87,126 @@ const enemies = {
 				-- Variants = {}
 			}
 		}
-	}
+	},
+	Rusher = {
+		Name = "Bob",
+		Description = "DANGEROUS WITH MULTIPLE BANS ON RECORD. DO NOT- oh, he's actually not that bad. Watch out for repeated attacks.",
+
+		-- stylesheet stuff here once finished
+
+		Stats = {
+			HomingRange = 100,
+			AttackRange = 75,
+			Wallhack = false,
+			Reach = 5,
+
+			ReactionTime = 0.1,
+
+			Health = 100,
+			MaxHealth = 100,
+		},
+		Pathfinding = {
+
+		},
+		Attacks = {
+			Basic = {
+				Name = "Rushdown",
+				Description = "Exactly what it says. Does pitiful damage.",
+				Tier = 0,
+				Cooldown = 1,
+				Hits = 3,
+
+				Frames = {
+					{Startup = 60, Attacking = 10, Recovery = 10},
+					{Startup = 20, Attacking = 10, Recovery = 10},
+					{Startup = 20, Attacking = 10, Recovery = 30},
+				},
+				Stats = {
+					Damage = {10, 10, 20},
+					Knockback = {40, 40, 60},
+					Hitstun = {0, 0, 0.5}, -- intentional
+					MercyTime = {0.2, 0.1, 0.1},
+				},
+			}
+		}
+	},
+	Tank = {
+		Name = "Steve",
+		Description = "Ex-military... and WAY, WAY holding back. He'll retreat after you do a few good hits, since he's just here for fun and to hang out. Don't take him too seriously.",
+
+		-- stylesheet stuff here once finished
+
+		Stats = {
+			HomingRange = 150,
+			AttackRange = 125,
+			Wallhack = false,
+			Reach = 5,
+
+			ReactionTime = 0.3,
+
+			Health = 200,
+			MaxHealth = 200,
+		},
+		Pathfinding = {
+
+		},
+		Attacks = {
+			Basic = {
+				Name = "Rushdown",
+				Description = "Exactly what it says. Does pitiful damage.",
+				Tier = 0,
+				Cooldown = 1,
+
+				Frames = {
+					{Startup = 45, Attacking = 10, Recovery = 10},
+				},
+				Stats = {
+					Damage = {40},
+					Knockback = {60},
+					Hitstun = {0.5}, -- intentional
+					MercyTime = {0.25},
+					Parryable = {false},
+					PenalizeParry = {false},
+				},
+			}
+		}
+	},
+	Sniper = {
+		Name = "Pixie",
+		Description = "A fan of a certain air combat series, despite being in the Navy where she's from. Just parry her bullets like normal hitboxes",
+
+		-- stylesheet stuff here once finished
+
+		Stats = {
+			HomingRange = 200,
+			AttackRange = 100,
+			Wallhack = false,
+			Reach = 5,
+			
+			Health = 25,
+			MaxHealth = 25,
+		},
+		Pathfinding = {
+
+		},
+		Attacks = {
+			Basic = {
+				Name = "Shot",
+				Description = "Exactly what it says. Does pitiful damage.",
+				Tier = 0,
+				Cooldown = 0.4,
+				HitObjects = {"Bullet"},
+				Stats = {
+					Size = {vector.create(2, 2, 2)},
+					Damage = {10},
+					Knockback = {30},
+					Hitstun = {0},
+					Speed = {50},
+					MercyTime = {0.25},
+				},
+			}
+		}
+	},
 }
 
 const nameToID = {

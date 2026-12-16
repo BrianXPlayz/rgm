@@ -24,13 +24,13 @@ function onDeath()
 end
 
 return function()
-	script.Died.Event:Connect(onDeath)
-	script.Parent.Parent.Destroying:Connect(function()
+	script.Died.Event:Once(onDeath)
+	script.Parent.Parent.Destroying:Once(function()
 		if fired then return end
 		script.Died:Fire()
 	end)
 	if script.Parent.Parent.PrimaryPart then
-		script.Parent.Parent.PrimaryPart.Destroying:Connect(function()
+		script.Parent.Parent.PrimaryPart.Destroying:Once(function()
 			if fired then return end
 			script.Died:Fire()
 		end)
