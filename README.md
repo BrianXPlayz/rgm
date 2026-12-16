@@ -18,12 +18,20 @@ When holding the key to move BACKWARD while in Stride Stance, you will charge a 
 Stride is available when a yellow ring flashes on your character. Full Stride is available when a cyan ring flashes on your character.
 Release LCTRL to execute a Stride or Full Stride. The Full Stride is faster.
 
+## Dashing / Fast Falling
+Attacks with a BLUE FLASH beforehand can be **parried**. Dash into them to do so.
+Unparryable attacks will simply be dodged if you dash into them.
+There is **NO PARRY BUTTON.**
+
+Using these abilities costs Flow, the blue bar below your health on the bottom left. You can still dash without Flow, but you won't be intangible during it.
+Dashing and fast falling also **attack** nearby enemies. Combine your abilities to take care of any raiders in the facility.
+
 ## how to play
 Go to [WILL ADD LINK] to access the game, and install Roblox if need be.
 From there, follow ingame instructions, and good luck!
 
 ## ai disclaimer
-- The ONLY AI used was Roblox Studio Script Editor's built-in autocomplete. AI was never used to generate entire sections of code or to generate specific functions, algorithms, or logic. No more than 1-2 lines were generated at a time, and the only approved suggestions were from when the AI suggested exactly what I had been thinking, character for character. It was used infrequently and only for minor purposes such as the following:
+- The ONLY AI used for code was Roblox Studio Script Editor's built-in autocomplete. AI was never used to generate entire sections of code or to generate specific functions, algorithms, or logic. No more than 1-2 lines were generated at a time, and the only approved suggestions were from when the AI suggested exactly what I had been thinking, character for character. It was used infrequently and only for minor purposes such as the following:
 ```lua
 local tempTweens = {
 	ts:Create(sScreen.Cool, infoIn, {Position = UDim2.fromScale(0, 0)}),
