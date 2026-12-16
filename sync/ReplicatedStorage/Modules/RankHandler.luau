@@ -194,7 +194,7 @@ function module:GenerateRecord(info, placement)
 		clone.Power.TextColor3 = Color3.new(1, 1, 0)
 		clone.TotalTime.TextColor3 = Color3.new(1, 1, 0)
 	end
-	if info.Power >= modes[info.Gamemode].Goal then
+	if info.Power >= modes[info.Gamemode].TrueGoal then
 		clone.Power.TextColor3 = Color3.new(0, 1, 0.5)
 		clone.TotalTime.TextColor3 = Color3.new(0, 1, 0.5)
 	end

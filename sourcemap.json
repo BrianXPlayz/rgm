@@ -17300,18 +17300,6 @@
               "guid": "13485",
               "children": [
                 {
-                  "name": "BottomVig",
-                  "className": "Frame",
-                  "guid": "13488",
-                  "children": [
-                    {
-                      "name": "UIGradient",
-                      "className": "UIGradient",
-                      "guid": "31015"
-                    }
-                  ]
-                },
-                {
                   "name": "Content",
                   "className": "Frame",
                   "guid": "13486",
@@ -17429,18 +17417,6 @@
                       "name": "UIScale",
                       "className": "UIScale",
                       "guid": "31173"
-                    }
-                  ]
-                },
-                {
-                  "name": "TopVig",
-                  "className": "Frame",
-                  "guid": "13489",
-                  "children": [
-                    {
-                      "name": "UIGradient",
-                      "className": "UIGradient",
-                      "guid": "31016"
                     }
                   ]
                 },

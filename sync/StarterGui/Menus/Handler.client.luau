@@ -204,8 +204,22 @@ local rCache = {
 	
 }
 local lastUpdate = {} -- 10 seconds between refreshes
+local db = false
 
 function updateRecords(modeChange, scopeChange)
+	if db then
+		if modeChange and scopeChange then
+			-- Priority refresh
+			repeat
+				task.wait()
+			until not db
+		else
+			return nil -- No need to refresh
+		end
+	end
+	
+	db = true
+	
 	if modeChange then
 		-- Cache in new records if need be
 		if rCache[recordView.Mode] == nil then
@@ -220,7 +234,10 @@ function updateRecords(modeChange, scopeChange)
 				"GetTableValue", "Records", recordView.Mode
 			)
 		elseif recordView.Scope == "World" then
-			if os.clock() - lastUpdate[recordView.Mode] < 10 then return end -- Ratelimit
+			if os.clock() - lastUpdate[recordView.Mode] < 10 then
+				db = false
+				return
+			end -- Ratelimit
 			
 			rCache[recordView.Mode][recordView.Scope] = rStorage.Events.Datastore.DataRequest:InvokeServer(
 				"GetRecords", recordView.Mode
@@ -279,6 +296,8 @@ function updateRecords(modeChange, scopeChange)
 			
 		v.Visible = (v:GetAttribute("Scope") == recordView.Scope)
 	end
+	
+	db = false
 end
 
 -- wires
