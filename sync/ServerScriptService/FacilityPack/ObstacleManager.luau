@@ -304,6 +304,28 @@ function module.Initiate(facility)
 		end
 	end
 	
+	function retState.BoostObstacle(inst, plr)
+		if inst.PrimaryPart == nil then
+			return nil
+		end
+
+		local pPart = inst.PrimaryPart
+		if pPart:GetAttribute("State") == "Idle" or pPart:GetAttribute("State") == nil then
+			retState.ToggleObstacle(inst, true, plr)
+		else
+			-- Make it worse
+			local class = pPart:GetAttribute("Class")
+			if classes[class].ActiveTime == nil then
+				pPart:SetAttribute("StartTime", 0)
+				pPart:SetAttribute("ActiveTime", 1)
+			else
+				pPart:SetAttribute("StartTime", 0)
+				pPart:SetAttribute("ActiveTime", 1)
+				pPart:SetAttribute("DamageTime", 2)
+			end
+		end
+	end
+	
 	function retState.Chain(plr, length, percent)
 		if chaining[plr] == true then return end -- Chaining in progress
 		local success, res = pcall(function()
@@ -394,7 +416,7 @@ function module.Initiate(facility)
 					end
 				end)
 				table.insert(connections, waitOnComp)
-				task.wait(0.25)
+				task.wait(0.1)
 				if cancelRequests[plr] then
 					break
 				end

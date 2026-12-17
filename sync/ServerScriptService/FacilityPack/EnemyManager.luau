@@ -10,6 +10,7 @@ const PathfindingService = game:GetService("PathfindingService")
 const ts = game:GetService("TweenService")
 
 const Scorer = require(sScriptService:WaitForChild("Scorer"))
+const FacilityPack = require(script.Parent)
 local link = Scorer:GetLink()
 
 const enemyModule = require(rStorage:WaitForChild("Modules"):WaitForChild("Databases"):WaitForChild("CombatInfo"))
@@ -60,6 +61,18 @@ function fCancelWait(inst, attack, state, hitNum, variant)
 		state
 	)
 end
+
+function skibidiShuffle(original)
+	local copy = table.clone(original)
+	local ret = {}
+	for i = 1, #original do
+		local index = math.random(1, #copy)
+		table.insert(ret, copy[index])
+		table.remove(copy, index)
+	end
+	return ret
+end
+
 function playSound(parent, sound)
 	task.spawn(function()
 		local clone = sound:Clone()
@@ -69,7 +82,6 @@ function playSound(parent, sound)
 		clone:Destroy()
 	end)
 end
-
 function attackWarn(parent: Instance, target: Instance, color: string, timer, state)
 	task.spawn(function()
 		parent.AttackWarn.Color = ColorSequence.new(warnings[color].Color)
@@ -363,6 +375,57 @@ local enemySteps = {
 	["Sapper"] = function(inst, info)
 		if info.Sapped then -- my job is done
 			genSequence(inst, info)
+			return
+		end
+		
+		-- Mark an obstacle and sap
+		if info.Origin == nil then
+			info.Origin = os.clock()
+		end
+		
+		if os.clock() - info.Origin <= 1.5 then
+			genSequence(inst, info)
+			return -- Does no sap for the first 1.5 seconds
+		end
+		
+		if info.SapTarget == nil then
+			local candidates = inst.Parent.Obstacles[inst:GetAttribute("HomeEdge")]:GetChildren()
+			candidates = skibidiShuffle(candidates)
+			for i = 1, #candidates do
+				if candidates[i].ClassName == "Model" and candidates[i].PrimaryPart then
+					if candidates[i].PrimaryPart:GetAttribute("State") == "Idle" then
+						info.SapTarget = candidates[i].PrimaryPart
+						break
+					end
+				end
+			end
+			if info.SapTarget == nil then
+				for i = 1, #candidates do
+					if candidates[i].ClassName == "Model" and candidates[i].PrimaryPart then
+						info.SapTarget = candidates[i].PrimaryPart
+						break
+					end
+				end
+			end
+		end
+		
+		pathFind(inst, info, info.SapTarget.Position)
+		
+		local dist = (info.SapTarget.Position - inst.PrimaryPart.Position) * vector.create(1, 0, 1)
+		if dist.Magnitude < 25 then
+			if info.SapTime == 0 then
+				info.SapTime = os.clock() -- One time set on positive edge
+			end
+			-- TODO: VERY CLEAR indiactor that something evil is about to happen
+			if os.clock() - info.SapTime >= 5 then -- Sapped
+				info.Sapped = true
+				local target = FacilityPack:Get(inst.Parent)
+				if target then
+					target.ObstacleManager.BoostObstacle(info.SapTarget.Parent, info.Owner)
+				end
+			end
+		else
+			info.SapTime = 0
 		end
 	end,
 }
@@ -422,12 +485,14 @@ function module.Initiate(facility)
 		end
 		
 		enemy.Parent = facility
+		enemy:SetAttribute("HomeEdge", point.Parent.Name)
 
 		enemy.PrimaryPart:SetNetworkOwner(nil)
 		
 		enemies[enemy] = {
 			Info = {
 				Target = plr and plr.Character,
+				Owner = plr,
 			},
 			Step = enemySteps[actualClass]
 		}
