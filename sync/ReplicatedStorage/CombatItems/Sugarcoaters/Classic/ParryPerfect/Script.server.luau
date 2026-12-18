@@ -82,7 +82,7 @@ function onTouch(hit)
 			script.Parent.Parent.Success.Value = true
 			local dist = (hit.Position - script.Parent.Position).Magnitude
 			local perfFlag = false
-			if hit.Name == "Bullet" and hit:FindFirstChild("DisableHiitbox") ~= nil then -- Projectile
+			if hit.Name == "Bullet" and hit:FindFirstChild("DisableHitbox") ~= nil then -- Projectile
 				if dist > 1.5 then -- Perfect
 					perfFlag = true
 				end
@@ -159,7 +159,7 @@ function onTouch(hit)
 		
 		if hit.Name ~= "Bullet" then
 			char.Hitstop.Value = math.max(1/3, char.Hitstop.Value)
-			if theTarget then
+			if theTarget and theTarget:FindFirstChild("Hitstop") then
 				theTarget.Hitstop.Value = math.max(1/3, char.Hitstop.Value)
 			end
 		end

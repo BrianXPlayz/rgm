@@ -228,8 +228,8 @@ function genSequence(inst, info)
 	if inst.CharacterHandler.StateManager.ActionStates.CanAttack.Value and os.clock() - info.LastUsed.Basic >= info.Cooldowns.Basic then
 		-- ??? attacks in a row
 		local dist = (info.Target.PrimaryPart.Position - inst.PrimaryPart.Position)
-		local raycast = game.Workspace:Raycast(
-			inst.PrimaryPart.Position,
+		local raycast = game.Workspace:Shapecast(
+			inst.PrimaryPart,
 			dist,
 			rayParams
 		)
@@ -244,8 +244,8 @@ function genSequence(inst, info)
 		for i = 1, (enemyInfo[class].Attacks.Basic.Hits or 1) do
 			-- Check for line of sight
 			dist = (info.Target.PrimaryPart.Position - inst.PrimaryPart.Position)
-			raycast = game.Workspace:Raycast(
-				inst.PrimaryPart.Position,
+			raycast = game.Workspace:Shapecast(
+				inst.PrimaryPart,
 				dist,
 				rayParams
 			)
@@ -287,17 +287,17 @@ function genSequence(inst, info)
 					inst.PrimaryPart.Position,
 					inst.PrimaryPart.Position + (dist * vector.create(1, 0, 1))
 					))
-				local raycast = game.Workspace:Raycast(
-					inst.PrimaryPart.Position,
+				local raycast = game.Workspace:Shapecast(
+					inst.PrimaryPart,
 					dist,
 					rayParams
 				)
 				local hitbox = enemyModule:CreateEnemyHitbox(inst, class, "Basic", inst.PrimaryPart, i)
 				ts:Create(inst.PrimaryPart, TweenInfo.new(0.2, Enum.EasingStyle.Sine), {
 					CFrame = CFrame.new(
-						(raycast and raycast.Position or targetPos),
-						(raycast and raycast.Position or targetPos) + (dist * vector.create(1, 0, 1))
-					) * CFrame.new(0, 0, 1.5)
+						(raycast and (inst.PrimaryPart.Position + (dist.Unit * raycast.Distance)) or targetPos),
+						(raycast and (inst.PrimaryPart.Position + (dist.Unit * raycast.Distance)) or targetPos) + (dist * vector.create(1, 0, 1))
+					)
 				}):Play()
 				local proceed = fCancelWait(inst, "Basic", "Attacking", i)
 				hitbox.DisableHitbox:Fire()
@@ -364,7 +364,7 @@ local enemySteps = {
 			local gun = rStorage.CombatItems.Bullet:Clone()
 			gun.CFrame = CFrame.new(
 				inst.RightHand.Position,
-				raycast.Position or inst.PrimaryPart.Position
+				raycast and raycast.Position or inst.PrimaryPart.Position
 			) * CFrame.Angles(0, math.rad(90), 0)
 			gun.Shape = Enum.PartType.Ball
 			gun.Material = Enum.Material.Neon

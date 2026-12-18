@@ -105,11 +105,11 @@ const edges = {
 	EdgeE = {}, -- MiscLabs - SciJunction
 	EdgeF = {}, -- ReacOpsHQ - MaintenanceJunction
 	EdgeG = {}, -- MaintenanceJunction - Cafeteria
-	EdgeH = {}, -- MaintenanceJunction - MaintenanceHQ
+	EdgeH = {"EdgeH"}, -- MaintenanceJunction - MaintenanceHQ
 	EdgeI = {}, -- ReacOpsHQ - StorageA
 	EdgeJ = {}, -- ReacOpsHQ - LiquidTanks
 	EdgeK = {}, -- FuelLabs - SciJunction
-	EdgeL = {}, -- SciJunction - Server
+	EdgeL = {"EdgeL"}, -- SciJunction - Server
 	EdgeM = {}, -- SciJunction - Turbine
 	EdgeN = {}, -- StorageB - FuelLabs
 	EdgeO = {}, -- Turbine - Entrance
@@ -189,6 +189,8 @@ const classes = {
 	Vent = { -- more of a nuisance
 		Tool = "Drill",
 		WarnTime = 1.25,
+		
+		ActiveDrain = 0,
 	},
 	CeilingPlank = {
 		Tool = "Saw",
