@@ -144,8 +144,8 @@ const enemies = {
 
 			ReactionTime = 0.3,
 
-			Health = 100,
-			MaxHealth = 100,
+			Health = 50,
+			MaxHealth = 50,
 		},
 		Pathfinding = {
 

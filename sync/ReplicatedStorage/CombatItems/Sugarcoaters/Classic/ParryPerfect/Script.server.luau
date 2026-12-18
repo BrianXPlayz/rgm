@@ -158,9 +158,9 @@ function onTouch(hit)
 		end
 		
 		if hit.Name ~= "Bullet" then
-			char.Hitstop.Value = math.max(1/3, char.Hitstop.Value)
+			char.Hitstop.Value = math.max(0.15, char.Hitstop.Value)
 			if theTarget and theTarget:FindFirstChild("Hitstop") then
-				theTarget.Hitstop.Value = math.max(1/3, char.Hitstop.Value)
+				theTarget.Hitstop.Value = math.max(0.15, char.Hitstop.Value)
 			end
 		end
 		
