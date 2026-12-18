@@ -180,7 +180,7 @@ const classes = {
 	Terminal = {
 		Tool = "Wrench",
 		WarnTime = 2.5,
-		ActiveTime = 10,
+		ActiveTime = 25,
 		
 		DamageRate = false,
 		Damage = 50,
@@ -195,7 +195,7 @@ const classes = {
 	CeilingPlank = {
 		Tool = "Saw",
 		WarnTime = 1,
-		ActiveTime = 12.5,
+		ActiveTime = 20,
 		
 		DamageRate = false,
 		Damage = 30,
