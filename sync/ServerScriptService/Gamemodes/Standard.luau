@@ -11,49 +11,49 @@ local sequences = {} -- [plr] = copy
 
 const baseValues = {
 	PipeLeak = {
-		Power = 0.025,
+		Power = 0.04,
 		RP = 0.025,
 		Heal = 1,
 	},
 	Vent = {
-		Power = 0.015,
+		Power = 0.02,
 		RP = 0.015,
 		Heal = 0.5,
 	},
 	CeilingPlank = {
-		Power = 0.035,
+		Power = 0.08,
 		RP = 0.035,
 		Heal = 2.5,
 	},
 	Terminal = {
-		Power = 0.035,
+		Power = 0.08,
 		RP = 0.035,
 		Heal = 2.5,
 	},
 }
 const enemyValues = {
 	Generic = {
-		Power = 0.005,
+		Power = 0.02,
 		RP = 0.01,
 		Heal = 0.5
 	},
 	Rusher = {
-		Power = 0.01,
+		Power = 0.03,
 		RP = 0.02,
 		Heal = 1
 	},
 	Tank = {
-		Power = 0.02,
+		Power = 0.04,
 		RP = 0.04,
 		Heal = 2
 	},
 	Sniper = {
-		Power = 0.015,
+		Power = 0.03,
 		RP = 0.025,
 		Heal = 2
 	},
 	Sapper = {
-		Power = 0.025,
+		Power = 0.075,
 		RP = 0.05,
 		Heal = 5
 	},
@@ -193,6 +193,7 @@ function module.Initiate(tracker)
 			tracker.RushVariant = (tracker.RankPoints >= 26 and "PowerlessRush") or "LimitedRush"
 			tracker:Pause()
 			handler.ObstacleManager.CancelChain(plr)
+			handler.EnemyManager.Reset()
 			print("you're winner")
 			task.wait(3)
 			print("now shut this thing down")

@@ -1,10 +1,197 @@
 local module = {}
 
 local gamemodes = {
-	--[[
 	Initiation = {
+		FullName = "Initiation",
+		Shortened = "INIT",
+		Order = 0,
+		Description = "Start here. Generate 5 GW, then shut down the reactor.",
+
+		Colors = {
+			Gradient = ColorSequence.new(Color3.new(0.333333, 0.890196, 1), Color3.new(0.607843, 1, 1)),
+			Heading = Color3.fromRGB(205, 255, 255)
+		},
+
+		Goal = 5,
+		RankCap = 18,
 		
-	},]]
+		Sections = {
+			{
+				Goal = 1,
+				Cool = 100, -- +1 RP if you get it
+				Stale = 150, -- -1 RP if you get it
+				LevelStop = true, -- Must gain power thru action to advance
+
+				PowerGen = 0.015, -- By default, w/o extra from you
+			},
+			{
+				Goal = 2,
+				Cool = 80, -- +1 RP if you get it
+				Stale = 120, -- -1 RP if you get it
+				LevelStop = true, -- Must gain power thru action to advance
+
+				PowerGen = 0.01, -- By default, w/o extra from you
+			},
+			{
+				Goal = 3,
+				Cool = 60, -- +1 RP if you get it
+				Stale = 110, -- -1 RP if you get it
+				LevelStop = true, -- Must gain power thru action to advance
+
+				PowerGen = 0.01, -- By default, w/o extra from you
+			},
+			{
+				Goal = 4,
+				Cool = 50, -- +1 RP if you get it
+				Stale = 100, -- -1 RP if you get it
+				LevelStop = true, -- Must gain power thru action to advance
+
+				PowerGen = 0.015, -- By default, w/o extra from you
+			},
+			{
+				Goal = 5,
+				Cool = 45, -- +1 RP if you get it
+				Stale = 90, -- -1 RP if you get it
+				LevelStop = true, -- Must gain power thru action to advance
+
+				PowerGen = 0.015, -- By default, w/o extra from you
+			},
+			-- Credits
+			{
+				Goal = 6,
+				Limit = 60, -- Time limit
+				SectionType = "Rush",
+				Survival = true,
+				-- When LIMIT is present, survival = true means limit = time until success
+				-- When survival = false, is time limit until failure
+				PowerGen = 0.02, -- By default, w/o extra from you
+			},
+		},
+		IntensityCurve = {
+			{
+				Degree = 1, -- Cosmetic
+				Min = 0, -- minimum intensity
+				Max = 1, -- maximum intensity
+
+				Regen = 0.05, -- Integrity % given back per second IF no sources of loss
+
+				-- Genuinely important stuff
+				WarnMultiplier = 1,
+				GraceMultiplier = 1.5,
+				DecayMultiplier = 0.5, -- Integrity damage
+				DamageMultiplier = 1, -- Player damage
+				GroupPercent = 0.2, -- % (0-1) of hazards spawned per group
+			},
+			{
+				Degree = 1, -- Cosmetic
+				Min = 1, -- minimum intensity
+				Max = 2, -- maximum intensity
+				Stress = function(original)
+					return (original - 1) * 20 -- 0 to 0.2
+				end,
+				Regen = 0.05, -- Integrity % given back per second IF no sources of loss
+				WarnMultiplier = 0.75,
+				DecayMultiplier = 0.5,
+				GroupPercent = 0.3,
+			},
+			{
+				Degree = 1, -- Cosmetic
+				Min = 2, -- minimum intensity
+				Max = 4, -- maximum intensity
+				Stress = function(original)
+					return (original - 2) * 20 + 20 -- 0.2 to 0.6
+				end,
+				Regen = 0.035, -- Integrity % given back per second IF no sources of loss
+				WarnMultiplier = 1,
+				DecayMultiplier = 0.6,
+				GroupPercent = 0.4,
+			},
+			{
+				Degree = 1, -- Cosmetic
+				Min = 4, -- minimum intensity
+				Max = 5, -- maximum intensity
+				Stress = function(original)
+					return (original - 4) * 20 + 60 -- 0.6 to 0.8
+				end,
+				Regen = 0.03, -- Integrity % given back per second IF no sources of loss
+				WarnMultiplier = 0.4,
+				DecayMultiplier = 0.7,
+				GroupPercent = 0.45,
+			},
+			{
+				Degree = 2, -- Cosmetic
+
+				Min = 5,
+				Max = 7,
+				Stress = function(original)
+					return (original - 5) * 10 + 80 -- 0.8 to 1
+				end,
+				Regen = 0.02,
+
+				WarnMultiplier = 0.25,
+				GraceMultiplier = 1,
+				DecayMultiplier = 0.8, -- Integrity damage
+				DamageMultiplier = 1, -- Player damage
+				GroupPercent = 0.5,
+			},
+			{
+				Degree = 3, -- Cosmetic
+
+				Min = 7,
+				Max = 8,
+				Regen = 0.015,
+				Stress = function(original)
+					return (original - 7) * 25 + 100 -- 1 to 1.25
+				end,
+
+				WarnMultiplier = 0,
+				GraceMultiplier = 1,
+				DecayMultiplier = 0.9, -- Integrity damage
+				DamageMultiplier = 1, -- Player damage
+				GroupPercent = 0.6,
+			},
+			{
+				Degree = 3, -- Cosmetic
+
+				Min = 8,
+				Max = 10,
+				Regen = 0.01,
+				Stress = function(original)
+					return (original - 8) * 15 + 125 -- 1.25 to 1.55
+				end,
+
+				WarnMultiplier = 0,
+				GraceMultiplier = 0.8,
+				DecayMultiplier = 1, -- Integrity damage
+				DamageMultiplier = 1, -- Player damage
+				GroupPercent = 0.7,
+			},
+			["LimitedRush"] = {
+				Degree = "LimitedRush",
+
+				Regen = 0,
+				Stress = 0,
+
+				WarnMultiplier = 1,
+				GraceMultiplier = 999,
+				DecayMultiplier = 0,
+				DamageMultiplier = 1,
+				GroupPercent = 0.5
+			},
+			["PowerlessRush"] = {
+				Degree = "PowerlessRush",
+
+				Regen = 0,
+				Stress = 0,
+
+				WarnMultiplier = 0,
+				GraceMultiplier = 999,
+				DecayMultiplier = 0,
+				DamageMultiplier = 2,
+				GroupPercent = 0.75
+			}
+		}
+	},
 	Standard = {
 		FullName = "Standard",
 		Shortened = "STDARD",
@@ -24,7 +211,7 @@ local gamemodes = {
 				Stale = 100, -- -1 RP if you get it
 				LevelStop = true, -- Must gain power thru action to advance
 
-				PowerGen = 0.015, -- By default, w/o extra from you
+				PowerGen = 0.01, -- By default, w/o extra from you
 			},
 			{
 				Goal = 2,
@@ -32,7 +219,7 @@ local gamemodes = {
 				Stale = 90, -- -1 RP if you get it
 				LevelStop = true, -- Must gain power thru action to advance
 
-				PowerGen = 0.02, -- By default, w/o extra from you
+				PowerGen = 0.01, -- By default, w/o extra from you
 			},
 			{
 				Goal = 3,
@@ -40,7 +227,7 @@ local gamemodes = {
 				Stale = 85, -- -1 RP if you get it
 				LevelStop = true, -- Must gain power thru action to advance
 
-				PowerGen = 0.02, -- By default, w/o extra from you
+				PowerGen = 0.01, -- By default, w/o extra from you
 			},
 			{
 				Goal = 4,
@@ -48,7 +235,7 @@ local gamemodes = {
 				Stale = 80, -- -1 RP if you get it
 				LevelStop = true, -- Must gain power thru action to advance
 
-				PowerGen = 0.025, -- By default, w/o extra from you
+				PowerGen = 0.01, -- By default, w/o extra from you
 			},
 			{
 				Goal = 5,
@@ -56,7 +243,7 @@ local gamemodes = {
 				Stale = 75, -- -1 RP if you get it
 				LevelStop = true, -- Must gain power thru action to advance
 
-				PowerGen = 0.025, -- By default, w/o extra from you
+				PowerGen = 0.01, -- By default, w/o extra from you
 			},
 			-- REAL ####
 			{
@@ -65,7 +252,7 @@ local gamemodes = {
 				Stale = 65, -- -1 RP if you get it
 				LevelStop = true, -- Must gain power thru action to advance
 
-				PowerGen = 0.025, -- By default, w/o extra from you
+				PowerGen = 0.01, -- By default, w/o extra from you
 				RPMultiplier = 1.1,
 			},
 			{
@@ -74,7 +261,7 @@ local gamemodes = {
 				Stale = 65, -- -1 RP if you get it
 				LevelStop = true, -- Must gain power thru action to advance
 
-				PowerGen = 0.025, -- By default, w/o extra from you
+				PowerGen = 0.01, -- By default, w/o extra from you
 				RPMultiplier = 1.1,
 			},
 			{
@@ -83,7 +270,7 @@ local gamemodes = {
 				Stale = 60, -- -1 RP if you get it
 				LevelStop = true, -- Must gain power thru action to advance
 
-				PowerGen = 0.025, -- By default, w/o extra from you
+				PowerGen = 0.01, -- By default, w/o extra from you
 				RPMultiplier = 1.2,
 			},
 			{
@@ -92,7 +279,7 @@ local gamemodes = {
 				Stale = 60, -- -1 RP if you get it
 				LevelStop = true, -- Must gain power thru action to advance
 
-				PowerGen = 0.025, -- By default, w/o extra from you
+				PowerGen = 0.01, -- By default, w/o extra from you
 				RPMultiplier = 1.2,
 			},
 			{
@@ -101,7 +288,7 @@ local gamemodes = {
 				Stale = 55, -- -1 RP if you get it
 				LevelStop = true, -- Must gain power thru action to advance
 
-				PowerGen = 0.02, -- By default, w/o extra from you
+				PowerGen = 0.01, -- By default, w/o extra from you
 				RPMultiplier = 1.2,
 			},
 			-- Credits
@@ -112,14 +299,14 @@ local gamemodes = {
 				Survival = false,
 				-- When LIMIT is present, survival = true means limit = time until success
 				-- When survival = false, is time limit until failure
-				PowerGen = 0.02, -- By default, w/o extra from you
+				PowerGen = 0, -- By default, w/o extra from you
 			},
 			{
 				Goal = 12.5,
 				SectionType = "Rush",
 				-- When LIMIT is present, survival = true means limit = time until success
 				-- When survival = false, is time limit until failure
-				PowerGen = 0.05, -- By default, w/o extra from you
+				PowerGen = 0.025, -- By default, w/o extra from you
 			},
 		},
 		Torikans = {

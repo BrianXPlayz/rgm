@@ -90,6 +90,8 @@ if connect then
 	connect:Disconnect()
 end
 
+music.StopSong:Fire()
+
 gui.Frame.Content.Heading.Text = "All done!"
 fadeIn:Play()
 task.wait(2)

@@ -528,7 +528,6 @@ function module.Initiate(facility)
 		for i, v in plr do
 			if typeof(v) == "Instance" then
 				task.spawn(function()
-					chains[v] = "ReactorControl"
 					if chaining[v] then
 						cancelRequests[v] = true
 						repeat
@@ -537,6 +536,8 @@ function module.Initiate(facility)
 					end
 					chaining[v] = false
 					cancelRequests[v] = nil
+					
+					chains[v] = "ReactorControl"
 				end)
 			end
 		end

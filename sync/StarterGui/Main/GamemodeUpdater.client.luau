@@ -399,7 +399,7 @@ function clear()
 	popups.Clear.Label.UIStroke.Transparency = 1
 	popups.Clear.Gamemode.TextTransparency = 1
 	popups.Clear.Gamemode.UIStroke.Transparency = 1
-	popups.Clear.Gamemode.Text = string.upper(runInfo.Name or "NIL").." MODE"
+	popups.Clear.Gamemode.Text = string.upper(runInfo.FullName or "NIL").." MODE"
 	popups.Clear.Visible = true
 	playGroup(tweens.Clear.In)
 	task.wait(5)
@@ -422,13 +422,13 @@ function startScene(name, ...)
 end
 
 events:WaitForChild("Gamemodes"):WaitForChild("Scene").OnClientEvent:Connect(startScene)
-gEvents.Finished.OnClientEvent:Connect(function(opts)
+gEvents.Finished.OnClientEvent:Connect(function(opts, mode)
 	playGroup(tweens.UI.Out)
 	frame.Alarms.Abnormal:Stop()
 	frame.Alarms.High:Stop()
 	frame.Alarms.Critical:Stop()
 	if opts.Alive and not opts.Discard then
-		startScene("Clear")
+		startScene("Clear", mode)
 	end
 end)
 
@@ -849,6 +849,8 @@ function tickUpdate(dt)
 		frame.Alarms.High:Stop()
 		frame.Alarms.Critical:Stop()
 		frame.Vignettes.Integrity.ImageTransparency = 1
+		
+		frame.Grading.Splits.TimeLeft.Visible = false
 		return -- Not in a run
 	end
 

@@ -81,6 +81,15 @@ function Tracker.new(plr, gamemode)
 			end
 		end
 	end
+	
+	-- Rank cap
+	if self.Info.RankCap then
+		for i, v in pairs(self.Info.Ranks) do
+			if v.Threshold > self.Info.RankCap then
+				self.Info.Ranks[i] = nil
+			end
+		end
+	end
 
 	self.Preferences = RunSettings:GetValues(self.Player)
 	self.QuitCriteria = self.Preferences.AutoCrash
