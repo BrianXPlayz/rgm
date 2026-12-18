@@ -25,6 +25,12 @@ const beepTones = {
 	Drill = 1.5, -- G
 	Saw = 1.89 -- B
 }
+const images = {
+	Hammer = "rbxassetid://10723405360",
+	Wrench = "rbxassetid://10747383470",
+	Drill = "rbxassetid://10734933222",
+	Saw = "rbxassetid://10734963024"
+}
 const ranks = rBank:GetRanks()
 const degrees = {
 	[1] = {
@@ -745,6 +751,12 @@ function trackObstacle(inst, key)
 			end
 			pPart.Prompt.KeyboardKeyCode = Enum.KeyCode:FromName(keybinds[toolType])
 			wPart.Bind.Text = uis:GetStringForKeyCode(pPart.Prompt.KeyboardKeyCode, Enum.KeyCodeStringFormat.Abbreviated)
+			-- Set images
+			for i, v in ipairs(wPart.Squares:GetChildren()) do
+				if v:IsA("ImageLabel") and images[pPart:GetAttribute("Tool")] then
+					v.Image = images[pPart:GetAttribute("Tool")]
+				end
+			end
 		end
 		
 		lastState = state

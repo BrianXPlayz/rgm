@@ -99,8 +99,8 @@ const matrix = {
 }
 const edges = {
 	EdgeA = {"EdgeA"}, -- ReactorControl - MainLobby
-	EdgeB = {}, -- MainLobby - MiscLabs
-	EdgeC = {}, -- MainLobby - MaintenanceJunction
+	EdgeB = {"MainToEng", "MainToLabs"}, -- MainLobby - MiscLabs
+	EdgeC = {"MainToEng", "MainToMaint"}, -- MainLobby - MaintenanceJunction
 	EdgeD = {"EdgeD"}, -- MainLobby - FuelLabs
 	EdgeE = {}, -- MiscLabs - SciJunction
 	EdgeF = {}, -- ReacOpsHQ - MaintenanceJunction
@@ -219,6 +219,24 @@ function skibidiShuffle(original)
 		table.remove(copy, index)
 	end
 	return ret
+end
+
+function clearEff(parent, group)
+	local clone = rStorage.Particles.Tools:FindFirstChild(group)
+	if clone then
+		-- chai tea
+		clone = clone:Clone()
+		
+		clone.Parent = parent
+		for i, v in pairs(clone:GetDescendants()) do
+			if v:IsA("ParticleEmitter") then
+				v:Emit(v:GetAttribute("EmitCount") or 1)
+			elseif v:IsA("Sound") then
+				v:Play()
+			end
+		end
+		task.wait(1)
+	end
 end
 
 function module.Initiate(facility)
@@ -569,6 +587,10 @@ function module.Initiate(facility)
 		end
 		
 		local origin = inst.PrimaryPart:GetAttribute("State")
+		-- Play clear effects
+		if inst:FindFirstChild("ClearPart") then
+			task.spawn(clearEff, inst.ClearPart, inst.PrimaryPart:GetAttribute("Tool") or "Hammer")
+		end
 		facility.Events.ObstacleClear:Fire(inst, credit, origin)
 		retState.ToggleObstacle(inst, false, credit)
 	end

@@ -101,6 +101,7 @@ function onTouch(hit)
 					
 					hit.CFrame = targetCFrame
 					hit:SetAttribute("Speed", hit:GetAttribute("Speed") * 3)
+					hit:SetAttribute("Damage", hit:GetAttribute("Damage") + 30)
 					hit:SetAttribute("Hitstun", math.max(0, hit:GetAttribute("Hitstun")) + 0.75)
 					hit:SetAttribute("NoHitstunScaling", true)
 					hit.Material = Enum.Material.Neon
@@ -155,10 +156,12 @@ function onTouch(hit)
 		if theTarget and theTarget.Parent == game:GetService("Players") then
 			theTarget = theTarget.Character
 		end
-
-		char.Hitstop.Value = math.max(1/3, char.Hitstop.Value)
-		if theTarget then
-			theTarget.Hitstop.Value = math.max(1/3, char.Hitstop.Value)
+		
+		if hit.Name ~= "Bullet" then
+			char.Hitstop.Value = math.max(1/3, char.Hitstop.Value)
+			if theTarget then
+				theTarget.Hitstop.Value = math.max(1/3, char.Hitstop.Value)
+			end
 		end
 		
 		if hit.Owner.Value == plr then

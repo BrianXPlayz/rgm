@@ -33,7 +33,7 @@ const warnings = {
 }
 
 -- CONFIG
-const testingVariety = true
+const testingVariety = false
 
 -- Helpers
 function fTime(inst, attack, state, hitNum, variant)
@@ -413,7 +413,7 @@ local enemySteps = {
 		
 		local dist = (info.SapTarget.Position - inst.PrimaryPart.Position) * vector.create(1, 0, 1)
 		if dist.Magnitude < 25 then
-			if info.SapTime == 0 then
+			if info.SapTime == 0 or info.SapTime == nil then
 				info.SapTime = os.clock() -- One time set on positive edge
 			end
 			-- TODO: VERY CLEAR indiactor that something evil is about to happen
