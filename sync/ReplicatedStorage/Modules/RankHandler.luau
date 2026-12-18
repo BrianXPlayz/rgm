@@ -40,13 +40,14 @@ local ranks = {
 	["High Expert"] = {Symbol = "X^", Threshold = 24, Order = 26},
 	["Peak Expert"] = {Symbol = "X*", Threshold = 25, Order = 27},
 	["Candidate Master"] = {Symbol = "CM", Threshold = 26, Order = 28},
+	-- Roll grades
 	["Master"] = {Symbol = "M", Threshold = 27, Order = 29},
 	["Master+"] = {Symbol = "M+", Threshold = 28, Order = 30},
 	["High Master"] = {Symbol = "M^", Threshold = 29, Order = 31},
 	["Peak Master"] = {Symbol = "M*", Threshold = 30, Order = 32},
 	["International Master"] = {Symbol = "IM", Threshold = 31, Order = 33},
 	["International Master+"] = {Symbol = "IM+", Threshold = 32, Order = 34, Survival = true},
-	["Grandmaster"] = {Symbol = "GM", Threshold = 32, Order = 35, Survival = true, License = 33},
+	["Grandmaster"] = {Symbol = "GM", Threshold = 32, Order = 35, Survival = true, License = 32},
 }
 local propFormats = {
 	RankPoints = "%* RP",

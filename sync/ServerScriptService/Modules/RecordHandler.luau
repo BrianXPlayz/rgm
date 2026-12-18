@@ -14,11 +14,15 @@ const SaveAmount = 20
 
 -- Modules
 local DSHandler = require(rStorage.DataStoreHandler)
+local modeInfo = require(rStorage.Modules.Databases.ModeInfo)
 
 function module.SubmitScore(plr, info, old)
 	-- Checks
 	if typeof(info) ~= "table" then
 		return -- Not a records
+	end
+	if info.Gamemode == nil then
+		return
 	end
 	
 	-- Prevent data loss
@@ -44,10 +48,26 @@ function module.SubmitScore(plr, info, old)
 	end
 	
 	-- Set a lamp for the mode (WIP!)
-	local mode = info.Gamemode
+	local modeI = modeInfo:GetMode(info.Gamemode)
+	if modeI then -- Check lamp
+		local current = 1 -- Failed
+		if modeI.RushGoal and info.Power >= modeI.RushGoal then
+			current = 2 -- Yellowline
+		end
+		if info.Power >= modeI.TrueGoal then
+			current = 3 -- greenline
+		end
+		
+		DSHandler.UpdateTableValue(plr, "Lamps", info.Gamemode,
+			function(original: number)
+				-- Never downgrade a lamp
+				return math.max(original, current)
+			end
+		)
+	end
 	
 	-- Actually submit score.
-	DSHandler.UpdateTableValue(plr, "Records", mode, function(original)
+	DSHandler.UpdateTableValue(plr, "Records", info.Gamemode, function(original)
 		-- for loop across the table
 		local index = nil
 		for rank, record in ipairs(original) do
@@ -84,7 +104,7 @@ function module.SubmitScore(plr, info, old)
 	end)
 	
 	-- Compare to world standings
-	local wrState = DSHandler.SetWorldRecord(mode, info)
+	local wrState = DSHandler.SetWorldRecord(info.Gamemode, info)
 	if wrState.Success then
 		returnState.WorldRank = wrState.WorldRank
 	end
