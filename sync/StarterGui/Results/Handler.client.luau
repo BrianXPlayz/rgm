@@ -35,7 +35,7 @@ local tweens = {
 		
 		Heading = ts:Create(rFrame.Heading, infoOut, {TextTransparency = 0, TextStrokeTransparency = 0, Size = UDim2.new(0, 0, 0.3, 0)}),
 		Points = ts:Create(rFrame.Points, infoOut, {TextTransparency = 0, TextStrokeTransparency = 0, Size = UDim2.new(0, 0, 0.2, 0)}),
-		Value = ts:Create(rFrame.Value, infoOut, {TextTransparency = 0, TextStrokeTransparency = 0, Size = UDim2.new(0, 0, 0.5, 0)}),
+		Value = ts:Create(rFrame.Value, infoOut, {TextTransparency = 0, TextStrokeTransparency = 0}),
 	}
 }
 

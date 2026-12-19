@@ -234,7 +234,7 @@ local gamemodes = {
 			},
 			{
 				Goal = 4,
-				Cool = 42.5, -- +1 RP if you get it
+				Cool = 40, -- +1 RP if you get it
 				Stale = 80, -- -1 RP if you get it
 				LevelStop = true, -- Must gain power thru action to advance
 
@@ -242,7 +242,7 @@ local gamemodes = {
 			},
 			{
 				Goal = 5,
-				Cool = 42.5, -- +1 RP if you get it
+				Cool = 37.5, -- +1 RP if you get it
 				Stale = 75, -- -1 RP if you get it
 				LevelStop = true, -- Must gain power thru action to advance
 
@@ -251,7 +251,7 @@ local gamemodes = {
 			-- REAL ####
 			{
 				Goal = 6,
-				Cool = 40, -- +1 RP if you get it
+				Cool = 35, -- +1 RP if you get it
 				Stale = 65, -- -1 RP if you get it
 				LevelStop = true, -- Must gain power thru action to advance
 
@@ -260,7 +260,7 @@ local gamemodes = {
 			},
 			{
 				Goal = 7,
-				Cool = 39, -- +1 RP if you get it
+				Cool = 34, -- +1 RP if you get it
 				Stale = 65, -- -1 RP if you get it
 				LevelStop = true, -- Must gain power thru action to advance
 
@@ -269,7 +269,7 @@ local gamemodes = {
 			},
 			{
 				Goal = 8,
-				Cool = 38, -- +1 RP if you get it
+				Cool = 33, -- +1 RP if you get it
 				Stale = 60, -- -1 RP if you get it
 				LevelStop = true, -- Must gain power thru action to advance
 
@@ -278,7 +278,7 @@ local gamemodes = {
 			},
 			{
 				Goal = 9,
-				Cool = 38, -- +1 RP if you get it
+				Cool = 32, -- +1 RP if you get it
 				Stale = 60, -- -1 RP if you get it
 				LevelStop = true, -- Must gain power thru action to advance
 
@@ -287,7 +287,7 @@ local gamemodes = {
 			},
 			{
 				Goal = 10,
-				Cool = 36.7, -- +1 RP if you get it
+				Cool = 30, -- +1 RP if you get it
 				Stale = 55, -- -1 RP if you get it
 				LevelStop = true, -- Must gain power thru action to advance
 
@@ -314,7 +314,7 @@ local gamemodes = {
 				PowerGen = 0.025, -- By default, w/o extra from you
 				RPMultiplier = 1.1,
 				
-				Bonus = 0.5,
+				Bonus = 0.8,
 			},
 		},
 		Torikans = {

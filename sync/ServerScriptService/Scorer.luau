@@ -466,6 +466,10 @@ function Tracker:AddPower(val, noScaling)
 		end
 	end
 
+	if self.Info == nil then
+		return
+	end
+
 	self.Power += val
 	self.Intensity += val
 	
@@ -597,8 +601,10 @@ function Tracker:Finalize(options) -- Ends everything and finalizes the player's
 	-- He says, "Disconnect All." Also, buddy, you are NOT Ryoshu. (Brian)
 	if options.Advance == true and self.Section == #self.Sections then -- Also finish the current running section, e.g. shutdown
 		self:NextSection(options.Origin, true)
-		self.Power = math.min(self.Sections[self.Section].Goal, self.Power)
 	end
+	
+	self.Power = math.min(self.Sections[self.Section].Goal or self.Info.TrueGoal, self.Power)
+	
 	local finalStats = self.Stats[self.Section]
 	if finalStats.Intervals[#finalStats.Intervals] and finalStats.Intervals[#finalStats.Intervals][2] == nil then
 		finalStats.Intervals[#finalStats.Intervals][2] = options.Origin or game.Workspace:GetServerTimeNow()
