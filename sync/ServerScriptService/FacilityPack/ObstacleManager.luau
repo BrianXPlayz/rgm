@@ -322,6 +322,8 @@ function module.Initiate(facility)
 			
 			active[inst] = nil
 		end
+		
+		return true -- Success
 	end
 	
 	function retState.ToggleMultiple(group, state, plr)
@@ -374,18 +376,46 @@ function module.Initiate(facility)
 				for key, val in pairs(current) do -- O(n) sadly
 					table.insert(possibilities, key)
 				end
+				-- For if every edge was used up before
+				local dupePoss = table.clone(possibilities)
 
 				local index = nil
+				local duplicates = {} -- Possibilities that were used up previously
 				for j = 1, #possibilities do -- Select a random segment
 					index = math.random(1, #possibilities) -- Number
 					-- Current[possibilities[index]] is an EDGE
-					if table.find(usedUp, current[possibilities[index]]) == nil then
-						table.insert(usedUp, current[possibilities[index]])
+					local findPos = table.find(usedUp, current[possibilities[index]])
+					if findPos == nil then
+						table.insert(usedUp, current[possibilities[index]])	
 						break
+					else
+						table.insert(duplicates,
+							{
+								Position = findPos,
+								Value = possibilities[index]
+							}
+						)
 					end
-					if #possibilities == 1 then break end -- Fallback
+					if #possibilities == 1 then
+						index = nil
+						break
+					end -- Fallback
 					table.remove(possibilities, index)
 				end
+				
+				-- Fallback: if every edge was used up, take the one that was used up least recently
+				if index == nil and #duplicates > 0 then
+					-- Sort by UsedUp position
+					table.sort(duplicates, function(a, b)
+						return a.Position < b.Position
+					end)
+					-- Cheese the next few lines of code, which expect a certain shape
+					possibilities = {duplicates[1].Value}
+					index = 1
+					table.remove(usedUp, duplicates[1].Position)
+					table.insert(usedUp, current[duplicates[1].Value])
+				end
+				
 				-- Fallback ensures there IS a target. This is safe.
 				sequence[i] = possibilities[index]
 				triggers[i] = edges[current[possibilities[index]]]
@@ -402,7 +432,9 @@ function module.Initiate(facility)
 					end
 					for _, inst in ipairs(obstacles[groupName]:GetChildren()) do
 						if inst.ClassName == "Part" then -- ENEMY spawn point
-							table.insert(enemies, inst)
+							if not table.find(enemies, inst) then
+								table.insert(enemies, inst)
+							end
 							continue
 						end
 						if inst.PrimaryPart:GetAttribute("State") and inst.PrimaryPart:GetAttribute("State") ~= "Idle" then
@@ -429,8 +461,10 @@ function module.Initiate(facility)
 				end
 			end
 			for i, inst in ipairs(total) do
-				retState.ToggleObstacle(inst, true, plr)
-				remaining += 1
+				local genSuccess = retState.ToggleObstacle(inst, true, plr)
+				if genSuccess then
+					remaining += 1
+				end
 
 				-- MAXIMUM SCUFFED ACTIVATE
 				local waitOnComp
@@ -550,7 +584,10 @@ function module.Initiate(facility)
 			end
 		end
 		
-		retState.ToggleMultiple(obstacles:GetDescendants(), false)
+		local edges = obstacles:GetChildren()
+		for i, v in ipairs(edges) do
+			retState.ToggleMultiple(v:GetChildren(), false)
+		end
 	end
 	
 	local function sus(credit)
