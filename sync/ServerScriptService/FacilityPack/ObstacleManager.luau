@@ -23,12 +23,14 @@ const matrix = {
 	MiscLabs = {
 		MainLobby = "EdgeB",
 		SciJunction = "EdgeE",
+		MaintenanceJunction = "EdgeBC",
 	},
 	MaintenanceJunction = {
 		ReacOpsHQ = "EdgeF",
 		MainLobby = "EdgeC",
 		Cafeteria = "EdgeG",
 		MaintenanceHQ = "EdgeH",
+		MiscLabs = "EdgeBC",
 	},
 	MaintenanceHQ = {
 		MaintenanceJunction = "EdgeH"
@@ -57,12 +59,14 @@ const matrix = {
 	},
 	Turbine = {
 		SciJunction = "EdgeM",
-		Entrance = "EdgeO"
+		Entrance = "EdgeO",
+		StorageB = "EdgeAA", -- how EXCELlent
 	},
 	StorageB = {
 		FuelLabs = "EdgeN",
 		Entrance = "EdgeQ",
 		BreakRoom = "EdgeS",
+		Turbine = "EdgeAA",
 	},
 	BreakRoom = {
 		StorageB = "EdgeS",
@@ -101,6 +105,7 @@ const edges = {
 	EdgeA = {"EdgeA"}, -- ReactorControl - MainLobby
 	EdgeB = {"MainToEng", "MainToLabs"}, -- MainLobby - MiscLabs
 	EdgeC = {"MainToEng", "MainToMaint"}, -- MainLobby - MaintenanceJunction
+	EdgeBC = {"MainToLabs", "MainToMaint"}, -- MiscLabs - MaintenanceJunction
 	EdgeD = {"EdgeD"}, -- MainLobby - FuelLabs
 	EdgeE = {"EdgeE"}, -- MiscLabs - SciJunction
 	EdgeF = {"EdgeF"}, -- ReacOpsHQ - MaintenanceJunction
@@ -112,8 +117,8 @@ const edges = {
 	EdgeL = {"EdgeL"}, -- SciJunction - Server
 	EdgeM = {"EdgeM"}, -- SciJunction - Turbine
 	EdgeN = {"EdgeN"}, -- StorageB - FuelLabs
-	EdgeO = {}, -- Turbine - Entrance
-	EdgeQ = {}, -- StorageB - Entrance
+	EdgeO = {"TurbToETS", "ETS", "EntToETS"}, -- Turbine - Entrance
+	EdgeQ = {"StoToETS", "ETS", "EntToETS"}, -- StorageB - Entrance
 	-- Edge P and R went missing because we don't have any PR department
 	-- these dad jokes are gonna get me DQed from Taiyaki
 	EdgeS = {"EdgeS"}, -- BreakRoom - StorageB
@@ -124,6 +129,7 @@ const edges = {
 	EdgeX = {}, -- Conference - Entrance
 	EdgeY = {}, -- MiningOps - Entrance
 	EdgeZ = {"EdgeZ"}, -- StorageA - MiningOps
+	EdgeAA = {"StoToETS", "ETS", "TurbToETS"},
 }
 
 const classes = {
