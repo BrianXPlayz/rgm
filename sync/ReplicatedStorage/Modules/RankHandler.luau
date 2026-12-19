@@ -57,6 +57,18 @@ local propFormats = {
 	Rank = "%*",
 	
 }
+local orderedRanks = {}
+for i, v in pairs(ranks) do
+	orderedRanks[v.Order] = {
+		Name = i,
+	}
+	for property, value in pairs(v) do
+		if property == "Order" then
+			continue -- Already set
+		end
+		orderedRanks[v.Order][property] = value
+	end
+end
 
 -- Helpers
 function deepClone(v)
@@ -120,6 +132,10 @@ end
 
 function module:GetRanks(key)
 	return key and ranks[key] or ranks
+end
+
+function module:GetOrderedRanks(order)
+	return order and orderedRanks[math.floor(order)] or orderedRanks
 end
 
 function module:Cache(info)

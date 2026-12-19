@@ -258,6 +258,7 @@ function module.Initiate(facility)
 	
 	local chains = {} -- For players chaining obstacles
 	local chaining = {}
+	local lastUsedUp = {}
 	local cancelRequests = {}
 	
 	local fPack = require(script.Parent):Get(facility)
@@ -360,6 +361,7 @@ function module.Initiate(facility)
 		if chaining[plr] == true then return end -- Chaining in progress
 		local success, res = pcall(function()
 			chaining[plr] = true
+			lastUsedUp[plr] = lastUsedUp[plr] or {}
 
 			if chains[plr] == nil then
 				chains[plr] = "ReactorControl"
@@ -385,13 +387,15 @@ function module.Initiate(facility)
 					index = math.random(1, #possibilities) -- Number
 					-- Current[possibilities[index]] is an EDGE
 					local findPos = table.find(usedUp, current[possibilities[index]])
-					if findPos == nil then
+					local lastFindPos = table.find(lastUsedUp[plr], current[possibilities[index]])
+					if findPos == nil and lastFindPos == nil then
 						table.insert(usedUp, current[possibilities[index]])	
 						break
 					else
 						table.insert(duplicates,
 							{
-								Position = findPos,
+								HomeTable = findPos ~= nil and usedUp or lastUsedUp[plr],
+								Position = findPos or lastFindPos,
 								Value = possibilities[index]
 							}
 						)
@@ -407,12 +411,24 @@ function module.Initiate(facility)
 				if index == nil and #duplicates > 0 then
 					-- Sort by UsedUp position
 					table.sort(duplicates, function(a, b)
+						-- Better to repeat something from last chain than this chain
+						if a.HomeTable ~= b.HomeTable then
+							return (a.HomeTable == lastUsedUp[plr] and b.HomeTable == usedUp)
+						end
+						
+						-- If they're from the same table...
 						return a.Position < b.Position
 					end)
 					-- Cheese the next few lines of code, which expect a certain shape
 					possibilities = {duplicates[1].Value}
 					index = 1
-					table.remove(usedUp, duplicates[1].Position)
+					
+					-- Keep stuff in lastUsedUp in order, it'll be added back anyway once this cycle is over
+					-- Otherwise do the same logic as before
+					if duplicates[1].HomeTable == usedUp then
+						table.remove(usedUp, duplicates[1].Position)
+					end
+					
 					table.insert(usedUp, current[duplicates[1].Value])
 				end
 				
@@ -502,6 +518,7 @@ function module.Initiate(facility)
 
 			if remaining == 0 then
 				chains[plr] = sequence[#sequence]
+				lastUsedUp[plr] = usedUp
 			end
 		end)
 		
@@ -578,6 +595,7 @@ function module.Initiate(facility)
 					end
 					chaining[v] = false
 					cancelRequests[v] = nil
+					lastUsedUp[v] = {}
 					
 					chains[v] = "ReactorControl"
 				end)
@@ -647,6 +665,9 @@ function module.Initiate(facility)
 	table.insert(connections, Players.PlayerRemoving:Connect(function(plr)
 		SUSpicion[plr] = nil
 		chains[plr] = nil
+		chaining[plr] = nil
+		cancelRequests[plr] = nil
+		lastUsedUp[plr] = nil
 	end))
 	
 	-- After the player leaves

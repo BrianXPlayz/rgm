@@ -4,6 +4,7 @@ const ts = game:GetService("TweenService")
 const rStorage = game:GetService("ReplicatedStorage")
 const facilities = game.Workspace:WaitForChild("Facilities")
 const RunService = game:GetService("RunService")
+const Players = game:GetService("Players")
 
 -- Modules
 local gInfo = require(rStorage:WaitForChild("Modules"):WaitForChild("Databases"):WaitForChild("ModeInfo"))
@@ -12,6 +13,7 @@ const ranks = rInfo:GetRanks()
 
 -- Items
 local gui = script.Parent
+local license = gui.MainMenu.Content.License
 local camera = game.Workspace.CurrentCamera
 const bpm = 125
 const beatLength = 60/bpm
@@ -37,8 +39,12 @@ local tweens = {
 	},
 }
 
+-- Initiations
 local promptTween = ts:Create(gui.Title.Prompt, infoPulse, {TextTransparency = 1, TextStrokeTransparency = 1})
 promptTween:Play()
+license.Icon.Image = Players:GetUserThumbnailAsync(plr.UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size352x352)
+license.Username.Text = "@"..plr.Name
+license.DisplayName.Text = plr.DisplayName
 
 -- Helpers
 function formatTime(val)

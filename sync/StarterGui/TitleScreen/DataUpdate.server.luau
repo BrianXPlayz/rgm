@@ -4,13 +4,29 @@ const DataEvent = rStorage.Events.Datastore.OnUpdate
 
 -- Modules
 local DSHandler = require(rStorage.DataStoreHandler)
-local Ranks = require(rStorage.Modules.RankHandler)
-local rList = Ranks:GetRanks()
+local Modes = require(rStorage.Modules.Databases.ModeInfo):GetModes()
+local Ranks = require(rStorage.Modules.RankHandler):GetOrderedRanks()
 
 -- Objects/storage
 local plr = script.Parent.Parent.Parent
 local records = {}
-local lr = 0
+local lr = 0 -- Capped LR
+local ulr = 0 -- Uncapped LR
+
+local license = script.Parent:WaitForChild("MainMenu"):WaitForChild("Content"):WaitForChild("License")
+
+-- Initiate modes
+for ID, modeInfo in pairs(Modes) do
+	if modeInfo.License <= 0 then
+		continue
+	end
+	
+	local clone = script.LicenseModeTemp:Clone()
+	clone.Name = ID
+	clone.Gamemode.Text = modeInfo.Shortened
+	clone.LayoutOrder = modeInfo.Order
+	clone.Parent = license.Modes
+end
 
 function onUpdate(p)
 	if p ~= plr then
@@ -21,6 +37,27 @@ function onUpdate(p)
 	script.Parent.TitleManager.RecordUpdate:FireClient(plr, records)
 	
 	lr = DSHandler:GetValue(plr, "LicensedRank")
+	ulr = DSHandler:GetValue(plr, "UncappedLicensedRank")
+	
+	for ID, list in pairs(records) do
+		if license.Modes:FindFirstChild(ID) == nil then
+			continue
+		end
+		if #list <= 0 or not list[1].Rank then -- No rank
+			license.Modes[ID].Value.Text = "-"
+			continue
+		end
+		if Modes[ID].License <= 0 then
+			continue
+		end
+		
+		license.Modes[ID].Value.Text = list[1].Rank
+	end
+	
+	local actualOrder = Ranks[math.floor(lr)]
+	if actualOrder then
+		license.Rank.Text = actualOrder.Name
+	end
 end
 DataEvent.Event:Connect(onUpdate)
 onUpdate(plr)

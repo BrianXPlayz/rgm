@@ -132,10 +132,12 @@ local templates: {[string]: any} = {
 		CameraLock = "LeftAlt",
 		Pause = "P",
 		OpenSettings = "RightShift",
-		Hammer = "One",
-		Wrench = "Two",
-		Drill = "Three",
-		Saw = "Four",
+		
+		Hammer = "Q",
+		Wrench = "E",
+		Drill = "R",
+		Saw = "F",
+		
 		Dash = "LeftShift",
 		FastFall = "LeftControl",
 		QuickRetry = "LeftBracket",
