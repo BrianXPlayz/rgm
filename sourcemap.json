@@ -25377,7 +25377,14 @@
                     {
                       "name": "Dot",
                       "className": "Frame",
-                      "guid": "648492"
+                      "guid": "648492",
+                      "children": [
+                        {
+                          "name": "UIStroke",
+                          "className": "UIStroke",
+                          "guid": "2716292"
+                        }
+                      ]
                     }
                   ]
                 },

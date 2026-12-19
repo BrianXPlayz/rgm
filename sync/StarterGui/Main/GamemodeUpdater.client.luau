@@ -87,9 +87,9 @@ const degrees = {
 		Accent = Color3.new(1, 0, 1)
 	},
 	InfinityWar = {
-		Name = "??????",
+		Name = "INFINITY WAR",
 		Symbol = "!!",
-		Color = Color3.new(1, 1, 1),
+		Color = Color3.new(0.5, 0, 1),
 		Accent = Color3.new(1, 1, 1)
 	},
 }
@@ -812,7 +812,6 @@ function updateFacility()
 	toInd.TextLabel.Text = "NEXT"
 	
 	-- Tweens
-	ts:Create(fromInd.Outline, infoPulse, {Size = UDim2.fromScale(1, 1)}):Play()
 	ts:Create(toInd.Outline, infoPulse, {Size = UDim2.fromScale(1, 1)}):Play()
 	
 	cInstances["FromInd"] = fromInd
@@ -943,7 +942,7 @@ function tickUpdate(dt)
 			-- Depth is minimum at 50 studs away, max at 300 studs away
 			local depth = math.clamp((pos.Z - 50)/500 + 0.5, 0, 1)
 			-- By basic trig, set orientation.
-			radarBlips[inst].Rotation = 90 - math.deg(math.atan2(pos.Y, pos.X))
+			radarBlips[inst].Rotation = 90 + math.deg(math.atan2(pos.Y, pos.X))
 			radarBlips[inst].Size = UDim2.new(0, depth * 100, depth, 0)
 			radarBlips[inst].Dot.BackgroundColor3 = (state == "Warning") and Color3.new(1, 1, 0)
 				or (state == "Activated") and Color3.new(1, 0.5, 0)
