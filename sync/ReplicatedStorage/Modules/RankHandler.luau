@@ -6,6 +6,7 @@ const uiBank = rStorage.UIDatabase
 const rService = game:GetService("RunService")
 const uService = game:GetService("UserService")
 const Players = game:GetService("Players")
+const util = require(rStorage.Modules.Utility)
 
 -- Values
 const modes = require(rStorage.Modules.Databases.ModeInfo):GetModes()
@@ -84,51 +85,6 @@ function deepClone(v)
 	end
 	return nTab
 end
-function format_int(number, places) -- credit to Bart Kiers
-	if type(places) == "number" then
-		number = math.floor(number * 10^places)/10^places
-		local cutoffs = places
-		for i = 0, places do
-			if number == math.floor(number * 10^i)/10^i then -- round check
-				cutoffs = places - i
-				break
-			end
-		end
-
-		number = tostring(number)
-		if cutoffs == places and places > 0 then -- add decimal
-			number = number.."."
-		end
-
-		-- Now add zeroes
-		for i = 1, cutoffs do
-			number = number.."0"
-		end
-	end
-
-	local i, j, minus, int, fraction = tostring(number):find('([-]?)(%d+)([.]?%d*)')
-	-- reverse the int-string and append a comma to all blocks of 3 digits
-	int = int:reverse():gsub("(%d%d%d)", "%1,")
-	-- reverse the int-string back remove an optional comma and put the 
-	-- optional minus and fractional part back
-	return minus .. int:reverse():gsub("^,", "") .. fraction
-end
-function formatTime(val)
-	local mins = math.floor(val/60)
-	local secs = math.fmod(math.floor(val), 60)
-	local msec = math.fmod(math.floor(val * 1000), 1000)
-	local mString = tostring(msec)
-
-	if secs < 10 then
-		secs = "0"..tostring(secs)
-	end
-	for i = 1, 2 do
-		if msec < 10^i then
-			mString = "0"..mString
-		end
-	end
-	return tostring(mins)..":"..tostring(secs).."."..mString
-end
 
 function module:GetRanks(key)
 	return key and ranks[key] or ranks
@@ -194,11 +150,11 @@ function module:GenerateRecord(info, placement)
 			-- not the best way to handle this
 			if i == "TotalTime" then
 				clone[i].Text = string.format(v,
-					formatTime(actualTable[i]) or 0
+					util.formatTime(actualTable[i]) or 0
 				)
 			else
 				if type(actualTable[i]) == "number" then
-					actualTable[i] = format_int(actualTable[i], 2)
+					actualTable[i] = util.format_int(actualTable[i], 2)
 				end
 				clone[i].Text = string.format(v,
 					actualTable[i] or 0

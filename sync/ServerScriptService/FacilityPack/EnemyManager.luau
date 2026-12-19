@@ -16,6 +16,7 @@ local link = Scorer:GetLink()
 const enemyModule = require(rStorage:WaitForChild("Modules"):WaitForChild("Databases"):WaitForChild("CombatInfo"))
 const enemyInfo = enemyModule:GetEnemyInfo()
 local cancelWait = require(rStorage.Modules.CancelWait)
+const util = require(rStorage.Modules.Utility)
 
 -- Storages
 const Audio = game.Workspace:WaitForChild("Audio")
@@ -60,17 +61,6 @@ function fCancelWait(inst, attack, state, hitNum, variant)
 		fTime(inst, attack, state, hitNum, variant),
 		state
 	)
-end
-
-function skibidiShuffle(original)
-	local copy = table.clone(original)
-	local ret = {}
-	for i = 1, #original do
-		local index = math.random(1, #copy)
-		table.insert(ret, copy[index])
-		table.remove(copy, index)
-	end
-	return ret
 end
 
 function playSound(parent, sound)
@@ -390,7 +380,7 @@ local enemySteps = {
 		
 		if info.SapTarget == nil then
 			local candidates = inst.Parent.Obstacles[inst:GetAttribute("HomeEdge")]:GetChildren()
-			candidates = skibidiShuffle(candidates)
+			candidates = util.skibidiShuffle(candidates)
 			for i = 1, #candidates do
 				if candidates[i].ClassName == "Model" and candidates[i].PrimaryPart then
 					if candidates[i].PrimaryPart:GetAttribute("State") == "Idle" then

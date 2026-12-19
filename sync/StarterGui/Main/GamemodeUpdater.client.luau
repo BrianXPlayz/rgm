@@ -11,6 +11,7 @@ local gInfo = require(rStorage:WaitForChild("Modules"):WaitForChild("Databases")
 local IntResolve = require(rStorage.Modules:WaitForChild("IntervalResolve"))
 local rBank = require(rStorage.Modules.RankHandler)
 local uiBank = rStorage.UIDatabase
+const util = require(rStorage.Modules.Utility)
 
 -- Models & Elements
 local plr = game:GetService("Players").LocalPlayer
@@ -193,61 +194,11 @@ local currentStart = 0
 function dataUpdate(key, tablekey, val)
 	if key == nil then
 		keybinds = tablekey.Keybinds
-	elseif key == "Keybinds" and type(tablekey) == "table" and #tablekey == 1 then
-		keybinds[tablekey[1]] = val
+	elseif key == "Keybinds" then
+		keybinds[tablekey] = val
 	end
 end
 rStorage.Events:WaitForChild("Datastore"):WaitForChild("OnUpdateClient").OnClientEvent:Connect(dataUpdate)
-
-function formatTime(val)
-	local nFlag = (val < 0 and "-" or "")
-	if val < 0 then
-		val = math.abs(val)
-	end
-	local mins = math.floor(val/60)
-	local secs = math.fmod(math.floor(val), 60)
-	local msec = math.fmod(math.floor(val * 1000), 1000)
-	local mString = tostring(msec)
-
-	if secs < 10 then
-		secs = "0"..tostring(secs)
-	end
-	for i = 1, 2 do
-		if msec < 10^i then
-			mString = "0"..mString
-		end
-	end
-	return nFlag..tostring(mins)..":"..tostring(secs).."."..mString
-end
-function format_int(number, places) -- credit to Bart Kiers
-	if type(places) == "number" then
-		number = math.floor(number * 10^places)/10^places
-		local cutoffs = places
-		for i = 0, places do
-			if number == math.floor(number * 10^i)/10^i then -- round check
-				cutoffs = places - i
-				break
-			end
-		end
-
-		number = tostring(number)
-		if cutoffs == places then -- add decimal
-			number = number.."."
-		end
-
-		-- Now add zeroes
-		for i = 1, cutoffs do
-			number = number.."0"
-		end
-	end
-
-	local i, j, minus, int, fraction = tostring(number):find('([-]?)(%d+)([.]?%d*)')
-	-- reverse the int-string and append a comma to all blocks of 3 digits
-	int = int:reverse():gsub("(%d%d%d)", "%1,")
-	-- reverse the int-string back remove an optional comma and put the 
-	-- optional minus and fractional part back
-	return minus .. int:reverse():gsub("^,", "") .. fraction
-end
 
 -- Scene handling
 -- instead of cutscene handler, everything is inline
@@ -266,7 +217,7 @@ function split(thisInfo)
 			ch.Visible = (ch.Name == thisInfo.Type)
 		end
 	end
-	popups.SplitTime[thisInfo.Type].Time.Text = formatTime(thisInfo.Time).." / "..formatTime(thisInfo.Goal)
+	popups.SplitTime[thisInfo.Type].Time.Text = util.formatTime(thisInfo.Time).." / "..util.formatTime(thisInfo.Goal)
 	sScreen[thisInfo.Type].Time.Text = popups.SplitTime[thisInfo.Type].Time.Text
 	popups.SplitTime.AnchorPoint = Vector2.new(0, 0.5)
 	popups.SplitTime.Position = UDim2.fromScale(1.05, 0.5)
@@ -504,8 +455,8 @@ function mainUpdate(inst)
 	end
 	inst.IntegBG.BackgroundTransparency = math.min(1, runStats.Integrity/50)
 
-	local rawInteg = format_int(runStats.Integrity, 2)
-	local rawTime = formatTime(reconstructedTime)
+	local rawInteg = util.format_int(runStats.Integrity, 2)
+	local rawTime = util.formatTime(reconstructedTime)
 	
 	inst.HP.Text = string.format(
 		"%*<font size='40'>%*%%</font>",
@@ -525,13 +476,13 @@ function mainUpdate(inst)
 	inst.Rank.Text = (runStats.Rank and ranks[runStats.Rank] and (ranks[runStats.Rank].Symbol or runStats.Rank)) or "-"
 	inst.RValue.Text = string.format(
 		"%*<font size='20'> <b>RP</b></font>",
-		format_int(runStats.RankPoints or 0, 2)
+		util.format_int(runStats.RankPoints or 0, 2)
 	)
 end
 
 function splitUpdate(inst)
 	-- generate shi (hide) per section
-	inst.Power.Text = format_int(runStats.Power or 0, 2).." / "..format_int(
+	inst.Power.Text = util.format_int(runStats.Power or 0, 2).." / "..util.format_int(
 		math.max(runInfo.Goal, runInfo.Sections[runStats.Section].Goal), 2).." GW"
 	local statsNow = reconstructedTiming[runStats.Section].Total
 	if statsNow and runInfo.Sections[runStats.Section] then
@@ -539,9 +490,9 @@ function splitUpdate(inst)
 		if runInfo.Sections[runStats.Section].Limit then
 			if runInfo.Sections[runStats.Section].Survival then
 				-- Survive to win
-				inst.TimeLeft.Text = "SURVIVE "..formatTime(runInfo.Sections[runStats.Section].Limit - statsNow)
+				inst.TimeLeft.Text = "SURVIVE "..util.formatTime(runInfo.Sections[runStats.Section].Limit - statsNow)
 			else
-				inst.TimeLeft.Text = formatTime(runInfo.Sections[runStats.Section].Limit - statsNow).." LEFT"
+				inst.TimeLeft.Text = util.formatTime(runInfo.Sections[runStats.Section].Limit - statsNow).." LEFT"
 			end
 		end
 	end
@@ -933,7 +884,7 @@ function tickUpdate(dt)
 	degree = degrees[degree] -- chai tea
 	frame.Intensity.BackgroundColor3 = degree.Color
 	frame.Intensity.Warning.Title.Text = degree.Name
-	frame.Intensity.Warning.Value.Text = format_int(runStats.Intensity or 0, 2)
+	frame.Intensity.Warning.Value.Text = util.format_int(runStats.Intensity or 0, 2)
 	frame.Intensity.Background.Text = degree.Symbol
 	
 	for i, v in ipairs(frame.Intensity:GetDescendants()) do

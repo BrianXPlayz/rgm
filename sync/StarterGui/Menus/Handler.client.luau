@@ -7,6 +7,7 @@ local plr = game:GetService("Players").LocalPlayer
 const modeInfo = require(rStorage.Modules.Databases.ModeInfo)
 const uiBank = rStorage.UIDatabase
 local recordGen = require(rStorage.Modules.RankHandler)
+const util = require(rStorage.Modules.Utility)
 
 -- Items
 local gui = script.Parent
@@ -27,54 +28,6 @@ local tweens = {
 	}
 }
 local flags = {}
-
--- Helpers
-function formatTime(val)
-	local mins = math.floor(val/60)
-	local secs = math.fmod(math.floor(val), 60)
-	local msec = math.fmod(math.floor(val * 1000), 1000)
-	local mString = tostring(msec)
-
-	if secs < 10 then
-		secs = "0"..tostring(secs)
-	end
-	for i = 1, 2 do
-		if msec < 10^i then
-			mString = "0"..mString
-		end
-	end
-	return tostring(mins)..":"..tostring(secs).."."..mString
-end
-
-function format_int(number, places) -- credit to Bart Kiers
-	if type(places) == "number" then
-		number = math.floor(number * 10^places)/10^places
-		local cutoffs = places
-		for i = 0, places do
-			if number == math.floor(number * 10^i)/10^i then -- round check
-				cutoffs = places - i
-				break
-			end
-		end
-
-		number = tostring(number)
-		if cutoffs == places and places > 0 then -- add decimal
-			number = number.."."
-		end
-
-		-- Now add zeroes
-		for i = 1, cutoffs do
-			number = number.."0"
-		end
-	end
-
-	local i, j, minus, int, fraction = tostring(number):find('([-]?)(%d+)([.]?%d*)')
-	-- reverse the int-string and append a comma to all blocks of 3 digits
-	int = int:reverse():gsub("(%d%d%d)", "%1,")
-	-- reverse the int-string back remove an optional comma and put the 
-	-- optional minus and fractional part back
-	return minus .. int:reverse():gsub("^,", "") .. fraction
-end
 
 -- Main functionality
 function preMode(mode)
@@ -119,35 +72,35 @@ function preMode(mode)
 		section.Stale.Visible = (v.Stale ~= nil)
 		section.Limit.Visible = (v.Limit ~= nil)
 		section.Rush.Visible = (v.SectionType == "Rush")
-		section.Info.Goal.Text = "<b>"..format_int(lastGoal, 2).."</b><font size='50'>GW</font>"
+		section.Info.Goal.Text = "<b>"..util.format_int(lastGoal, 2).."</b><font size='50'>GW</font>"
 		
 		if v.Cool then
-			section.Cool.Text = "<b>COOL</b>: "..formatTime(v.Cool)
+			section.Cool.Text = "<b>COOL</b>: "..util.formatTime(v.Cool)
 		end
 		if v.Stale then
-			section.Stale.Text = "<b>STALE</b>: "..formatTime(v.Stale)
+			section.Stale.Text = "<b>STALE</b>: "..util.formatTime(v.Stale)
 		end
 		if v.Limit then
 			if v.Survival then
-				section.Limit.Text = "<b>SURVIVE</b> "..formatTime(v.Limit).." TO ADVANCE"
+				section.Limit.Text = "<b>SURVIVE</b> "..util.formatTime(v.Limit).." TO ADVANCE"
 				section.Description.Text = string.format(
 					"Survive the time limit, or generate <b>%*</b> GW of additional power, to advance.",
-					format_int((v.Goal or lastGoal) - lastGoal, 2)
+					util.format_int((v.Goal or lastGoal) - lastGoal, 2)
 				)
 				section.Info.Icon.BackgroundColor3 = Color3.new(1, 1, 0)
 			else
-				section.Limit.Text = "<b>LIMIT</b>: "..formatTime(v.Limit)
+				section.Limit.Text = "<b>LIMIT</b>: "..util.formatTime(v.Limit)
 				section.Description.Text = string.format(
 					"Generate <b>%*</b> GW of additional power in %*.",
-					format_int((v.Goal or lastGoal) - lastGoal, 2),
-					formatTime(v.Limit)
+					util.format_int((v.Goal or lastGoal) - lastGoal, 2),
+					util.formatTime(v.Limit)
 				)
 				section.Info.Icon.BackgroundColor3 = Color3.new(1, 0, 0)
 			end
 		else
 			section.Description.Text = string.format(
 				"Generate <b>%*</b> GW of additional power.",
-				format_int((v.Goal or lastGoal) - lastGoal, 2)
+				util.format_int((v.Goal or lastGoal) - lastGoal, 2)
 			)
 		end
 		
@@ -169,7 +122,7 @@ function preMode(mode)
 	lClone.Name = "Goal"
 	lClone.Info.Icon.BackgroundColor3 = Color3.new(0, 1, 1)
 	lClone.LayoutOrder = 999
-	lClone.Info.Goal.Text = "<b>"..format_int(lastGoal, 2).."</b><font size='50'>GW</font>"
+	lClone.Info.Goal.Text = "<b>"..util.format_int(lastGoal, 2).."</b><font size='50'>GW</font>"
 	lClone.Description.Text = "The reactor shuts down and your shift ends in a success!"
 	
 	lClone.Parent = preview.Timeline.Content

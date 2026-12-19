@@ -2172,6 +2172,14 @@
               ]
             },
             {
+              "name": "Utility",
+              "className": "ModuleScript",
+              "guid": "4234429",
+              "filePaths": [
+                "sync/ReplicatedStorage/Modules/Utility.luau"
+              ]
+            },
+            {
               "name": "ValueTables",
               "className": "ModuleScript",
               "guid": "17607",

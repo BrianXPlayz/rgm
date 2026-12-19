@@ -10,6 +10,7 @@ const Players = game:GetService("Players")
 local gInfo = require(rStorage:WaitForChild("Modules"):WaitForChild("Databases"):WaitForChild("ModeInfo"))
 local rInfo = require(rStorage.Modules:WaitForChild("RankHandler"))
 const ranks = rInfo:GetRanks()
+const util = require(rStorage.Modules.Utility)
 
 -- Items
 local gui = script.Parent
@@ -45,53 +46,6 @@ promptTween:Play()
 license.Icon.Image = Players:GetUserThumbnailAsync(plr.UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size352x352)
 license.Username.Text = "@"..plr.Name
 license.DisplayName.Text = plr.DisplayName
-
--- Helpers
-function formatTime(val)
-	local mins = math.floor(val/60)
-	local secs = math.fmod(math.floor(val), 60)
-	local msec = math.fmod(math.floor(val * 1000), 1000)
-	local mString = tostring(msec)
-
-	if secs < 10 then
-		secs = "0"..tostring(secs)
-	end
-	for i = 1, 2 do
-		if msec < 10^i then
-			mString = "0"..mString
-		end
-	end
-	return tostring(mins)..":"..tostring(secs).."."..mString
-end
-function format_int(number, places) -- credit to Bart Kiers
-	if type(places) == "number" then
-		number = math.floor(number * 10^places)/10^places
-		local cutoffs = places
-		for i = 0, places do
-			if number == math.floor(number * 10^i)/10^i then -- round check
-				cutoffs = places - i
-				break
-			end
-		end
-
-		number = tostring(number)
-		if cutoffs == places then -- add decimal
-			number = number.."."
-		end
-
-		-- Now add zeroes
-		for i = 1, cutoffs do
-			number = number.."0"
-		end
-	end
-
-	local i, j, minus, int, fraction = tostring(number):find('([-]?)(%d+)([.]?%d*)')
-	-- reverse the int-string and append a comma to all blocks of 3 digits
-	int = int:reverse():gsub("(%d%d%d)", "%1,")
-	-- reverse the int-string back remove an optional comma and put the 
-	-- optional minus and fractional part back
-	return minus .. int:reverse():gsub("^,", "") .. fraction
-end
 
 function tween(frameExiting, frameEntering, direction)
 	if db == false then
@@ -155,7 +109,7 @@ function onPageChange()
 		gui.ModeSelect.Content.Record.Time.Text = "Never Played"
 	else
 		gui.ModeSelect.Content.Record.Rank.Text = records[newPage.Name][1].Rank
-		gui.ModeSelect.Content.Record.Time.Text = "IN "..formatTime(records[newPage.Name][1].TotalTime)
+		gui.ModeSelect.Content.Record.Time.Text = "IN "..util.formatTime(records[newPage.Name][1].TotalTime)
 	end
 end
 gui.ModeSelect.Content.Modes.UIPageLayout:GetPropertyChangedSignal("CurrentPage"):Connect(onPageChange)

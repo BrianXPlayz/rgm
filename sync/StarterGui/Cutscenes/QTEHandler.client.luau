@@ -4,6 +4,7 @@ local plr = game:GetService("Players").LocalPlayer
 local mouse = plr:GetMouse()
 local ts = game:GetService("TweenService")
 local rStorage = game:GetService("ReplicatedStorage")
+const util = require(rStorage.Modules.Utility)
 
 local frame = script.Parent:WaitForChild("QTEFrame")
 local keybinds = {}
@@ -95,37 +96,6 @@ That is all.
 - Brian "Stellehuban113", 6/16/2025
     also going by Stelle
 ]]
-
--- Formatting/helper functions
-function format_int(number, places) -- credit to Bart Kiers
-	if type(places) == "number" then
-		number = math.floor(number * 10^places)/10^places
-		local cutoffs = places
-		for i = 0, places do
-			if number == math.floor(number * 10^i)/10^i then -- round check
-				cutoffs = places - i
-				break
-			end
-		end
-
-		number = tostring(number)
-		if cutoffs == places then -- add decimal
-			number = number.."."
-		end
-
-		-- Now add zeroes
-		for i = 1, cutoffs do
-			number = number.."0"
-		end
-	end
-
-	local i, j, minus, int, fraction = tostring(number):find('([-]?)(%d+)([.]?%d*)')
-	-- reverse the int-string and append a comma to all blocks of 3 digits
-	int = int:reverse():gsub("(%d%d%d)", "%1,")
-	-- reverse the int-string back remove an optional comma and put the 
-	-- optional minus and fractional part back
-	return minus .. int:reverse():gsub("^,", "") .. fraction
-end
 
 function onUpdate(binds)
 	keybinds = binds
@@ -665,7 +635,7 @@ function classicQTE(sequence, window, failOnWrong, customText, customSounds)
 	end)
 	
 	repeat
-		frame.TimeLabel.Text = format_int(window - (os.clock() - origin), 3).." / "..format_int(window, 3)
+		frame.TimeLabel.Text = util.format_int(window - (os.clock() - origin), 3).." / "..util.format_int(window, 3)
 		local percent = 1 - ((os.clock() - origin)/window)
 		frame.TimeLeft.Progress.Size = UDim2.new(percent, 0, 1, 0)
 		local tables = {
@@ -836,7 +806,7 @@ function clashQTE(keys, failOnWrong, customText, customSounds, pushRate, decayRa
 			return nil
 		end
 		progress -= decayRate * dt
-		frame.TimeLabel.Text = format_int(progress * 100, 2).."%"
+		frame.TimeLabel.Text = util.format_int(progress * 100, 2).."%"
 		frame.TimeLeft.Progress.Size = UDim2.new(progress, 0, 1, 0)
 		local tables = {
 			ColorSequenceKeypoint.new(0, Color3.new(1, 0, 0)),

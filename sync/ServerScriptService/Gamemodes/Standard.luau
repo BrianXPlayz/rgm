@@ -5,6 +5,7 @@ local sStorage = game:GetService("ServerStorage")
 local events = rStorage:WaitForChild("Events")
 local Scorer = require(game:GetService("ServerScriptService"):WaitForChild("Scorer"))
 local facilityPack = require(game:GetService("ServerScriptService"):WaitForChild("FacilityPack"))
+const util = require(rStorage.Modules.Utility)
 
 local trackers = Scorer:GetLink()
 local sequences = {} -- [plr] = copy
@@ -71,6 +72,11 @@ function module.Initiate(tracker)
 	end
 	local handler = facilityPack.Initiate(facility)
 	
+	-- :clockieBaseballBat:
+	local hazards = facility:WaitForChild("Hazards"):GetChildren()
+	local hazardCount = #hazards -- Saved in place for future
+	hazards = util.skibidiShuffle(hazards)
+	
 	local connections = {}
 	
 	-- Generate everything that the scorer needs to see.
@@ -124,6 +130,21 @@ function module.Initiate(tracker)
 			Power = 1,
 			Integrity = 0
 		}
+		
+		-- Custom to each mode, but under normal ops, gradually ramp up hazards
+		if tracker.Sections[tracker.Section].SectionType == nil then
+			-- From Intensity 1-17, start progressively activating hazards (linear)
+			
+			local progress = math.clamp((tracker.Intensity - 1)/16, 0, 1)
+			local index = math.ceil(hazardCount * progress)
+			if hazards[index] ~= nil then
+				handler.HazardManager.ToggleHazard(hazards[index], true)
+				hazards[index] = nil -- Can't reactivate
+			end
+		elseif hazards then -- TERRIBLE DATA STORAGE PRACTICES!!!!!!!!
+			hazards = nil
+			handler.HazardManager.ToggleGroup("", true)
+		end
 		
 		local obstacleStats = handler.ObstacleManager.Update(dt)
 		for i, v in pairs(obstacleStats) do

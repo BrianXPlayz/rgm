@@ -14,7 +14,7 @@ local gamemodes = {
 		},
 
 		Goal = 5,
-		RankCap = 18,
+		RankCap = 16,
 		
 		Sections = {
 			{

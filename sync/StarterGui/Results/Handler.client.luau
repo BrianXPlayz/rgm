@@ -10,6 +10,7 @@ const ts = game:GetService("TweenService")
 local ranks = require(Modules.RankHandler)
 local modes = require(Modules.Databases.ModeInfo)
 local uiBank = rStorage.UIDatabase
+const util = require(rStorage.Modules.Utility)
 
 -- Frames
 local frame = script.Parent:WaitForChild("Frame")
@@ -69,53 +70,6 @@ plr:WaitForChild("InRun").Changed:Connect(function()
 	end
 end)
 
--- Helpers
-function formatTime(val)
-	local mins = math.floor(val/60)
-	local secs = math.fmod(math.floor(val), 60)
-	local msec = math.fmod(math.floor(val * 1000), 1000)
-	local mString = tostring(msec)
-
-	if secs < 10 then
-		secs = "0"..tostring(secs)
-	end
-	for i = 1, 2 do
-		if msec < 10^i then
-			mString = "0"..mString
-		end
-	end
-	return tostring(mins)..":"..tostring(secs).."."..mString
-end
-function format_int(number, places) -- credit to Bart Kiers
-	if type(places) == "number" then
-		number = math.floor(number * 10^places)/10^places
-		local cutoffs = places
-		for i = 0, places do
-			if number == math.floor(number * 10^i)/10^i then -- round check
-				cutoffs = places - i
-				break
-			end
-		end
-
-		number = tostring(number)
-		if cutoffs == places then -- add decimal
-			number = number.."."
-		end
-
-		-- Now add zeroes
-		for i = 1, cutoffs do
-			number = number.."0"
-		end
-	end
-
-	local i, j, minus, int, fraction = tostring(number):find('([-]?)(%d+)([.]?%d*)')
-	-- reverse the int-string and append a comma to all blocks of 3 digits
-	int = int:reverse():gsub("(%d%d%d)", "%1,")
-	-- reverse the int-string back remove an optional comma and put the 
-	-- optional minus and fractional part back
-	return minus .. int:reverse():gsub("^,", "") .. fraction
-end
-
 -- Main functionality
 function reset()
 	frame.Position = UDim2.fromScale(1, 0)
@@ -152,9 +106,9 @@ function showRes()
 	-- Set values
 	frame.Content.Mode.Text = storedRes.Gamemode
 	rFrame.Value.Text = storedRes.Rank
-	rFrame.Points.Text = format_int(storedRes.RankPoints, 2).." RP"
-	frame.Content.FinalStats.Time.Value.Text = formatTime(storedRes.TotalTime)
-	frame.Content.FinalStats.Power.Value.Text = format_int(storedRes.Power, 2).."GW"
+	rFrame.Points.Text = util.format_int(storedRes.RankPoints, 2).." RP"
+	frame.Content.FinalStats.Time.Value.Text = util.formatTime(storedRes.TotalTime)
+	frame.Content.FinalStats.Power.Value.Text = util.format_int(storedRes.Power, 2).."GW"
 	
 	-- Section stats
 	for i, v in ipairs(frame.Content.Timeline.Content:GetChildren()) do
@@ -195,7 +149,7 @@ function showRes()
 			section.Rush.Text = sTypes[mInfo.Sections[i].SectionType]
 		end
 		
-		section.Info.Goal.Text = "<b>"..format_int(lastGoal, 2).."</b><font size='50'>GW</font>"
+		section.Info.Goal.Text = "<b>"..util.format_int(lastGoal, 2).."</b><font size='50'>GW</font>"
 		
 		if v.Survival then
 			section.Info.Icon.BackgroundColor3 = Color3.new(1, 1, 0)
@@ -214,8 +168,8 @@ function showRes()
 		
 		section.Limit.Text = string.format(
 			"<b>%*</b>%*",
-			(type(v.Time) == "number" and formatTime(v.Time) or "-:--.---"),
-			(mInfo.Sections[i].Limit and " / "..formatTime(mInfo.Sections[i].Limit)) or ""
+			(type(v.Time) == "number" and util.formatTime(v.Time) or "-:--.---"),
+			(mInfo.Sections[i].Limit and " / "..util.formatTime(mInfo.Sections[i].Limit)) or ""
 		)
 		
 		if mInfo.Sections[i].SectionType == "InfinityWar" then

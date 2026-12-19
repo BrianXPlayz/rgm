@@ -8,6 +8,7 @@ const sScriptService = game:GetService("ServerScriptService")
 const Players = game:GetService("Players")
 
 const Scorer = require(sScriptService:WaitForChild("Scorer"))
+const util = require(rStorage.Modules.Utility)
 
 -- VERY IMPORTANT: Adjacency Matrix (?)
 const matrix = {
@@ -219,17 +220,6 @@ const states = {
 }
 
 local link = Scorer:GetLink()
-
-function skibidiShuffle(original)
-	local copy = table.clone(original)
-	local ret = {}
-	for i = 1, #original do
-		local index = math.random(1, #copy)
-		table.insert(ret, copy[index])
-		table.remove(copy, index)
-	end
-	return ret
-end
 
 function clearEff(parent, group)
 	local clone = rStorage.Particles.Tools:FindFirstChild(group)
@@ -463,8 +453,8 @@ function module.Initiate(facility)
 				end
 			end
 
-			total = skibidiShuffle(total)
-			enemies = skibidiShuffle(enemies)
+			total = util.skibidiShuffle(total)
+			enemies = util.skibidiShuffle(enemies)
 			
 			local count = 0
 			local remaining = 0

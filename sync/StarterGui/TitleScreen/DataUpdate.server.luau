@@ -6,6 +6,7 @@ const DataEvent = rStorage.Events.Datastore.OnUpdate
 local DSHandler = require(rStorage.DataStoreHandler)
 local Modes = require(rStorage.Modules.Databases.ModeInfo):GetModes()
 local Ranks = require(rStorage.Modules.RankHandler):GetOrderedRanks()
+local UnorderedRanks = require(rStorage.Modules.RankHandler):GetRanks()
 
 -- Objects/storage
 local plr = script.Parent.Parent.Parent
@@ -51,12 +52,12 @@ function onUpdate(p)
 			continue
 		end
 		
-		license.Modes[ID].Value.Text = list[1].Rank
+		license.Modes[ID].Value.Text = UnorderedRanks[list[1].Rank] and UnorderedRanks[list[1].Rank].Symbol or "-"
 	end
 	
 	local actualOrder = Ranks[math.floor(lr)]
 	if actualOrder then
-		license.Rank.Text = actualOrder.Name
+		license.Rank.Text = actualOrder.Symbol
 	end
 end
 DataEvent.Event:Connect(onUpdate)

@@ -6,36 +6,7 @@ local surge = frame.Surge
 local CoreGui = game:GetService("StarterGui")
 
 local cValues = require(game:GetService("ReplicatedStorage"):WaitForChild("Modules"):WaitForChild("ValueTables")):GetValue()
-
-function format_int(number, places) -- credit to Bart Kiers
-	if type(places) == "number" then
-		number = math.floor(number * 10^places)/10^places
-		local cutoffs = places
-		for i = 0, places do
-			if number == math.floor(number * 10^i)/10^i then -- round check
-				cutoffs = places - i
-				break
-			end
-		end
-
-		number = tostring(number)
-		if cutoffs == places then -- add decimal
-			number = number.."."
-		end
-
-		-- Now add zeroes
-		for i = 1, cutoffs do
-			number = number.."0"
-		end
-	end
-
-	local i, j, minus, int, fraction = tostring(number):find('([-]?)(%d+)([.]?%d*)')
-	-- reverse the int-string and append a comma to all blocks of 3 digits
-	int = int:reverse():gsub("(%d%d%d)", "%1,")
-	-- reverse the int-string back remove an optional comma and put the 
-	-- optional minus and fractional part back
-	return minus .. int:reverse():gsub("^,", "") .. fraction
-end
+const util = require(game:GetService("ReplicatedStorage").Modules.Utility)
 
 function onChar(c)
 	char = c
@@ -62,7 +33,7 @@ end
 
 local lastFlow = 100
 local function updateFlow()
-	info.Flow.Text = string.format("<b>%*</b><font size='40'> FLOW</font>", format_int(plr.Flow.Value, 2))
+	info.Flow.Text = string.format("<b>%*</b><font size='40'> FLOW</font>", util.format_int(plr.Flow.Value, 2))
 	info.FlowBar.Value.Size = UDim2.fromScale(plr.Flow.Value / 100, 1)
 	frame.Vignettes.Flow.ImageTransparency = math.clamp(plr.Flow.Value/50, 0, 1)
 end
@@ -79,12 +50,12 @@ function onStep()
 	info.Speed.Text = string.format("<b>%*</b><font size='40'> SPD</font>", speed)
 	surge.SurgeBar.Value.Size = UDim2.fromScale(plr.Surge.Value / cValues.SurgeCap, 1)
 	local leadingDigit = math.floor(plr.Surge.Value / 100)
-	local otherDigits = format_int((plr.Surge.Value / 100) % 1, 2)
+	local otherDigits = util.format_int((plr.Surge.Value / 100) % 1, 2)
 	otherDigits = string.sub(otherDigits, 3)
 	surge.Value.Text = string.format("<b>%*</b><font size='60' color='#66cccc'>.%*x</font>", leadingDigit, otherDigits)
 	
 	surge.SurgeBar.Stress.Size = UDim2.fromScale(plr.Stress.Value / cValues.SurgeCap, 1)
-	surge.Stress.Text = string.format("<b>%*</b> STRESS", format_int(plr.Stress.Value, 2))
+	surge.Stress.Text = string.format("<b>%*</b> STRESS", util.format_int(plr.Stress.Value, 2))
 end
 
 game:GetService("RunService").Heartbeat:Connect(onStep)
