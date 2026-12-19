@@ -461,6 +461,7 @@ local gamemodes = {
 				GroupPercent = 1,
 				
 				RPMultiplier = 0.65,
+				PowerMultiplier = 2,
 			},
 			["PowerlessRush"] = {
 				Degree = "PowerlessRush",

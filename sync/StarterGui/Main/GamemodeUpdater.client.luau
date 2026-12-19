@@ -759,6 +759,15 @@ function trackObstacle(inst, key)
 	stateChange()
 end
 
+function updateToFroms()
+	if facility == nil or cInstances.FromInd == nil or cInstances.ToInd == nil then
+		return -- nothin
+	end
+	
+	cInstances.FromInd.Parent = facility.Nodes.Container:FindFirstChild(plr.ChainFrom.Value) or nil
+	cInstances.ToInd.Parent = facility.Nodes.Container:FindFirstChild(plr.ChainTo.Value) or nil
+end
+
 function updateFacility()
 	local key = plr:WaitForChild("Facility").Value
 	if key then -- ONLY override if facility hasn't been wiped
@@ -782,6 +791,23 @@ function updateFacility()
 		return
 	end
 	
+	-- Create new indicators
+	local fromInd = uiBank.PosIndicator:Clone()
+	fromInd.Outline.UIStroke.Color = Color3.new(0, 1, 1)
+	fromInd.TextLabel.TextColor3 = Color3.new(0, 1, 1)
+	fromInd.TextLabel.Text = "PREV"
+	local toInd = uiBank.PosIndicator:Clone()
+	toInd.TextLabel.Text = "NEXT"
+	
+	-- Tweens
+	ts:Create(fromInd.Outline, infoPulse, {Size = UDim2.fromScale(1, 1)}):Play()
+	ts:Create(toInd.Outline, infoPulse, {Size = UDim2.fromScale(1, 1)}):Play()
+	
+	cInstances["FromInd"] = fromInd
+	cInstances["ToInd"] = toInd
+	
+	updateToFroms()
+	
 	for _, obst in pairs(facility.Obstacles:GetDescendants()) do
 		trackObstacle(obst, key)
 	end
@@ -793,6 +819,8 @@ end
 -- Initial tracking
 updateFacility()
 plr:WaitForChild("Facility"):GetPropertyChangedSignal("Value"):Connect(updateFacility)
+plr:WaitForChild("ChainFrom"):GetPropertyChangedSignal("Value"):Connect(updateToFroms)
+plr:WaitForChild("ChainTo"):GetPropertyChangedSignal("Value"):Connect(updateToFroms)
 
 function tickUpdate(dt)
 	if not plr:FindFirstChild("InRun") or plr.InRun.Value == false or runStats == nil or runStats.Stats == nil then

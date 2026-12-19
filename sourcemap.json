@@ -4249,6 +4249,11 @@
               ]
             },
             {
+              "name": "PosIndicator",
+              "className": "BillboardGui",
+              "guid": "3136126"
+            },
+            {
               "name": "RecordTemplate",
               "className": "Frame",
               "guid": "15155",
@@ -107904,11 +107909,6 @@
           ]
         },
         {
-          "name": "Inner",
-          "className": "Part",
-          "guid": "32026"
-        },
-        {
           "name": "LabDesk",
           "className": "Model",
           "guid": "17493",
@@ -108048,16 +108048,6 @@
               "guid": "32119"
             }
           ]
-        },
-        {
-          "name": "Lane1",
-          "className": "Part",
-          "guid": "32027"
-        },
-        {
-          "name": "Lane2",
-          "className": "Part",
-          "guid": "32028"
         },
         {
           "name": "Lasers",
@@ -110317,94 +110307,61 @@
           "guid": "14542",
           "children": [
             {
-              "name": "BreakRoom",
-              "className": "Part",
-              "guid": "31994"
-            },
-            {
-              "name": "Cafeteria",
-              "className": "Part",
-              "guid": "31984"
-            },
-            {
-              "name": "Conference",
-              "className": "Part",
-              "guid": "31995"
-            },
-            {
-              "name": "Entrance",
-              "className": "Part",
-              "guid": "31997"
-            },
-            {
-              "name": "FuelLabs",
-              "className": "Part",
-              "guid": "31989"
-            },
-            {
-              "name": "LiquidTanks",
-              "className": "Part",
-              "guid": "31987"
-            },
-            {
-              "name": "MainLobby",
-              "className": "Part",
-              "guid": "31982"
-            },
-            {
-              "name": "MaintenanceHQ",
-              "className": "Part",
-              "guid": "31980"
-            },
-            {
-              "name": "MaintenanceJunction",
-              "className": "Part",
-              "guid": "31983"
-            },
-            {
-              "name": "MiningOps",
-              "className": "Part",
-              "guid": "31996"
-            },
-            {
-              "name": "MiscLabs",
-              "className": "Part",
-              "guid": "31981"
-            },
-            {
-              "name": "ReacOpsHQ",
-              "className": "Part",
-              "guid": "31985"
-            },
-            {
-              "name": "ReactorControl",
-              "className": "Part",
-              "guid": "31988"
-            },
-            {
-              "name": "SciJunction",
-              "className": "Part",
-              "guid": "31990"
-            },
-            {
-              "name": "Server",
-              "className": "Part",
-              "guid": "31991"
-            },
-            {
-              "name": "StorageA",
-              "className": "Part",
-              "guid": "31986"
-            },
-            {
-              "name": "StorageB",
-              "className": "Part",
-              "guid": "31993"
-            },
-            {
-              "name": "Turbine",
-              "className": "Part",
-              "guid": "31992"
+              "name": "Container",
+              "className": "Model",
+              "guid": "4373434",
+              "children": [
+                {
+                  "name": "FuelLabs",
+                  "className": "Part",
+                  "guid": "31989"
+                },
+                {
+                  "name": "LiquidTanks",
+                  "className": "Part",
+                  "guid": "31987"
+                },
+                {
+                  "name": "MaintenanceHQ",
+                  "className": "Part",
+                  "guid": "31980"
+                },
+                {
+                  "name": "MaintenanceJunction",
+                  "className": "Part",
+                  "guid": "31983"
+                },
+                {
+                  "name": "MiscLabs",
+                  "className": "Part",
+                  "guid": "31981"
+                },
+                {
+                  "name": "ReacOpsHQ",
+                  "className": "Part",
+                  "guid": "31985"
+                },
+                {
+                  "name": "ReactorControl",
+                  "className": "Part",
+                  "guid": "31988"
+                },
+                {
+                  "name": "SciJunction",
+                  "className": "Part",
+                  "guid": "31990"
+                },
+                {
+                  "name": "StorageB",
+                  "className": "Part",
+                  "guid": "31993"
+                },
+                {
+                  "name": "Turbine",
+                  "className": "Part",
+                  "guid": "31992"
+                }
+              ]
             }
           ]
         },
@@ -135167,6 +135124,11 @@
               "guid": "32048"
             }
           ]
+        },
+        {
+          "name": "Union",
+          "className": "UnionOperation",
+          "guid": "3127412"
         },
         {
           "name": "Wall",

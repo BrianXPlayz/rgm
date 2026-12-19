@@ -35,7 +35,10 @@ local initValues = {
 	{Name = "Stress", Value = 0, Type = "NumberValue"},
 	{Name = "RankPoints", Value = 0, Type = "NumberValue"},
 	{Name = "MouseHit", Value = Vector3.zero, Type = "Vector3Value"},
-	{Name = "InRun", Value = false, Type = "BoolValue"}
+	{Name = "InRun", Value = false, Type = "BoolValue"},
+	
+	{Name = "ChainFrom", Value = "", Type = "StringValue"},
+	{Name = "ChainTo", Value = "", Type = "StringValue"},
 }
 
 local seals = {
@@ -52,6 +55,7 @@ const KEEP_FOLDERS = {
 }
 local facilities = {}
 local facilityTemplate = Instance.new("Model")
+
 function setupGlobals()
 	log("Init", "Setting up collision groups", nil)
 

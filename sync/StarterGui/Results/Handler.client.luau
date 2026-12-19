@@ -84,7 +84,6 @@ function reset()
 	rFrame.Value.TextStrokeTransparency = 1
 	rFrame.Heading.Size = UDim2.fromScale(0, 0.6)
 	rFrame.Points.Size = UDim2.fromScale(0, 0.4)
-	rFrame.Value.Size = UDim2.fromScale(0, 1)
 end
 
 function storeRes(obj, effects)

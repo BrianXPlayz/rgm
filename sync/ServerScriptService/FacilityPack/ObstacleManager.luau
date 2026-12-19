@@ -355,6 +355,7 @@ function module.Initiate(facility)
 
 			if chains[plr] == nil then
 				chains[plr] = "ReactorControl"
+				plr.ChainFrom.Value = chains[plr]
 			end
 
 			local usedUp = {} -- Do not repeat segments
@@ -456,6 +457,8 @@ function module.Initiate(facility)
 			total = util.skibidiShuffle(total)
 			enemies = util.skibidiShuffle(enemies)
 			
+			plr.ChainTo.Value = sequence[#sequence]
+			
 			local count = 0
 			local remaining = 0
 			for i, inst in ipairs(enemies) do
@@ -508,7 +511,11 @@ function module.Initiate(facility)
 
 			if remaining == 0 then
 				chains[plr] = sequence[#sequence]
+				plr.ChainFrom.Value = chains[plr]
 				lastUsedUp[plr] = usedUp
+			else
+				plr.ChainFrom.Value = ""
+				plr.ChainTo.Value = ""
 			end
 		end)
 		
@@ -585,9 +592,11 @@ function module.Initiate(facility)
 					end
 					chaining[v] = false
 					cancelRequests[v] = nil
+					chains[v] = nil
 					lastUsedUp[v] = {}
 					
-					chains[v] = "ReactorControl"
+					v.ChainFrom.Value = ""
+					v.ChainTo.Value = ""
 				end)
 			end
 		end
