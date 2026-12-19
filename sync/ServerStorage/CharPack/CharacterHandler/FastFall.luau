@@ -46,7 +46,7 @@ return function()
 	local midair = false
 	local dodgeUsed = false
 	local lastDash = 0
-	local cooldown = 1
+	local cooldown = 0.65
 	local dashPos = nil
 	
 	local parry = nil
@@ -99,16 +99,9 @@ return function()
 	script.Wallbounce.OnServerEvent:Connect(wb)
 
 	local rFlag = false
-	-- Shared upvalue for the active ground-dodge LinearVelocity.
-	-- Held across calls so a redash can destroy the previous one before creating its own,
-	-- mirroring the bVel pattern in ActionInputs.
 	local activeDVel = nil
 	local activeDAttach = nil
 
-	-- Returns the direction to use for dashing.
-	-- For players, uses MoveDirection as normal.
-	-- For NPCs, falls back to the direction toward WalkToPoint when MoveDirection
-	-- is zero (e.g. between pathfinding waypoints or when the NPC has stopped).
 	local function getDashDirection(owner)
 		local moveDir = char.Humanoid.MoveDirection
 		if plr == nil and moveDir.Magnitude <= 0.1 then
@@ -379,57 +372,6 @@ return function()
 	end
 
 	script.Trigger.OnServerEvent:Connect(dash)
-
-	-- NPC DASH AI (only runs when parented to an NPC, not a player)
-	if plr == nil then
-		local npcCooldown = 1
-		local npcLastDash = 0
-		local npcLastRedash = 0
-		local npcDodgeUsed = false
-		local REDASH_WINDOW = 1/6 + 0.2
-
-		local function npcDash(override)
-			local now = os.clock()
-			local airborne = char.Airborne.Value
-
-			if airborne and override and not npcDodgeUsed then
-				-- Fast-fall: override=true pushes the NPC straight down.
-				npcDodgeUsed = true
-				dash(char, nil, nil, override)
-			else -- normal dash
-				local sinceLastDash = now - npcLastDash
-				local sinceLastRedash = now - npcLastRedash
-
-				-- Redash window: within REDASH_WINDOW of the last normal dash,
-				-- AND enough time has passed since the last redash (npcCooldown),
-				-- AND the NPC has enough Flow (mirrors the >= 25 check in ActionInputs).
-				local canRedash = (sinceLastDash <= REDASH_WINDOW and sinceLastRedash >= npcCooldown)
-				local canDodge = (sinceLastDash >= npcCooldown)
-				local initSpeed = char.CharacterHandler.MomentumController.TempSpeed.Value
-
-				if canRedash and char.Flow.Value >= 25 then
-					-- Sync lastDash so dash()'s internal rFlag calculation is correct.
-					lastDash = npcLastDash
-					-- Only npcLastRedash advances; npcLastDash stays as the original
-					-- dodge time so the window check expires correctly next call.
-					npcLastRedash = now
-					dash(char, nil, nil, override, true, initSpeed + 40)
-				elseif canDodge then
-					npcLastDash = now
-					dash(char, nil, nil, override, false, initSpeed + 30)
-				end
-			end
-		end
-
-		script.ServerTrigger.Event:Connect(npcDash)
-
-		-- Reset fast-fall use when NPC lands
-		char:WaitForChild("Airborne"):GetPropertyChangedSignal("Value"):Connect(function()
-			if char.Airborne.Value == false then
-				npcDodgeUsed = false
-			end
-		end)
-	end
 	
 	function update(sta)
 		if char:FindFirstChild("Airborne") and char.Airborne.Value == true then

@@ -159,7 +159,7 @@ end
 local midair = false
 local dodgeUsed = false
 local lastDash = 0
-local cooldown = 1
+local cooldown = 0.65
 
 local speed = 100 -- Speed of fastfalling
 local dashSpeed = 30 -- Speed of dashing

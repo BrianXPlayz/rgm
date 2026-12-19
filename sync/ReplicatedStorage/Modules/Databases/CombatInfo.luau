@@ -155,7 +155,7 @@ const enemies = {
 				Name = "Rushdown",
 				Description = "Exactly what it says. Does pitiful damage.",
 				Tier = 0,
-				Cooldown = 1,
+				Cooldown = 2,
 
 				Frames = {
 					{Startup = 45, Attacking = 10, Recovery = 10},

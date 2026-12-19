@@ -29,7 +29,7 @@ const images = {
 	Hammer = "rbxassetid://10723405360",
 	Wrench = "rbxassetid://10747383470",
 	Drill = "rbxassetid://10734933222",
-	Saw = "rbxassetid://10734963024"
+	Saw = "rbxassetid://10709754204"
 }
 const ranks = rBank:GetRanks()
 const degrees = {
