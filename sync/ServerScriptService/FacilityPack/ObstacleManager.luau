@@ -109,19 +109,21 @@ const edges = {
 	EdgeI = {"EdgeI"}, -- ReacOpsHQ - StorageA
 	EdgeJ = {"EdgeJ"}, -- ReacOpsHQ - LiquidTanks
 	EdgeK = {"EdgeK"}, -- FuelLabs - SciJunction
-	EdgeL = {}, -- SciJunction - Server
-	EdgeM = {}, -- SciJunction - Turbine
+	EdgeL = {"EdgeL"}, -- SciJunction - Server
+	EdgeM = {"EdgeM"}, -- SciJunction - Turbine
 	EdgeN = {"EdgeN"}, -- StorageB - FuelLabs
 	EdgeO = {}, -- Turbine - Entrance
 	EdgeQ = {}, -- StorageB - Entrance
-	EdgeS = {}, -- BreakRoom - StorageB
+	-- Edge P and R went missing because we don't have any PR department
+	-- these dad jokes are gonna get me DQed from Taiyaki
+	EdgeS = {"EdgeS"}, -- BreakRoom - StorageB
 	EdgeT = {}, -- BreakRoom - Entrance
 	EdgeU = {}, -- MiningOps - BreakRoom
 	EdgeV = {}, -- Conference - BreakRoom
 	EdgeW = {}, -- MiningOps - Conference
 	EdgeX = {}, -- Conference - Entrance
 	EdgeY = {}, -- MiningOps - Entrance
-	EdgeZ = {}, -- StorageA - MiningOps
+	EdgeZ = {"EdgeZ"}, -- StorageA - MiningOps
 }
 
 const classes = {

@@ -85692,11 +85692,6 @@
           "guid": "16393",
           "children": [
             {
-              "name": "Carpet",
-              "className": "Part",
-              "guid": "28228"
-            },
-            {
               "name": "Ceiling",
               "className": "Part",
               "guid": "28207"
@@ -85720,11 +85715,6 @@
               "name": "Ceiling",
               "className": "Part",
               "guid": "28232"
-            },
-            {
-              "name": "Floor",
-              "className": "Part",
-              "guid": "28186"
             },
             {
               "name": "LeftDetails",
@@ -99741,6 +99731,50 @@
               ]
             },
             {
+              "name": "FloorPipe",
+              "className": "Model",
+              "guid": "2457413",
+              "children": [
+                {
+                  "name": "CarpetWedge",
+                  "className": "Part",
+                  "guid": "2457451"
+                },
+                {
+                  "name": "Debounce",
+                  "className": "BoolValue",
+                  "guid": "2457442"
+                },
+                {
+                  "name": "FloorBack",
+                  "className": "Part",
+                  "guid": "2457443"
+                },
+                {
+                  "name": "FloorFront",
+                  "className": "Part",
+                  "guid": "2457446"
+                },
+                {
+                  "name": "FloorRight",
+                  "className": "Part",
+                  "guid": "2457447"
+                },
+                {
+                  "name": "Pipe",
+                  "className": "Model",
+                  "guid": "2457418",
+                  "children": [
+                    {
+                      "name": "Wedge",
+                      "className": "Part",
+                      "guid": "2457420"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "name": "JumpSeal",
               "className": "Model",
               "guid": "16498",
@@ -100695,6 +100729,205 @@
               ]
             },
             {
+              "name": "JumpSeal",
+              "className": "Model",
+              "guid": "2381175",
+              "children": [
+                {
+                  "name": "Debris",
+                  "className": "Folder",
+                  "guid": "2381179"
+                },
+                {
+                  "name": "Enabled",
+                  "className": "BoolValue",
+                  "guid": "2381183"
+                },
+                {
+                  "name": "Sounds",
+                  "className": "Folder",
+                  "guid": "2381186"
+                },
+                {
+                  "name": "TweenTargets",
+                  "className": "Folder",
+                  "guid": "2381184",
+                  "children": [
+                    {
+                      "name": "TweenPart",
+                      "className": "Part",
+                      "guid": "2381185"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "JumpSeal",
+              "className": "Model",
+              "guid": "2404314",
+              "children": [
+                {
+                  "name": "Collisions",
+                  "className": "Folder",
+                  "guid": "2404331",
+                  "children": [
+                    {
+                      "name": "Part",
+                      "className": "Part",
+                      "guid": "2404338"
+                    }
+                  ]
+                },
+                {
+                  "name": "TweenPart",
+                  "className": "Part",
+                  "guid": "2404340"
+                },
+                {
+                  "name": "WarnTime",
+                  "className": "NumberValue",
+                  "guid": "2404317"
+                }
+              ]
+            },
+            {
+              "name": "JumpSeal",
+              "className": "Model",
+              "guid": "2424956",
+              "children": [
+                {
+                  "name": "Collisions",
+                  "className": "Folder",
+                  "guid": "2424973",
+                  "children": [
+                    {
+                      "name": "Part",
+                      "className": "Part",
+                      "guid": "2424978",
+                      "children": [
+                        {
+                          "name": "WeldConstraint",
+                          "className": "WeldConstraint",
+                          "guid": "2424979"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Part",
+                      "className": "Part",
+                      "guid": "2424980",
+                      "children": [
+                        {
+                          "name": "WeldConstraint",
+                          "className": "WeldConstraint",
+                          "guid": "2424981"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "Debounce",
+                  "className": "BoolValue",
+                  "guid": "2424958"
+                },
+                {
+                  "name": "Debris",
+                  "className": "Folder",
+                  "guid": "2424960",
+                  "children": [
+                    {
+                      "name": "Effects",
+                      "className": "Part",
+                      "guid": "2424961"
+                    }
+                  ]
+                },
+                {
+                  "name": "Enabled",
+                  "className": "BoolValue",
+                  "guid": "2424964"
+                },
+                {
+                  "name": "HazardType",
+                  "className": "StringValue",
+                  "guid": "2424963"
+                },
+                {
+                  "name": "TweenPart",
+                  "className": "Part",
+                  "guid": "2424982"
+                },
+                {
+                  "name": "TweenTargets",
+                  "className": "Folder",
+                  "guid": "2424965"
+                },
+                {
+                  "name": "TweenTime",
+                  "className": "NumberValue",
+                  "guid": "2424957"
+                }
+              ]
+            },
+            {
+              "name": "JumpSeal",
+              "className": "Model",
+              "guid": "2437980",
+              "children": [
+                {
+                  "name": "Collisions",
+                  "className": "Folder",
+                  "guid": "2437997"
+                },
+                {
+                  "name": "Debris",
+                  "className": "Folder",
+                  "guid": "2437984"
+                },
+                {
+                  "name": "TweenPart",
+                  "className": "Part",
+                  "guid": "2438006"
+                }
+              ]
+            },
+            {
+              "name": "JumpSeal",
+              "className": "Model",
+              "guid": "2452059",
+              "children": [
+                {
+                  "name": "Sounds",
+                  "className": "Folder",
+                  "guid": "2452070"
+                },
+                {
+                  "name": "TweenPart",
+                  "className": "Part",
+                  "guid": "2452085"
+                },
+                {
+                  "name": "TweenTargets",
+                  "className": "Folder",
+                  "guid": "2452068",
+                  "children": [
+                    {
+                      "name": "TweenPart",
+                      "className": "Part",
+                      "guid": "2452069"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "JumpSeal",
+              "className": "Model",
+              "guid": "2462368"
+            },
+            {
               "name": "LeftSeal1",
               "className": "Model",
               "guid": "16511",
@@ -100704,6 +100937,16 @@
                   "className": "Folder",
                   "guid": "13690",
                   "children": [
+                    {
+                      "name": "Part",
+                      "className": "Part",
+                      "guid": "2411223"
+                    },
+                    {
+                      "name": "Part",
+                      "className": "Part",
+                      "guid": "2411225"
+                    },
                     {
                       "name": "Part",
                       "className": "Part",
@@ -100743,6 +100986,25 @@
                   ]
                 },
                 {
+                  "name": "Collisions",
+                  "className": "Folder",
+                  "guid": "2411220",
+                  "children": [
+                    {
+                      "name": "Part",
+                      "className": "Part",
+                      "guid": "2411221",
+                      "children": [
+                        {
+                          "name": "WeldConstraint",
+                          "className": "WeldConstraint",
+                          "guid": "2411222"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
                   "name": "Debounce",
                   "className": "BoolValue",
                   "guid": "13462"
@@ -100752,6 +101014,23 @@
                   "className": "Folder",
                   "guid": "13687",
                   "children": [
+                    {
+                      "name": "Effects",
+                      "className": "Part",
+                      "guid": "2411214",
+                      "children": [
+                        {
+                          "name": "FatalBurn",
+                          "className": "ParticleEmitter",
+                          "guid": "2411215"
+                        },
+                        {
+                          "name": "Smoke",
+                          "className": "ParticleEmitter",
+                          "guid": "2411216"
+                        }
+                      ]
+                    },
                     {
                       "name": "Effects",
                       "className": "Part",
@@ -100772,6 +101051,11 @@
                   ]
                 },
                 {
+                  "name": "Debris",
+                  "className": "Folder",
+                  "guid": "2411213"
+                },
+                {
                   "name": "Enabled",
                   "className": "BoolValue",
                   "guid": "13463"
@@ -100787,6 +101071,11 @@
                   "guid": "13689"
                 },
                 {
+                  "name": "Hitboxes",
+                  "className": "Folder",
+                  "guid": "2411219"
+                },
+                {
                   "name": "Sounds",
                   "className": "Folder",
                   "guid": "13691",
@@ -100799,7 +101088,29 @@
                         {
                           "name": "Crush",
                           "className": "Sound",
+                          "guid": "2411230"
+                        },
+                        {
+                          "name": "Crush",
+                          "className": "Sound",
                           "guid": "31303"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "WarnPart",
+                      "className": "Part",
+                      "guid": "2411231",
+                      "children": [
+                        {
+                          "name": "Alarm",
+                          "className": "Sound",
+                          "guid": "2411233"
+                        },
+                        {
+                          "name": "Warning",
+                          "className": "Sound",
+                          "guid": "2411232"
                         }
                       ]
                     },
@@ -100823,6 +101134,23 @@
                   ]
                 },
                 {
+                  "name": "Sounds",
+                  "className": "Folder",
+                  "guid": "2411228",
+                  "children": [
+                    {
+                      "name": "BreakPart",
+                      "className": "Part",
+                      "guid": "2411229"
+                    }
+                  ]
+                },
+                {
+                  "name": "TweenPart",
+                  "className": "Part",
+                  "guid": "2411234"
+                },
+                {
                   "name": "TweenPart",
                   "className": "Part",
                   "guid": "29150"
@@ -100840,6 +101168,18 @@
                   ]
                 },
                 {
+                  "name": "TweenTargets",
+                  "className": "Folder",
+                  "guid": "2411217",
+                  "children": [
+                    {
+                      "name": "TweenPart",
+                      "className": "Part",
+                      "guid": "2411218"
+                    }
+                  ]
+                },
+                {
                   "name": "TweenTime",
                   "className": "NumberValue",
                   "guid": "17169"
@@ -100848,6 +101188,89 @@
                   "name": "WarnTime",
                   "className": "NumberValue",
                   "guid": "17168"
+                },
+                {
+                  "name": "WarnTime",
+                  "className": "NumberValue",
+                  "guid": "2411209"
+                }
+              ]
+            },
+            {
+              "name": "LeftSeal1",
+              "className": "Model",
+              "guid": "2411208",
+              "children": [
+                {
+                  "name": "Debounce",
+                  "className": "BoolValue",
+                  "guid": "2411210"
+                },
+                {
+                  "name": "Enabled",
+                  "className": "BoolValue",
+                  "guid": "2411211"
+                },
+                {
+                  "name": "HazardType",
+                  "className": "StringValue",
+                  "guid": "2411227"
+                },
+                {
+                  "name": "TweenTime",
+                  "className": "NumberValue",
+                  "guid": "2411212"
+                }
+              ]
+            },
+            {
+              "name": "LeftSeal2",
+              "className": "Model",
+              "guid": "2427341",
+              "children": [
+                {
+                  "name": "Debounce",
+                  "className": "BoolValue",
+                  "guid": "2427345"
+                },
+                {
+                  "name": "Enabled",
+                  "className": "BoolValue",
+                  "guid": "2427344"
+                },
+                {
+                  "name": "Hitboxes",
+                  "className": "Folder",
+                  "guid": "2427364"
+                },
+                {
+                  "name": "Sounds",
+                  "className": "Folder",
+                  "guid": "2427346",
+                  "children": [
+                    {
+                      "name": "BreakPart",
+                      "className": "Part",
+                      "guid": "2427350",
+                      "children": [
+                        {
+                          "name": "Crush",
+                          "className": "Sound",
+                          "guid": "2427351"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "TweenPart",
+                  "className": "Part",
+                  "guid": "2427365"
+                },
+                {
+                  "name": "WarnTime",
+                  "className": "NumberValue",
+                  "guid": "2427354"
                 }
               ]
             },
@@ -100905,6 +101328,11 @@
                   "guid": "2293036"
                 },
                 {
+                  "name": "Debounce",
+                  "className": "BoolValue",
+                  "guid": "2398618"
+                },
+                {
                   "name": "Debris",
                   "className": "Folder",
                   "guid": "2293055",
@@ -100923,6 +101351,23 @@
                           "name": "Smoke",
                           "className": "ParticleEmitter",
                           "guid": "2293058"
+                        },
+                        {
+                          "name": "Smoke",
+                          "className": "ParticleEmitter",
+                          "guid": "2398640"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Effects",
+                      "className": "Part",
+                      "guid": "2398638",
+                      "children": [
+                        {
+                          "name": "FatalBurn",
+                          "className": "ParticleEmitter",
+                          "guid": "2398639"
                         }
                       ]
                     }
@@ -100934,14 +101379,29 @@
                   "guid": "2293037"
                 },
                 {
+                  "name": "Enabled",
+                  "className": "BoolValue",
+                  "guid": "2398619"
+                },
+                {
                   "name": "HazardType",
                   "className": "StringValue",
                   "guid": "2293035"
                 },
                 {
+                  "name": "HazardType",
+                  "className": "StringValue",
+                  "guid": "2398617"
+                },
+                {
                   "name": "Hitboxes",
                   "className": "Folder",
                   "guid": "2293054"
+                },
+                {
+                  "name": "Hitboxes",
+                  "className": "Folder",
+                  "guid": "2398636"
                 },
                 {
                   "name": "Sounds",
@@ -100961,6 +101421,18 @@
                       ]
                     },
                     {
+                      "name": "BreakPart",
+                      "className": "Part",
+                      "guid": "2398625",
+                      "children": [
+                        {
+                          "name": "Crush",
+                          "className": "Sound",
+                          "guid": "2398626"
+                        }
+                      ]
+                    },
+                    {
                       "name": "WarnPart",
                       "className": "Part",
                       "guid": "2293040",
@@ -100971,11 +101443,33 @@
                           "guid": "2293041"
                         },
                         {
+                          "name": "Alarm",
+                          "className": "Sound",
+                          "guid": "2398623"
+                        },
+                        {
                           "name": "Warning",
                           "className": "Sound",
                           "guid": "2293042"
+                        },
+                        {
+                          "name": "Warning",
+                          "className": "Sound",
+                          "guid": "2398624"
                         }
                       ]
+                    }
+                  ]
+                },
+                {
+                  "name": "Sounds",
+                  "className": "Folder",
+                  "guid": "2398621",
+                  "children": [
+                    {
+                      "name": "WarnPart",
+                      "className": "Part",
+                      "guid": "2398622"
                     }
                   ]
                 },
@@ -101005,6 +101499,67 @@
                   "name": "WarnTime",
                   "className": "NumberValue",
                   "guid": "2293034"
+                }
+              ]
+            },
+            {
+              "name": "LeftSeal3",
+              "className": "Model",
+              "guid": "2398615",
+              "children": [
+                {
+                  "name": "Collisions",
+                  "className": "Folder",
+                  "guid": "2398627",
+                  "children": [
+                    {
+                      "name": "Part",
+                      "className": "Part",
+                      "guid": "2398628"
+                    },
+                    {
+                      "name": "Part",
+                      "className": "Part",
+                      "guid": "2398630"
+                    },
+                    {
+                      "name": "Part",
+                      "className": "Part",
+                      "guid": "2398632"
+                    }
+                  ]
+                },
+                {
+                  "name": "Debris",
+                  "className": "Folder",
+                  "guid": "2398637"
+                },
+                {
+                  "name": "TweenPart",
+                  "className": "Part",
+                  "guid": "2398641"
+                },
+                {
+                  "name": "TweenTargets",
+                  "className": "Folder",
+                  "guid": "2398634",
+                  "children": [
+                    {
+                      "name": "TweenPart",
+                      "className": "Part",
+                      "guid": "2398635"
+                    }
+                  ]
+                },
+                {
+                  "name": "TweenTime",
+                  "className": "NumberValue",
+                  "guid": "2398620"
+                },
+                {
+                  "name": "WarnTime",
+                  "className": "NumberValue",
+                  "guid": "2398616"
                 }
               ]
             },
@@ -101677,6 +102232,23 @@
               ]
             },
             {
+              "name": "RightSeal1",
+              "className": "Model",
+              "guid": "2435847",
+              "children": [
+                {
+                  "name": "Collisions",
+                  "className": "Folder",
+                  "guid": "2435866"
+                },
+                {
+                  "name": "WarnTime",
+                  "className": "NumberValue",
+                  "guid": "2435849"
+                }
+              ]
+            },
+            {
               "name": "RightSeal2",
               "className": "Model",
               "guid": "16503",
@@ -102342,6 +102914,215 @@
                   "name": "WarnTime",
                   "className": "NumberValue",
                   "guid": "2327646"
+                }
+              ]
+            },
+            {
+              "name": "SideFire",
+              "className": "Model",
+              "guid": "2380435",
+              "children": [
+                {
+                  "name": "Debris",
+                  "className": "Folder",
+                  "guid": "2380436",
+                  "children": [
+                    {
+                      "name": "FireWall",
+                      "className": "Part",
+                      "guid": "2380437"
+                    }
+                  ]
+                },
+                {
+                  "name": "HazardType",
+                  "className": "StringValue",
+                  "guid": "2380453"
+                }
+              ]
+            },
+            {
+              "name": "SideFire",
+              "className": "Model",
+              "guid": "2380786",
+              "children": [
+                {
+                  "name": "Debris",
+                  "className": "Folder",
+                  "guid": "2380787"
+                },
+                {
+                  "name": "HazardType",
+                  "className": "StringValue",
+                  "guid": "2380804"
+                },
+                {
+                  "name": "Hitboxes",
+                  "className": "Folder",
+                  "guid": "2380797",
+                  "children": [
+                    {
+                      "name": "FireWall",
+                      "className": "Part",
+                      "guid": "2380800"
+                    }
+                  ]
+                },
+                {
+                  "name": "TweenTime",
+                  "className": "NumberValue",
+                  "guid": "2380802"
+                }
+              ]
+            },
+            {
+              "name": "SideFire",
+              "className": "Model",
+              "guid": "2408312",
+              "children": [
+                {
+                  "name": "Enabled",
+                  "className": "BoolValue",
+                  "guid": "2408329"
+                },
+                {
+                  "name": "HazardType",
+                  "className": "StringValue",
+                  "guid": "2408330"
+                }
+              ]
+            },
+            {
+              "name": "SideFire",
+              "className": "Model",
+              "guid": "2433015",
+              "children": [
+                {
+                  "name": "Debounce",
+                  "className": "BoolValue",
+                  "guid": "2433034"
+                },
+                {
+                  "name": "HazardType",
+                  "className": "StringValue",
+                  "guid": "2433033"
+                },
+                {
+                  "name": "Hitboxes",
+                  "className": "Folder",
+                  "guid": "2433026"
+                },
+                {
+                  "name": "TweenTime",
+                  "className": "NumberValue",
+                  "guid": "2433031"
+                },
+                {
+                  "name": "WarnTime",
+                  "className": "NumberValue",
+                  "guid": "2433025"
+                }
+              ]
+            },
+            {
+              "name": "SideFire",
+              "className": "Model",
+              "guid": "2449718",
+              "children": [
+                {
+                  "name": "Debounce",
+                  "className": "BoolValue",
+                  "guid": "2449737"
+                },
+                {
+                  "name": "Debris",
+                  "className": "Folder",
+                  "guid": "2449719",
+                  "children": [
+                    {
+                      "name": "FireWall",
+                      "className": "Part",
+                      "guid": "2449720",
+                      "children": [
+                        {
+                          "name": "Glow",
+                          "className": "ParticleEmitter",
+                          "guid": "2449723"
+                        },
+                        {
+                          "name": "Smoke",
+                          "className": "ParticleEmitter",
+                          "guid": "2449722"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "FireWall",
+                      "className": "Part",
+                      "guid": "2449724"
+                    }
+                  ]
+                },
+                {
+                  "name": "HazardType",
+                  "className": "StringValue",
+                  "guid": "2449736"
+                },
+                {
+                  "name": "Hitboxes",
+                  "className": "Folder",
+                  "guid": "2449729",
+                  "children": [
+                    {
+                      "name": "FireWall",
+                      "className": "Part",
+                      "guid": "2449730"
+                    },
+                    {
+                      "name": "FireWall",
+                      "className": "Part",
+                      "guid": "2449732",
+                      "children": [
+                        {
+                          "name": "Glow",
+                          "className": "ParticleEmitter",
+                          "guid": "2449733"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "TweenTime",
+                  "className": "NumberValue",
+                  "guid": "2449734"
+                }
+              ]
+            },
+            {
+              "name": "SideFire",
+              "className": "Model",
+              "guid": "2466635",
+              "children": [
+                {
+                  "name": "Debounce",
+                  "className": "BoolValue",
+                  "guid": "2466654"
+                },
+                {
+                  "name": "HazardType",
+                  "className": "StringValue",
+                  "guid": "2466653"
+                },
+                {
+                  "name": "TweenTime",
+                  "className": "NumberValue",
+                  "guid": "2466651"
+                },
+                {
+                  "name": "WarnTime",
+                  "className": "NumberValue",
+                  "guid": "2466645"
                 }
               ]
             }
@@ -111699,9 +112480,995 @@
               "guid": "2342405",
               "children": [
                 {
+                  "name": "FloorWire",
+                  "className": "Model",
+                  "guid": "2364249",
+                  "children": [
+                    {
+                      "name": "Debris",
+                      "className": "Folder",
+                      "guid": "2364258"
+                    },
+                    {
+                      "name": "Hitbox",
+                      "className": "Part",
+                      "guid": "2364280"
+                    },
+                    {
+                      "name": "Hitboxes",
+                      "className": "Folder",
+                      "guid": "2364252"
+                    },
+                    {
+                      "name": "TweenTargets",
+                      "className": "Folder",
+                      "guid": "2364263"
+                    },
+                    {
+                      "name": "TweenTime",
+                      "className": "NumberValue",
+                      "guid": "2364251"
+                    },
+                    {
+                      "name": "WarnPart",
+                      "className": "Part",
+                      "guid": "2364267"
+                    },
+                    {
+                      "name": "Wedge",
+                      "className": "Part",
+                      "guid": "2364268"
+                    },
+                    {
+                      "name": "Wedge",
+                      "className": "Part",
+                      "guid": "2364282"
+                    },
+                    {
+                      "name": "WireLeft",
+                      "className": "Part",
+                      "guid": "2364269"
+                    },
+                    {
+                      "name": "WireRight",
+                      "className": "Part",
+                      "guid": "2364276",
+                      "children": [
+                        {
+                          "name": "Center",
+                          "className": "Attachment",
+                          "guid": "2364277"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "FuseBox",
+                  "className": "Model",
+                  "guid": "2361382",
+                  "children": [
+                    {
+                      "name": "HazardType",
+                      "className": "StringValue",
+                      "guid": "2361394"
+                    },
+                    {
+                      "name": "Hinge",
+                      "className": "Part",
+                      "guid": "2361429"
+                    },
+                    {
+                      "name": "TweenTargets",
+                      "className": "Folder",
+                      "guid": "2361424",
+                      "children": [
+                        {
+                          "name": "Hinge",
+                          "className": "Part",
+                          "guid": "2361425"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "PipeLeakLeft",
+                  "className": "Model",
+                  "guid": "2354886",
+                  "children": [
+                    {
+                      "name": "ClearPart",
+                      "className": "Part",
+                      "guid": "2354908"
+                    },
+                    {
+                      "name": "Debounce",
+                      "className": "BoolValue",
+                      "guid": "2354891"
+                    },
+                    {
+                      "name": "Debris",
+                      "className": "Folder",
+                      "guid": "2354897"
+                    },
+                    {
+                      "name": "Enabled",
+                      "className": "BoolValue",
+                      "guid": "2354896"
+                    },
+                    {
+                      "name": "HazardType",
+                      "className": "StringValue",
+                      "guid": "2354890"
+                    },
+                    {
+                      "name": "Hitbox",
+                      "className": "Part",
+                      "guid": "2354906",
+                      "children": [
+                        {
+                          "name": "Prompt",
+                          "className": "ProximityPrompt",
+                          "guid": "2354907"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Sounds",
+                      "className": "Folder",
+                      "guid": "2354892",
+                      "children": [
+                        {
+                          "name": "BreakPart",
+                          "className": "Part",
+                          "guid": "2354893",
+                          "children": [
+                            {
+                              "name": "Break2",
+                              "className": "Sound",
+                              "guid": "2354894"
+                            },
+                            {
+                              "name": "Loop",
+                              "className": "Sound",
+                              "guid": "2354895"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TweenPart",
+                      "className": "Part",
+                      "guid": "2354905"
+                    },
+                    {
+                      "name": "TweenTargets",
+                      "className": "Folder",
+                      "guid": "2354887",
+                      "children": [
+                        {
+                          "name": "TweenPart",
+                          "className": "Part",
+                          "guid": "2354888"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TweenTime",
+                      "className": "NumberValue",
+                      "guid": "2354889"
+                    },
+                    {
+                      "name": "WarnPart",
+                      "className": "Part",
+                      "guid": "2354904"
+                    }
+                  ]
+                },
+                {
+                  "name": "ReliefValve",
+                  "className": "Model",
+                  "guid": "2368546",
+                  "children": [
+                    {
+                      "name": "Axle",
+                      "className": "Part",
+                      "guid": "2368594"
+                    },
+                    {
+                      "name": "ClearPart",
+                      "className": "Part",
+                      "guid": "2368597"
+                    },
+                    {
+                      "name": "ConnectPipe",
+                      "className": "Part",
+                      "guid": "2368583"
+                    },
+                    {
+                      "name": "Debounce",
+                      "className": "BoolValue",
+                      "guid": "2368554"
+                    },
+                    {
+                      "name": "Debris",
+                      "className": "Folder",
+                      "guid": "2368560"
+                    },
+                    {
+                      "name": "Enabled",
+                      "className": "BoolValue",
+                      "guid": "2368559"
+                    },
+                    {
+                      "name": "HazardType",
+                      "className": "StringValue",
+                      "guid": "2368553"
+                    },
+                    {
+                      "name": "Hitbox",
+                      "className": "Part",
+                      "guid": "2368575"
+                    },
+                    {
+                      "name": "MainPipe",
+                      "className": "Part",
+                      "guid": "2368577"
+                    },
+                    {
+                      "name": "PipePivot",
+                      "className": "Part",
+                      "guid": "2368582"
+                    },
+                    {
+                      "name": "Ring",
+                      "className": "Part",
+                      "guid": "2368584"
+                    },
+                    {
+                      "name": "Rock",
+                      "className": "Part",
+                      "guid": "2368593"
+                    },
+                    {
+                      "name": "Sounds",
+                      "className": "Folder",
+                      "guid": "2368555",
+                      "children": [
+                        {
+                          "name": "BreakPart",
+                          "className": "Part",
+                          "guid": "2368556"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Turny",
+                      "className": "Model",
+                      "guid": "2368563",
+                      "children": [
+                        {
+                          "name": "VSupport",
+                          "className": "Part",
+                          "guid": "2368568"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TweenTargets",
+                      "className": "Folder",
+                      "guid": "2368547"
+                    },
+                    {
+                      "name": "TweenTime",
+                      "className": "NumberValue",
+                      "guid": "2368552"
+                    },
+                    {
+                      "name": "ValveConnect",
+                      "className": "Part",
+                      "guid": "2368586"
+                    },
+                    {
+                      "name": "WarnPart",
+                      "className": "Part",
+                      "guid": "2368574"
+                    }
+                  ]
+                },
+                {
                   "name": "Spawn1",
                   "className": "Part",
                   "guid": "2348535"
+                },
+                {
+                  "name": "Vent",
+                  "className": "Model",
+                  "guid": "2374161",
+                  "children": [
+                    {
+                      "name": "Base",
+                      "className": "Part",
+                      "guid": "2374179"
+                    },
+                    {
+                      "name": "Debris",
+                      "className": "Folder",
+                      "guid": "2374168",
+                      "children": [
+                        {
+                          "name": "Grate",
+                          "className": "Part",
+                          "guid": "2374169"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Enabled",
+                      "className": "BoolValue",
+                      "guid": "2374174"
+                    },
+                    {
+                      "name": "Grate",
+                      "className": "Part",
+                      "guid": "2374177"
+                    },
+                    {
+                      "name": "HazardType",
+                      "className": "StringValue",
+                      "guid": "2374173"
+                    },
+                    {
+                      "name": "Hitbox",
+                      "className": "Part",
+                      "guid": "2374180"
+                    },
+                    {
+                      "name": "Hitboxes",
+                      "className": "Folder",
+                      "guid": "2374171"
+                    },
+                    {
+                      "name": "Sounds",
+                      "className": "Folder",
+                      "guid": "2374162",
+                      "children": [
+                        {
+                          "name": "BreakPart",
+                          "className": "Part",
+                          "guid": "2374163"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TweenTargets",
+                      "className": "Folder",
+                      "guid": "2374166",
+                      "children": [
+                        {
+                          "name": "Grate",
+                          "className": "Part",
+                          "guid": "2374167"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TweenTime",
+                      "className": "NumberValue",
+                      "guid": "2374175"
+                    },
+                    {
+                      "name": "WarnPart",
+                      "className": "Part",
+                      "guid": "2374182"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "EdgeL",
+              "className": "Folder",
+              "guid": "2382100",
+              "children": [
+                {
+                  "name": "CeilingPlank",
+                  "className": "Model",
+                  "guid": "2391196",
+                  "children": [
+                    {
+                      "name": "ClearPart",
+                      "className": "Part",
+                      "guid": "2391237"
+                    },
+                    {
+                      "name": "Enabled",
+                      "className": "BoolValue",
+                      "guid": "2391212"
+                    },
+                    {
+                      "name": "FailEffects",
+                      "className": "Folder",
+                      "guid": "2391198",
+                      "children": [
+                        {
+                          "name": "kaboom",
+                          "className": "Part",
+                          "guid": "2391199",
+                          "children": [
+                            {
+                              "name": "Attachment",
+                              "className": "Attachment",
+                              "guid": "2391201",
+                              "children": [
+                                {
+                                  "name": "Blast",
+                                  "className": "ParticleEmitter",
+                                  "guid": "2391205"
+                                },
+                                {
+                                  "name": "Lines",
+                                  "className": "ParticleEmitter",
+                                  "guid": "2391202"
+                                },
+                                {
+                                  "name": "Orange",
+                                  "className": "ParticleEmitter",
+                                  "guid": "2391203"
+                                },
+                                {
+                                  "name": "Smoke",
+                                  "className": "ParticleEmitter",
+                                  "guid": "2391204"
+                                },
+                                {
+                                  "name": "SparksRed",
+                                  "className": "ParticleEmitter",
+                                  "guid": "2391207"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Bottom",
+                              "className": "Attachment",
+                              "guid": "2391208",
+                              "children": [
+                                {
+                                  "name": "ShockwaveRing",
+                                  "className": "ParticleEmitter",
+                                  "guid": "2391211"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "HazardType",
+                      "className": "StringValue",
+                      "guid": "2391220"
+                    },
+                    {
+                      "name": "Hitbox",
+                      "className": "Part",
+                      "guid": "2391229"
+                    },
+                    {
+                      "name": "Hitboxes",
+                      "className": "Folder",
+                      "guid": "2391225",
+                      "children": [
+                        {
+                          "name": "Plank",
+                          "className": "Part",
+                          "guid": "2391226"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Lid",
+                      "className": "Part",
+                      "guid": "2391231",
+                      "children": [
+                        {
+                          "name": "SurfaceGui",
+                          "className": "SurfaceGui",
+                          "guid": "2391232",
+                          "children": [
+                            {
+                              "name": "TextLabel",
+                              "className": "TextLabel",
+                              "guid": "2391234"
+                            },
+                            {
+                              "name": "TextLabel",
+                              "className": "TextLabel",
+                              "guid": "2391235"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Plank",
+                      "className": "Part",
+                      "guid": "2391227"
+                    },
+                    {
+                      "name": "Sounds",
+                      "className": "Folder",
+                      "guid": "2391216",
+                      "children": [
+                        {
+                          "name": "BreakPart",
+                          "className": "Part",
+                          "guid": "2391217"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TweenTargets",
+                      "className": "Folder",
+                      "guid": "2391214",
+                      "children": [
+                        {
+                          "name": "Plank",
+                          "className": "Part",
+                          "guid": "2391215"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TweenTime",
+                      "className": "NumberValue",
+                      "guid": "2391197"
+                    },
+                    {
+                      "name": "WarnPart",
+                      "className": "Part",
+                      "guid": "2391228"
+                    }
+                  ]
+                },
+                {
+                  "name": "FloorPanel",
+                  "className": "Model",
+                  "guid": "2384023",
+                  "children": [
+                    {
+                      "name": "Floor",
+                      "className": "Part",
+                      "guid": "2384052"
+                    },
+                    {
+                      "name": "Hitbox",
+                      "className": "Part",
+                      "guid": "2384063",
+                      "children": [
+                        {
+                          "name": "Prompt",
+                          "className": "ProximityPrompt",
+                          "guid": "2384064"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "InvisibleCollision",
+                      "className": "Part",
+                      "guid": "2384065"
+                    },
+                    {
+                      "name": "Panel",
+                      "className": "Part",
+                      "guid": "2384040",
+                      "children": [
+                        {
+                          "name": "WeldConstraint",
+                          "className": "WeldConstraint",
+                          "guid": "2384045"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "PipeSeg",
+                      "className": "Part",
+                      "guid": "2384047"
+                    },
+                    {
+                      "name": "Screw",
+                      "className": "Part",
+                      "guid": "2384054"
+                    },
+                    {
+                      "name": "Wedge",
+                      "className": "Part",
+                      "guid": "2384058"
+                    }
+                  ]
+                },
+                {
+                  "name": "Spawn1",
+                  "className": "Part",
+                  "guid": "2386123"
+                },
+                {
+                  "name": "Spawn1",
+                  "className": "Part",
+                  "guid": "2388446"
+                }
+              ]
+            },
+            {
+              "name": "EdgeM",
+              "className": "Folder",
+              "guid": "2420856",
+              "children": [
+                {
+                  "name": "FloorPanel",
+                  "className": "Model",
+                  "guid": "2434328",
+                  "children": [
+                    {
+                      "name": "Debris",
+                      "className": "Folder",
+                      "guid": "2434333"
+                    },
+                    {
+                      "name": "Enabled",
+                      "className": "BoolValue",
+                      "guid": "2434339"
+                    },
+                    {
+                      "name": "Floor",
+                      "className": "Part",
+                      "guid": "2434357"
+                    },
+                    {
+                      "name": "PipeSeg",
+                      "className": "Part",
+                      "guid": "2434341"
+                    },
+                    {
+                      "name": "PipeSeg",
+                      "className": "Part",
+                      "guid": "2434352"
+                    },
+                    {
+                      "name": "PipeSeg",
+                      "className": "Part",
+                      "guid": "2434358"
+                    },
+                    {
+                      "name": "PipeSeg",
+                      "className": "Part",
+                      "guid": "2434364"
+                    },
+                    {
+                      "name": "Screw",
+                      "className": "Part",
+                      "guid": "2434343"
+                    },
+                    {
+                      "name": "Screw",
+                      "className": "Part",
+                      "guid": "2434359",
+                      "children": [
+                        {
+                          "name": "WeldConstraint",
+                          "className": "WeldConstraint",
+                          "guid": "2434360"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Screw",
+                      "className": "Part",
+                      "guid": "2434366",
+                      "children": [
+                        {
+                          "name": "WeldConstraint",
+                          "className": "WeldConstraint",
+                          "guid": "2434367"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TweenTargets",
+                      "className": "Folder",
+                      "guid": "2434335"
+                    },
+                    {
+                      "name": "TweenTime",
+                      "className": "NumberValue",
+                      "guid": "2434337"
+                    },
+                    {
+                      "name": "Wall",
+                      "className": "Part",
+                      "guid": "2434342"
+                    },
+                    {
+                      "name": "Wedge",
+                      "className": "Part",
+                      "guid": "2434340"
+                    },
+                    {
+                      "name": "Wedge",
+                      "className": "Part",
+                      "guid": "2434363"
+                    }
+                  ]
+                },
+                {
+                  "name": "FloorWire",
+                  "className": "Model",
+                  "guid": "2428977",
+                  "children": [
+                    {
+                      "name": "ClearPart",
+                      "className": "Part",
+                      "guid": "2429011"
+                    },
+                    {
+                      "name": "Debounce",
+                      "className": "BoolValue",
+                      "guid": "2428978"
+                    },
+                    {
+                      "name": "Debris",
+                      "className": "Folder",
+                      "guid": "2428986"
+                    },
+                    {
+                      "name": "Enabled",
+                      "className": "BoolValue",
+                      "guid": "2428993"
+                    },
+                    {
+                      "name": "FloorFixed",
+                      "className": "Part",
+                      "guid": "2429000",
+                      "children": [
+                        {
+                          "name": "Left",
+                          "className": "Attachment",
+                          "guid": "2429003"
+                        },
+                        {
+                          "name": "Right",
+                          "className": "Attachment",
+                          "guid": "2429002"
+                        },
+                        {
+                          "name": "RopeConstraint",
+                          "className": "RopeConstraint",
+                          "guid": "2429001"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Sounds",
+                      "className": "Folder",
+                      "guid": "2428982"
+                    },
+                    {
+                      "name": "TweenTargets",
+                      "className": "Folder",
+                      "guid": "2428991"
+                    },
+                    {
+                      "name": "TweenTime",
+                      "className": "NumberValue",
+                      "guid": "2428979"
+                    },
+                    {
+                      "name": "WarnPart",
+                      "className": "Part",
+                      "guid": "2428995"
+                    },
+                    {
+                      "name": "Wedge",
+                      "className": "Part",
+                      "guid": "2428996"
+                    },
+                    {
+                      "name": "WireLeft",
+                      "className": "Part",
+                      "guid": "2428997"
+                    },
+                    {
+                      "name": "WireRight",
+                      "className": "Part",
+                      "guid": "2429004",
+                      "children": [
+                        {
+                          "name": "Center",
+                          "className": "Attachment",
+                          "guid": "2429005"
+                        },
+                        {
+                          "name": "RopeConstraint",
+                          "className": "RopeConstraint",
+                          "guid": "2429006"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "PipeLeakLeft",
+                  "className": "Model",
+                  "guid": "2437404",
+                  "children": [
+                    {
+                      "name": "Debris",
+                      "className": "Folder",
+                      "guid": "2437415",
+                      "children": [
+                        {
+                          "name": "Pipe",
+                          "className": "Part",
+                          "guid": "2437416"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Sounds",
+                      "className": "Folder",
+                      "guid": "2437410"
+                    }
+                  ]
+                },
+                {
+                  "name": "ReliefValve",
+                  "className": "Model",
+                  "guid": "2425890",
+                  "children": [
+                    {
+                      "name": "ClearPart",
+                      "className": "Part",
+                      "guid": "2425941"
+                    },
+                    {
+                      "name": "ConnectPipe",
+                      "className": "Part",
+                      "guid": "2425927"
+                    },
+                    {
+                      "name": "Enabled",
+                      "className": "BoolValue",
+                      "guid": "2425903"
+                    },
+                    {
+                      "name": "Hitbox",
+                      "className": "Part",
+                      "guid": "2425919"
+                    },
+                    {
+                      "name": "MainPipe",
+                      "className": "Part",
+                      "guid": "2425921",
+                      "children": [
+                        {
+                          "name": "SurfaceGui",
+                          "className": "SurfaceGui",
+                          "guid": "2425922",
+                          "children": [
+                            {
+                              "name": "TextLabel",
+                              "className": "TextLabel",
+                              "guid": "2425923"
+                            },
+                            {
+                              "name": "TextLabel",
+                              "className": "TextLabel",
+                              "guid": "2425924"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Ring",
+                      "className": "Part",
+                      "guid": "2425928"
+                    },
+                    {
+                      "name": "Ring",
+                      "className": "Part",
+                      "guid": "2425929"
+                    },
+                    {
+                      "name": "Turny",
+                      "className": "Model",
+                      "guid": "2425907"
+                    },
+                    {
+                      "name": "ValveConnectInner",
+                      "className": "Part",
+                      "guid": "2425934"
+                    }
+                  ]
+                },
+                {
+                  "name": "Spawn1",
+                  "className": "Part",
+                  "guid": "2422747"
+                },
+                {
+                  "name": "Spawn1",
+                  "className": "Part",
+                  "guid": "2434964"
+                },
+                {
+                  "name": "Vent",
+                  "className": "Model",
+                  "guid": "2432181",
+                  "children": [
+                    {
+                      "name": "Base",
+                      "className": "Part",
+                      "guid": "2432199"
+                    },
+                    {
+                      "name": "ClearPart",
+                      "className": "Part",
+                      "guid": "2432203"
+                    },
+                    {
+                      "name": "Debounce",
+                      "className": "BoolValue",
+                      "guid": "2432196"
+                    },
+                    {
+                      "name": "Enabled",
+                      "className": "BoolValue",
+                      "guid": "2432194"
+                    },
+                    {
+                      "name": "Grate",
+                      "className": "Part",
+                      "guid": "2432197"
+                    },
+                    {
+                      "name": "HazardType",
+                      "className": "StringValue",
+                      "guid": "2432193"
+                    },
+                    {
+                      "name": "Hitbox",
+                      "className": "Part",
+                      "guid": "2432200"
+                    },
+                    {
+                      "name": "Hitboxes",
+                      "className": "Folder",
+                      "guid": "2432191"
+                    },
+                    {
+                      "name": "Sounds",
+                      "className": "Folder",
+                      "guid": "2432182"
+                    },
+                    {
+                      "name": "TweenTargets",
+                      "className": "Folder",
+                      "guid": "2432186"
+                    },
+                    {
+                      "name": "TweenTime",
+                      "className": "NumberValue",
+                      "guid": "2432195"
+                    },
+                    {
+                      "name": "WarnPart",
+                      "className": "Part",
+                      "guid": "2432202"
+                    }
+                  ]
                 }
               ]
             },
@@ -111741,6 +113508,805 @@
                   "name": "Spawn1",
                   "className": "Part",
                   "guid": "2343975"
+                }
+              ]
+            },
+            {
+              "name": "EdgeS",
+              "className": "Folder",
+              "guid": "2445851",
+              "children": [
+                {
+                  "name": "CeilingPlank",
+                  "className": "Model",
+                  "guid": "2454804",
+                  "children": [
+                    {
+                      "name": "ClearPart",
+                      "className": "Part",
+                      "guid": "2454845"
+                    },
+                    {
+                      "name": "Debris",
+                      "className": "Folder",
+                      "guid": "2454829",
+                      "children": [
+                        {
+                          "name": "Burn",
+                          "className": "Part",
+                          "guid": "2454830"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "HazardType",
+                      "className": "StringValue",
+                      "guid": "2454828"
+                    },
+                    {
+                      "name": "Hitboxes",
+                      "className": "Folder",
+                      "guid": "2454833"
+                    },
+                    {
+                      "name": "Plank",
+                      "className": "Part",
+                      "guid": "2454835"
+                    },
+                    {
+                      "name": "Sounds",
+                      "className": "Folder",
+                      "guid": "2454824"
+                    },
+                    {
+                      "name": "WarnPart",
+                      "className": "Part",
+                      "guid": "2454836"
+                    }
+                  ]
+                },
+                {
+                  "name": "FloorPanel",
+                  "className": "Model",
+                  "guid": "2451292",
+                  "children": [
+                    {
+                      "name": "Debris",
+                      "className": "Folder",
+                      "guid": "2451297"
+                    },
+                    {
+                      "name": "InvisibleCollision",
+                      "className": "Part",
+                      "guid": "2451334"
+                    },
+                    {
+                      "name": "PipeSeg",
+                      "className": "Part",
+                      "guid": "2451305"
+                    },
+                    {
+                      "name": "PipeSeg",
+                      "className": "Part",
+                      "guid": "2451329"
+                    },
+                    {
+                      "name": "Wedge",
+                      "className": "Part",
+                      "guid": "2451327"
+                    }
+                  ]
+                },
+                {
+                  "name": "FuseBox",
+                  "className": "Model",
+                  "guid": "2449250",
+                  "children": [
+                    {
+                      "name": "Debris",
+                      "className": "Folder",
+                      "guid": "2449252",
+                      "children": [
+                        {
+                          "name": "FuseEmit",
+                          "className": "Part",
+                          "guid": "2449253"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "PipeLeakLeft",
+                  "className": "Model",
+                  "guid": "2460058",
+                  "children": [
+                    {
+                      "name": "Debounce",
+                      "className": "BoolValue",
+                      "guid": "2460063"
+                    },
+                    {
+                      "name": "Debris",
+                      "className": "Folder",
+                      "guid": "2460069"
+                    },
+                    {
+                      "name": "Hitbox",
+                      "className": "Part",
+                      "guid": "2460078"
+                    },
+                    {
+                      "name": "TweenTargets",
+                      "className": "Folder",
+                      "guid": "2460059",
+                      "children": [
+                        {
+                          "name": "TweenPart",
+                          "className": "Part",
+                          "guid": "2460060"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "WarnPart",
+                      "className": "Part",
+                      "guid": "2460076"
+                    }
+                  ]
+                },
+                {
+                  "name": "Spawn1",
+                  "className": "Part",
+                  "guid": "2446122"
+                },
+                {
+                  "name": "Terminal",
+                  "className": "Model",
+                  "guid": "2461762"
+                },
+                {
+                  "name": "Vent",
+                  "className": "Model",
+                  "guid": "2465058",
+                  "children": [
+                    {
+                      "name": "ClearPart",
+                      "className": "Part",
+                      "guid": "2465080"
+                    },
+                    {
+                      "name": "Debounce",
+                      "className": "BoolValue",
+                      "guid": "2465073"
+                    },
+                    {
+                      "name": "Enabled",
+                      "className": "BoolValue",
+                      "guid": "2465071"
+                    },
+                    {
+                      "name": "Grate",
+                      "className": "Part",
+                      "guid": "2465074"
+                    },
+                    {
+                      "name": "HazardType",
+                      "className": "StringValue",
+                      "guid": "2465070"
+                    },
+                    {
+                      "name": "Hitbox",
+                      "className": "Part",
+                      "guid": "2465077",
+                      "children": [
+                        {
+                          "name": "Prompt",
+                          "className": "ProximityPrompt",
+                          "guid": "2465078"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Hitboxes",
+                      "className": "Folder",
+                      "guid": "2465068"
+                    },
+                    {
+                      "name": "Sounds",
+                      "className": "Folder",
+                      "guid": "2465059"
+                    },
+                    {
+                      "name": "TweenTargets",
+                      "className": "Folder",
+                      "guid": "2465063",
+                      "children": [
+                        {
+                          "name": "Grate",
+                          "className": "Part",
+                          "guid": "2465064"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TweenTime",
+                      "className": "NumberValue",
+                      "guid": "2465072"
+                    },
+                    {
+                      "name": "WarnPart",
+                      "className": "Part",
+                      "guid": "2465079"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "EdgeZ",
+              "className": "Folder",
+              "guid": "2395191",
+              "children": [
+                {
+                  "name": "CeilingPlank",
+                  "className": "Model",
+                  "guid": "2409318",
+                  "children": [
+                    {
+                      "name": "ClearPart",
+                      "className": "Part",
+                      "guid": "2409359"
+                    },
+                    {
+                      "name": "Debounce",
+                      "className": "BoolValue",
+                      "guid": "2409335"
+                    },
+                    {
+                      "name": "Debris",
+                      "className": "Folder",
+                      "guid": "2409343"
+                    },
+                    {
+                      "name": "Enabled",
+                      "className": "BoolValue",
+                      "guid": "2409334"
+                    },
+                    {
+                      "name": "FailEffects",
+                      "className": "Folder",
+                      "guid": "2409320",
+                      "children": [
+                        {
+                          "name": "kaboom",
+                          "className": "Part",
+                          "guid": "2409321",
+                          "children": [
+                            {
+                              "name": "Attachment",
+                              "className": "Attachment",
+                              "guid": "2409323",
+                              "children": [
+                                {
+                                  "name": "Smoke",
+                                  "className": "ParticleEmitter",
+                                  "guid": "2409326"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Bottom",
+                              "className": "Attachment",
+                              "guid": "2409330"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "HazardType",
+                      "className": "StringValue",
+                      "guid": "2409342"
+                    },
+                    {
+                      "name": "Hitbox",
+                      "className": "Part",
+                      "guid": "2409351"
+                    },
+                    {
+                      "name": "Hitboxes",
+                      "className": "Folder",
+                      "guid": "2409347"
+                    },
+                    {
+                      "name": "Lid",
+                      "className": "Part",
+                      "guid": "2409353",
+                      "children": [
+                        {
+                          "name": "SurfaceGui",
+                          "className": "SurfaceGui",
+                          "guid": "2409354"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Plank",
+                      "className": "Part",
+                      "guid": "2409349"
+                    },
+                    {
+                      "name": "Sounds",
+                      "className": "Folder",
+                      "guid": "2409338"
+                    },
+                    {
+                      "name": "TweenTargets",
+                      "className": "Folder",
+                      "guid": "2409336",
+                      "children": [
+                        {
+                          "name": "Plank",
+                          "className": "Part",
+                          "guid": "2409337"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "WarnPart",
+                      "className": "Part",
+                      "guid": "2409350"
+                    }
+                  ]
+                },
+                {
+                  "name": "FloorWire",
+                  "className": "Model",
+                  "guid": "2417032",
+                  "children": [
+                    {
+                      "name": "HazardType",
+                      "className": "StringValue",
+                      "guid": "2417049"
+                    },
+                    {
+                      "name": "Sounds",
+                      "className": "Folder",
+                      "guid": "2417037"
+                    },
+                    {
+                      "name": "TweenTargets",
+                      "className": "Folder",
+                      "guid": "2417046"
+                    },
+                    {
+                      "name": "WireRight",
+                      "className": "Part",
+                      "guid": "2417059"
+                    }
+                  ]
+                },
+                {
+                  "name": "PipeLeakRight",
+                  "className": "Model",
+                  "guid": "2414081",
+                  "children": [
+                    {
+                      "name": "ClearPart",
+                      "className": "Part",
+                      "guid": "2414103"
+                    },
+                    {
+                      "name": "Debounce",
+                      "className": "BoolValue",
+                      "guid": "2414082"
+                    },
+                    {
+                      "name": "Debris",
+                      "className": "Folder",
+                      "guid": "2414083",
+                      "children": [
+                        {
+                          "name": "Emitter",
+                          "className": "Part",
+                          "guid": "2414084"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Enabled",
+                      "className": "BoolValue",
+                      "guid": "2414090"
+                    },
+                    {
+                      "name": "HazardType",
+                      "className": "StringValue",
+                      "guid": "2414098"
+                    },
+                    {
+                      "name": "Hitbox",
+                      "className": "Part",
+                      "guid": "2414099"
+                    },
+                    {
+                      "name": "Sounds",
+                      "className": "Folder",
+                      "guid": "2414094",
+                      "children": [
+                        {
+                          "name": "BreakPart",
+                          "className": "Part",
+                          "guid": "2414095",
+                          "children": [
+                            {
+                              "name": "Break2",
+                              "className": "Sound",
+                              "guid": "2414096"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TweenTargets",
+                      "className": "Folder",
+                      "guid": "2414091",
+                      "children": [
+                        {
+                          "name": "TweenPart",
+                          "className": "Part",
+                          "guid": "2414092"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TweenTime",
+                      "className": "NumberValue",
+                      "guid": "2414093"
+                    },
+                    {
+                      "name": "WarnPart",
+                      "className": "Part",
+                      "guid": "2414101"
+                    }
+                  ]
+                },
+                {
+                  "name": "ReliefValve",
+                  "className": "Model",
+                  "guid": "2399382",
+                  "children": [
+                    {
+                      "name": "Axle",
+                      "className": "Part",
+                      "guid": "2399430"
+                    },
+                    {
+                      "name": "ClearPart",
+                      "className": "Part",
+                      "guid": "2399433"
+                    },
+                    {
+                      "name": "ConnectPipe",
+                      "className": "Part",
+                      "guid": "2399419"
+                    },
+                    {
+                      "name": "Debounce",
+                      "className": "BoolValue",
+                      "guid": "2399390"
+                    },
+                    {
+                      "name": "Debris",
+                      "className": "Folder",
+                      "guid": "2399396",
+                      "children": [
+                        {
+                          "name": "Pressure",
+                          "className": "Part",
+                          "guid": "2399397",
+                          "children": [
+                            {
+                              "name": "Steam",
+                              "className": "ParticleEmitter",
+                              "guid": "2399398"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Enabled",
+                      "className": "BoolValue",
+                      "guid": "2399395"
+                    },
+                    {
+                      "name": "HazardType",
+                      "className": "StringValue",
+                      "guid": "2399389"
+                    },
+                    {
+                      "name": "Hitbox",
+                      "className": "Part",
+                      "guid": "2399411"
+                    },
+                    {
+                      "name": "MainPipe",
+                      "className": "Part",
+                      "guid": "2399413",
+                      "children": [
+                        {
+                          "name": "SurfaceGui",
+                          "className": "SurfaceGui",
+                          "guid": "2399414",
+                          "children": [
+                            {
+                              "name": "TextLabel",
+                              "className": "TextLabel",
+                              "guid": "2399416"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "PipePivot",
+                      "className": "Part",
+                      "guid": "2399418"
+                    },
+                    {
+                      "name": "Ring",
+                      "className": "Part",
+                      "guid": "2399420"
+                    },
+                    {
+                      "name": "Ring",
+                      "className": "Part",
+                      "guid": "2399421"
+                    },
+                    {
+                      "name": "Rock",
+                      "className": "Part",
+                      "guid": "2399429"
+                    },
+                    {
+                      "name": "Sounds",
+                      "className": "Folder",
+                      "guid": "2399391",
+                      "children": [
+                        {
+                          "name": "BreakPart",
+                          "className": "Part",
+                          "guid": "2399392",
+                          "children": [
+                            {
+                              "name": "Break2",
+                              "className": "Sound",
+                              "guid": "2399393"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Turny",
+                      "className": "Model",
+                      "guid": "2399399"
+                    },
+                    {
+                      "name": "TweenTargets",
+                      "className": "Folder",
+                      "guid": "2399383"
+                    },
+                    {
+                      "name": "TweenTime",
+                      "className": "NumberValue",
+                      "guid": "2399388"
+                    },
+                    {
+                      "name": "ValveConnect",
+                      "className": "Part",
+                      "guid": "2399422",
+                      "children": [
+                        {
+                          "name": "Loop",
+                          "className": "Sound",
+                          "guid": "2399423"
+                        },
+                        {
+                          "name": "SurfaceGui",
+                          "className": "SurfaceGui",
+                          "guid": "2399424",
+                          "children": [
+                            {
+                              "name": "TextLabel",
+                              "className": "TextLabel",
+                              "guid": "2399425"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "ValveConnectInner",
+                      "className": "Part",
+                      "guid": "2399426",
+                      "children": [
+                        {
+                          "name": "SurfaceGui",
+                          "className": "SurfaceGui",
+                          "guid": "2399427"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "WarnPart",
+                      "className": "Part",
+                      "guid": "2399410"
+                    }
+                  ]
+                },
+                {
+                  "name": "Spawn1",
+                  "className": "Part",
+                  "guid": "2395565"
+                },
+                {
+                  "name": "Spawn1",
+                  "className": "Part",
+                  "guid": "2397183"
+                },
+                {
+                  "name": "Terminal",
+                  "className": "Model",
+                  "guid": "2406978",
+                  "children": [
+                    {
+                      "name": "ClearPart",
+                      "className": "Part",
+                      "guid": "2407015",
+                      "children": [
+                        {
+                          "name": "WeldConstraint",
+                          "className": "WeldConstraint",
+                          "guid": "2407016"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Debris",
+                      "className": "Folder",
+                      "guid": "2406986"
+                    },
+                    {
+                      "name": "HazardType",
+                      "className": "StringValue",
+                      "guid": "2406983"
+                    },
+                    {
+                      "name": "Hitbox",
+                      "className": "Part",
+                      "guid": "2406998"
+                    },
+                    {
+                      "name": "TweenTime",
+                      "className": "NumberValue",
+                      "guid": "2406987"
+                    },
+                    {
+                      "name": "WarnPart",
+                      "className": "Part",
+                      "guid": "2406992"
+                    },
+                    {
+                      "name": "Wires",
+                      "className": "Part",
+                      "guid": "2406993",
+                      "children": [
+                        {
+                          "name": "Red",
+                          "className": "Attachment",
+                          "guid": "2406995"
+                        },
+                        {
+                          "name": "Red",
+                          "className": "RopeConstraint",
+                          "guid": "2406996"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "Vent",
+                  "className": "Model",
+                  "guid": "2403938",
+                  "children": [
+                    {
+                      "name": "Base",
+                      "className": "Part",
+                      "guid": "2403956"
+                    },
+                    {
+                      "name": "ClearPart",
+                      "className": "Part",
+                      "guid": "2403960",
+                      "children": [
+                        {
+                          "name": "WeldConstraint",
+                          "className": "WeldConstraint",
+                          "guid": "2403961"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Debounce",
+                      "className": "BoolValue",
+                      "guid": "2403953"
+                    },
+                    {
+                      "name": "Enabled",
+                      "className": "BoolValue",
+                      "guid": "2403951"
+                    },
+                    {
+                      "name": "Grate",
+                      "className": "Part",
+                      "guid": "2403954"
+                    },
+                    {
+                      "name": "HazardType",
+                      "className": "StringValue",
+                      "guid": "2403950"
+                    },
+                    {
+                      "name": "Hitboxes",
+                      "className": "Folder",
+                      "guid": "2403948"
+                    },
+                    {
+                      "name": "Sounds",
+                      "className": "Folder",
+                      "guid": "2403939",
+                      "children": [
+                        {
+                          "name": "BreakPart",
+                          "className": "Part",
+                          "guid": "2403940",
+                          "children": [
+                            {
+                              "name": "Loop",
+                              "className": "Sound",
+                              "guid": "2403942"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TweenTargets",
+                      "className": "Folder",
+                      "guid": "2403943",
+                      "children": [
+                        {
+                          "name": "Grate",
+                          "className": "Part",
+                          "guid": "2403944"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "TweenTime",
+                      "className": "NumberValue",
+                      "guid": "2403952"
+                    },
+                    {
+                      "name": "WarnPart",
+                      "className": "Part",
+                      "guid": "2403959"
+                    }
+                  ]
                 }
               ]
             },
@@ -114070,101 +116636,6 @@
           "name": "Pillar",
           "className": "Part",
           "guid": "20162"
-        },
-        {
-          "name": "PipeLeakLeft",
-          "className": "Model",
-          "guid": "2354886",
-          "children": [
-            {
-              "name": "ClearPart",
-              "className": "Part",
-              "guid": "2354908"
-            },
-            {
-              "name": "Debounce",
-              "className": "BoolValue",
-              "guid": "2354891"
-            },
-            {
-              "name": "Debris",
-              "className": "Folder",
-              "guid": "2354897"
-            },
-            {
-              "name": "Enabled",
-              "className": "BoolValue",
-              "guid": "2354896"
-            },
-            {
-              "name": "HazardType",
-              "className": "StringValue",
-              "guid": "2354890"
-            },
-            {
-              "name": "Hitbox",
-              "className": "Part",
-              "guid": "2354906",
-              "children": [
-                {
-                  "name": "Prompt",
-                  "className": "ProximityPrompt",
-                  "guid": "2354907"
-                }
-              ]
-            },
-            {
-              "name": "Sounds",
-              "className": "Folder",
-              "guid": "2354892",
-              "children": [
-                {
-                  "name": "BreakPart",
-                  "className": "Part",
-                  "guid": "2354893",
-                  "children": [
-                    {
-                      "name": "Break2",
-                      "className": "Sound",
-                      "guid": "2354894"
-                    },
-                    {
-                      "name": "Loop",
-                      "className": "Sound",
-                      "guid": "2354895"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "name": "TweenPart",
-              "className": "Part",
-              "guid": "2354905"
-            },
-            {
-              "name": "TweenTargets",
-              "className": "Folder",
-              "guid": "2354887",
-              "children": [
-                {
-                  "name": "TweenPart",
-                  "className": "Part",
-                  "guid": "2354888"
-                }
-              ]
-            },
-            {
-              "name": "TweenTime",
-              "className": "NumberValue",
-              "guid": "2354889"
-            },
-            {
-              "name": "WarnPart",
-              "className": "Part",
-              "guid": "2354904"
-            }
-          ]
         },
         {
           "name": "ReactorCore",
