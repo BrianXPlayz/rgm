@@ -76,6 +76,7 @@ function module.Initiate(tracker)
 	local hazards = facility:WaitForChild("Hazards"):GetChildren()
 	local hazardCount = #hazards -- Saved in place for future
 	hazards = util.skibidiShuffle(hazards)
+	local currentHazard = 0
 	
 	local connections = {}
 	
@@ -148,9 +149,13 @@ function module.Initiate(tracker)
 
 			local progress = math.clamp((tracker.Intensity - 1)/19, 0, 1)
 			local index = math.ceil(hazardCount * progress)
-			if hazards[index] ~= nil then
-				handler.HazardManager.ToggleHazard(hazards[index], true)
-				hazards[index] = nil -- Can't reactivate
+			if index > currentHazard then
+				for i = currentHazard, index do
+					if hazards[i] then
+						handler.HazardManager.ToggleHazard(hazards[i], true)
+					end
+				end
+				currentHazard = index
 			end
 		elseif hazards then -- TERRIBLE DATA STORAGE PRACTICES!!!!!!!!
 			hazards = nil
