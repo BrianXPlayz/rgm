@@ -712,6 +712,8 @@ function module.Initiate(facility)
 				for i, v in ipairs(inst.Debris:GetDescendants()) do
 					if v:IsA("ParticleEmitter") then
 						v.Enabled = false
+					elseif v:IsA("BasePart") then
+						v.Transparency = 1
 					end
 				end
 			end

@@ -78,6 +78,8 @@ function module.Initiate(tracker)
 	local currentHazard = 0
 	hazards = util.skibidiShuffle(hazards)
 	
+	local lastDegree = 1
+	
 	local connections = {}
 	
 	-- Generate everything that the scorer needs to see.
@@ -215,6 +217,21 @@ function module.Initiate(tracker)
 	
 	local function sectionClear()
 		-- receives the NEW section
+		
+		-- Check for intensity changes
+		if type(tracker.IntensityInfo.Degree) == "number" and type(lastDegree) == "number" then
+			if tracker.IntensityInfo.Degree > lastDegree then
+				if tracker.IntensityInfo.Degree == 2 then
+					handler.Lights.LightsOn(Color3.new(1, 1, 0.5))
+				elseif tracker.IntensityInfo.Degree == 3 then
+					handler.Lights.LightsOn(Color3.new(1, 0.5, 0))
+				elseif tracker.IntensityInfo.Degree == 4 then
+					handler.Lights.LightsOn(Color3.new(1, 0, 0))
+				end
+			end
+		end
+		lastDegree = tracker.IntensityInfo.Degree
+		
 		if tracker.Section == 11 then
 			tracker.RushVariant = (tracker.RankPoints >= 26 and "PowerlessRush") or "LimitedRush"
 			tracker:Pause()

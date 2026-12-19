@@ -66,6 +66,7 @@ local gamemodes = {
 				-- When LIMIT is present, survival = true means limit = time until success
 				-- When survival = false, is time limit until failure
 				PowerGen = 0.02, -- By default, w/o extra from you
+				Bonus = 1,
 			},
 		},
 		IntensityCurve = {
@@ -296,12 +297,14 @@ local gamemodes = {
 			-- Credits
 			{
 				Goal = 11,
-				Limit = 30, -- Time limit
+				Limit = 40, -- Time limit
 				SectionType = "Rush",
 				Survival = false,
 				-- When LIMIT is present, survival = true means limit = time until success
 				-- When survival = false, is time limit until failure
 				PowerGen = 0, -- By default, w/o extra from you
+				
+				Bonus = 1,
 			},
 			{
 				Goal = 12.5,
@@ -309,10 +312,13 @@ local gamemodes = {
 				-- When LIMIT is present, survival = true means limit = time until success
 				-- When survival = false, is time limit until failure
 				PowerGen = 0.025, -- By default, w/o extra from you
+				RPMultiplier = 1.1,
+				
+				Bonus = 0.5,
 			},
 		},
 		Torikans = {
-			[5] = 420 -- 7 minutes or... let's go faster next time
+			[5] = 300 -- 5 minutes or... let's go faster next time
 		},
 		-- Ranks = {OVERRIDE}
 		IntensityCurve = {
@@ -452,7 +458,9 @@ local gamemodes = {
 				GraceMultiplier = 999,
 				DecayMultiplier = 0,
 				DamageMultiplier = 2.5,
-				GroupPercent = 1
+				GroupPercent = 1,
+				
+				RPMultiplier = 0.65,
 			},
 			["PowerlessRush"] = {
 				Degree = "PowerlessRush",
@@ -464,7 +472,9 @@ local gamemodes = {
 				GraceMultiplier = 999,
 				DecayMultiplier = 0,
 				DamageMultiplier = 5,
-				GroupPercent = 1
+				GroupPercent = 1,
+				
+				RPMultiplier = 1,
 			}
 		}
 	},

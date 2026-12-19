@@ -14,7 +14,7 @@ return function()
 	-- Rates
 	local normSpeed = 0.25
 	local overSpeed = 1.2
-	local drainRate = 0.04
+	local drainRate = 0.065
 
 	local flowPassiveMult = 0.5
 	local flowBonusMult = 0.35 -- From damage doing, etc

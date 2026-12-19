@@ -4,9 +4,12 @@ local module = {}
 const CollectionService = game:GetService("CollectionService")
 const Audio = game.Workspace:WaitForChild("Audio")
 
-function playSound(part, sound)
+function playSound(part, sound, vol)
 	local clone = sound:Clone()
 	clone.Parent = part
+	if vol then
+		clone.Volume = vol
+	end
 	clone:Play()
 	task.wait(sound.TimeLength)
 	clone:Destroy()
@@ -26,10 +29,16 @@ function module.Initiate(facility)
 			if v:IsDescendantOf(facility) then
 				for _, Light in ipairs(v:GetDescendants()) do
 					if Light:IsA("Light") then
-						Light.Enabled = true
-						Light.Color = color
-						Light.Parent.Color = color
-						task.spawn(playSound, Light, val >= 0.5 and Audio.Sounds["power_on"] or Audio.Sounds["power_off"])
+						task.delay(math.random(5, 20) / 100, function()
+							Light.Enabled = true
+							Light.Color = color
+							Light.Parent.Color = color
+							playSound(
+								Light,
+								val >= 0.5 and Audio.Sounds["power_on"] or Audio.Sounds["power_off"],
+								0.1
+							)
+						end)
 					end
 				end
 			end
@@ -41,8 +50,14 @@ function module.Initiate(facility)
 			if v:IsDescendantOf(facility) then
 				for _, Light in ipairs(v:GetDescendants()) do
 					if Light:IsA("Light") then
-						Light.Enabled = false
-						task.spawn(playSound, Light, Audio.Sounds["power_off"])
+						task.delay(math.random(5, 20) / 100, function()
+							Light.Enabled = false
+							playSound(
+								Light,
+								Audio.Sounds["power_off"],
+								0.1
+							)
+						end)
 					end
 				end
 			end

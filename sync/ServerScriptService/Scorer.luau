@@ -165,6 +165,11 @@ function Tracker:NextSection(origin, done) -- Start the next lap, you know, yadd
 	cStats.Time = IntResolve.GetTime(cStats.Intervals)
 	
 	cStats.Survival = self.Alive
+	
+	if cInfo.Bonus then
+		self.RankPoints += cInfo.Bonus
+			* (self.IntensityInfo.RPMultiplier or 1)
+	end
 
 	if self.Section == #self.Sections or done then -- FINISH!
 		if done ~= true then -- Only prevents double finalization due to call
