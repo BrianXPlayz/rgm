@@ -122,12 +122,12 @@ const edges = {
 	-- Edge P and R went missing because we don't have any PR department
 	-- these dad jokes are gonna get me DQed from Taiyaki
 	EdgeS = {"EdgeS"}, -- BreakRoom - StorageB
-	EdgeT = {}, -- BreakRoom - Entrance
-	EdgeU = {}, -- MiningOps - BreakRoom
-	EdgeV = {}, -- Conference - BreakRoom
-	EdgeW = {}, -- MiningOps - Conference
-	EdgeX = {}, -- Conference - Entrance
-	EdgeY = {}, -- MiningOps - Entrance
+	EdgeT = {"BreakToECBM", "ECBM", "EntToECBM"}, -- BreakRoom - Entrance
+	EdgeU = {"BreakToECBM", "ECBM", "MineToECBM"}, -- MiningOps - BreakRoom
+	EdgeV = {"ConfToECBM", "ECBM", "BreakToECBM"}, -- Conference - BreakRoom
+	EdgeW = {"ConfToECBM", "ECBM", "MineToECBM"}, -- MiningOps - Conference
+	EdgeX = {"ConfToECBM", "ECBM", "EntToECBM"}, -- Conference - Entrance
+	EdgeY = {"EntToECBM", "ECBM", "MineToECBM"}, -- MiningOps - Entrance
 	EdgeZ = {"EdgeZ"}, -- StorageA - MiningOps
 	EdgeAA = {"StoToETS", "ETS", "TurbToETS"},
 }
