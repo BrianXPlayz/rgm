@@ -17,7 +17,11 @@ const util = require(rStorage.Modules.Utility)
 local plr = game:GetService("Players").LocalPlayer
 local facility = nil
 local frame = script.Parent
+local radar = frame.RWR
 local popups = script.Parent:WaitForChild("Popups")
+
+local camera = game.Workspace.CurrentCamera
+local radarBlips = {}
 
 -- Stylesheets
 const beepTones = {
@@ -651,15 +655,15 @@ function trackObstacle(inst, key)
 			table.insert(contract, ts:Create(v.UIGradient, infoIn, {Rotation = 0}))
 		end
 	end
-	
-	local lastState = pPart:GetAttribute("State")
-	local toolType = nil
-	
 	done[1].Completed:Connect(function()
 		if done[1].PlaybackState == Enum.PlaybackState.Completed then
 			wPart.Squares.PressOutline.Visible = false
 		end
 	end)
+	
+	
+	local lastState = pPart:GetAttribute("State")
+	local toolType = nil
 	
 	local function stateChange()
 		local state = pPart:GetAttribute("State")
@@ -689,6 +693,10 @@ function trackObstacle(inst, key)
 			wPart.Squares.PressOutline.Visible = true
 			wPart.Squares.PressOutline.Size = UDim2.fromScale(2/3, 2/3)
 			wPart.Squares.PressOutline.UIStroke.Thickness = 4
+			if radarBlips[inst] then
+				radarBlips[inst]:Destroy()
+				radarBlips[inst] = nil
+			end
 			resetTweens(done)
 			playGroup(done)
 		end
@@ -781,11 +789,15 @@ function updateFacility()
 	for _, inst in pairs(cInstances) do
 		inst:Destroy()
 	end
+	for _, inst in pairs(radarBlips) do
+		inst:Destroy()
+	end
 	
 	-- Didn't catch this at first.
 	table.clear(oConnections)
 	table.clear(trackedOs)
 	table.clear(cInstances)
+	table.clone(radarBlips)
 	
 	if not facility then
 		return
@@ -861,13 +873,15 @@ function tickUpdate(dt)
 	frame.Vignettes.Integrity.ImageTransparency = math.clamp(runStats.Integrity/50 - 0.1, 0, 1)
 	
 	-- Tracking obstacles
+	
 	for inst, _ in pairs(trackedOs) do
 		local tPercent = -1 -- Default to no change
-		if inst.PrimaryPart:GetAttribute("State") == "Warning" then
+		local state = inst.PrimaryPart:GetAttribute("State")
+		if state == "Warning" then
 			tPercent = (inst.PrimaryPart:GetAttribute("ActiveTime") - gst)
 				/(inst.PrimaryPart:GetAttribute("ActiveTime") - inst.PrimaryPart:GetAttribute("StartTime"))
 			tPercent = math.clamp(1 - tPercent, 0, 1)
-		elseif inst.PrimaryPart:GetAttribute("State") == "Activated" then
+		elseif state == "Activated" then
 			if inst.PrimaryPart:GetAttribute("DamageTime") then
 				tPercent = (inst.PrimaryPart:GetAttribute("DamageTime") - gst)
 					/(inst.PrimaryPart:GetAttribute("DamageTime") - inst.PrimaryPart:GetAttribute("ActiveTime"))
@@ -905,6 +919,37 @@ function tickUpdate(dt)
 			to ACTUALLY move from using sin and cos.
 			]]
 		end
+		
+		-- Now we set the radars.
+		local pos, onScreen = camera:WorldToViewportPoint(inst.PrimaryPart.Position)
+		pos -= vector.create(
+			camera.ViewportSize.X / 2,
+			camera.ViewportSize.Y / 2,
+			0
+		)
+		if pos.Z < 0 then
+			pos *= -1
+		end
+		
+		if onScreen == false and radarBlips[inst] == nil then
+			radarBlips[inst] = script.Hazard:Clone()
+			radarBlips[inst].Parent = radar
+		elseif onScreen and radarBlips[inst] then
+			radarBlips[inst]:Destroy()
+			radarBlips[inst] = nil
+		end
+		
+		if radarBlips[inst] then
+			-- Depth is minimum at 50 studs away, max at 300 studs away
+			local depth = math.clamp((pos.Z - 50)/500 + 0.5, 0, 1)
+			-- By basic trig, set orientation.
+			radarBlips[inst].Rotation = 90 - math.deg(math.atan2(pos.Y, pos.X))
+			radarBlips[inst].Size = UDim2.new(0, depth * 100, depth, 0)
+			radarBlips[inst].Dot.BackgroundColor3 = (state == "Warning") and Color3.new(1, 1, 0)
+				or (state == "Activated") and Color3.new(1, 0.5, 0)
+				or Color3.new(1, 0, 0)
+			radarBlips[inst].Dot.UIShadow.Color = radarBlips[inst].Dot.BackgroundColor3
+		end
 	end
 	
 	-- Set intensity info
@@ -929,4 +974,8 @@ plr:WaitForChild("InRun").Changed:Connect(function()
 	if plr.InRun.Value == false then
 		playGroup(tweens.UI.Out)
 	end
+end)
+
+game.Workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
+	camera = game.Workspace.CurrentCamera
 end)
