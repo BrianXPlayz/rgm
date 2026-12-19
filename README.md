@@ -6,10 +6,10 @@ I've had the idea in the back of my head for a long while now. It originated as 
 
 ## controls
 - WASD - move
-- M2 - fast fall (invincible during fastfall)
+- LCTRL - fast fall (invincible during fastfall)
 - LSHIFT - dash (invincible during dash)
 - LALT - lock camera
-- LCTRL - (Hold) Stride Stance, (Release) End Stride
+- M2 - (Hold) Stride Stance, (Release) End Stride
 
 ## Stride Stance
 Stride Stance makes you drift around and maintain speed when held.
@@ -27,11 +27,12 @@ Using these abilities costs Flow, the blue bar below your health on the bottom l
 Dashing and fast falling also **attack** nearby enemies. Combine your abilities to take care of any raiders in the facility.
 
 ## how to play
-Go to [WILL ADD LINK] to access the game, and install Roblox if need be.
+Go to https://www.roblox.com/games/72701298736394/Reactor-Grandmasters-Powerful-Pulse to access the game, and install Roblox if need be.
 From there, follow ingame instructions, and good luck!
 
 ## ai disclaimer
 - The ONLY AI used for code was Roblox Studio Script Editor's built-in autocomplete. AI was never used to generate entire sections of code or to generate specific functions, algorithms, or logic. No more than 1-2 lines were generated at a time, and the only approved suggestions were from when the AI suggested exactly what I had been thinking, character for character. It was used infrequently and only for minor purposes such as the following:
+- Outside of code, AI was only used to find bugs. No code was directly added by AI to fix said bugs.
 ```lua
 local tempTweens = {
 	ts:Create(sScreen.Cool, infoIn, {Position = UDim2.fromScale(0, 0)}),
