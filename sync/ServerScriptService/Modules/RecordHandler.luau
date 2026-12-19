@@ -14,7 +14,36 @@ const SaveAmount = 20
 
 -- Modules
 local DSHandler = require(rStorage.DataStoreHandler)
-local modeInfo = require(rStorage.Modules.Databases.ModeInfo)
+local modeModule = require(rStorage.Modules.Databases.ModeInfo)
+local modeInfo = modeModule:GetModes()
+
+function module.CalcLicensedRank(plr)
+	local records = DSHandler:GetValue(plr, "Records")
+	
+	local expectedSum = 0 -- License Impact sum
+	local actualSum = 0 -- License Impact * (Highest Rank / Rank Cap or 32)
+	for gamemode, thisMode in pairs(modeInfo) do
+		local thisRecords = records[gamemode]
+		if thisMode.License and thisMode.License <= 0 then
+			continue -- Unranked
+		end
+		
+		expectedSum += (thisMode.License or 1)
+		if #thisRecords < 1 then
+			continue -- no records, so same as adding 0
+		end
+		
+		-- Add the ((Highest Rank of High Score) / (Rank Cap or 32)) * License Impact
+		actualSum += thisRecords[1].RankPoints
+			and math.clamp((thisRecords[1].RankPoints / (thisMode.RankCap or 32)), 0, 1) -- obviously capped
+			* (thisMode.License or 1)
+	end
+	
+	-- TODO: Master Test cap
+	
+	-- Maximum is GM if you max rank everything
+	DSHandler.SetValue(plr, "LicensedRank", actualSum/expectedSum * 32)
+end
 
 function module.SubmitScore(plr, info, old)
 	-- Checks
@@ -48,7 +77,7 @@ function module.SubmitScore(plr, info, old)
 	end
 	
 	-- Set a lamp for the mode (WIP!)
-	local modeI = modeInfo:GetMode(info.Gamemode)
+	local modeI = modeInfo[info.Gamemode]
 	if modeI then -- Check lamp
 		local current = 1 -- Failed
 		if modeI.RushGoal and info.Power >= modeI.RushGoal then
@@ -123,6 +152,8 @@ function module.SubmitScore(plr, info, old)
 		end)
 	end
 	
+	task.spawn(module.CalcLicensedRank, plr)
+	
 	return returnState
 end
 
@@ -149,6 +180,8 @@ function playerAdded(plr)
 		end
 		return existing
 	end)
+	
+	task.spawn(module.CalcLicensedRank, plr)
 end
 
 for i, v in ipairs(Players:GetPlayers()) do

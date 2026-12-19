@@ -6,7 +6,8 @@ local gamemodes = {
 		Shortened = "INIT",
 		Order = 0,
 		Description = "Start here. Generate 5 GW, then shut down the reactor.",
-
+		License = 0.5, -- 0.5x impact on License
+		
 		Colors = {
 			Gradient = ColorSequence.new(Color3.new(0.333333, 0.890196, 1), Color3.new(0.607843, 1, 1)),
 			Heading = Color3.fromRGB(205, 255, 255)
@@ -197,6 +198,7 @@ local gamemodes = {
 		Shortened = "STDARD",
 		Order = 1,
 		Description = "An evaluation mode. Generate 10 GW, then shut down the reactor.",
+		License = 1, -- 1x weight on Licensed Rank
 		
 		Colors = {
 			Gradient = ColorSequence.new(Color3.new(0.333333, 1, 0.490196), Color3.new(0.607843, 1, 0.796078)),
@@ -468,23 +470,23 @@ local gamemodes = {
 	},
 	--[[
 	Crescendo = {
-
+		License = 1,
 	},
 	Deathwish = {
-
+		License = 2,
 	},
 	Marathon = {
-
+		License = 0,
 	},
 	Pacer = {
-
-	},]]
+		License = 0,
+	},
 	Quattuorial = {
 		FullName = "QUATTUORIAL",
 		Shortened = "QTRL",
 		Order = 1,
 		Description = "What... the... Good luck. Power generation is off.",
-		Unlisted = true, -- Won't contribute to your License
+		License = 0, -- Won't contribute to your License
 		
 		Colors = {
 			Gradient = ColorSequence.new(Color3.new(0.443137, 0.333333, 1), Color3.new(1, 0.737255, 0.607843)),
@@ -548,6 +550,7 @@ local gamemodes = {
 			},
 		}
 	},
+	]]
 }
 
 -- Automations

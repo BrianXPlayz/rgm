@@ -12,6 +12,7 @@ const modes = require(rStorage.Modules.Databases.ModeInfo):GetModes()
 const isServer = rService:IsServer()
 local userCache = {}
 local ranks = {
+	["how"] = {Symbol = "??", Threshold = -math.huge, Order = 0},
 	["SUPER FIRED!!!!!!!!!"] = {Symbol = "-", Threshold = 0, Order = 1},
 	["FIRED!!!!!!"] = {Symbol = "F-", Threshold = 0.01, Order = 2},
 	["F"] = {Threshold = 1, Order = 3},
