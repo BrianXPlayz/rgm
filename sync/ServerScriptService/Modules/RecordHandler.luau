@@ -15,6 +15,7 @@ const SaveAmount = 20
 -- Modules
 local DSHandler = require(rStorage.DataStoreHandler)
 local modeModule = require(rStorage.Modules.Databases.ModeInfo)
+local rankInfo = require(rStorage.Modules.RankHandler):GetRanks()
 local modeInfo = modeModule:GetModes()
 
 function module.CalcLicensedRank(plr)
@@ -29,7 +30,7 @@ function module.CalcLicensedRank(plr)
 		end
 		
 		expectedSum += (thisMode.License or 1)
-		if #thisRecords < 1 then
+		if thisRecords == nil or #thisRecords < 1 then
 			continue -- no records, so same as adding 0
 		end
 		
@@ -40,9 +41,22 @@ function module.CalcLicensedRank(plr)
 	end
 	
 	-- TODO: Master Test cap
+	local cap = 32
+	local dummyValues = { -- This would read off actual Datastore
+		["Master"] = false,
+		["International Master"] = false,
+		["Grandmaster"] = false
+	}
+	for i, v in pairs(dummyValues) do
+		-- Convert Master Test info to a cap
+		if v == false then -- Capped at min(current cap, new cap)
+			cap = math.min(cap, rankInfo[i].Threshold - 0.001)
+		end
+	end
 	
 	-- Maximum is GM if you max rank everything
-	DSHandler.SetValue(plr, "LicensedRank", actualSum/expectedSum * 32)
+	DSHandler.SetValue(plr, "LicensedRank", math.min(actualSum/expectedSum * 32, cap))
+	DSHandler.SetValue(plr, "UncappedLicensedRank", actualSum/expectedSum * 32)
 end
 
 function module.SubmitScore(plr, info, old)
