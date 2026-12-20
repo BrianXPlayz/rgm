@@ -86,18 +86,61 @@ function module.Initiate(tracker)
 	local mainThread = nil
 	local subThreads = {}
 	local terminate = false
+	local lastSec = 1
 	local mainSequence = function()	
-		-- Main sequence
+		local mainPanel = facility:WaitForChild("Controls"):WaitForChild("MainPanel")
+		mainPanel:WaitForChild("CharacterHandler"):WaitForChild("StateManager"):WaitForChild("SetLastIdle"):Fire("Ultimate")
+		mainPanel.CharacterHandler.StateManager.SetState:Fire("Ultimate")
+		mainPanel.Health.Value = 400
+		mainPanel.MaxHealth.Value = 400
+		mainPanel.Highlight.Enabled = false
+		
+		-- Obstacle chaining
 		task.spawn(function()
-			-- Obstacle chaining
 			while not terminate do
 				local res = handler.ObstacleManager.Chain(plr, 1, tracker.IntensityInfo.GroupPercent or 1)
-				while tracker.Running == false do
+				while tracker.Running == false and not terminate do
 					task.wait()
 				end
 				task.wait()
 			end
 		end)
+		
+		repeat
+			task.wait()
+		until tracker.Section == 12
+		
+		-- Panel defense time!
+		mainPanel.Highlight.Enabled = true
+		mainPanel:WaitForChild("CharacterHandler"):WaitForChild("StateManager"):WaitForChild("SetLastIdle"):Fire("Idle")
+		mainPanel.CharacterHandler.StateManager.SetState:Fire("Idle")
+		table.insert(connections, mainPanel.CharacterHandler.DeathManager.Died.Event:Once(function()
+			tracker:Damage(math.huge, true)
+		end))
+		local lastSpawn = 0
+		while tracker.Running do
+			if os.clock() - lastSpawn >= 2 then
+				-- Spawn 2 enemies
+				local e1 = handler.EnemyManager.Spawn(facility.Obstacles.EdgeA.Spawn1, plr)
+				local e3 = handler.EnemyManager.Spawn(facility.Obstacles.EdgeA.Spawn3, plr)
+				for i, v in ipairs({e1, e3}) do
+					local over = Instance.new("ObjectValue")
+					over.Name = "Override"
+					over.Value = mainPanel
+					over.Parent = v
+				end
+				
+				lastSpawn = os.clock()
+			end
+			mainPanel.Highlight.FillColor = Color3.new(
+				math.max(0, 1 - mainPanel.Health.Value/mainPanel.MaxHealth.Value * 2),
+				math.max(0, mainPanel.Health.Value/mainPanel.MaxHealth.Value * 2 - 1),
+				0
+			)
+			tracker.Integrity = mainPanel.Health.Value/mainPanel.MaxHealth.Value * 100
+			task.wait()
+		end
+		mainPanel.Highlight.Enabled = false
 	end
 	local start = function()
 		-- Starting sequence
@@ -152,6 +195,20 @@ function module.Initiate(tracker)
 			hazards = nil
 			handler.HazardManager.ToggleGroup("", true)
 		end
+		
+		-- Check for intensity changes
+		if type(tracker.IntensityInfo.Degree) == "number" and type(lastDegree) == "number" then
+			if tracker.IntensityInfo.Degree > lastDegree then
+				if tracker.IntensityInfo.Degree == 2 then
+					handler.Lights.LightsOn(Color3.new(1, 1, 0.5))
+				elseif tracker.IntensityInfo.Degree == 3 then
+					handler.Lights.LightsOn(Color3.new(1, 0.5, 0))
+				elseif tracker.IntensityInfo.Degree == 4 then
+					handler.Lights.LightsOn(Color3.new(1, 0, 0))
+				end
+			end
+		end
+		lastDegree = tracker.IntensityInfo.Degree
 		
 		local obstacleStats = handler.ObstacleManager.Update(dt)
 		for i, v in pairs(obstacleStats) do
@@ -216,22 +273,12 @@ function module.Initiate(tracker)
 	table.insert(connections, facility.Events.EnemyClear.Event:Connect(onKnockout))
 	
 	local function sectionClear()
-		-- receives the NEW section
-		
-		-- Check for intensity changes
-		if type(tracker.IntensityInfo.Degree) == "number" and type(lastDegree) == "number" then
-			if tracker.IntensityInfo.Degree > lastDegree then
-				if tracker.IntensityInfo.Degree == 2 then
-					handler.Lights.LightsOn(Color3.new(1, 1, 0.5))
-				elseif tracker.IntensityInfo.Degree == 3 then
-					handler.Lights.LightsOn(Color3.new(1, 0.5, 0))
-				elseif tracker.IntensityInfo.Degree == 4 then
-					handler.Lights.LightsOn(Color3.new(1, 0, 0))
-				end
-			end
+		if lastSec == tracker.Section then
+			return -- Alreayd ran
 		end
-		lastDegree = tracker.IntensityInfo.Degree
+		lastSec = tracker.Section
 		
+		-- receives the NEW section
 		if tracker.Section == 11 then
 			tracker.RushVariant = (tracker.RankPoints >= 26 and "PowerlessRush") or "LimitedRush"
 			tracker:Pause()
@@ -250,6 +297,15 @@ function module.Initiate(tracker)
 			task.wait(2)
 			tracker:Resume()
 			-- it begins.
+		elseif tracker.Section == 12 then
+			if plr.Character then
+				plr.Character:PivotTo(facility.SpawnLocation.CFrame * CFrame.new(0, 3.5, 0))
+			end
+			
+			-- DEFEND THE SHUTDOWN PANEL
+			handler.ObstacleManager.CancelChain(plr)
+			handler.EnemyManager.Reset()
+			terminate = true
 		end
 	end
 	

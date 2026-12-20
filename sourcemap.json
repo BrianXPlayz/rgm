@@ -31015,6 +31015,40 @@
           ]
         },
         {
+          "name": "Controls",
+          "className": "Folder",
+          "guid": "4221606",
+          "children": [
+            {
+              "name": "MainPanel",
+              "className": "Model",
+              "guid": "4221719",
+              "children": [
+                {
+                  "name": "Health",
+                  "className": "NumberValue",
+                  "guid": "4222873"
+                },
+                {
+                  "name": "Highlight",
+                  "className": "Highlight",
+                  "guid": "4221933"
+                },
+                {
+                  "name": "HitTeam",
+                  "className": "StringValue",
+                  "guid": "4222467"
+                },
+                {
+                  "name": "MaxHealth",
+                  "className": "NumberValue",
+                  "guid": "4222922"
+                }
+              ]
+            }
+          ]
+        },
+        {
           "name": "CornerSupports",
           "className": "Model",
           "guid": "17481",

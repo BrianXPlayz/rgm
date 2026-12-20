@@ -772,6 +772,8 @@ function updateToFroms()
 		return -- nothin
 	end
 	
+	facility:WaitForChild("Nodes"):WaitForChild("Container")
+	
 	cInstances.FromInd.Parent = facility.Nodes.Container:FindFirstChild(plr.ChainFrom.Value) or nil
 	cInstances.ToInd.Parent = facility.Nodes.Container:FindFirstChild(plr.ChainTo.Value) or nil
 end
@@ -797,7 +799,7 @@ function updateFacility()
 	table.clear(oConnections)
 	table.clear(trackedOs)
 	table.clear(cInstances)
-	table.clone(radarBlips)
+	table.clear(radarBlips)
 	
 	if not facility then
 		return

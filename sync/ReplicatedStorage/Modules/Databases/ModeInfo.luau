@@ -211,7 +211,7 @@ local gamemodes = {
 			{
 				Goal = 1,
 				Cool = 60, -- +1 RP if you get it
-				Stale = 100, -- -1 RP if you get it
+				Stale = 90, -- -1 RP if you get it
 				LevelStop = true, -- Must gain power thru action to advance
 
 				PowerGen = 0.01, -- By default, w/o extra from you
@@ -219,7 +219,7 @@ local gamemodes = {
 			{
 				Goal = 2,
 				Cool = 50, -- +1 RP if you get it
-				Stale = 90, -- -1 RP if you get it
+				Stale = 80, -- -1 RP if you get it
 				LevelStop = true, -- Must gain power thru action to advance
 
 				PowerGen = 0.01, -- By default, w/o extra from you
@@ -227,7 +227,7 @@ local gamemodes = {
 			{
 				Goal = 3,
 				Cool = 45, -- +1 RP if you get it
-				Stale = 85, -- -1 RP if you get it
+				Stale = 70, -- -1 RP if you get it
 				LevelStop = true, -- Must gain power thru action to advance
 
 				PowerGen = 0.01, -- By default, w/o extra from you
@@ -235,7 +235,7 @@ local gamemodes = {
 			{
 				Goal = 4,
 				Cool = 40, -- +1 RP if you get it
-				Stale = 80, -- -1 RP if you get it
+				Stale = 65, -- -1 RP if you get it
 				LevelStop = true, -- Must gain power thru action to advance
 
 				PowerGen = 0.01, -- By default, w/o extra from you
@@ -243,7 +243,7 @@ local gamemodes = {
 			{
 				Goal = 5,
 				Cool = 37.5, -- +1 RP if you get it
-				Stale = 75, -- -1 RP if you get it
+				Stale = 62.5, -- -1 RP if you get it
 				LevelStop = true, -- Must gain power thru action to advance
 
 				PowerGen = 0.01, -- By default, w/o extra from you
@@ -252,7 +252,7 @@ local gamemodes = {
 			{
 				Goal = 6,
 				Cool = 35, -- +1 RP if you get it
-				Stale = 65, -- -1 RP if you get it
+				Stale = 50, -- -1 RP if you get it
 				LevelStop = true, -- Must gain power thru action to advance
 
 				PowerGen = 0.01, -- By default, w/o extra from you
@@ -261,7 +261,7 @@ local gamemodes = {
 			{
 				Goal = 7,
 				Cool = 34, -- +1 RP if you get it
-				Stale = 65, -- -1 RP if you get it
+				Stale = 49, -- -1 RP if you get it
 				LevelStop = true, -- Must gain power thru action to advance
 
 				PowerGen = 0.01, -- By default, w/o extra from you
@@ -270,7 +270,7 @@ local gamemodes = {
 			{
 				Goal = 8,
 				Cool = 33, -- +1 RP if you get it
-				Stale = 60, -- -1 RP if you get it
+				Stale = 48, -- -1 RP if you get it
 				LevelStop = true, -- Must gain power thru action to advance
 
 				PowerGen = 0.01, -- By default, w/o extra from you
@@ -279,7 +279,7 @@ local gamemodes = {
 			{
 				Goal = 9,
 				Cool = 32, -- +1 RP if you get it
-				Stale = 60, -- -1 RP if you get it
+				Stale = 47, -- -1 RP if you get it
 				LevelStop = true, -- Must gain power thru action to advance
 
 				PowerGen = 0.01, -- By default, w/o extra from you
@@ -288,7 +288,7 @@ local gamemodes = {
 			{
 				Goal = 10,
 				Cool = 30, -- +1 RP if you get it
-				Stale = 55, -- -1 RP if you get it
+				Stale = 45, -- -1 RP if you get it
 				LevelStop = true, -- Must gain power thru action to advance
 
 				PowerGen = 0.01, -- By default, w/o extra from you

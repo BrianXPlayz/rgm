@@ -203,6 +203,10 @@ function genSequence(inst, info)
 	local class = inst:GetAttribute("MobClass")
 	
 	-- Aggressively home in on the target. When in range, do an attack.
+	local actualTarget = info.Target
+	if inst:FindFirstChild("Override") and inst.Override.ClassName == "ObjectValue" then
+		actualTarget = inst.Override.Value
+	end
 	local dist = (inst.PrimaryPart.Position - info.Target.PrimaryPart.Position).Magnitude
 	if dist > enemyInfo[class].Stats.HomingRange then
 		info.Path = nil
@@ -211,19 +215,19 @@ function genSequence(inst, info)
 		info.StepNum = 0
 		return -- nothin
 	end
-
-	pathFind(inst, info, info.Target.PrimaryPart.Position)
+	
+	pathFind(inst, info, actualTarget.PrimaryPart.Position)
 
 	-- Attack checks
 	if inst.CharacterHandler.StateManager.ActionStates.CanAttack.Value and os.clock() - info.LastUsed.Basic >= info.Cooldowns.Basic then
 		-- ??? attacks in a row
-		local dist = (info.Target.PrimaryPart.Position - inst.PrimaryPart.Position)
+		local dist = (actualTarget.PrimaryPart.Position - inst.PrimaryPart.Position)
 		local raycast = game.Workspace:Shapecast(
 			inst.PrimaryPart,
 			dist,
 			rayParams
 		)
-		local lineOfSight = enemyInfo[class].Stats.Wallhack or not raycast or raycast.Instance.Parent == info.Target
+		local lineOfSight = enemyInfo[class].Stats.Wallhack or not raycast or raycast.Instance.Parent == actualTarget
 
 		if not lineOfSight then
 			return
@@ -233,13 +237,13 @@ function genSequence(inst, info)
 
 		for i = 1, (enemyInfo[class].Attacks.Basic.Hits or 1) do
 			-- Check for line of sight
-			dist = (info.Target.PrimaryPart.Position - inst.PrimaryPart.Position)
+			dist = (actualTarget.PrimaryPart.Position - inst.PrimaryPart.Position)
 			raycast = game.Workspace:Shapecast(
 				inst.PrimaryPart,
 				dist,
 				rayParams
 			)
-			lineOfSight = enemyInfo[class].Stats.Wallhack or not raycast or raycast.Instance.Parent == info.Target
+			lineOfSight = enemyInfo[class].Stats.Wallhack or not raycast or raycast.Instance.Parent == actualTarget
 			local parryable = (enemyInfo[class].Attacks.Basic.Stats.Parryable == nil or enemyInfo[class].Attacks.Basic.Stats.Parryable[i] ~= false)
 			if lineOfSight then
 				-- Basic attack.
@@ -248,17 +252,17 @@ function genSequence(inst, info)
 					inst.CharacterHandler.EffectsManager.Inflict:Fire("Dodge", 1, fTime(inst, "Basic", "Startup", i))
 				end
 				attackWarn(
-					inst.Head, info.Target,
+					inst.Head, actualTarget,
 					parryable and "Blue" or "Red",
 					fTime(inst, "Basic", "Startup", i)
 				)
 
 				-- Find lock on position
-				local targetPos = info.Target.PrimaryPart.Position -- Failsafe
+				local targetPos = actualTarget.PrimaryPart.Position -- Failsafe
 				task.spawn(function()
 					targetPos = predictivePos(
 						inst,
-						info.Target,
+						actualTarget,
 						fTime(inst, "Basic", "Startup", i), -- Time until lockin
 						enemyInfo[class].Stats.ReactionTime,
 						0.2, -- Time to move to target
