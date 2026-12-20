@@ -70,7 +70,7 @@ function ScaleApply()
 	end
 	for _,v in cService:GetTagged("GuiScaleProperty") do
 		if v:IsA("UIScale") then
-			v.Scale = Delta * 0.525 * mult
+			v.Scale = Delta * 0.4 * mult
 		end
 	end
 end

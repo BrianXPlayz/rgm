@@ -58,6 +58,8 @@ function onUpdate(p)
 	local actualOrder = Ranks[math.floor(lr)]
 	if actualOrder then
 		license.Rank.Text = actualOrder.Symbol
+	else
+		license.Rank.Text = "-"
 	end
 end
 DataEvent.Event:Connect(onUpdate)

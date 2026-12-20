@@ -227,6 +227,8 @@ function split(thisInfo)
 	popups.SplitTime.Position = UDim2.fromScale(1.05, 0.5)
 	popups.SplitTime.Visible = true
 	
+	frame.Sounds[thisInfo.Type]:Play()
+	
 	tempTweens[1]:Play()
 	tweens.Split.In:Play()
 	task.wait(2)
@@ -416,6 +418,9 @@ function update(theInfo, reliable)
 		return
 	end
 	
+	if theInfo.Section and theInfo.Section > runStats.Section then
+		frame.Sounds.LevelUp:Play()
+	end
 	preservedUpdate(theInfo, runStats)
 	
 	-- Update section times
@@ -607,6 +612,7 @@ function playSound(sound, parent, opts)
 	end)
 end
 
+local lastSoundCue = 0
 function trackObstacle(inst, key)
 	if inst.ClassName ~= "Model" then
 		return -- Not an obstacle
@@ -714,6 +720,14 @@ function trackObstacle(inst, key)
 			for i, v in ipairs(wPart.Squares:GetChildren()) do
 				if v:IsA("ImageLabel") and images[pPart:GetAttribute("Tool")] then
 					v.Image = images[pPart:GetAttribute("Tool")]
+				end
+			end
+			
+			-- Play cue
+			if state ~= "Idle" and state ~= nil then
+				if os.clock() - lastSoundCue >= 0.05 then
+					playSound(frame.Sounds.NextPiece:FindFirstChild(pPart:GetAttribute("Tool")) or frame.Sounds.NextPiece.Hammer, pPart)
+					lastSoundCue = os.clock()
 				end
 			end
 		end
@@ -874,7 +888,6 @@ function tickUpdate(dt)
 	frame.Vignettes.Integrity.ImageTransparency = math.clamp(runStats.Integrity/50 - 0.1, 0, 1)
 	
 	-- Tracking obstacles
-	
 	for inst, _ in pairs(trackedOs) do
 		local tPercent = -1 -- Default to no change
 		local state = inst.PrimaryPart:GetAttribute("State")
