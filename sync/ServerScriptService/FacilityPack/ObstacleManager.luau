@@ -216,8 +216,17 @@ const classes = {
 		
 	},
 	FuelLabs = {
+		-- THE MACHINE breaks. Power is DRASTICALLY reduced.
 		Capstone = true,
+		
+		Tool = "Hammer",
+		WarnTime = 1,
+		ActiveTime = 12.5,
 
+		DamageRate = true,
+		Damage = 5,
+		ActiveDrain = 0.5,
+		DamagingDrain = 1,
 	},
 	MiningOps = {
 		Capstone = true,
@@ -554,9 +563,13 @@ function module.Initiate(facility)
 				local pool = obstacles[chains[plr]]:GetChildren()
 				for i, v in pairs(pool) do
 					if not v:IsA("Model") then continue end
+					if v.PrimaryPart:GetAttribute("State") ~= "Idle" then continue end
 					
-					retState.ToggleObstacle(v, true, plr)
-					remaining += 1
+					if retState.ToggleObstacle(v, true) then
+						remaining += 1
+					else
+						continue
+					end
 					
 					local waitOnComp
 					waitOnComp = v.PrimaryPart:GetAttributeChangedSignal("State"):Connect(function()
