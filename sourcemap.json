@@ -127431,6 +127431,358 @@
               ]
             },
             {
+              "name": "FuelLabs",
+              "className": "Folder",
+              "guid": "1973705",
+              "children": [
+                {
+                  "name": "TheMachine",
+                  "className": "Model",
+                  "guid": "17387",
+                  "children": [
+                    {
+                      "name": "Arch",
+                      "className": "Model",
+                      "guid": "17388",
+                      "children": [
+                        {
+                          "name": "Ceiling",
+                          "className": "Part",
+                          "guid": "31935"
+                        },
+                        {
+                          "name": "Ceiling",
+                          "className": "Part",
+                          "guid": "31936"
+                        },
+                        {
+                          "name": "Light",
+                          "className": "Part",
+                          "guid": "1989854"
+                        },
+                        {
+                          "name": "LightBG",
+                          "className": "Part",
+                          "guid": "1988916"
+                        },
+                        {
+                          "name": "Stripe",
+                          "className": "Part",
+                          "guid": "31952"
+                        },
+                        {
+                          "name": "Stripes",
+                          "className": "Model",
+                          "guid": "17389",
+                          "children": [
+                            {
+                              "name": "Stripe",
+                              "className": "Part",
+                              "guid": "31941"
+                            },
+                            {
+                              "name": "Stripe",
+                              "className": "Part",
+                              "guid": "31942"
+                            },
+                            {
+                              "name": "Stripe",
+                              "className": "Part",
+                              "guid": "31943"
+                            },
+                            {
+                              "name": "Stripe",
+                              "className": "Part",
+                              "guid": "31944"
+                            },
+                            {
+                              "name": "Stripe",
+                              "className": "Part",
+                              "guid": "31945"
+                            },
+                            {
+                              "name": "Stripe",
+                              "className": "Part",
+                              "guid": "31946"
+                            },
+                            {
+                              "name": "Stripe",
+                              "className": "Part",
+                              "guid": "31947"
+                            },
+                            {
+                              "name": "Stripe",
+                              "className": "Part",
+                              "guid": "31948"
+                            },
+                            {
+                              "name": "Stripe",
+                              "className": "Part",
+                              "guid": "31949"
+                            },
+                            {
+                              "name": "Stripe",
+                              "className": "Part",
+                              "guid": "31950"
+                            },
+                            {
+                              "name": "Stripe",
+                              "className": "Part",
+                              "guid": "31951"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "Wall",
+                          "className": "Part",
+                          "guid": "31938"
+                        },
+                        {
+                          "name": "Wall",
+                          "className": "Part",
+                          "guid": "31939"
+                        },
+                        {
+                          "name": "Wedge",
+                          "className": "Part",
+                          "guid": "31937"
+                        },
+                        {
+                          "name": "Wedge",
+                          "className": "Part",
+                          "guid": "31940"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Axle",
+                      "className": "Part",
+                      "guid": "31928"
+                    },
+                    {
+                      "name": "ClearPart",
+                      "className": "Part",
+                      "guid": "1981111",
+                      "children": [
+                        {
+                          "name": "Prompt",
+                          "className": "ProximityPrompt",
+                          "guid": "1981112"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Debounce",
+                      "className": "BoolValue",
+                      "guid": "1986895"
+                    },
+                    {
+                      "name": "Enabled",
+                      "className": "BoolValue",
+                      "guid": "1986894"
+                    },
+                    {
+                      "name": "Handler",
+                      "className": "Script",
+                      "guid": "1987410",
+                      "filePaths": [
+                        "sync/Workspace/Obstacles/FuelLabs/TheMachine/Handler.server.luau"
+                      ]
+                    },
+                    {
+                      "name": "HazardType",
+                      "className": "StringValue",
+                      "guid": "1986896"
+                    },
+                    {
+                      "name": "Roller",
+                      "className": "UnionOperation",
+                      "guid": "36816",
+                      "children": [
+                        {
+                          "name": "Attachment",
+                          "className": "Attachment",
+                          "guid": "12701"
+                        },
+                        {
+                          "name": "Attachment",
+                          "className": "Attachment",
+                          "guid": "12702"
+                        },
+                        {
+                          "name": "Beam",
+                          "className": "Beam",
+                          "guid": "13258"
+                        },
+                        {
+                          "name": "Damaging",
+                          "className": "Sound",
+                          "guid": "1991268"
+                        },
+                        {
+                          "name": "Idle",
+                          "className": "Sound",
+                          "guid": "1977491"
+                        },
+                        {
+                          "name": "Stopped",
+                          "className": "Sound",
+                          "guid": "1985091"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Screen",
+                      "className": "Part",
+                      "guid": "31934",
+                      "children": [
+                        {
+                          "name": "SurfaceGui",
+                          "className": "SurfaceGui",
+                          "guid": "35328",
+                          "children": [
+                            {
+                              "name": "Running",
+                              "className": "Frame",
+                              "guid": "14842",
+                              "children": [
+                                {
+                                  "name": "Capacity",
+                                  "className": "Frame",
+                                  "guid": "14843",
+                                  "children": [
+                                    {
+                                      "name": "Heading",
+                                      "className": "TextLabel",
+                                      "guid": "36054"
+                                    },
+                                    {
+                                      "name": "Heading",
+                                      "className": "TextLabel",
+                                      "guid": "36055"
+                                    },
+                                    {
+                                      "name": "Progress",
+                                      "className": "Frame",
+                                      "guid": "14844"
+                                    },
+                                    {
+                                      "name": "UIStroke",
+                                      "className": "UIStroke",
+                                      "guid": "36694"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "name": "Heading",
+                                  "className": "TextLabel",
+                                  "guid": "36052"
+                                },
+                                {
+                                  "name": "Subheading",
+                                  "className": "TextLabel",
+                                  "guid": "36053"
+                                },
+                                {
+                                  "name": "UIGradient",
+                                  "className": "UIGradient",
+                                  "guid": "1985594"
+                                },
+                                {
+                                  "name": "UIGradient",
+                                  "className": "UIGradient",
+                                  "guid": "36455"
+                                },
+                                {
+                                  "name": "UIPadding",
+                                  "className": "UIPadding",
+                                  "guid": "36597"
+                                }
+                              ]
+                            },
+                            {
+                              "name": "Stopped",
+                              "className": "Frame",
+                              "guid": "1985585",
+                              "children": [
+                                {
+                                  "name": "Capacity",
+                                  "className": "Frame",
+                                  "guid": "1985588"
+                                },
+                                {
+                                  "name": "Heading",
+                                  "className": "TextLabel",
+                                  "guid": "1985586"
+                                },
+                                {
+                                  "name": "Subheading",
+                                  "className": "TextLabel",
+                                  "guid": "1985587"
+                                },
+                                {
+                                  "name": "UIPadding",
+                                  "className": "UIPadding",
+                                  "guid": "1985593"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Sub",
+                      "className": "Part",
+                      "guid": "31926"
+                    },
+                    {
+                      "name": "Sub",
+                      "className": "Part",
+                      "guid": "31927"
+                    },
+                    {
+                      "name": "Wall",
+                      "className": "Part",
+                      "guid": "31929"
+                    },
+                    {
+                      "name": "Wall",
+                      "className": "Part",
+                      "guid": "31930"
+                    },
+                    {
+                      "name": "Wall",
+                      "className": "Part",
+                      "guid": "31933"
+                    },
+                    {
+                      "name": "WallBorder",
+                      "className": "Part",
+                      "guid": "31931"
+                    },
+                    {
+                      "name": "WallBorder",
+                      "className": "Part",
+                      "guid": "31932"
+                    },
+                    {
+                      "name": "WarnPart",
+                      "className": "Part",
+                      "guid": "1978472",
+                      "children": [
+                        {
+                          "name": "Prompt",
+                          "className": "ProximityPrompt",
+                          "guid": "1979803"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "name": "MainToEng",
               "className": "Folder",
               "guid": "14104",
@@ -132964,14 +133316,7 @@
         {
           "name": "SpawnLocation",
           "className": "SpawnLocation",
-          "guid": "34512",
-          "children": [
-            {
-              "name": "Decal",
-              "className": "Decal",
-              "guid": "13822"
-            }
-          ]
+          "guid": "34512"
         },
         {
           "name": "StatusScreens",
@@ -134026,247 +134371,6 @@
           "name": "Terrain",
           "className": "Terrain",
           "guid": "35728"
-        },
-        {
-          "name": "TheMachine",
-          "className": "Model",
-          "guid": "17387",
-          "children": [
-            {
-              "name": "Arch",
-              "className": "Model",
-              "guid": "17388",
-              "children": [
-                {
-                  "name": "Ceiling",
-                  "className": "Part",
-                  "guid": "31935"
-                },
-                {
-                  "name": "Ceiling",
-                  "className": "Part",
-                  "guid": "31936"
-                },
-                {
-                  "name": "Stripe",
-                  "className": "Part",
-                  "guid": "31952"
-                },
-                {
-                  "name": "Stripes",
-                  "className": "Model",
-                  "guid": "17389",
-                  "children": [
-                    {
-                      "name": "Stripe",
-                      "className": "Part",
-                      "guid": "31941"
-                    },
-                    {
-                      "name": "Stripe",
-                      "className": "Part",
-                      "guid": "31942"
-                    },
-                    {
-                      "name": "Stripe",
-                      "className": "Part",
-                      "guid": "31943"
-                    },
-                    {
-                      "name": "Stripe",
-                      "className": "Part",
-                      "guid": "31944"
-                    },
-                    {
-                      "name": "Stripe",
-                      "className": "Part",
-                      "guid": "31945"
-                    },
-                    {
-                      "name": "Stripe",
-                      "className": "Part",
-                      "guid": "31946"
-                    },
-                    {
-                      "name": "Stripe",
-                      "className": "Part",
-                      "guid": "31947"
-                    },
-                    {
-                      "name": "Stripe",
-                      "className": "Part",
-                      "guid": "31948"
-                    },
-                    {
-                      "name": "Stripe",
-                      "className": "Part",
-                      "guid": "31949"
-                    },
-                    {
-                      "name": "Stripe",
-                      "className": "Part",
-                      "guid": "31950"
-                    },
-                    {
-                      "name": "Stripe",
-                      "className": "Part",
-                      "guid": "31951"
-                    }
-                  ]
-                },
-                {
-                  "name": "Wall",
-                  "className": "Part",
-                  "guid": "31938"
-                },
-                {
-                  "name": "Wall",
-                  "className": "Part",
-                  "guid": "31939"
-                },
-                {
-                  "name": "Wedge",
-                  "className": "Part",
-                  "guid": "31937"
-                },
-                {
-                  "name": "Wedge",
-                  "className": "Part",
-                  "guid": "31940"
-                }
-              ]
-            },
-            {
-              "name": "Axle",
-              "className": "Part",
-              "guid": "31928"
-            },
-            {
-              "name": "Roller",
-              "className": "UnionOperation",
-              "guid": "36816",
-              "children": [
-                {
-                  "name": "Attachment",
-                  "className": "Attachment",
-                  "guid": "12701"
-                },
-                {
-                  "name": "Attachment",
-                  "className": "Attachment",
-                  "guid": "12702"
-                },
-                {
-                  "name": "Beam",
-                  "className": "Beam",
-                  "guid": "13258"
-                }
-              ]
-            },
-            {
-              "name": "Screen",
-              "className": "Part",
-              "guid": "31934",
-              "children": [
-                {
-                  "name": "SurfaceGui",
-                  "className": "SurfaceGui",
-                  "guid": "35328",
-                  "children": [
-                    {
-                      "name": "Content",
-                      "className": "Frame",
-                      "guid": "14842",
-                      "children": [
-                        {
-                          "name": "Capacity",
-                          "className": "Frame",
-                          "guid": "14843",
-                          "children": [
-                            {
-                              "name": "Heading",
-                              "className": "TextLabel",
-                              "guid": "36054"
-                            },
-                            {
-                              "name": "Heading",
-                              "className": "TextLabel",
-                              "guid": "36055"
-                            },
-                            {
-                              "name": "Progress",
-                              "className": "Frame",
-                              "guid": "14844"
-                            },
-                            {
-                              "name": "UIStroke",
-                              "className": "UIStroke",
-                              "guid": "36694"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "Heading",
-                          "className": "TextLabel",
-                          "guid": "36052"
-                        },
-                        {
-                          "name": "Subheading",
-                          "className": "TextLabel",
-                          "guid": "36053"
-                        },
-                        {
-                          "name": "UIGradient",
-                          "className": "UIGradient",
-                          "guid": "36455"
-                        },
-                        {
-                          "name": "UIPadding",
-                          "className": "UIPadding",
-                          "guid": "36597"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "name": "Sub",
-              "className": "Part",
-              "guid": "31926"
-            },
-            {
-              "name": "Sub",
-              "className": "Part",
-              "guid": "31927"
-            },
-            {
-              "name": "Wall",
-              "className": "Part",
-              "guid": "31929"
-            },
-            {
-              "name": "Wall",
-              "className": "Part",
-              "guid": "31930"
-            },
-            {
-              "name": "Wall",
-              "className": "Part",
-              "guid": "31933"
-            },
-            {
-              "name": "WallBorder",
-              "className": "Part",
-              "guid": "31931"
-            },
-            {
-              "name": "WallBorder",
-              "className": "Part",
-              "guid": "31932"
-            }
-          ]
         },
         {
           "name": "Union",

@@ -100,7 +100,6 @@ const matrix = {
 		StorageB = "EdgeQ",
 		Turbine = "EdgeO"
 	},
-	
 }
 const edges = {
 	EdgeA = {"EdgeA"}, -- ReactorControl - MainLobby
@@ -209,6 +208,36 @@ const classes = {
 		DamageRate = false,
 		Damage = 30,
 		ActiveDrain = 0
+	},
+	
+	-- Capstones
+	LiquidTanks = {
+		Capstone = true,
+		
+	},
+	FuelLabs = {
+		Capstone = true,
+
+	},
+	MiningOps = {
+		Capstone = true,
+
+	},
+	Turbine = {
+		Capstone = true,
+
+	},
+	Server = {
+		Capstone = true,
+
+	},
+	ReacOpsHQ = {
+		Capstone = true,
+
+	},
+	Cafeteria = {
+		Capstone = true,
+
 	},
 }
 
@@ -516,6 +545,35 @@ function module.Initiate(facility)
 			else
 				plr.ChainFrom.Value = ""
 				plr.ChainTo.Value = ""
+				return
+			end
+			
+			-- If applicable, a capstone.
+			if classes[chains[plr]] and obstacles:FindFirstChild(chains[plr]) then
+				remaining = 0
+				local pool = obstacles[chains[plr]]:GetChildren()
+				for i, v in pairs(pool) do
+					if not v:IsA("Model") then continue end
+					
+					retState.ToggleObstacle(v, true, plr)
+					remaining += 1
+					
+					local waitOnComp
+					waitOnComp = v.PrimaryPart:GetAttributeChangedSignal("State"):Connect(function()
+						if v.PrimaryPart:GetAttribute("State") == "Idle" then
+							remaining -= 1
+							if table.find(connections, waitOnComp) then
+								table.remove(connections, table.find(connections, waitOnComp)) -- Remove connection
+							end
+							waitOnComp:Disconnect()
+						end
+					end)
+					table.insert(connections, waitOnComp)
+				end
+				repeat
+					task.wait()
+				until remaining == 0 or cancelRequests[plr]
+				retState.ToggleMultiple(pool, false)
 			end
 		end)
 		
