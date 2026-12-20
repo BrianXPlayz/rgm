@@ -204,10 +204,13 @@ function genSequence(inst, info)
 	
 	-- Aggressively home in on the target. When in range, do an attack.
 	local actualTarget = info.Target
-	if inst:FindFirstChild("Override") and inst.Override.ClassName == "ObjectValue" then
-		actualTarget = inst.Override.Value
-	end
 	local dist = (inst.PrimaryPart.Position - info.Target.PrimaryPart.Position).Magnitude
+	if inst:FindFirstChild("Override") and inst.Override.ClassName == "ObjectValue" then
+		if (inst.PrimaryPart.Position - actualTarget.PrimaryPart.Position).Magnitude < dist + 25 then
+			actualTarget = inst.Override.Value
+			dist = (inst.PrimaryPart.Position - actualTarget.PrimaryPart.Position).Magnitude
+		end
+	end
 	if dist > enemyInfo[class].Stats.HomingRange then
 		info.Path = nil
 		info.LastPos = nil
@@ -401,6 +404,11 @@ local enemySteps = {
 					end
 				end
 			end
+		end
+		
+		if info.SapTarget == nil then
+			genSequence(inst, info)
+			return
 		end
 		
 		pathFind(inst, info, info.SapTarget.Position)

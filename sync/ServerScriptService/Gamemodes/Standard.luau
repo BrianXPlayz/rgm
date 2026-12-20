@@ -91,8 +91,8 @@ function module.Initiate(tracker)
 		local mainPanel = facility:WaitForChild("Controls"):WaitForChild("MainPanel")
 		mainPanel:WaitForChild("CharacterHandler"):WaitForChild("StateManager"):WaitForChild("SetLastIdle"):Fire("Ultimate")
 		mainPanel.CharacterHandler.StateManager.SetState:Fire("Ultimate")
-		mainPanel.Health.Value = 400
-		mainPanel.MaxHealth.Value = 400
+		mainPanel.Health.Value = 800
+		mainPanel.MaxHealth.Value = 800
 		mainPanel.Highlight.Enabled = false
 		
 		-- Obstacle chaining
@@ -117,28 +117,33 @@ function module.Initiate(tracker)
 		table.insert(connections, mainPanel.CharacterHandler.DeathManager.Died.Event:Once(function()
 			tracker:Damage(math.huge, true)
 		end))
+		mainPanel.Health.Value = 400
+		mainPanel.MaxHealth.Value = 400
+		
 		local lastSpawn = 0
 		while tracker.Running do
-			if os.clock() - lastSpawn >= 2 then
-				-- Spawn 2 enemies
-				local e1 = handler.EnemyManager.Spawn(facility.Obstacles.EdgeA.Spawn1, plr)
-				local e3 = handler.EnemyManager.Spawn(facility.Obstacles.EdgeA.Spawn3, plr)
-				for i, v in ipairs({e1, e3}) do
+			if os.clock() - lastSpawn >= 5 then
+				-- Spawn 4 enemies
+				print("New group")
+				for i, v in ipairs(facility.Obstacles.ReactorControl:GetChildren()) do
+					local enemy = handler.EnemyManager.Spawn(v, plr)
 					local over = Instance.new("ObjectValue")
 					over.Name = "Override"
 					over.Value = mainPanel
-					over.Parent = v
+					over.Parent = enemy
 				end
 				
 				lastSpawn = os.clock()
 			end
 			mainPanel.Highlight.FillColor = Color3.new(
-				math.max(0, 1 - mainPanel.Health.Value/mainPanel.MaxHealth.Value * 2),
-				math.max(0, mainPanel.Health.Value/mainPanel.MaxHealth.Value * 2 - 1),
+				math.clamp(2 * (1 - mainPanel.Health.Value/mainPanel.MaxHealth.Value), 0, 1),
+				math.clamp(mainPanel.Health.Value/mainPanel.MaxHealth.Value * 2, 0, 1),
 				0
 			)
 			tracker.Integrity = mainPanel.Health.Value/mainPanel.MaxHealth.Value * 100
-			task.wait()
+			
+			local dt = task.wait()
+			mainPanel.Health.Value = math.min(mainPanel.Health.Value + (dt * 30), mainPanel.MaxHealth.Value)
 		end
 		mainPanel.Highlight.Enabled = false
 	end
@@ -331,7 +336,7 @@ function module.Initiate(tracker)
 		
 		facility.StatusScreens.MainScreen.SurfaceGui.Popups.Success.Visible = (tracker.Alive)
 		facility.StatusScreens.MainScreen.SurfaceGui.Popups.Fail.Visible = (not tracker.Alive)
-		
+		facility.Controls.MainPanel.Highlight.Enabled = false
 		facilityPack.Reset(facility, plr)
 	end
 	local returnSequence = {

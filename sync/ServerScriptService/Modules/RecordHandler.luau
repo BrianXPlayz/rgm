@@ -67,6 +67,13 @@ function module.SubmitScore(plr, info, old)
 	if info.Gamemode == nil then
 		return
 	end
+	if info.Ranked == false then
+		return { -- fake result
+			Success = true,
+			WorldRank = false,
+			PersonalRank = false,
+		}
+	end
 	
 	-- Prevent data loss
 	info.Player = plr.UserId -- For datastore purposes

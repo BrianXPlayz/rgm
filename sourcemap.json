@@ -129737,6 +129737,33 @@
               ]
             },
             {
+              "name": "ReactorControl",
+              "className": "Folder",
+              "guid": "6983960",
+              "children": [
+                {
+                  "name": "Spawn1",
+                  "className": "Part",
+                  "guid": "6984206"
+                },
+                {
+                  "name": "Spawn2",
+                  "className": "Part",
+                  "guid": "6985061"
+                },
+                {
+                  "name": "Spawn3",
+                  "className": "Part",
+                  "guid": "6985988"
+                },
+                {
+                  "name": "Spawn4",
+                  "className": "Part",
+                  "guid": "6986670"
+                }
+              ]
+            },
+            {
               "name": "StoToETS",
               "className": "Folder",
               "guid": "14475",

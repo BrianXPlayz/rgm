@@ -311,8 +311,8 @@ local gamemodes = {
 				SectionType = "Rush",
 				-- When LIMIT is present, survival = true means limit = time until success
 				-- When survival = false, is time limit until failure
-				PowerGen = 0.025, -- By default, w/o extra from you
-				RPMultiplier = 1.1,
+				PowerGen = 0.01, -- By default, w/o extra from you
+				RPMultiplier = 1.5,
 				
 				Bonus = 0.8,
 			},
