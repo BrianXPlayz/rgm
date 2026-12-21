@@ -214,14 +214,22 @@ const classes = {
 	LiquidTanks = {
 		Capstone = true,
 		
+		Tool = "Drill",
+		WarnTime = 0,
+		ActiveTime = 7.5,
+
+		DamageRate = true,
+		Damage = 7.5,
+		ActiveDrain = 0.25,
+		DamagingDrain = 0.5,
 	},
 	FuelLabs = {
 		-- THE MACHINE breaks. Power is DRASTICALLY reduced.
 		Capstone = true,
 		
 		Tool = "Hammer",
-		WarnTime = 1,
-		ActiveTime = 12.5,
+		WarnTime = 0,
+		ActiveTime = 5,
 
 		DamageRate = true,
 		Damage = 5,
@@ -563,7 +571,7 @@ function module.Initiate(facility)
 				local pool = obstacles[chains[plr]]:GetChildren()
 				for i, v in pairs(pool) do
 					if not v:IsA("Model") then continue end
-					if v.PrimaryPart:GetAttribute("State") ~= "Idle" then continue end
+					if v.PrimaryPart:GetAttribute("State") and v.PrimaryPart:GetAttribute("State") ~= "Idle" then continue end
 					
 					if retState.ToggleObstacle(v, true) then
 						remaining += 1
