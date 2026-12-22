@@ -10,55 +10,8 @@ const util = require(rStorage.Modules.Utility)
 local trackers = Scorer:GetLink()
 local sequences = {} -- [plr] = copy
 
-const baseValues = {
-	PipeLeak = {
-		Power = 0.025,
-		RP = 0.025,
-		Heal = 1,
-	},
-	Vent = {
-		Power = 0.015,
-		RP = 0.015,
-		Heal = 0.5,
-	},
-	CeilingPlank = {
-		Power = 0.035,
-		RP = 0.035,
-		Heal = 2.5,
-	},
-	Terminal = {
-		Power = 0.035,
-		RP = 0.035,
-		Heal = 2.5,
-	},
-}
-const enemyValues = {
-	Generic = {
-		Power = 0.005,
-		RP = 0.01,
-		Heal = 0.5
-	},
-	Rusher = {
-		Power = 0.01,
-		RP = 0.02,
-		Heal = 1
-	},
-	Tank = {
-		Power = 0.02,
-		RP = 0.04,
-		Heal = 2
-	},
-	Sniper = {
-		Power = 0.015,
-		RP = 0.025,
-		Heal = 2
-	},
-	Sapper = {
-		Power = 0.025,
-		RP = 0.05,
-		Heal = 5
-	},
-}
+const baseValues = util.BaseValues
+const enemyValues = util.EnemyValues
 
 function module.Initiate(tracker)
 	local plr = tracker.Player
@@ -194,6 +147,9 @@ function module.Initiate(tracker)
 		-- PLACEHOLDER CODE
 		local class = (inst.PrimaryPart and inst.PrimaryPart:GetAttribute("Class")) or "PipeLeak"
 		local values = baseValues[class] or baseValues.PipeLeak
+		if inst:FindFirstChild("HazardType") and inst.HazardType.Value == "Special" then
+			values = baseValues.Capstone
+		end
 		tracker:Increment(values.RP)
 		tracker:AddPower(values.Power)
 		tracker:Damage(values.Heal * -1, true)

@@ -10,55 +10,8 @@ const util = require(rStorage.Modules.Utility)
 local trackers = Scorer:GetLink()
 local sequences = {} -- [plr] = copy
 
-const baseValues = {
-	PipeLeak = {
-		Power = 0.04,
-		RP = 0.025,
-		Heal = 1,
-	},
-	Vent = {
-		Power = 0.02,
-		RP = 0.015,
-		Heal = 0.5,
-	},
-	CeilingPlank = {
-		Power = 0.08,
-		RP = 0.035,
-		Heal = 2.5,
-	},
-	Terminal = {
-		Power = 0.08,
-		RP = 0.035,
-		Heal = 2.5,
-	},
-}
-const enemyValues = {
-	Generic = {
-		Power = 0.02,
-		RP = 0.01,
-		Heal = 0.5
-	},
-	Rusher = {
-		Power = 0.03,
-		RP = 0.02,
-		Heal = 1
-	},
-	Tank = {
-		Power = 0.04,
-		RP = 0.04,
-		Heal = 2
-	},
-	Sniper = {
-		Power = 0.03,
-		RP = 0.025,
-		Heal = 2
-	},
-	Sapper = {
-		Power = 0.075,
-		RP = 0.05,
-		Heal = 5
-	},
-}
+const baseValues = util.BaseValues
+const enemyValues = util.EnemyValues
 
 function module.Initiate(tracker)
 	local plr = tracker.Player
@@ -88,13 +41,6 @@ function module.Initiate(tracker)
 	local terminate = false
 	local lastSec = 1
 	local mainSequence = function()	
-		local mainPanel = facility:WaitForChild("Controls"):WaitForChild("MainPanel")
-		mainPanel:WaitForChild("CharacterHandler"):WaitForChild("StateManager"):WaitForChild("SetLastIdle"):Fire("Ultimate")
-		mainPanel.CharacterHandler.StateManager.SetState:Fire("Ultimate")
-		mainPanel.Health.Value = 800
-		mainPanel.MaxHealth.Value = 800
-		mainPanel.Highlight.Enabled = false
-		
 		-- Obstacle chaining
 		task.spawn(function()
 			while not terminate do
@@ -105,47 +51,6 @@ function module.Initiate(tracker)
 				task.wait()
 			end
 		end)
-		
-		repeat
-			task.wait()
-		until tracker.Section == 12
-		
-		-- Panel defense time!
-		mainPanel.Highlight.Enabled = true
-		mainPanel:WaitForChild("CharacterHandler"):WaitForChild("StateManager"):WaitForChild("SetLastIdle"):Fire("Idle")
-		mainPanel.CharacterHandler.StateManager.SetState:Fire("Idle")
-		table.insert(connections, mainPanel.CharacterHandler.DeathManager.Died.Event:Once(function()
-			tracker:Damage(math.huge, true)
-		end))
-		mainPanel.Health.Value = 400
-		mainPanel.MaxHealth.Value = 400
-		
-		local lastSpawn = 0
-		while tracker.Running do
-			if os.clock() - lastSpawn >= 5 then
-				-- Spawn 4 enemies
-				print("New group")
-				for i, v in ipairs(facility.Obstacles.ReactorControl:GetChildren()) do
-					local enemy = handler.EnemyManager.Spawn(v, plr)
-					local over = Instance.new("ObjectValue")
-					over.Name = "Override"
-					over.Value = mainPanel
-					over.Parent = enemy
-				end
-				
-				lastSpawn = os.clock()
-			end
-			mainPanel.Highlight.FillColor = Color3.new(
-				math.clamp(2 * (1 - mainPanel.Health.Value/mainPanel.MaxHealth.Value), 0, 1),
-				math.clamp(mainPanel.Health.Value/mainPanel.MaxHealth.Value * 2, 0, 1),
-				0
-			)
-			tracker.Integrity = mainPanel.Health.Value/mainPanel.MaxHealth.Value * 100
-			
-			local dt = task.wait()
-			mainPanel.Health.Value = math.min(mainPanel.Health.Value + (dt * 30), mainPanel.MaxHealth.Value)
-		end
-		mainPanel.Highlight.Enabled = false
 	end
 	local start = function()
 		-- Starting sequence
@@ -258,6 +163,9 @@ function module.Initiate(tracker)
 		-- PLACEHOLDER CODE
 		local class = (inst.PrimaryPart and inst.PrimaryPart:GetAttribute("Class")) or "PipeLeak"
 		local values = baseValues[class] or baseValues.PipeLeak
+		if inst:FindFirstChild("HazardType") and inst.HazardType.Value == "Special" then
+			values = baseValues.Capstone
+		end
 		tracker:Increment(values.RP)
 		tracker:AddPower(values.Power)
 		tracker:Damage(values.Heal * -1, true)
@@ -302,15 +210,6 @@ function module.Initiate(tracker)
 			task.wait(2)
 			tracker:Resume()
 			-- it begins.
-		elseif tracker.Section == 12 then
-			if plr.Character then
-				plr.Character:PivotTo(facility.SpawnLocation.CFrame * CFrame.new(0, 3.5, 0))
-			end
-			
-			-- DEFEND THE SHUTDOWN PANEL
-			handler.ObstacleManager.CancelChain(plr)
-			handler.EnemyManager.Reset()
-			terminate = true
 		end
 	end
 	

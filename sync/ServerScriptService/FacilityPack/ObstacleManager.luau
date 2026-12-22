@@ -131,6 +131,9 @@ const edges = {
 	EdgeZ = {"EdgeZ"}, -- StorageA - MiningOps
 	EdgeAA = {"StoToETS", "ETS", "TurbToETS"},
 }
+const roomWeights = {
+	
+}
 
 const classes = {
 	-- [ClassName] = {Warning, Active}
@@ -415,63 +418,68 @@ function module.Initiate(facility)
 				for key, val in pairs(current) do -- O(n) sadly
 					table.insert(possibilities, key)
 				end
-				-- For if every edge was used up before
-				local dupePoss = table.clone(possibilities)
 
-				local index = nil
-				local duplicates = {} -- Possibilities that were used up previously
-				for j = 1, #possibilities do -- Select a random segment
-					index = math.random(1, #possibilities) -- Number
+				local blockedByOnlyLast = {} -- Edges you only visited from 2 chains ago.
+				local finalSet = {} -- Possible destinations to go to
+				for j = 1, #possibilities do -- Check for open segments
 					-- Current[possibilities[index]] is an EDGE
-					local findPos = table.find(usedUp, current[possibilities[index]])
-					local lastFindPos = table.find(lastUsedUp[plr], current[possibilities[index]])
-					if findPos == nil and lastFindPos == nil then
-						table.insert(usedUp, current[possibilities[index]])	
-						break
-					else
-						table.insert(duplicates,
-							{
-								HomeTable = findPos ~= nil and usedUp or lastUsedUp[plr],
-								Position = findPos or lastFindPos,
-								Value = possibilities[index]
-							}
-						)
+					-- possibilities[index] is a ROOM
+					-- Remember, key = ROOM, val = EDGE that gets you there (in edges)
+					
+					local clear = true -- Is this edge clear?
+					local lastOnly = true
+					for _, subSegment in ipairs(edges[current[possibilities[j]]]) do
+						-- Search every subsegment.
+						local findPos = table.find(usedUp, subSegment)
+						local lastFindPos = table.find(lastUsedUp[plr], subSegment)
+						if findPos == nil and lastFindPos == nil then
+							continue
+						else
+							clear = false
+							if lastOnly and lastFindPos == nil then
+								lastOnly = false -- This edge was one you just came from
+							end
+						end
 					end
-					if #possibilities == 1 then
-						index = nil
-						break
-					end -- Fallback
-					table.remove(possibilities, index)
+					if clear == true then -- This edge is clear, always prefer it
+						table.insert(finalSet, possibilities[j])
+					elseif lastOnly then -- Every part of this edge was only visited two chains back or earlier.
+						table.insert(blockedByOnlyLast, possibilities[j])
+					end
 				end
 				
-				-- Fallback: if every edge was used up, take the one that was used up least recently
-				if index == nil and #duplicates > 0 then
-					-- Sort by UsedUp position
-					table.sort(duplicates, function(a, b)
-						-- Better to repeat something from last chain than this chain
-						if a.HomeTable ~= b.HomeTable then
-							return (a.HomeTable == lastUsedUp[plr] and b.HomeTable == usedUp)
-						end
-						
-						-- If they're from the same table...
-						return a.Position < b.Position
-					end)
-					-- Cheese the next few lines of code, which expect a certain shape
-					possibilities = {duplicates[1].Value}
-					index = 1
-					
-					-- Keep stuff in lastUsedUp in order, it'll be added back anyway once this cycle is over
-					-- Otherwise do the same logic as before
-					if duplicates[1].HomeTable == usedUp then
-						table.remove(usedUp, duplicates[1].Position)
+				if #finalSet == 0 then
+					--[[
+					No completely new paths to take.
+					So either every edge is back as a possibility,
+					or only the edges you revisited the longest time ago are.
+					]]
+					if #blockedByOnlyLast > 0 then
+						-- You have edges that are completely separate from the last path you took.
+						finalSet = blockedByOnlyLast
+					else
+						-- Usually just a dead end. Every path you have is one you just took.
+						finalSet = possibilities
 					end
-					
-					table.insert(usedUp, current[duplicates[1].Value])
+				end
+				
+				local sumOfWeights = 0
+				local index = math.random(1, #finalSet) -- Fallback
+				local probabilities = {} -- Stored weights per 
+				
+				--[[
+				Do a weighted pick among the new possibilities.
+				]]
+				for room, path in pairs(finalSet) do -- Sum up, and...
+					sumOfWeights += roomWeights[room] or 1
 				end
 				
 				-- Fallback ensures there IS a target. This is safe.
-				sequence[i] = possibilities[index]
-				triggers[i] = edges[current[possibilities[index]]]
+				sequence[i] = finalSet[index]
+				triggers[i] = edges[current[finalSet[index]]]
+				for _, subSegment in ipairs(edges[current[finalSet[index]]]) do
+					table.insert(usedUp, subSegment)
+				end
 			end
 
 			local total = {}

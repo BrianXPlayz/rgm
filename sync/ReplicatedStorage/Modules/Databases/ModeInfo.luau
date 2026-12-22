@@ -305,17 +305,15 @@ local gamemodes = {
 				PowerGen = 0, -- By default, w/o extra from you
 				
 				Bonus = 1,
-				RPMultiplier = 2,
 			},
 			{
 				Goal = 12.5,
 				SectionType = "Rush",
-				-- When LIMIT is present, survival = true means limit = time until success
-				-- When survival = false, is time limit until failure
-				PowerGen = 0.005, -- By default, w/o extra from you
+				PowerGen = 0.025, -- By default, w/o extra from you
+				LevelStop = false,
 				
 				Bonus = 0.8,
-				RPMultiplier = 0.5,
+				RPMultiplier = 1.5,
 			},
 		},
 		Torikans = {

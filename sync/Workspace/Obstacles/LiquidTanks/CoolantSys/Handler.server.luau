@@ -35,13 +35,13 @@ function update(override)
 	percent = math.clamp(1 - percent, 0, 1)
 	
 	model.Liquid.Size = lSize * vector.create(1, percent, 1)
-	model.Liquid.Position = lOrigin + vector.create(0, lSize.Y * (1 - percent) * 0.5, 0)
+	model.Liquid.Position = lOrigin - vector.create(0, lSize.Y * (1 - percent) * 0.5, 0)
 	
 	model.Screen.SurfaceGui.Content.Level.Text = util.format_int(percent * 100, 2).."%"
 	model.Panel.Screen.SurfaceGui.Content.Level.Bar.Size = UDim2.fromScale(1, percent)
 	
 	model.Screen.SurfaceGui.Content.Level.TextColor3 = (model.PrimaryPart:GetAttribute("State") == "Damaging") and Color3.new(1, 0, 0)
-		or Color3.new(1, 1, 1)
+		or Color3.new(0, 0, 0)
 end
 
 function onChange()

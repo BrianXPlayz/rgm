@@ -1,5 +1,62 @@
 local module = {}
 
+module.BaseValues = {
+	PipeLeak = {
+		Power = 0.04,
+		RP = 0.025,
+		Heal = 1,
+	},
+	Vent = {
+		Power = 0.02,
+		RP = 0.015,
+		Heal = 0.5,
+	},
+	CeilingPlank = {
+		Power = 0.08,
+		RP = 0.035,
+		Heal = 2.5,
+	},
+	Terminal = {
+		Power = 0.08,
+		RP = 0.035,
+		Heal = 2.5,
+	},
+
+	-- Capstones
+	Capstone = {
+		Power = 0.05,
+		RP = 0.035,
+		Heal = 2,
+	}
+}
+module.EnemyValues = {
+	Generic = {
+		Power = 0.02,
+		RP = 0.01,
+		Heal = 0.5
+	},
+	Rusher = {
+		Power = 0.03,
+		RP = 0.02,
+		Heal = 1
+	},
+	Tank = {
+		Power = 0.04,
+		RP = 0.04,
+		Heal = 2
+	},
+	Sniper = {
+		Power = 0.03,
+		RP = 0.025,
+		Heal = 2
+	},
+	Sapper = {
+		Power = 0.075,
+		RP = 0.05,
+		Heal = 5
+	},
+}
+
 function module.format_int(number, places) -- credit to Bart Kiers
 	if type(places) == "number" then
 		number = math.floor(number * 10^places)/10^places
