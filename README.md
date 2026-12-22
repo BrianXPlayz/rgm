@@ -32,7 +32,8 @@ From there, follow ingame instructions, and good luck!
 
 ## ai disclaimer
 - The ONLY AI used for code was Roblox Studio Script Editor's built-in autocomplete. AI was never used to generate entire sections of code or to generate specific functions, algorithms, or logic. No more than 1-2 lines were generated at a time, and the only approved suggestions were from when the AI suggested exactly what I had been thinking, character for character. It was used infrequently and only for minor purposes such as the following:
-- Outside of code, AI was only used to find bugs. No code was directly added by AI to fix said bugs.
+- Outside of code, AI was only used to find bugs and to double-check my logic. No code was directly added by AI to fix said bugs.
+- This includes a problem where some rooms were being visited far less often than others. To make the distribution between rooms relatively even, I found a proposed solution through AI, which then suggested rooms be picked with a "semi-weighted" approach, where the probability of picking any room to be sent to after the last was (some floor %) + (weighted pick %). AI was used to generate a suggested table of weights. I then used this methodology to find my own set of weights.
 ```lua
 local tempTweens = {
 	ts:Create(sScreen.Cool, infoIn, {Position = UDim2.fromScale(0, 0)}),
