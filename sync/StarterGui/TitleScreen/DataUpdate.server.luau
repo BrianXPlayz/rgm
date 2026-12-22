@@ -55,7 +55,13 @@ function onUpdate(p)
 		license.Modes[ID].Value.Text = UnorderedRanks[list[1].Rank] and UnorderedRanks[list[1].Rank].Symbol or "-"
 	end
 	
-	local actualOrder = Ranks[math.floor(lr)]
+	local actualOrder = Ranks[#Ranks]
+	for key, info in ipairs(Ranks) do
+		if info.Threshold > lr then
+			actualOrder = Ranks[key - 1]
+			break
+		end
+	end
 	if actualOrder then
 		license.Rank.Text = actualOrder.Symbol
 	else
