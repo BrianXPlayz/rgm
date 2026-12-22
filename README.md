@@ -42,3 +42,13 @@ local tempTweens = {
 }
 ```
 - This was not marked as AI by hackatime, but I am putting it here JUST TO BE SAFE.
+## asset reuse notice
+The following was reused from an older project. Some AI code (<5%) was mixed in during that older project.
+These were later modified, but only to add features and values relevant to this game.
+- All of CharacterHandler
+- ReplicatedStorage.DataStoreHandler
+- ValueInit and CharInitiation in ServerScriptService.Globals
+- Everything in GlobalPScripts
+- Settings GUI (scripts only)
+- ReplicatedStorage.CombatItems (for hitboxes and stuff)
+- (still tracking down...)
