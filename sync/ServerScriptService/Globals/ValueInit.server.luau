@@ -6,6 +6,7 @@ local TeleportService = game:GetService("TeleportService")
 local Players = game:GetService("Players")
 local SoundService = game:GetService("SoundService")
 local CollectionService = game:GetService("CollectionService")
+local Terrain = game.Workspace.Terrain
 
 local CharPack = ServerStorage:WaitForChild("CharPack")
 
@@ -55,6 +56,23 @@ const KEEP_FOLDERS = {
 }
 local facilities = {}
 local facilityTemplate = Instance.new("Model")
+
+local Vector3Bounds = {
+	{
+		vector.create(-480, 24, -232),
+		vector.create(-168, 92, -36)
+	}
+}
+local copies = {}
+for i, region in ipairs(Vector3Bounds) do
+	copies[i] = Terrain:CopyRegion(Region3int16.new(
+		Vector3int16.new(region[1].x/4, region[1].y/4, region[1].z/4),
+		Vector3int16.new(region[2].x/4, region[2].y/4, region[2].z/4)
+	))
+	Terrain:FillRegion(Region3.new(
+		region[1], region[2]
+	), 4, Enum.Material.Air)
+end
 
 function setupGlobals()
 	log("Init", "Setting up collision groups", nil)
@@ -227,6 +245,15 @@ function onAdded(plr)
 		)))
 	clone.Name = plr.Name
 	clone.Parent = game.Workspace.Facilities
+	-- Clone terrain too
+	local offset = clone:GetPivot().Position
+	for i, region in ipairs(Vector3Bounds) do
+		Terrain:PasteRegion(copies[i], Vector3int16.new(
+			region[1].x/4 + offset.x/4,
+			region[1].y/4 + offset.y/4,
+			region[1].z/4 + offset.z/4
+		), true)
+	end
 	
 	setupPlayerValues(plr, clone)
 	
@@ -275,7 +302,15 @@ function onRemoved(plr)
 	-- EXECUTE.
 	if facility then
 		task.delay(1, function()
+			local offset = facility:GetPivot().Position
 			facility:Destroy()
+			for i, region in ipairs(Vector3Bounds) do
+				Terrain:FillRegion(
+					Region3.new(offset + region[1], offset + region[2]),
+					4,
+					Enum.Material.Air
+				)
+			end
 		end)
 	end
 end

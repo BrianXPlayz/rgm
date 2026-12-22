@@ -60,8 +60,8 @@ const enemies = {
 			
 			ReactionTime = 0.2,
 			
-			Health = 50,
-			MaxHealth = 50,
+			Health = 30,
+			MaxHealth = 30,
 		},
 		Pathfinding = {
 			
@@ -102,8 +102,8 @@ const enemies = {
 
 			ReactionTime = 0.1,
 
-			Health = 75,
-			MaxHealth = 75,
+			Health = 20,
+			MaxHealth = 20,
 		},
 		Pathfinding = {
 
@@ -142,7 +142,7 @@ const enemies = {
 			Wallhack = false,
 			Reach = 5,
 
-			ReactionTime = 0.3,
+			ReactionTime = 0,
 
 			Health = 50,
 			MaxHealth = 50,
@@ -183,8 +183,8 @@ const enemies = {
 			Wallhack = false,
 			Reach = 5,
 			
-			Health = 25,
-			MaxHealth = 25,
+			Health = 30,
+			MaxHealth = 30,
 		},
 		Pathfinding = {
 
@@ -221,8 +221,8 @@ const enemies = {
 
 			ReactionTime = 0.1,
 
-			Health = 75,
-			MaxHealth = 75,
+			Health = 50,
+			MaxHealth = 50,
 		},
 		Pathfinding = {
 

@@ -31089,6 +31089,85 @@
           ]
         },
         {
+          "name": "CeilingLights",
+          "className": "Model",
+          "guid": "3942093",
+          "children": [
+            {
+              "name": "Light",
+              "className": "Model",
+              "guid": "3942094",
+              "children": [
+                {
+                  "name": "Light",
+                  "className": "Part",
+                  "guid": "3942095",
+                  "children": [
+                    {
+                      "name": "SurfaceLight",
+                      "className": "SurfaceLight",
+                      "guid": "3942096"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Light",
+              "className": "Model",
+              "guid": "3944582"
+            },
+            {
+              "name": "Light",
+              "className": "Model",
+              "guid": "3944719",
+              "children": [
+                {
+                  "name": "Base",
+                  "className": "Part",
+                  "guid": "3944722"
+                },
+                {
+                  "name": "Light",
+                  "className": "Part",
+                  "guid": "3944720",
+                  "children": [
+                    {
+                      "name": "SurfaceLight",
+                      "className": "SurfaceLight",
+                      "guid": "3944721"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Light",
+              "className": "Model",
+              "guid": "3944873"
+            },
+            {
+              "name": "Light",
+              "className": "Model",
+              "guid": "3945502",
+              "children": [
+                {
+                  "name": "Light",
+                  "className": "Part",
+                  "guid": "3945503",
+                  "children": [
+                    {
+                      "name": "SurfaceLight",
+                      "className": "SurfaceLight",
+                      "guid": "3945504"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "name": "CeilingStripe",
           "className": "Part",
           "guid": "32243"
@@ -32005,6 +32084,81 @@
           "name": "Floor",
           "className": "Part",
           "guid": "32302"
+        },
+        {
+          "name": "Gem",
+          "className": "Part",
+          "guid": "4709846"
+        },
+        {
+          "name": "Gem",
+          "className": "Part",
+          "guid": "4712281"
+        },
+        {
+          "name": "Gem",
+          "className": "Part",
+          "guid": "4712452"
+        },
+        {
+          "name": "Gem",
+          "className": "Part",
+          "guid": "4712719"
+        },
+        {
+          "name": "Gem",
+          "className": "Part",
+          "guid": "4712968"
+        },
+        {
+          "name": "Gem",
+          "className": "Part",
+          "guid": "4713154"
+        },
+        {
+          "name": "Gem",
+          "className": "Part",
+          "guid": "4713368"
+        },
+        {
+          "name": "Gem",
+          "className": "Part",
+          "guid": "4713548"
+        },
+        {
+          "name": "Gem",
+          "className": "Part",
+          "guid": "4714067"
+        },
+        {
+          "name": "Gem",
+          "className": "Part",
+          "guid": "4714396"
+        },
+        {
+          "name": "Gem",
+          "className": "Part",
+          "guid": "4714544"
+        },
+        {
+          "name": "Gem",
+          "className": "Part",
+          "guid": "4717386"
+        },
+        {
+          "name": "Gem",
+          "className": "Part",
+          "guid": "4717852"
+        },
+        {
+          "name": "Gem",
+          "className": "Part",
+          "guid": "4719693"
+        },
+        {
+          "name": "Gem",
+          "className": "Part",
+          "guid": "4720213"
         },
         {
           "name": "Hallway",
@@ -133101,6 +133255,26 @@
           "guid": "21225"
         },
         {
+          "name": "Pillars",
+          "className": "Part",
+          "guid": "3945972"
+        },
+        {
+          "name": "Pillars",
+          "className": "Part",
+          "guid": "3947649"
+        },
+        {
+          "name": "Pillars",
+          "className": "Part",
+          "guid": "3948077"
+        },
+        {
+          "name": "Pillars",
+          "className": "Part",
+          "guid": "3948078"
+        },
+        {
           "name": "ReactorCore",
           "className": "Model",
           "guid": "15518",
@@ -135952,6 +136126,391 @@
           "name": "Terrain",
           "className": "Terrain",
           "guid": "36003"
+        },
+        {
+          "name": "Torch",
+          "className": "Model",
+          "guid": "4667491",
+          "children": [
+            {
+              "name": "Base",
+              "className": "Part",
+              "guid": "4665807"
+            },
+            {
+              "name": "Base",
+              "className": "Part",
+              "guid": "4672101"
+            },
+            {
+              "name": "Bottom",
+              "className": "Part",
+              "guid": "4669579"
+            },
+            {
+              "name": "Bulb",
+              "className": "Part",
+              "guid": "4670562",
+              "children": [
+                {
+                  "name": "PointLight",
+                  "className": "PointLight",
+                  "guid": "4671014"
+                }
+              ]
+            },
+            {
+              "name": "Bulb",
+              "className": "Part",
+              "guid": "4672105",
+              "children": [
+                {
+                  "name": "PointLight",
+                  "className": "PointLight",
+                  "guid": "4672106"
+                }
+              ]
+            },
+            {
+              "name": "Glass",
+              "className": "Part",
+              "guid": "4667996"
+            },
+            {
+              "name": "Glass",
+              "className": "Part",
+              "guid": "4672102"
+            },
+            {
+              "name": "Top",
+              "className": "Part",
+              "guid": "4668893"
+            },
+            {
+              "name": "Top",
+              "className": "Part",
+              "guid": "4672103"
+            }
+          ]
+        },
+        {
+          "name": "Torch",
+          "className": "Model",
+          "guid": "4672100",
+          "children": [
+            {
+              "name": "Bottom",
+              "className": "Part",
+              "guid": "4672104"
+            }
+          ]
+        },
+        {
+          "name": "Torch",
+          "className": "Model",
+          "guid": "4672732"
+        },
+        {
+          "name": "Torch",
+          "className": "Model",
+          "guid": "4673685",
+          "children": [
+            {
+              "name": "Base",
+              "className": "Part",
+              "guid": "4673686"
+            },
+            {
+              "name": "Bottom",
+              "className": "Part",
+              "guid": "4673689"
+            },
+            {
+              "name": "Bulb",
+              "className": "Part",
+              "guid": "4673690",
+              "children": [
+                {
+                  "name": "PointLight",
+                  "className": "PointLight",
+                  "guid": "4673691"
+                }
+              ]
+            },
+            {
+              "name": "Glass",
+              "className": "Part",
+              "guid": "4673687"
+            },
+            {
+              "name": "Top",
+              "className": "Part",
+              "guid": "4673688"
+            }
+          ]
+        },
+        {
+          "name": "Torch",
+          "className": "Model",
+          "guid": "4675597",
+          "children": [
+            {
+              "name": "Base",
+              "className": "Part",
+              "guid": "4675598"
+            },
+            {
+              "name": "Bottom",
+              "className": "Part",
+              "guid": "4675601"
+            },
+            {
+              "name": "Bulb",
+              "className": "Part",
+              "guid": "4675602",
+              "children": [
+                {
+                  "name": "PointLight",
+                  "className": "PointLight",
+                  "guid": "4675603"
+                }
+              ]
+            },
+            {
+              "name": "Glass",
+              "className": "Part",
+              "guid": "4675599"
+            },
+            {
+              "name": "Top",
+              "className": "Part",
+              "guid": "4675600"
+            }
+          ]
+        },
+        {
+          "name": "Torch",
+          "className": "Model",
+          "guid": "4676217",
+          "children": [
+            {
+              "name": "Bottom",
+              "className": "Part",
+              "guid": "4676221"
+            },
+            {
+              "name": "Bulb",
+              "className": "Part",
+              "guid": "4676222"
+            }
+          ]
+        },
+        {
+          "name": "Torch",
+          "className": "Model",
+          "guid": "4676740",
+          "children": [
+            {
+              "name": "Base",
+              "className": "Part",
+              "guid": "4676741"
+            },
+            {
+              "name": "Bulb",
+              "className": "Part",
+              "guid": "4676745"
+            }
+          ]
+        },
+        {
+          "name": "Torch",
+          "className": "Model",
+          "guid": "4677455",
+          "children": [
+            {
+              "name": "Top",
+              "className": "Part",
+              "guid": "4677458"
+            }
+          ]
+        },
+        {
+          "name": "Torch",
+          "className": "Model",
+          "guid": "4677821",
+          "children": [
+            {
+              "name": "Bottom",
+              "className": "Part",
+              "guid": "4677825"
+            },
+            {
+              "name": "Bulb",
+              "className": "Part",
+              "guid": "4677826",
+              "children": [
+                {
+                  "name": "PointLight",
+                  "className": "PointLight",
+                  "guid": "4677827"
+                }
+              ]
+            },
+            {
+              "name": "Glass",
+              "className": "Part",
+              "guid": "4677823"
+            },
+            {
+              "name": "Top",
+              "className": "Part",
+              "guid": "4677824"
+            }
+          ]
+        },
+        {
+          "name": "Torch",
+          "className": "Model",
+          "guid": "4678959",
+          "children": [
+            {
+              "name": "Bottom",
+              "className": "Part",
+              "guid": "4678963"
+            },
+            {
+              "name": "Glass",
+              "className": "Part",
+              "guid": "4678961"
+            },
+            {
+              "name": "Top",
+              "className": "Part",
+              "guid": "4678962"
+            }
+          ]
+        },
+        {
+          "name": "Torch",
+          "className": "Model",
+          "guid": "4679598",
+          "children": [
+            {
+              "name": "Bottom",
+              "className": "Part",
+              "guid": "4679602"
+            },
+            {
+              "name": "Bulb",
+              "className": "Part",
+              "guid": "4679603",
+              "children": [
+                {
+                  "name": "PointLight",
+                  "className": "PointLight",
+                  "guid": "4679604"
+                }
+              ]
+            },
+            {
+              "name": "Glass",
+              "className": "Part",
+              "guid": "4679600"
+            },
+            {
+              "name": "Top",
+              "className": "Part",
+              "guid": "4679601"
+            }
+          ]
+        },
+        {
+          "name": "Torch",
+          "className": "Model",
+          "guid": "4680237",
+          "children": [
+            {
+              "name": "Base",
+              "className": "Part",
+              "guid": "4680238"
+            },
+            {
+              "name": "Bottom",
+              "className": "Part",
+              "guid": "4680241"
+            },
+            {
+              "name": "Bulb",
+              "className": "Part",
+              "guid": "4680242"
+            },
+            {
+              "name": "Glass",
+              "className": "Part",
+              "guid": "4680239"
+            },
+            {
+              "name": "Top",
+              "className": "Part",
+              "guid": "4680240"
+            }
+          ]
+        },
+        {
+          "name": "Torch",
+          "className": "Model",
+          "guid": "4680927",
+          "children": [
+            {
+              "name": "Glass",
+              "className": "Part",
+              "guid": "4680929"
+            }
+          ]
+        },
+        {
+          "name": "Torch",
+          "className": "Model",
+          "guid": "4682135",
+          "children": [
+            {
+              "name": "Bottom",
+              "className": "Part",
+              "guid": "4682139"
+            },
+            {
+              "name": "Bulb",
+              "className": "Part",
+              "guid": "4682140"
+            },
+            {
+              "name": "Glass",
+              "className": "Part",
+              "guid": "4682137"
+            },
+            {
+              "name": "Top",
+              "className": "Part",
+              "guid": "4682138"
+            }
+          ]
+        },
+        {
+          "name": "Torch",
+          "className": "Model",
+          "guid": "4682679",
+          "children": [
+            {
+              "name": "Bottom",
+              "className": "Part",
+              "guid": "4682683"
+            },
+            {
+              "name": "Glass",
+              "className": "Part",
+              "guid": "4682681"
+            }
+          ]
         },
         {
           "name": "Union",
