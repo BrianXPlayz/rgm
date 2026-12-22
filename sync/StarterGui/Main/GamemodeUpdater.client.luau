@@ -158,6 +158,9 @@ local tweens = {
 	}
 }
 function playGroup(group)
+	if typeof(group) == "Instance" then
+		group = group:GetChildren()
+	end
 	for i, v in pairs(group) do
 		v:Play()
 	end
@@ -337,13 +340,13 @@ function ready(startTime, gamemode)
 	task.wait(0.6)
 	popups.Start.Count.Visible = true
 	playGroup(tweens.Ready.Phase2)
-	frame.Sounds.Ready:Play()
+	playGroup(frame.Sounds.Ready)
 	repeat
 		task.wait()
 	until game.Workspace:GetServerTimeNow() >= startTime - 0.25
 	playGroup(tweens.Ready.Count)
 	task.wait(0.25)
-	frame.Sounds.Go:Play()
+	playGroup(frame.Sounds.Go)
 	playGroup(tweens.UI.In)
 	task.wait(0.75)
 	popups.Start.Visible = false

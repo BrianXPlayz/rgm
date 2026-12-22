@@ -799,6 +799,9 @@ function module.Initiate(facility)
 			else -- Generic
 				if inst.Enabled.Value ~= status and inst:FindFirstChildOfClass("Script") then
 					inst.Debounce.Value = true -- Trust it to handle debounces
+					if inst:FindFirstChild("Failed") then
+						inst.Failed.Value = (failed == true)
+					end
 				end
 				if inst:FindFirstChild("Failed") then
 					inst.Failed.Value = failed

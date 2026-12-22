@@ -241,7 +241,13 @@ const classes = {
 	},
 	MiningOps = {
 		Capstone = true,
-
+		DamageRate = false,
+		Damage = 85,
+		ActiveDrain = 0,
+		
+		WarnTime = 0,
+		ActiveTime = 10,
+		Tool = "Saw"
 	},
 	Turbine = {
 		Capstone = true,

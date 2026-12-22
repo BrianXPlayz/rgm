@@ -26163,8 +26163,25 @@
                 },
                 {
                   "name": "Go",
-                  "className": "Sound",
-                  "guid": "34626"
+                  "className": "Folder",
+                  "guid": "5219889",
+                  "children": [
+                    {
+                      "name": "Gunshot",
+                      "className": "Sound",
+                      "guid": "5221262"
+                    },
+                    {
+                      "name": "switch3",
+                      "className": "Sound",
+                      "guid": "5221670"
+                    },
+                    {
+                      "name": "Voice",
+                      "className": "Sound",
+                      "guid": "34626"
+                    }
+                  ]
                 },
                 {
                   "name": "LevelUp",
@@ -26200,8 +26217,25 @@
                 },
                 {
                   "name": "Ready",
-                  "className": "Sound",
-                  "guid": "34625"
+                  "className": "Folder",
+                  "guid": "5219805",
+                  "children": [
+                    {
+                      "name": "Kick",
+                      "className": "Sound",
+                      "guid": "5220370"
+                    },
+                    {
+                      "name": "Sheathe",
+                      "className": "Sound",
+                      "guid": "5220189"
+                    },
+                    {
+                      "name": "Voice",
+                      "className": "Sound",
+                      "guid": "34625"
+                    }
+                  ]
                 },
                 {
                   "name": "Stale",
@@ -132043,6 +132077,240 @@
                       "name": "WarnPart",
                       "className": "Part",
                       "guid": "31919"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "MiningOps",
+              "className": "Folder",
+              "guid": "6319798",
+              "children": [
+                {
+                  "name": "MiningOps",
+                  "className": "Model",
+                  "guid": "6319609",
+                  "children": [
+                    {
+                      "name": "Box",
+                      "className": "Part",
+                      "guid": "6327575"
+                    },
+                    {
+                      "name": "Box",
+                      "className": "Part",
+                      "guid": "6331571"
+                    },
+                    {
+                      "name": "Box",
+                      "className": "Part",
+                      "guid": "6332028"
+                    },
+                    {
+                      "name": "Box",
+                      "className": "Part",
+                      "guid": "6332029"
+                    },
+                    {
+                      "name": "Box",
+                      "className": "Part",
+                      "guid": "6332704"
+                    },
+                    {
+                      "name": "Box",
+                      "className": "Part",
+                      "guid": "6332705"
+                    },
+                    {
+                      "name": "Box",
+                      "className": "Part",
+                      "guid": "6333593"
+                    },
+                    {
+                      "name": "Box",
+                      "className": "Part",
+                      "guid": "6333594"
+                    },
+                    {
+                      "name": "Box",
+                      "className": "Part",
+                      "guid": "6333595"
+                    },
+                    {
+                      "name": "Box",
+                      "className": "Part",
+                      "guid": "6333596"
+                    },
+                    {
+                      "name": "Box",
+                      "className": "Part",
+                      "guid": "6333597"
+                    },
+                    {
+                      "name": "Box",
+                      "className": "Part",
+                      "guid": "6333598"
+                    },
+                    {
+                      "name": "Ceiling",
+                      "className": "Part",
+                      "guid": "6318845"
+                    },
+                    {
+                      "name": "ClearPart",
+                      "className": "Part",
+                      "guid": "6339251"
+                    },
+                    {
+                      "name": "Debounce",
+                      "className": "BoolValue",
+                      "guid": "6343308"
+                    },
+                    {
+                      "name": "Enabled",
+                      "className": "BoolValue",
+                      "guid": "6343309"
+                    },
+                    {
+                      "name": "Failed",
+                      "className": "BoolValue",
+                      "guid": "6345493"
+                    },
+                    {
+                      "name": "Floor",
+                      "className": "Part",
+                      "guid": "6324066"
+                    },
+                    {
+                      "name": "Handler",
+                      "className": "Script",
+                      "guid": "6343310",
+                      "filePaths": [
+                        "sync/Workspace/Obstacles/MiningOps/MiningOps/Handler.server.luau"
+                      ]
+                    },
+                    {
+                      "name": "HazardType",
+                      "className": "StringValue",
+                      "guid": "6343311"
+                    },
+                    {
+                      "name": "LeftWall",
+                      "className": "Part",
+                      "guid": "6324823"
+                    },
+                    {
+                      "name": "RightWall",
+                      "className": "Part",
+                      "guid": "6324595",
+                      "children": [
+                        {
+                          "name": "SurfaceGui",
+                          "className": "SurfaceGui",
+                          "guid": "6326336",
+                          "children": [
+                            {
+                              "name": "Heading",
+                              "className": "TextLabel",
+                              "guid": "6326533"
+                            },
+                            {
+                              "name": "Subheading",
+                              "className": "TextLabel",
+                              "guid": "6326470"
+                            },
+                            {
+                              "name": "Subheading",
+                              "className": "TextLabel",
+                              "guid": "6326536"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Torch",
+                      "className": "Model",
+                      "guid": "6334349",
+                      "children": [
+                        {
+                          "name": "Top",
+                          "className": "Part",
+                          "guid": "6334352"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "WarnPart",
+                      "className": "Part",
+                      "guid": "6345206",
+                      "children": [
+                        {
+                          "name": "Attachment",
+                          "className": "Attachment",
+                          "guid": "6347259",
+                          "children": [
+                            {
+                              "name": "Blast",
+                              "className": "ParticleEmitter",
+                              "guid": "6347266"
+                            },
+                            {
+                              "name": "Lines",
+                              "className": "ParticleEmitter",
+                              "guid": "6347268"
+                            },
+                            {
+                              "name": "SparksRed",
+                              "className": "ParticleEmitter",
+                              "guid": "6347267"
+                            },
+                            {
+                              "name": "SparksYellow",
+                              "className": "ParticleEmitter",
+                              "guid": "6347263"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "Bottom",
+                          "className": "Attachment",
+                          "guid": "6347258",
+                          "children": [
+                            {
+                              "name": "Shockwave",
+                              "className": "ParticleEmitter",
+                              "guid": "6347262"
+                            },
+                            {
+                              "name": "ShockwaveRing",
+                              "className": "ParticleEmitter",
+                              "guid": "6347260"
+                            },
+                            {
+                              "name": "ShockwaveWind",
+                              "className": "ParticleEmitter",
+                              "guid": "6347261"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "kaboom",
+                          "className": "Sound",
+                          "guid": "6345209"
+                        },
+                        {
+                          "name": "Loop",
+                          "className": "Sound",
+                          "guid": "6345208"
+                        },
+                        {
+                          "name": "Prompt",
+                          "className": "ProximityPrompt",
+                          "guid": "6345207"
+                        }
+                      ]
                     }
                   ]
                 }

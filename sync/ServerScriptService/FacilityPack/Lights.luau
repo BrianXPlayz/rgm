@@ -25,7 +25,7 @@ function module.Initiate(facility)
 		local _, _, val = color:ToHSV()
 		
 		local tagged = CollectionService:GetTagged("Light")
-		for i, v in pairs(tagged) do
+		for i, v in ipairs(tagged) do
 			if v:IsDescendantOf(facility) then
 				for _, Light in ipairs(v:GetDescendants()) do
 					if Light:IsA("Light") then
@@ -33,11 +33,13 @@ function module.Initiate(facility)
 							Light.Enabled = true
 							Light.Color = color
 							Light.Parent.Color = color
-							playSound(
-								Light,
-								val >= 0.5 and Audio.Sounds["power_on"] or Audio.Sounds["power_off"],
-								0.1
-							)
+							if i % 4 == 0 then
+								playSound(
+									Light,
+									val >= 0.5 and Audio.Sounds["power_on"] or Audio.Sounds["power_off"],
+									0.1
+								)
+							end
 						end)
 					end
 				end
@@ -46,17 +48,19 @@ function module.Initiate(facility)
 	end
 	function retState.LightsOff(color)
 		local tagged = CollectionService:GetTagged("Light")
-		for i, v in pairs(tagged) do
+		for i, v in ipairs(tagged) do
 			if v:IsDescendantOf(facility) then
 				for _, Light in ipairs(v:GetDescendants()) do
 					if Light:IsA("Light") then
 						task.delay(math.random(5, 20) / 100, function()
 							Light.Enabled = false
-							playSound(
-								Light,
-								Audio.Sounds["power_off"],
-								0.1
-							)
+							if i % 4 == 0 then
+								playSound(
+									Light,
+									Audio.Sounds["power_off"],
+									0.1
+								)
+							end
 						end)
 					end
 				end
