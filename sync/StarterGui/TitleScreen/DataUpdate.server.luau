@@ -18,6 +18,7 @@ local license = script.Parent:WaitForChild("MainMenu"):WaitForChild("Content"):W
 
 -- Initiate modes
 for ID, modeInfo in pairs(Modes) do
+	if modeInfo.Unlisted then continue end
 	if modeInfo.License <= 0 then
 		continue
 	end

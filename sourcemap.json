@@ -4515,6 +4515,14 @@
               "filePaths": [
                 "sync/ServerScriptService/Gamemodes/Standard.luau"
               ]
+            },
+            {
+              "name": "Tutorial",
+              "className": "ModuleScript",
+              "guid": "6948445",
+              "filePaths": [
+                "sync/ServerScriptService/Gamemodes/Tutorial.luau"
+              ]
             }
           ]
         },

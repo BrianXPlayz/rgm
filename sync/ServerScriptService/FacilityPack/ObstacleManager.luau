@@ -402,8 +402,13 @@ function module.Initiate(facility)
 		end
 	end
 	
-	function retState.Chain(plr, length, percent)
+	function retState.Chain(plr, length, percent, override)
 		if chaining[plr] == true then return end -- Chaining in progress
+		
+		if override ~= nil and type(override) ~= "table" then
+			override = {tostring(override)}
+		end
+		
 		local success, res = pcall(function()
 			chaining[plr] = true
 			lastUsedUp[plr] = lastUsedUp[plr] or {}
@@ -424,49 +429,53 @@ function module.Initiate(facility)
 				for key, val in pairs(current) do -- O(n) sadly
 					table.insert(possibilities, key)
 				end
-
-				local blockedByOnlyLast = {} -- Edges you only visited from 2 chains ago.
 				local finalSet = {} -- Possible destinations to go to
-				for j = 1, #possibilities do -- Check for open segments
-					-- Current[possibilities[index]] is an EDGE
-					-- possibilities[index] is a ROOM
-					-- Remember, key = ROOM, val = EDGE that gets you there (in edges)
-					
-					local clear = true -- Is this edge clear?
-					local lastOnly = true
-					for _, subSegment in ipairs(edges[current[possibilities[j]]]) do
-						-- Search every subsegment.
-						local findPos = table.find(usedUp, subSegment)
-						local lastFindPos = table.find(lastUsedUp[plr], subSegment)
-						if findPos == nil and lastFindPos == nil then
-							continue
-						else
-							clear = false
-							if lastOnly and lastFindPos == nil then
-								lastOnly = false -- This edge was one you just came from
+				
+				if not override or not override[i] or current[override[i]] == nil then -- Automatically choose possibilities
+					local blockedByOnlyLast = {} -- Edges you only visited from 2 chains ago.
+					for j = 1, #possibilities do -- Check for open segments
+						-- Current[possibilities[index]] is an EDGE
+						-- possibilities[index] is a ROOM
+						-- Remember, key = ROOM, val = EDGE that gets you there (in edges)
+
+						local clear = true -- Is this edge clear?
+						local lastOnly = true
+						for _, subSegment in ipairs(edges[current[possibilities[j]]]) do
+							-- Search every subsegment.
+							local findPos = table.find(usedUp, subSegment)
+							local lastFindPos = table.find(lastUsedUp[plr], subSegment)
+							if findPos == nil and lastFindPos == nil then
+								continue
+							else
+								clear = false
+								if lastOnly and lastFindPos == nil then
+									lastOnly = false -- This edge was one you just came from
+								end
 							end
 						end
+						if clear == true then -- This edge is clear, always prefer it
+							table.insert(finalSet, possibilities[j])
+						elseif lastOnly then -- Every part of this edge was only visited two chains back or earlier.
+							table.insert(blockedByOnlyLast, possibilities[j])
+						end
 					end
-					if clear == true then -- This edge is clear, always prefer it
-						table.insert(finalSet, possibilities[j])
-					elseif lastOnly then -- Every part of this edge was only visited two chains back or earlier.
-						table.insert(blockedByOnlyLast, possibilities[j])
-					end
-				end
-				
-				if #finalSet == 0 then
+
+					if #finalSet == 0 then
 					--[[
 					No completely new paths to take.
 					So either every edge is back as a possibility,
 					or only the edges you revisited the longest time ago are.
 					]]
-					if #blockedByOnlyLast > 0 then
-						-- You have edges that are completely separate from the last path you took.
-						finalSet = blockedByOnlyLast
-					else
-						-- Usually just a dead end. Every path you have is one you just took.
-						finalSet = possibilities
+						if #blockedByOnlyLast > 0 then
+							-- You have edges that are completely separate from the last path you took.
+							finalSet = blockedByOnlyLast
+						else
+							-- Usually just a dead end. Every path you have is one you just took.
+							finalSet = possibilities
+						end
 					end
+				else
+					finalSet = {override[i]}
 				end
 				
 				local sumOfWeights = 0

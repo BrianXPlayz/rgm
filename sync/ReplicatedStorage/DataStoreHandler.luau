@@ -228,6 +228,7 @@ end
 
 -- Populate the lamps & records
 for id, info in pairs(gamemodeInfo:GetModes()) do
+	if info.Unlisted then continue end
 	templates.Records[id] = {}
 	templates.Lamps[id] = 0
 end

@@ -589,6 +589,10 @@ function Tracker:Finalize(options) -- Ends everything and finalizes the player's
 	
 	self.Handler.OnEnd(self.Player, options)
 	
+	if self.Info.Unlisted then
+		options.Discard = true
+	end
+	
 	self:UpdateRankFlag()
 	for i, v in ipairs(self.Connections) do
 		v:Disconnect()
@@ -655,7 +659,7 @@ function Tracker:Finalize(options) -- Ends everything and finalizes the player's
 			ID = self.StartTime
 		}
 	)
-
+	
 	if options.Discard == true then -- Score discarded for reasons
 		cache[self.Player] = {Gamemode = self.Gamemode}
 		self:Destroy()

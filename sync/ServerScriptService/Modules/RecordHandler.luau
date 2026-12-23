@@ -15,7 +15,8 @@ const SaveAmount = 20
 -- Modules
 local DSHandler = require(rStorage.DataStoreHandler)
 local modeModule = require(rStorage.Modules.Databases.ModeInfo)
-local rankInfo = require(rStorage.Modules.RankHandler):GetRanks()
+local rankModule = require(rStorage.Modules.RankHandler)
+local rankInfo = rankModule:GetRanks()
 local modeInfo = modeModule:GetModes()
 
 function module.CalcLicensedRank(plr)
@@ -24,6 +25,8 @@ function module.CalcLicensedRank(plr)
 	local expectedSum = 0 -- License Impact sum
 	local actualSum = 0 -- License Impact * (Highest Rank / Rank Cap or 32)
 	for gamemode, thisMode in pairs(modeInfo) do
+		if thisMode.Unlisted then continue end
+		
 		local thisRecords = records[gamemode]
 		if thisMode.License and thisMode.License <= 0 then
 			continue -- Unranked
@@ -74,6 +77,13 @@ function module.SubmitScore(plr, info, old)
 			PersonalRank = false,
 		}
 	end
+	if modeInfo[info.Gamemode] == nil or modeInfo[info.Gamemode].Unlisted then
+		return {
+			Success = false,
+			WorldRank = false,
+			PersonalRank = false
+		}
+	end
 	
 	-- Prevent data loss
 	info.Player = plr.UserId -- For datastore purposes
@@ -106,6 +116,10 @@ function module.SubmitScore(plr, info, old)
 		end
 		if info.Power >= modeI.TrueGoal then
 			current = 3 -- greenline
+		end
+		local rTable = rankModule:GetRankList(info.Gamemode)
+		if info.Rank == rTable[#rTable] then
+			current = 4 -- Maxed
 		end
 		
 		DSHandler.UpdateTableValue(plr, "Lamps", info.Gamemode,

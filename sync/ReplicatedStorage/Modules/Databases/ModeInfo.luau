@@ -1,6 +1,39 @@
 local module = {}
 
 local gamemodes = {
+	Tutorial = {
+		FullName = "Tutorial",
+		Shortened = "???",
+		Order = 0,
+		Description = "You shouldn't be seeing this.",
+		License = 0, -- 0 impact on License
+		
+		Unlisted = true, -- Don't show in the UI
+
+		Goal = 999,
+
+		Sections = {
+			{
+				Goal = 999,
+				LevelStop = true, -- Must gain power thru action to advance
+			}
+		},
+		IntensityCurve = {
+			{
+				Degree = 1, -- Cosmetic
+				Min = 0, -- minimum intensity
+				Max = 1, -- maximum intensity
+
+				Regen = 0.05, -- Integrity % given back per second IF no sources of loss
+
+				-- Genuinely important stuff
+				WarnMultiplier = 2,
+				GraceMultiplier = 1.5,
+				DecayMultiplier = 0, -- Integrity damage
+				GroupPercent = 1, -- % (0-1) of hazards spawned per group
+			},
+		}
+	},
 	Initiation = {
 		FullName = "Initiation",
 		Shortened = "INIT",

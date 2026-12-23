@@ -6,6 +6,8 @@ const facilities = game.Workspace:WaitForChild("Facilities")
 const RunService = game:GetService("RunService")
 const Players = game:GetService("Players")
 
+const events = rStorage.Events.Datastore
+
 -- Modules
 local gInfo = require(rStorage:WaitForChild("Modules"):WaitForChild("Databases"):WaitForChild("ModeInfo"))
 local rInfo = require(rStorage.Modules:WaitForChild("RankHandler"))
@@ -207,6 +209,29 @@ gui.ModeSelect.Content.Back.Activated:Connect(function()
 end)
 
 -- Populations (mode info, etc)
+local lamps = {}
+local lampStyles = {
+	[0] = {
+		Text = "-",
+		Background = Color3.fromRGB(150, 150, 150),
+	},
+	[1] = {
+		Text = "F",
+		Background = Color3.fromRGB(75, 0, 0),
+	},
+	[2] = {
+		Text = "R",
+		Background = Color3.fromRGB(255, 255, 0),
+	},
+	[3] = {
+		Text = "C",
+		Background = Color3.fromRGB(0, 255, 0),
+	},
+	[4] = {
+		Text = "M",
+		Background = Color3.fromRGB(0, 255, 255),
+	},
+}
 function addMode(id, info)
 	local mClone = script.ModeTemplate:Clone()
 	mClone.Name = id
@@ -225,7 +250,25 @@ function addMode(id, info)
 end
 
 for name, stuff in pairs(gInfo:GetModes()) do
+	if stuff.Unlisted then continue end
 	addMode(name, stuff)
 end
 
 rStorage.Events.Gamemodes.Scene.OnClientEvent:Connect(endTitle)
+
+function dataUpdate(key, tablekey, val)
+	if key == nil then
+		lamps = tablekey.Lamps
+	elseif key == "Lamps" and tablekey then
+		lamps[tablekey] = val
+	end
+	
+	for _, field in ipairs(gui.ModeSelect.Content.Modes:GetChildren()) do
+		if not field:IsA("TextButton") then
+			continue
+		end
+		if not lamps[field.Name] then continue end
+		
+		-- Gray for 
+	end
+end

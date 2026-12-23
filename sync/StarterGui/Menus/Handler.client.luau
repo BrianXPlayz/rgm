@@ -153,6 +153,8 @@ rStorage.Events.Datastore.OnUpdateClient.OnClientEvent:Connect(function(key, tk,
 	end
 end)
 for i, v in pairs(modeInfo:GetModes()) do
+	if v.Unlisted then continue end
+	
 	local clone = script.ModeHeading:Clone()
 	clone.Name = i
 	clone.LayoutOrder = v.Order
