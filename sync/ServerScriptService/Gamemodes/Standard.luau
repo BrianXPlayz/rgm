@@ -197,19 +197,60 @@ function module.Initiate(tracker)
 			tracker:Pause()
 			handler.ObstacleManager.CancelChain(plr)
 			handler.EnemyManager.Reset()
-			print("you're winner")
+			rStorage.Events.Caption:FireClient(plr,
+				"Shift Supervisor",
+				"Alright, that's quota for today!",
+				2
+			)
 			task.wait(3)
-			print("now shut this thing down")
-			task.wait(2)
+			rStorage.Events.Caption:FireClient(plr,
+				"Shift Supervisor",
+				"Now head back and shut d-",
+				1.5
+			)
+			task.wait(1.5)
 			if tracker.RushVariant == "PowerlessRush" then
 				handler.Lights.LightsOff()
 			else
 				handler.Lights.LightsOn(Color3.new(0.25, 0.25, 0.25))
 			end
-			print("NOW")
+			task.wait(1.5)
+			rStorage.Events.Caption:FireClient(plr,
+				"Shift Supervisor",
+				"That is not good.",
+				1.5
+			)
 			task.wait(2)
+			rStorage.Events.Caption:FireClient(plr,
+				"Shift Supervisor",
+				"<b>Keep generating power!</b> I'll reroute it to the panel!",
+				3.5,
+				{Alert = true}
+			)
+			task.wait(3.5)
+			rStorage.Events.Caption:FireClient(plr,
+				"Shift Supervisor",
+				"If it powers on in time, the reactor will shut down correctly!",
+				5,
+				{Alert = true}
+			)
+			task.wait(3)
 			tracker:Resume()
 			-- it begins.
+		elseif tracker.Section == 12 then
+			rStorage.Events.Caption:FireClient(plr,
+				"PA System",
+				"Reactor controls restored. Shutdown is now in progress.",
+				3.5,
+				{Alert = true}
+			)
+			task.wait(3.75)
+			rStorage.Events.Caption:FireClient(plr,
+				"PA System",
+				"<b>Continue repairing hazards</b> until ALL CLEAR.",
+				5,
+				{Alert = true}
+			)
 		end
 	end
 	
@@ -231,6 +272,15 @@ function module.Initiate(tracker)
 		handler.ReactorManager.ToggleCore(false)
 		if tracker.Integrity <= 0 then
 			handler.ReactorManager.Explode()
+		end
+		
+		if tracker.Alive then
+			rStorage.Events.Caption:FireClient(plr,
+				"PA System",
+				"<b>The reactor has successfully shut down.</b> All staff, proceed with normal end-of-day operations.",
+				5,
+				{Alert = true}
+			)
 		end
 		
 		facility.StatusScreens.MainScreen.SurfaceGui.Popups.Success.Visible = (tracker.Alive)

@@ -54,6 +54,8 @@ function module.Initiate(facility)
 					if Light:IsA("Light") then
 						task.delay(math.random(5, 20) / 100, function()
 							Light.Enabled = false
+							Light.Color = Color3.new(0, 0, 0)
+							Light.Parent.Color = Color3.new(0, 0, 0)
 							if i % 4 == 0 then
 								playSound(
 									Light,

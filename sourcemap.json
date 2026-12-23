@@ -945,6 +945,28 @@
           ]
         },
         {
+          "name": "CutsceneManagement",
+          "className": "Folder",
+          "guid": "2974110",
+          "children": [
+            {
+              "name": "Cutscenes",
+              "className": "Folder",
+              "guid": "2974112"
+            },
+            {
+              "name": "StartCutscene",
+              "className": "RemoteEvent",
+              "guid": "2974111"
+            },
+            {
+              "name": "StartCutsceneClient",
+              "className": "BindableEvent",
+              "guid": "2974267"
+            }
+          ]
+        },
+        {
           "name": "DataStoreHandler",
           "className": "ModuleScript",
           "guid": "17612",
@@ -24837,12 +24859,12 @@
                   "guid": "2971471",
                   "children": [
                     {
-                      "name": "Notice1",
+                      "name": "Alert1",
                       "className": "TextLabel",
                       "guid": "2971634"
                     },
                     {
-                      "name": "Notice2",
+                      "name": "Alert2",
                       "className": "TextLabel",
                       "guid": "2971650"
                     },
@@ -24888,83 +24910,6 @@
               ]
             },
             {
-              "name": "DynamicIntro",
-              "className": "Frame",
-              "guid": "14972",
-              "children": [
-                {
-                  "name": "BottomGlow",
-                  "className": "Frame",
-                  "guid": "14975",
-                  "children": [
-                    {
-                      "name": "UIGradient",
-                      "className": "UIGradient",
-                      "guid": "37004"
-                    }
-                  ]
-                },
-                {
-                  "name": "Logo",
-                  "className": "ImageLabel",
-                  "guid": "15250",
-                  "children": [
-                    {
-                      "name": "UICorner",
-                      "className": "UICorner",
-                      "guid": "36890"
-                    },
-                    {
-                      "name": "UIScale",
-                      "className": "UIScale",
-                      "guid": "37184"
-                    }
-                  ]
-                },
-                {
-                  "name": "Titles",
-                  "className": "Frame",
-                  "guid": "14973",
-                  "children": [
-                    {
-                      "name": "BossName",
-                      "className": "TextLabel",
-                      "guid": "36625",
-                      "children": [
-                        {
-                          "name": "UIStroke",
-                          "className": "UIStroke",
-                          "guid": "37271"
-                        }
-                      ]
-                    },
-                    {
-                      "name": "UIListLayout",
-                      "className": "UIListLayout",
-                      "guid": "37067"
-                    },
-                    {
-                      "name": "UIScale",
-                      "className": "UIScale",
-                      "guid": "37185"
-                    }
-                  ]
-                },
-                {
-                  "name": "TopGlow",
-                  "className": "Frame",
-                  "guid": "14974",
-                  "children": [
-                    {
-                      "name": "UIGradient",
-                      "className": "UIGradient",
-                      "guid": "37003"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
               "name": "Fade",
               "className": "Frame",
               "guid": "14966",
@@ -24976,336 +24921,6 @@
                   "filePaths": [
                     "sync/StarterGui/Cutscenes/Fade/ActiveUpdater.client.luau"
                   ]
-                }
-              ]
-            },
-            {
-              "name": "QTEFrame",
-              "className": "Frame",
-              "guid": "14967",
-              "children": [
-                {
-                  "name": "Inputs",
-                  "className": "Frame",
-                  "guid": "14968",
-                  "children": [
-                    {
-                      "name": "TaskDesc",
-                      "className": "TextLabel",
-                      "guid": "36620"
-                    },
-                    {
-                      "name": "UIListLayout",
-                      "className": "UIListLayout",
-                      "guid": "37066"
-                    }
-                  ]
-                },
-                {
-                  "name": "Result",
-                  "className": "TextLabel",
-                  "guid": "36621",
-                  "children": [
-                    {
-                      "name": "UIGradient",
-                      "className": "UIGradient",
-                      "guid": "37000"
-                    },
-                    {
-                      "name": "UIStroke",
-                      "className": "UIStroke",
-                      "guid": "37268"
-                    }
-                  ]
-                },
-                {
-                  "name": "TimeLabel",
-                  "className": "TextLabel",
-                  "guid": "36622"
-                },
-                {
-                  "name": "TimeLeft",
-                  "className": "Frame",
-                  "guid": "14969",
-                  "children": [
-                    {
-                      "name": "Progress",
-                      "className": "Frame",
-                      "guid": "14970",
-                      "children": [
-                        {
-                          "name": "UIGradient",
-                          "className": "UIGradient",
-                          "guid": "37002"
-                        }
-                      ]
-                    },
-                    {
-                      "name": "UIGradient",
-                      "className": "UIGradient",
-                      "guid": "37001"
-                    },
-                    {
-                      "name": "UIStroke",
-                      "className": "UIStroke",
-                      "guid": "37269"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "name": "QTEHandler",
-              "className": "LocalScript",
-              "guid": "15336",
-              "filePaths": [
-                "sync/StarterGui/Cutscenes/QTEHandler.client.luau"
-              ],
-              "children": [
-                {
-                  "name": "DirInput",
-                  "className": "Frame",
-                  "guid": "14952",
-                  "children": [
-                    {
-                      "name": "ActualFrame",
-                      "className": "Frame",
-                      "guid": "14953",
-                      "children": [
-                        {
-                          "name": "1",
-                          "className": "Frame",
-                          "guid": "14963",
-                          "children": [
-                            {
-                              "name": "UICorner",
-                              "className": "UICorner",
-                              "guid": "36888"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "2",
-                          "className": "Frame",
-                          "guid": "14961",
-                          "children": [
-                            {
-                              "name": "UICorner",
-                              "className": "UICorner",
-                              "guid": "36886"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "3",
-                          "className": "Frame",
-                          "guid": "14960",
-                          "children": [
-                            {
-                              "name": "UICorner",
-                              "className": "UICorner",
-                              "guid": "36885"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "4",
-                          "className": "Frame",
-                          "guid": "14959",
-                          "children": [
-                            {
-                              "name": "UICorner",
-                              "className": "UICorner",
-                              "guid": "36884"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "5",
-                          "className": "Frame",
-                          "guid": "14954",
-                          "children": [
-                            {
-                              "name": "UICorner",
-                              "className": "UICorner",
-                              "guid": "36878"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "6",
-                          "className": "Frame",
-                          "guid": "14957",
-                          "children": [
-                            {
-                              "name": "UICorner",
-                              "className": "UICorner",
-                              "guid": "36882"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "7",
-                          "className": "Frame",
-                          "guid": "14956",
-                          "children": [
-                            {
-                              "name": "UICorner",
-                              "className": "UICorner",
-                              "guid": "36881"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "8",
-                          "className": "Frame",
-                          "guid": "14955",
-                          "children": [
-                            {
-                              "name": "UICorner",
-                              "className": "UICorner",
-                              "guid": "36880"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "9",
-                          "className": "Frame",
-                          "guid": "14962",
-                          "children": [
-                            {
-                              "name": "UICorner",
-                              "className": "UICorner",
-                              "guid": "36887"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "Pointer",
-                          "className": "Frame",
-                          "guid": "14958",
-                          "children": [
-                            {
-                              "name": "UICorner",
-                              "className": "UICorner",
-                              "guid": "36883"
-                            }
-                          ]
-                        },
-                        {
-                          "name": "UICorner",
-                          "className": "UICorner",
-                          "guid": "36879"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "name": "DirLine",
-                  "className": "Frame",
-                  "guid": "14964",
-                  "children": [
-                    {
-                      "name": "UICorner",
-                      "className": "UICorner",
-                      "guid": "36889"
-                    }
-                  ]
-                },
-                {
-                  "name": "Fail",
-                  "className": "Sound",
-                  "guid": "34843"
-                },
-                {
-                  "name": "Input",
-                  "className": "Sound",
-                  "guid": "34845"
-                },
-                {
-                  "name": "InputGroup",
-                  "className": "Frame",
-                  "guid": "14951",
-                  "children": [
-                    {
-                      "name": "UICorner",
-                      "className": "UICorner",
-                      "guid": "36877"
-                    },
-                    {
-                      "name": "UIListLayout",
-                      "className": "UIListLayout",
-                      "guid": "37065"
-                    },
-                    {
-                      "name": "UIStroke",
-                      "className": "UIStroke",
-                      "guid": "37267"
-                    }
-                  ]
-                },
-                {
-                  "name": "KeybindUpdater",
-                  "className": "Script",
-                  "guid": "34197",
-                  "filePaths": [
-                    "sync/StarterGui/Cutscenes/QTEHandler/KeybindUpdater.server.luau"
-                  ]
-                },
-                {
-                  "name": "KeyInput",
-                  "className": "Frame",
-                  "guid": "14949",
-                  "children": [
-                    {
-                      "name": "ActualFrame",
-                      "className": "Frame",
-                      "guid": "14950",
-                      "children": [
-                        {
-                          "name": "KeyCode",
-                          "className": "TextLabel",
-                          "guid": "36618"
-                        },
-                        {
-                          "name": "Times",
-                          "className": "TextLabel",
-                          "guid": "36619"
-                        },
-                        {
-                          "name": "UICorner",
-                          "className": "UICorner",
-                          "guid": "36876"
-                        },
-                        {
-                          "name": "UIStroke",
-                          "className": "UIStroke",
-                          "guid": "37266"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "name": "PartialInput",
-                  "className": "Sound",
-                  "guid": "34841"
-                },
-                {
-                  "name": "Start",
-                  "className": "Sound",
-                  "guid": "34844"
-                },
-                {
-                  "name": "Success",
-                  "className": "Sound",
-                  "guid": "34842"
-                },
-                {
-                  "name": "UpdateBinds",
-                  "className": "RemoteEvent",
-                  "guid": "34045"
                 }
               ]
             },

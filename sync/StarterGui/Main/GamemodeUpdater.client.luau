@@ -617,7 +617,7 @@ end
 
 local lastSoundCue = 0
 function trackObstacle(inst, key)
-	if inst.ClassName ~= "Model" then
+	if inst.ClassName ~= "Model" or inst.PrimaryPart == nil then
 		return -- Not an obstacle
 	end
 	if inst.Parent.Parent ~= facility.Obstacles then

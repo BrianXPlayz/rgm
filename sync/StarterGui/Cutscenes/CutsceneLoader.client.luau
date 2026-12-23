@@ -89,119 +89,6 @@ end
 cutscenesFolder:WaitForChild("StartCutscene").OnClientEvent:Connect(loadCutscene)
 cutscenesFolder:WaitForChild("StartCutsceneClient").Event:Connect(loadCutscene)
 
--- Dynamic Intro handling
-local ts = game:GetService("TweenService")
-local introFrame = script.Parent:WaitForChild("DynamicIntro")
-local tInfo = TweenInfo.new(0.3)
-local inTweens = {
-	ts:Create(introFrame:WaitForChild("BottomGlow"), tInfo, {BackgroundTransparency = 0.5}),
-	ts:Create(introFrame:WaitForChild("TopGlow"), tInfo, {BackgroundTransparency = 0.5}),
-	ts:Create(introFrame:WaitForChild("Titles"), tInfo, {Size = UDim2.fromOffset(1500, 400)}),
-	ts:Create(introFrame:WaitForChild("Logo"), tInfo, {ImageTransparency = 0.5, Size = UDim2.fromOffset(600, 600)}),
-}
-local outTweens = {
-	ts:Create(introFrame:WaitForChild("Titles"), tInfo, {Size = UDim2.new(0, 2000, 0, 800)}),
-	ts:Create(introFrame:WaitForChild("TopGlow"), tInfo, {BackgroundTransparency = 1}),
-	ts:Create(introFrame:WaitForChild("BottomGlow"), tInfo, {BackgroundTransparency = 1}),
-	ts:Create(introFrame:WaitForChild("Logo"), tInfo, {ImageTransparency = 1, Size = UDim2.fromOffset(1000, 1000)}),
-}
-
-local introOngoing = false
-function dynamicIntro(name, titles, duration, image)
-	if introOngoing == true then
-		return nil
-	end
-	if type(name) ~= "string" then
-		name = tostring(name)
-		if name == nil then
-			return nil
-		end
-	end
-	if type(titles) ~= "table" then
-		titles = {}
-	end
-	if type(duration) ~= "number" or duration < 0.6 then
-		duration = 5
-	end
-	if type(image) ~= "string" then
-		image = "rbxassetid://75858660425691"
-	end
-
-	-- Reset values
-	introOngoing = true
-	introFrame.Visible = false
-	local tempTweens = {}
-	introFrame.Titles.BossName.Text = name
-	table.insert(tempTweens, ts:Create(introFrame.Titles.BossName, tInfo, {TextTransparency = 0}))
-	table.insert(tempTweens, ts:Create(introFrame.Titles.BossName.UIStroke, tInfo, {Transparency = 0}))
-	-- Remove existing titles
-	for i, title in ipairs(introFrame.Titles:GetChildren()) do
-		if title.Name ~= "BossName" and title.ClassName == "TextLabel" then
-			title:Destroy() -- Remove existing titles
-		end
-	end
-
-	for i = 1, #titles do
-		local clone = script.TitleLine:Clone()
-		clone.Text = titles[i]
-		clone.Parent = introFrame.Titles
-		table.insert(tempTweens, ts:Create(clone, tInfo, {TextTransparency = 0}))
-		table.insert(tempTweens, ts:Create(clone.UIStroke, tInfo, {Transparency = 0}))
-	end
-
-	-- Tween IN
-	introFrame.Visible = true
-	for i = 1, #inTweens do
-		inTweens[i]:Play()
-	end
-	for i = 1, #tempTweens do
-		task.spawn(function()
-			tempTweens[i]:Play()
-			tempTweens[i].Completed:Wait()
-			tempTweens[i]:Destroy()
-		end)
-	end
-
-	task.spawn(function() -- Other effects
-		task.wait(0.3)
-		local temp = introFrame.Logo:Clone()
-		local exTween = ts:Create(temp, tInfo, {Size = UDim2.fromOffset(1000, 1000), ImageTransparency = 1})
-		temp.ZIndex = 1
-		temp.Parent = introFrame
-		exTween:Play()
-		exTween.Completed:Wait()
-		exTween:Destroy()
-		temp:Destroy()
-	end)
-
-	task.wait(duration)
-
-	for i, title in ipairs(introFrame.Titles:GetChildren()) do
-		if title.ClassName ~= "TextLabel" then
-			continue -- Not tweenable
-		end
-		table.insert(tempTweens, ts:Create(title, tInfo, {TextTransparency = 1}))
-		table.insert(tempTweens, ts:Create(title.UIStroke, tInfo, {Transparency = 1}))
-	end
-
-	-- Tween OUT
-	for i = 1, #outTweens do
-		outTweens[i]:Play()
-	end
-	for i = 1, #tempTweens do
-		task.spawn(function()
-			tempTweens[i]:Play()
-			tempTweens[i].Completed:Wait()
-			tempTweens[i]:Destroy()
-		end)
-	end
-	task.wait(0.3)
-	introFrame.Visible = false
-	introOngoing = false
-end
-events:WaitForChild("DynamicIntroLocal").Event:Connect(dynamicIntro)
-events:WaitForChild("DynamicIntro").OnClientEvent:Connect(dynamicIntro)
-
 function onDeath()
 	-- Cleanup any cutscenes marked as cleaning up on death
 	dead = true
@@ -221,3 +108,64 @@ plr.CharacterAdded:Connect(function(c)
 	char = c
 	char:WaitForChild("Humanoid").Died:Once(onDeath)
 end)
+
+-- Captions
+local currentCaption = nil -- For early cancelling
+local capFrame = script.Parent.Captions
+function caption(speaker, text, duration, opts)
+	--[[
+	opts: {
+		Alert: bool (whether the ! shows up next to the speaker)
+		SpeakerColor: Color3
+		Sound: Instance or string (plays on start)
+	}
+	]]
+	if type(duration) ~= "number" or duration < 0 then
+		duration = 5
+	end
+	if type(opts) ~= "table" then
+		opts = {}
+	end
+	
+	currentCaption = coroutine.running() -- Unique per run
+	
+	-- Set the actual values of text
+	capFrame.Visible = true
+	capFrame.Speaker.Value.Text = speaker
+	capFrame.Caption.Text = text
+	
+	capFrame.Speaker.Alert1.Visible = (opts.Alert == true)
+	capFrame.Speaker.Alert2.Visible = (opts.Alert == true)
+	
+	capFrame.Speaker.Value.TextColor3 = (typeof(opts.SpeakerColor) == "Color3" and opts.SpeakerColor or capFrame.Speaker.Value.TextColor3)
+	
+	local soundToPlay
+	if typeof(opts.Sound) == "Instance" or typeof(opts.Sound) == "string" then
+		if typeof(opts.Sound) == "Instance" then
+			soundToPlay = opts.Sound:Clone()
+		elseif typeof(opts.Sound) == "string" then
+			soundToPlay = Instance.new("Sound")
+			soundToPlay.SoundId = opts.Sound
+		end
+		
+		soundToPlay.Parent = script.Parent
+		soundToPlay:Play()
+	end
+	
+	local start = os.clock()
+	repeat
+		task.wait()
+	until os.clock() - start >= duration or currentCaption ~= coroutine.running()
+	
+	if soundToPlay then
+		soundToPlay:Destroy()
+	end
+	if currentCaption ~= coroutine.running() then
+		return -- Next one will handle cleanup
+	end
+	
+	capFrame.Visible = false
+end
+
+events.Caption.OnClientEvent:Connect(caption)
+events.CaptionLocal.Event:Connect(caption)
