@@ -224,7 +224,7 @@ local kbFormats = {
 	CameraLock = "<b>%*</b> Lock Camera",
 }
 function keyName(str)
-	return uis:GetStringForKeyCode(Enum.KeyCode:FromName(str))
+	return uis:GetStringForKeyCode(Enum.KeyCode:FromName(str), Enum.KeyCodeStringFormat.Abbreviated)
 end
 function dataUpdate(key, tablekey, val)
 	if key == nil then
@@ -235,10 +235,11 @@ function dataUpdate(key, tablekey, val)
 	
 	for _, v in ipairs(kbFrame:GetChildren()) do
 		if kbFormats[v.Name] == nil then continue end
-		v.Text = string.format(kbFormats[v.Name], keyName(keybinds[v:GetAttribute("Key")]), Enum.KeyCodeStringFormat.Abbreviated))
+		v.Text = string.format(kbFormats[v.Name], keyName(keybinds[v:GetAttribute("Key")]))
 	end
 end
 rStorage.Events:WaitForChild("Datastore"):WaitForChild("OnUpdateClient").OnClientEvent:Connect(dataUpdate)
+dataUpdate(nil, {Keybinds = keybinds})
 
 -- Scene handling
 -- instead of cutscene handler, everything is inline
@@ -462,7 +463,7 @@ function tutorial(step, substep, greens)
 			"A quick burst in the direction you're moving. Can <b>briefly avoid all damage</b> at a cost of <b>10% FLOW.</b>",
 			false,
 			substep,
-			{keybinds.Dash}
+			{keyName(keybinds.Dash)}
 		)
 	elseif step == 2 then
 		updatePopup(
@@ -470,7 +471,7 @@ function tutorial(step, substep, greens)
 			"Dash again <b>right after</b> dashing to go faster and change direction! <b>Costs 25% FLOW.</b>",
 			false,
 			substep,
-			{keybinds.Dash.." (2x)"}
+			{keyName(keybinds.Dash).." (2x)"}
 		)
 	elseif step == 3 then
 		updatePopup(
@@ -478,7 +479,7 @@ function tutorial(step, substep, greens)
 			"While midair, slam to the ground! Can <b>briefly avoid all damage</b> at a cost of <b>10% FLOW.</b>",
 			false,
 			substep,
-			{keybinds.FastFall}
+			{keyName(keybinds.FastFall)}
 		)
 	elseif step == 4 then
 		moveFrame(popups.Hint, UDim2.fromScale(0.75, 0.5))
@@ -487,7 +488,7 @@ function tutorial(step, substep, greens)
 			"A <b>charge ability</b>. Release to <b>boost forward!</b>",
 			false,
 			substep,
-			{keybinds.Stride.." (HOLD)", "  Release WASD", "  Wait for YELLOW ring", keybinds.Stride.." (RELEASE)", "W (HOLD)"}
+			{keyName(keybinds.Stride).." (HOLD)", "  Release WASD", "  Wait for YELLOW ring", keyName(keybinds.Stride).." (RELEASE)", "W (HOLD)"}
 		)
 	elseif step == 5 then
 		updatePopup(
@@ -495,7 +496,7 @@ function tutorial(step, substep, greens)
 			"<b>Move BACKWARDS</b> while sliding for a <b>faster Stride!</b> Use it in open spaces to get up to speed faster.",
 			false,
 			substep,
-			{keybinds.Stride.." (HOLD)", "  S (Hold)", "  Wait for BLUE ring", keybinds.Stride.." (RELEASE)", "W (HOLD)"}
+			{keyName(keybinds.Stride).." (HOLD)", "  S (Hold)", "  Wait for BLUE ring", keyName(keybinds.Stride).." (RELEASE)", "W (HOLD)"}
 		)
 	elseif step == 6 then
 		updatePopup(
@@ -503,7 +504,7 @@ function tutorial(step, substep, greens)
 			"Charge a Stride right as the last one ends to <b>break top speed!</b>",
 			false,
 			substep,
-			{keybinds.Stride.." (HOLD)", "  Release WASD", "  Wait for YELLOW ring", keybinds.Stride.." (RELEASE)", "Repeat"}
+			{keyName(keybinds.Stride).." (HOLD)", "  Release WASD", "  Wait for YELLOW ring", keyName(keybinds.Stride).." (RELEASE)", "W (HOLD), then repeat"}
 		)
 	end
 end

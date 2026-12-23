@@ -256,7 +256,7 @@ function onRelease()
 		until count >= 4 and (char.Humanoid.MoveDirection.Magnitude > 0.01 or count >= 20) -- can stop
 	end
 	
-	ke:Fire("Unready")
+	ke:Fire("Release")
 	handler.StateManager.SetState:Fire("Idle")
 	slideVel.Enabled = false
 	

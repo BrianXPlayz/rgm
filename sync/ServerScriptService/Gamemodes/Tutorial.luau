@@ -136,7 +136,7 @@ function module.Initiate(tracker)
 				task.wait()
 			until enforceOrder(plr.Character.Stride.KicksEvent, {
 				"Activated", "Charging", "Ready", "Stride"
-			}, 4, i, "Unready") == true
+			}, 4, i, "Release") == true
 		end
 		for i = 3, 1, -1 do -- Full Stride tutorial
 			events.Gamemodes.Scene:FireClient(plr, "Tutorial", 5, i)
@@ -144,7 +144,7 @@ function module.Initiate(tracker)
 				task.wait()
 			until enforceOrder(plr.Character.Stride.KicksEvent, {
 				"Activated", "Boosting", "SuperReady", "FullStride"
-			}, 5, i, "Unready") == true
+			}, 5, i, "Release") == true
 		end
 		
 		-- First hazard appears
