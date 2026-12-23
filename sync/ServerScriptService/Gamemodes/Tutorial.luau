@@ -33,6 +33,28 @@ function module.Initiate(tracker)
 	local mainSequence = function()	
 		local currentDialogue -- A thread every time you start new idalogue
 		
+		local function enforceOrder(event, list, step, substep, failCase)
+			local index = 1
+			local conn = event.Event:Connect(function(prop)
+				if prop == list[index] then
+					index += 1
+				elseif failCase == nil or prop == failCase then
+					index = 1
+				end
+				events.Gamemodes.Scene:FireClient(plr, "Tutorial", step, substep, index - 1)
+			end)
+			repeat
+				task.wait()
+			until index > #list
+			conn:Disconnect()
+			return true
+		end
+		local function waitUntilPoint(point, rad)
+			repeat
+				task.wait()
+			until (plr.Character.PrimaryPart.Position - point).Magnitude <= rad
+		end
+		
 		-- Tutorial for dashing, fast falling, flow
 		currentDialogue = task.spawn(function()
 			rStorage.Events.Caption:FireClient(plr,
@@ -112,39 +134,17 @@ function module.Initiate(tracker)
 			)
 		end)
 		
-		local function enforceOrder(event, list, step, substep, failCase)
-			for i = 1, #list do
-				while true do
-					local res = event.Event:Wait()
-					if res ~= list[i] then
-						if failCase and res ~= failCase then
-							continue
-						else
-							return false
-						end
-					else
-						break
-					end
-				end
-				events.Gamemodes.Scene:FireClient(plr, "Tutorial", step, substep, i)
-			end
-			return true
-		end
 		for i = 5, 1, -1 do -- Stride tutorial
 			events.Gamemodes.Scene:FireClient(plr, "Tutorial", 4, i)
-			repeat
-				task.wait()
-			until enforceOrder(plr.Character.Stride.KicksEvent, {
+			enforceOrder(plr.Character.Stride.KicksEvent, {
 				"Activated", "Charging", "Ready", "Stride"
-			}, 4, i, "Release") == true
+			}, 4, i, "Release")
 		end
 		for i = 3, 1, -1 do -- Full Stride tutorial
 			events.Gamemodes.Scene:FireClient(plr, "Tutorial", 5, i)
-			repeat
-				task.wait()
-			until enforceOrder(plr.Character.Stride.KicksEvent, {
+			enforceOrder(plr.Character.Stride.KicksEvent, {
 				"Activated", "Boosting", "SuperReady", "FullStride"
-			}, 5, i, "Release") == true
+			}, 5, i, "Release")
 		end
 		
 		-- First hazard appears

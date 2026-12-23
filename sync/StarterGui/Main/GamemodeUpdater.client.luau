@@ -488,7 +488,7 @@ function tutorial(step, substep, greens)
 			"A <b>charge ability</b>. Release to <b>boost forward!</b>",
 			false,
 			substep,
-			{keyName(keybinds.Stride).." (HOLD)", "  Release WASD", "  Wait for YELLOW ring", keyName(keybinds.Stride).." (RELEASE)", "W (HOLD)"}
+			{keyName(keybinds.Stride).." (HOLD)", "  Release WASD", "  Wait for YELLOW ring", "  W (HOLD)", keyName(keybinds.Stride).." (RELEASE)"}
 		)
 	elseif step == 5 then
 		updatePopup(
@@ -496,7 +496,7 @@ function tutorial(step, substep, greens)
 			"<b>Move BACKWARDS</b> while sliding for a <b>faster Stride!</b> Use it in open spaces to get up to speed faster.",
 			false,
 			substep,
-			{keyName(keybinds.Stride).." (HOLD)", "  S (Hold)", "  Wait for BLUE ring", keyName(keybinds.Stride).." (RELEASE)", "W (HOLD)"}
+			{keyName(keybinds.Stride).." (HOLD)", "  S (Hold)", "  Wait for BLUE ring", "  W (HOLD)", keyName(keybinds.Stride).." (RELEASE)"}
 		)
 	elseif step == 6 then
 		updatePopup(
