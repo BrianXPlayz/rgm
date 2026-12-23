@@ -67,7 +67,10 @@ function module.Initiate(tracker)
 		events.Gamemodes.Scene:FireClient(plr, "ReadyGo", startTime, tracker.Gamemode)
 		repeat
 			task.wait()
-		until game.Workspace:GetServerTimeNow() >= startTime
+		until game.Workspace:GetServerTimeNow() >= startTime or not tracker.Active
+		if not tracker.Active then
+			return
+		end
 		tracker:Resume(startTime)
 		
 		-- IGNITE REACTOR

@@ -134,8 +134,22 @@ function caption(speaker, text, duration, opts)
 	capFrame.Speaker.Value.Text = speaker
 	capFrame.Caption.Text = text
 	
-	capFrame.Speaker.Alert1.Visible = (opts.Alert == true)
-	capFrame.Speaker.Alert2.Visible = (opts.Alert == true)
+	local blinks
+	if opts.Alert == true then
+		blinks = task.spawn(function()
+			while true do
+				capFrame.Speaker.Alert1.Visible = true
+				capFrame.Speaker.Alert2.Visible = true
+				task.wait(1/3)
+				capFrame.Speaker.Alert1.Visible = false
+				capFrame.Speaker.Alert2.Visible = false
+				task.wait(1/3)
+			end
+		end)
+	else
+		capFrame.Speaker.Alert1.Visible = false
+		capFrame.Speaker.Alert2.Visible = false
+	end
 	
 	capFrame.Speaker.Value.TextColor3 = (typeof(opts.SpeakerColor) == "Color3" and opts.SpeakerColor or capFrame.Speaker.Value.TextColor3)
 	
@@ -160,6 +174,11 @@ function caption(speaker, text, duration, opts)
 	if soundToPlay then
 		soundToPlay:Destroy()
 	end
+	if blinks then
+		task.cancel(blinks)
+	end
+	capFrame.Speaker.Alert1.Visible = false
+	capFrame.Speaker.Alert2.Visible = false
 	if currentCaption ~= coroutine.running() then
 		return -- Next one will handle cleanup
 	end

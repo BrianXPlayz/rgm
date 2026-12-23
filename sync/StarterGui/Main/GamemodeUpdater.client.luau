@@ -161,10 +161,14 @@ function playGroup(group)
 	if typeof(group) == "Instance" then
 		group = group:GetChildren()
 	end
+	if type(group) ~= "table" then
+		group = {group}
+	end
 	for i, v in pairs(group) do
 		v:Play()
 	end
 end
+
 function resetTweens(group, pause)
 	group = group or tweens
 	for i, v in pairs(group) do
@@ -352,7 +356,10 @@ function ready(startTime, gamemode)
 	playGroup(tweens.Ready.Count)
 	task.wait(0.25)
 	playGroup(frame.Sounds.Go)
-	playGroup(tweens.UI.In)
+	if gamemode then
+		playGroup(tweens.UI.In)
+	end
+	
 	task.wait(0.75)
 	popups.Start.Visible = false
 end
@@ -374,10 +381,39 @@ function clear()
 	plr.PlayerGui.Results.Handler.ShowResult:Fire()
 end
 
+local function updatePopup(head, desc, click, binds)
+	popups.Hint.Heading.Text = head
+	popups.Hint.Description.Text = desc
+	popups.Hint.ClickToCont.Visible = click
+	popups.Hint.Keybinds.Visible = (type(binds) == "table")
+	if type(binds) == "table" then
+		for i = 1, 5 do
+			popups.Hint.Keybinds["Input"..tostring(i)].Visible = (binds[i] ~= nil)
+			if binds[i] then
+				popups.Hint.Keybinds["Input"..tostring(i)].Text = tostring(binds[i])
+			end
+		end
+	end
+end
+function tutorial(step)
+	-- get ready for the worst casework ever
+	if step == 1 then
+		popups.Hint.Visible = true
+		tweens.UI.In.Info:Play()
+		updatePopup(
+			"Dash",
+			"A long step in the direction you're moving. <b>Avoids all damage.</b>",
+			false,
+			{keybinds.Dash}
+		)
+	end
+end
+
 const binds = {
 	ReadyGo = ready,
 	Split = split,
-	Clear = clear
+	Clear = clear,
+	Tutorial = tutorial,
 }
 
 function startScene(name, ...)
@@ -395,6 +431,12 @@ gEvents.Finished.OnClientEvent:Connect(function(opts, mode)
 	if opts.Alive and not opts.Discard then
 		startScene("Clear", mode)
 	end
+end)
+popups.Hint.MouseEnter:Connect(function()
+	popups.Hint.BackgroundColor3 = Color3.fromRGB(100, 100, 100)
+end)
+popups.Hint.MouseLeave:Connect(function()
+	popups.Hint.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
 end)
 
 -- Updates

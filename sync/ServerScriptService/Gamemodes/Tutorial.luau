@@ -31,11 +31,43 @@ function module.Initiate(tracker)
 	local mainThread = nil
 	local subThreads = {}
 	local mainSequence = function()	
-		rStorage.Events.Caption:FireClient(plr,
-			"Shift Supervisor",
-			"Sorry to call you in a time like this.",
-			
-		)
+		local currentDialogue -- A thread every time you start new idalogue
+		
+		-- Tutorial for dashing, fast falling, flow
+		currentDialogue = task.spawn(function()
+			rStorage.Events.Caption:FireClient(plr,
+				"Shift Supervisor",
+				"Sorry to call you in a time like this.",
+				2.5
+			)
+			task.wait(3)
+			rStorage.Events.Caption:FireClient(plr,
+				"Shift Supervisor",
+				"Our entire team mysteriously went missing, so...",
+				2.5
+			)
+			task.wait(2.5)
+			rStorage.Events.Caption:FireClient(plr,
+				"Shift Supervisor",
+				"you'll be manning this wreck of a place on your own.",
+				3.5
+			)
+			task.wait(3.5)
+			rStorage.Events.Caption:FireClient(plr,
+				"Shift Supervisor",
+				"While I set up auto controls, take some time to get your bearings.",
+				5,
+				{Alert = true}
+			)
+		end)
+		events.Gamemodes.Scene:FireClient(plr, "Tutorial", 1)
+		task.wait(30)
+		
+		-- First hazard appears
+		if currentDialogue then
+			task.cancel(currentDialogue)
+		end
+		
 	end
 	local start = function()
 		-- Starting sequence
@@ -58,8 +90,11 @@ function module.Initiate(tracker)
 		events.Gamemodes.Scene:FireClient(plr, "ReadyGo", startTime)
 		repeat
 			task.wait()
-		until game.Workspace:GetServerTimeNow() >= startTime
+		until game.Workspace:GetServerTimeNow() >= startTime or not tracker.Active
 		util.MovementMode(plr, true)
+		if not tracker.Active then
+			return
+		end
 		tracker:Resume(startTime)
 		
 		-- IGNITE REACTOR
