@@ -18,6 +18,11 @@
           "guid": "13373"
         },
         {
+          "name": "ColorCorrection",
+          "className": "ColorCorrectionEffect",
+          "guid": "5937983"
+        },
+        {
           "name": "DepthOfField",
           "className": "DepthOfFieldEffect",
           "guid": "13882"
@@ -29385,6 +29390,14 @@
                   "guid": "15326",
                   "filePaths": [
                     "sync/StarterPlayer/StarterPlayerScripts/GlobalPScripts/InitialValues.client.luau"
+                  ]
+                },
+                {
+                  "name": "LightingHandler",
+                  "className": "LocalScript",
+                  "guid": "5937831",
+                  "filePaths": [
+                    "sync/StarterPlayer/StarterPlayerScripts/GlobalPScripts/LightingHandler.client.luau"
                   ]
                 },
                 {

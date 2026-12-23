@@ -555,8 +555,15 @@ function Tracker:Finalize(options) -- Ends everything and finalizes the player's
 		return nil
 	end
 	
-	if self.Player and self.Player:FindFirstChild("InRun") then
-		self.Player.InRun.Value = false
+	if self.Player then
+		-- Clear replicated values, attributes, etc.
+		if self.Player:FindFirstChild("InRun") then
+			self.Player.InRun.Value = false
+		end
+		local attrs = self.Player:GetAttributes()
+		for name, v in pairs(attrs) do
+			self.Player:SetAttribute(name, nil)
+		end
 	end
 
 	if options.Failed == true then

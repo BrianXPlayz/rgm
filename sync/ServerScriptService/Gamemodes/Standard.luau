@@ -209,11 +209,8 @@ function module.Initiate(tracker)
 				1.5
 			)
 			task.wait(1.5)
-			if tracker.RushVariant == "PowerlessRush" then
-				handler.Lights.LightsOff()
-			else
-				handler.Lights.LightsOn(Color3.new(0.25, 0.25, 0.25))
-			end
+			handler.Lights.LightsOff()
+			plr:SetAttribute("LightingPreset", tracker.RushVariant)
 			task.wait(1.5)
 			rStorage.Events.Caption:FireClient(plr,
 				"Shift Supervisor",
