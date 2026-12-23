@@ -9,6 +9,8 @@ const uiBank = rStorage.UIDatabase
 local recordGen = require(rStorage.Modules.RankHandler)
 const util = require(rStorage.Modules.Utility)
 
+local rankDefaults = recordGen:GetOrderedRanks()
+
 -- Items
 local gui = script.Parent
 local preview = gui:WaitForChild("ModePreview"):WaitForChild("Content")
@@ -30,125 +32,6 @@ local tweens = {
 local flags = {}
 
 -- Main functionality
-function preMode(mode)
-	if flags.Preview == true then return end -- Overlap
-	
-	local tempInfo = modeInfo:GetMode(mode)
-	if not tempInfo then
-		return nil
-	end
-	
-	selectedMode = mode
-	
-	flags.Preview = true
-	tweens.Preview.Pulse:Play()
-	tweens.Preview.In:Play()
-	
-	preview.Heading.Text = tempInfo.FullName
-	preview.Description.Text = tempInfo.Description
-	
-	-- Generate a timeline
-	for i, v in preview.Timeline.Content:GetChildren() do
-		if v.ClassName == "Frame" then
-			v:Destroy()
-		end
-	end
-	
-	local lastGoal = 0
-	local layoutOrder = 0
-	for i, v in ipairs(tempInfo.Sections) do
-		if v.SectionType and not tempInfo.Sections[i - 1].SectionType then
-			local divider = uiBank.RushDivider:Clone()
-			divider.LayoutOrder = layoutOrder
-			divider.Parent = preview.Timeline.Content
-			layoutOrder += 1
-		end
-		
-		local section = uiBank.SectionPrev:Clone()
-		section.Name = tostring(i)
-		section.LayoutOrder = layoutOrder
-		
-		section.Cool.Visible = (v.Cool ~= nil)
-		section.Stale.Visible = (v.Stale ~= nil)
-		section.Limit.Visible = (v.Limit ~= nil)
-		section.Rush.Visible = (v.SectionType == "Rush")
-		section.Info.Goal.Text = "<b>"..util.format_int(lastGoal, 2).."</b><font size='50'>GW</font>"
-		
-		if v.Cool then
-			section.Cool.Text = "<b>COOL</b>: "..util.formatTime(v.Cool)
-		end
-		if v.Stale then
-			section.Stale.Text = "<b>STALE</b>: "..util.formatTime(v.Stale)
-		end
-		if v.Limit then
-			if v.Survival then
-				section.Limit.Text = "<b>SURVIVE</b> "..util.formatTime(v.Limit).." TO ADVANCE"
-				section.Description.Text = string.format(
-					"Survive the time limit, or generate <b>%*</b> GW of additional power, to advance.",
-					util.format_int((v.Goal or lastGoal) - lastGoal, 2)
-				)
-				section.Info.Icon.BackgroundColor3 = Color3.new(1, 1, 0)
-			else
-				section.Limit.Text = "<b>LIMIT</b>: "..util.formatTime(v.Limit)
-				section.Description.Text = string.format(
-					"Generate <b>%*</b> GW of additional power in %*.",
-					util.format_int((v.Goal or lastGoal) - lastGoal, 2),
-					util.formatTime(v.Limit)
-				)
-				section.Info.Icon.BackgroundColor3 = Color3.new(1, 0, 0)
-			end
-		else
-			section.Description.Text = string.format(
-				"Generate <b>%*</b> GW of additional power.",
-				util.format_int((v.Goal or lastGoal) - lastGoal, 2)
-			)
-		end
-		
-		if v.SectionType == "InfinityWar" then
-			section.Description.Text = "See it for yourself."
-			section.Info.Icon.BackgroundColor3 = Color3.new(0.5, 0, 1)
-		end
-		
-		section.Parent = preview.Timeline.Content
-		
-		if v.Goal then
-			lastGoal = v.Goal
-		end
-		
-		layoutOrder += 1
-	end
-	
-	local lClone = uiBank.SectionPrev:Clone()
-	lClone.Name = "Goal"
-	lClone.Info.Icon.BackgroundColor3 = Color3.new(0, 1, 1)
-	lClone.LayoutOrder = 999
-	lClone.Info.Goal.Text = "<b>"..util.format_int(lastGoal, 2).."</b><font size='50'>GW</font>"
-	lClone.Description.Text = "The reactor shuts down and your shift ends in a success!"
-	
-	lClone.Parent = preview.Timeline.Content
-	-- WIP: preferences (once I actually get to them)
-end
-
-function undoMode()
-	if flags.Preview == false then return end -- Overlap
-	
-	flags.Preview = false
-	tweens.Preview.Out:Play()
-end
-
-function playMode()
-	if flags.Preview == false then return end
-	
-	rStorage.Events.Gamemodes.StartRequest:FireServer(selectedMode)
-	undoMode()
-end
-
--- Connections
-script.PreviewMode.Event:Connect(preMode)
-preview.Back.Activated:Connect(undoMode)
-preview.Play.Button.Activated:Connect(playMode)
-
--- RECORD HANDLING
 local recordView = {
 	Mode = "Standard",
 	Scope = "Personal"
@@ -297,3 +180,170 @@ records.Refresh.Activated:Connect(function()
 end)
 
 updateRecords(true, true)
+
+function preMode(mode)
+	if flags.Preview == true then return end -- Overlap
+
+	local tempInfo = modeInfo:GetMode(mode)
+	if not tempInfo then
+		return nil
+	end
+
+	selectedMode = mode
+
+	flags.Preview = true
+	tweens.Preview.Pulse:Play()
+	tweens.Preview.In:Play()
+
+	preview.Heading.Text = tempInfo.FullName
+	preview.Description.Text = tempInfo.Description
+
+	-- Generate a timeline
+	for i, v in preview.Timeline.Content:GetChildren() do
+		if v.ClassName == "Frame" then
+			v:Destroy()
+		end
+	end
+
+	local lastGoal = 0
+	local layoutOrder = 0
+	for i, v in ipairs(tempInfo.Sections) do
+		if i > 1 and v.SectionType and not tempInfo.Sections[i - 1].SectionType then
+			local divider = uiBank.RushDivider:Clone()
+			divider.LayoutOrder = layoutOrder
+			divider.Parent = preview.Timeline.Content
+			layoutOrder += 1
+		end
+
+		local section = uiBank.SectionPrev:Clone()
+		section.Name = tostring(i)
+		section.LayoutOrder = layoutOrder
+
+		section.Cool.Visible = (v.Cool ~= nil)
+		section.Stale.Visible = (v.Stale ~= nil)
+		section.Limit.Visible = (v.Limit ~= nil)
+		section.Rush.Visible = (v.SectionType == "Rush")
+		section.Info.Goal.Text = "<b>"..util.format_int(lastGoal, 2).."</b><font size='50'>GW</font>"
+
+		if v.Cool then
+			section.Cool.Text = "<b>COOL</b>: "..util.formatTime(v.Cool)
+		end
+		if v.Stale then
+			section.Stale.Text = "<b>STALE</b>: "..util.formatTime(v.Stale)
+		end
+		if v.Limit then
+			if v.Survival then
+				section.Limit.Text = "<b>SURVIVE</b> "..util.formatTime(v.Limit).." TO ADVANCE"
+				section.Description.Text = string.format(
+					"Survive the time limit, or generate <b>%*</b> GW of additional power, to advance.",
+					util.format_int((v.Goal or lastGoal) - lastGoal, 2)
+				)
+				section.Info.Icon.BackgroundColor3 = Color3.new(1, 1, 0)
+			else
+				section.Limit.Text = "<b>LIMIT</b>: "..util.formatTime(v.Limit)
+				section.Description.Text = string.format(
+					"Generate <b>%*</b> GW of additional power in %*.",
+					util.format_int((v.Goal or lastGoal) - lastGoal, 2),
+					util.formatTime(v.Limit)
+				)
+				section.Info.Icon.BackgroundColor3 = Color3.new(1, 0, 0)
+			end
+		else
+			section.Description.Text = string.format(
+				"Generate <b>%*</b> GW of additional power.",
+				util.format_int((v.Goal or lastGoal) - lastGoal, 2)
+			)
+		end
+
+		if v.SectionType == "InfinityWar" then
+			section.Description.Text = "See it for yourself."
+			section.Info.Icon.BackgroundColor3 = Color3.new(0.5, 0, 1)
+		end
+
+		section.Parent = preview.Timeline.Content
+
+		if v.Goal then
+			lastGoal = v.Goal
+		end
+
+		layoutOrder += 1
+	end
+
+	-- Generate rank requirements
+	for i, v in ipairs(preview.RankList:GetChildren()) do
+		if v:IsA("Frame") then
+			v:Destroy()
+		end
+	end
+	local rankList = recordGen:GetRankList(mode)
+	local maxRank = 0 -- Order of the maximum rank achieved by you
+	if type(rCache[mode]) == "table" and type(rCache[mode]["Personal"]) == "table" and #rCache[mode]["Personal"] > 0 then
+		maxRank = recordGen:GetRanks(rCache[mode]["Personal"][1].Rank)
+		maxRank = maxRank and maxRank.Order or 0
+	end
+	
+	for i, v in ipairs(rankList) do
+		local rankClone = script.RankTemplate:Clone()
+		rankClone.LayoutOrder = #rankList - i
+		rankClone.RankPoints.Text = util.format_int(v.Threshold, 2).." RP"
+		rankClone.Survival.Visible = (v.Survival == true)
+		rankClone.License.Visible = (v.License ~= nil)
+		
+		rankClone.Symbol.Text = v.Symbol or v.Name
+		rankClone.FullName.Text = v.Name
+
+		if v.License then
+			local target = rankDefaults[#rankDefaults]
+			for i, possibleRank in ipairs(rankDefaults) do
+				if possibleRank.Threshold > v.License then
+					target = rankDefaults[i - 1]
+					break
+				end
+			end
+			
+			rankClone.License.Text = string.format(
+				"Must have licensed rank >= %*",
+				target.Symbol or "GM"
+			)
+		end
+		
+		if i == maxRank then
+			rankClone.BackgroundColor3 = Color3.new(0, 1, 0)
+			rankClone.BackgroundTransparency = 0.5
+		elseif i < maxRank then
+			rankClone.BackgroundColor3 = Color3.new(1, 1, 0)
+			rankClone.BackgroundTransparency = 0.5
+		end
+
+		rankClone.Parent = preview.RankList
+	end
+
+	local lClone = uiBank.SectionPrev:Clone()
+	lClone.Name = "Goal"
+	lClone.Info.Icon.BackgroundColor3 = Color3.new(0, 1, 1)
+	lClone.LayoutOrder = 999
+	lClone.Info.Goal.Text = "<b>"..util.format_int(lastGoal, 2).."</b><font size='50'>GW</font>"
+	lClone.Description.Text = "The reactor shuts down and your shift ends in a success!"
+
+	lClone.Parent = preview.Timeline.Content
+	-- WIP: preferences (once I actually get to them)
+end
+
+function undoMode()
+	if flags.Preview == false then return end -- Overlap
+
+	flags.Preview = false
+	tweens.Preview.Out:Play()
+end
+
+function playMode()
+	if flags.Preview == false then return end
+
+	rStorage.Events.Gamemodes.StartRequest:FireServer(selectedMode)
+	undoMode()
+end
+
+-- Connections
+script.PreviewMode.Event:Connect(preMode)
+preview.Back.Activated:Connect(undoMode)
+preview.Play.Button.Activated:Connect(playMode)

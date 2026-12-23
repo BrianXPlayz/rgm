@@ -177,4 +177,45 @@ function module:GenerateRecord(info, placement)
 	return clone
 end
 
+function module:GetRankList(mode)
+	local modeInfo = modes[mode]
+	if modeInfo == nil then return {} end
+	
+	local fullList = deepClone(modeInfo.Ranks)
+	
+	if type(fullList) ~= "table" or #fullList <= 0 then
+		-- Fill in default ranks
+		fullList = {}
+		for i, v in pairs(ranks) do
+			fullList[v.Order] = {
+				Name = i,
+			}
+			for property, value in pairs(v) do
+				if property == "Order" then
+					continue -- Already set
+				end
+				fullList[v.Order][property] = value
+			end
+		end
+	else
+		-- Fill in default values
+		for i, v in pairs(fullList) do
+			if v.Threshold == nil then
+				v.Threshold = ranks[v.Name].Threshold
+			end
+		end
+	end
+
+	-- Rank cap
+	if modeInfo.RankCap then
+		for i, v in pairs(fullList) do
+			if v.Threshold > modeInfo.RankCap then
+				fullList[i] = nil
+			end
+		end
+	end
+	
+	return fullList
+end
+
 return module

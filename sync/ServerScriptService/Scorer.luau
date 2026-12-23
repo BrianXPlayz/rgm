@@ -18,9 +18,6 @@ local IntResolve = require(rStorage.Modules:WaitForChild("IntervalResolve"))
 local RankInfo = require(rStorage.Modules:WaitForChild("RankHandler"))
 local RecordHandler = require(sScriptService.Modules:WaitForChild("RecordHandler"))
 
--- Constants
-const rankDefaults = RankInfo:GetRanks()
-
 -- SETUP
 local Tracker = {} -- Discount classes, function exactly the same
 Tracker.__index = Tracker -- Ensures this is a metatable
@@ -59,37 +56,6 @@ function Tracker.new(plr, gamemode)
 	self.Alive = true
 	self.Gamemode = gamemode
 	self.Info = ModeInfo:GetMode(self.Gamemode)
-	if self.Info.Ranks == nil then
-		-- Fill in default ranks
-		self.Info.Ranks = {}
-		for i, v in pairs(rankDefaults) do
-			self.Info.Ranks[v.Order] = {
-				Name = i,
-			}
-			for property, value in pairs(v) do
-				if property == "Order" then
-					continue -- Already set
-				end
-				self.Info.Ranks[v.Order][property] = value
-			end
-		end
-	else
-		-- Fill in default values
-		for i, v in pairs(self.Info.Ranks) do
-			if v.Threshold == nil then
-				v.Threshold = rankDefaults[v.Name].Threshold
-			end
-		end
-	end
-	
-	-- Rank cap
-	if self.Info.RankCap then
-		for i, v in pairs(self.Info.Ranks) do
-			if v.Threshold > self.Info.RankCap then
-				self.Info.Ranks[i] = nil
-			end
-		end
-	end
 
 	self.Preferences = RunSettings:GetValues(self.Player)
 	self.QuitCriteria = self.Preferences.AutoCrash
@@ -119,6 +85,7 @@ function Tracker.new(plr, gamemode)
 			Intervals = {},
 		}
 	end
+	self.Info.Ranks = RankInfo:GetRankList(self.Gamemode)
 
 	self.Date = nil
 	self.Rank = "SUPER FIRED!!!!!!!!!" -- in case of unfinished
@@ -388,7 +355,7 @@ function Tracker:UpdateScore(final) -- Does a full update of the player's score.
 	end
 
 	-- Recalculate, based on rank points, your rank
-	local temp = self.Info.Ranks[1]
+	local temp = self.Info.Ranks[1].Name
 	for i, rankTable in ipairs(self.Info.Ranks) do
 		if self.Alive == false and rankTable.Survival then
 			break
