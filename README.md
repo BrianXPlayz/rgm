@@ -56,10 +56,10 @@ These were later modified, but only to add features and values relevant to this 
 ## commit time notice
 (For reviewers)
 I didn't know that all code had to be put into GitHub until ~20 hours in, and this was my first Hack Club project.
-See the attached version history for the files for snapshots of the first 20 hours of coding and building. Some of it was building the walls, floors, and ceilings of the facility, as well as the Stride movement ability. It took a LOT of tuning.
-The other half was setting up the actual systems behind the game, like the scorer.
-The file "whatIDid.md" contains a list of "commit messages" for those first 20 hours.
-Alternatively, check the branch "first-20-hours-versions" for a view of the source code during those commits.
+Some of the first 20 hours was building the walls, floors, and ceilings of the facility, as well as the Stride movement ability. The other half was setting up the actual systems behind the game, like the scorer. Aside from datastore, I had to make these from (relatively) scratch, with some code copypasted from older projects with similar systems.
+
+The file "first20HoursCommitMessages.md" contains a list of "commit messages" for those first 20 hours. (WIP)
+Alternatively, check the branch "first-20-hours-versions" for a view of the source code during those commits. It has retroactively timestamped commits showing what happened during those hours.
 
 ### Irregular Time Distribution
 Furthermore, Hackatime would often not count full minutes during the process of placing all of the hazards and lights around the facility. However, it would often overcount full minutes when designing more detailed models.
