@@ -47,8 +47,8 @@ The following was reused from an older project. Some AI code (<5%) was mixed in 
 These were later modified, but only to add features and values relevant to this game.
 - All of CharacterHandler
 - ReplicatedStorage.DataStoreHandler
-- ValueInit and CharInitiation in ServerScriptService.Globals
+- ValueInit and CharInitiation and CollectionsHandler in ServerScriptService.Globals
 - Everything in GlobalPScripts
-- Settings GUI (scripts only)
+- Settings, Cutscenes, Popups, and Music GUI (scripts only)
 - ReplicatedStorage.CombatItems (for hitboxes and stuff)
-- (still tracking down...)
+- Buffers, ValueTables, part of Databases.CombatInfo (ReplicatedStorage.Modules)
