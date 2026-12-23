@@ -16,7 +16,7 @@ Stride Stance makes you drift around and maintain speed when held.
 When not holding movement keys while in Stride Stance, you will charge a Stride.
 When holding the key to move BACKWARD while in Stride Stance, you will charge a Full Stride, but lose speed.
 Stride is available when a yellow ring flashes on your character. Full Stride is available when a cyan ring flashes on your character.
-Release LCTRL to execute a Stride or Full Stride. The Full Stride is faster.
+Release M2 to execute a Stride or Full Stride. The Full Stride is faster.
 
 ## Dashing / Fast Falling
 Attacks with a BLUE FLASH beforehand can be **parried**. Dash into them to do so.
@@ -56,8 +56,11 @@ These were later modified, but only to add features and values relevant to this 
 ## commit time notice
 (For reviewers)
 I didn't know that all code had to be put into GitHub until ~20 hours in, and this was my first Hack Club project.
-See the attached version history for the files for snapshots of the first 20 hours of coding and building. Most of it was building the walls, floors, and ceilings of the facility, as well as the Stride movement ability. It took a LOT of tuning.
+See the attached version history for the files for snapshots of the first 20 hours of coding and building. Some of it was building the walls, floors, and ceilings of the facility, as well as the Stride movement ability. It took a LOT of tuning.
+The other half was setting up the actual systems behind the game, like the scorer.
 The file "whatIDid.md" contains a list of "commit messages" for those first 20 hours.
+Alternatively, check the branch "first-20-hours-versions" for a view of the source code during those commits.
+
 ### Irregular Time Distribution
 Furthermore, Hackatime would often not count full minutes during the process of placing all of the hazards and lights around the facility. However, it would often overcount full minutes when designing more detailed models.
 According to my estimations, these two phenomena ended up canceling each other out. I took every step possible to avoid overstating my hours on Hackatime.
