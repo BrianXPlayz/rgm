@@ -636,9 +636,10 @@ function Tracker:Finalize(options) -- Ends everything and finalizes the player's
 	-- Set the run DATE
 	self.Date = DateTime.now().UnixTimestamp
 
-	if options.Instant == true then
+	if options.Instant == true or self.Info.CustomTransition then
 		-- NOTE! This could cause problems down the line
 		cache[self.Player] = {Gamemode = self.Gamemode}
+		
 		self:Destroy()
 		return nil
 	end

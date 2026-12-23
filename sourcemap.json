@@ -957,7 +957,76 @@
             {
               "name": "Cutscenes",
               "className": "Folder",
-              "guid": "2974112"
+              "guid": "2974112",
+              "children": [
+                {
+                  "name": "TutorialStart",
+                  "className": "LocalScript",
+                  "guid": "9861935",
+                  "filePaths": [
+                    "sync/ReplicatedStorage/CutsceneManagement/Cutscenes/TutorialStart.client.luau"
+                  ],
+                  "children": [
+                    {
+                      "name": "CameraTweens",
+                      "className": "Folder",
+                      "guid": "9865846",
+                      "children": [
+                        {
+                          "name": "CamX",
+                          "className": "NumberValue",
+                          "guid": "9865939"
+                        },
+                        {
+                          "name": "CamY",
+                          "className": "NumberValue",
+                          "guid": "9865259"
+                        },
+                        {
+                          "name": "CamZ",
+                          "className": "NumberValue",
+                          "guid": "9865941"
+                        },
+                        {
+                          "name": "Radius",
+                          "className": "NumberValue",
+                          "guid": "9865943"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Cleanup",
+                      "className": "BindableEvent",
+                      "guid": "9861929"
+                    },
+                    {
+                      "name": "GetVoiceline",
+                      "className": "RemoteFunction",
+                      "guid": "9861938"
+                    },
+                    {
+                      "name": "Initialized",
+                      "className": "BoolValue",
+                      "guid": "9861930"
+                    },
+                    {
+                      "name": "MaxDesync",
+                      "className": "NumberValue",
+                      "guid": "9861936"
+                    },
+                    {
+                      "name": "Priority",
+                      "className": "IntValue",
+                      "guid": "9861934"
+                    },
+                    {
+                      "name": "SetParams",
+                      "className": "BindableEvent",
+                      "guid": "9861928"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "name": "StartCutscene",
@@ -31601,6 +31670,11 @@
               "guid": "32165"
             }
           ]
+        },
+        {
+          "name": "CutsceneManagement",
+          "className": "Folder",
+          "guid": "9861905"
         },
         {
           "name": "Events",

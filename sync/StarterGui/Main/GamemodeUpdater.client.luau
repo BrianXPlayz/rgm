@@ -264,7 +264,10 @@ function ready(startTime, gamemode)
 				}
 			)
 		)
-		tempTweens[1]:Play()
+		if gamemode then
+			tempTweens[1]:Play()
+		end
+		
 		local sScreen = facility.StatusScreens.MainScreen:WaitForChild("SurfaceGui")
 		sScreen.Popups.Idle.Visible = true
 		task.wait(1.5)
@@ -324,20 +327,22 @@ function ready(startTime, gamemode)
 	popups.Start.ModeDescription.Text3.Visible = false
 	popups.Start.ModeDescription.Position = UDim2.new(0.05, 0, 0.8, -10)
 	popups.Start.ModeDescription.AnchorPoint = Vector2.new(0, 1)
-	popups.Start.ModeDescription.Text3.Text = string.upper(gamemode)
+	popups.Start.ModeDescription.Text3.Text = string.upper(gamemode or "")
 
 	popups.Start.Visible = true
 
 	-- do stuff
 	resetTweens()
 	playGroup(tweens.UI.Out)
-	playGroup(tweens.Ready.Phase1)
-	for i = 1, 3 do
-		frame.Sounds["switch"..tostring(i)]:Play()
-		popups.Start.ModeDescription["Text"..i].Visible = true
-		task.wait(0.3)
+	if gamemode then
+		playGroup(tweens.Ready.Phase1)
+		for i = 1, 3 do
+			frame.Sounds["switch"..tostring(i)]:Play()
+			popups.Start.ModeDescription["Text"..i].Visible = true
+			task.wait(0.3)
+		end
+		task.wait(0.6)
 	end
-	task.wait(0.6)
 	popups.Start.Count.Visible = true
 	playGroup(tweens.Ready.Phase2)
 	playGroup(frame.Sounds.Ready)

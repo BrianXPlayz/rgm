@@ -118,7 +118,7 @@ function module.SubmitScore(plr, info, old)
 			current = 3 -- greenline
 		end
 		local rTable = rankModule:GetRankList(info.Gamemode)
-		if info.Rank == rTable[#rTable] then
+		if info.Rank == rTable[#rTable].Name then
 			current = 4 -- Maxed
 		end
 		

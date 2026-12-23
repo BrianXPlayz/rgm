@@ -25,54 +25,45 @@ function module.Initiate(tracker)
 	end
 	local handler = facilityPack.Initiate(facility)
 	
-	-- :clockieBaseballBat:
-	local hazards = facility:WaitForChild("Hazards"):GetChildren()
-	local hazardCount = #hazards -- Saved in place for future
-	local currentHazard = 0
-	hazards = util.skibidiShuffle(hazards)
-	
-	local lastDegree = 1
-	
 	local connections = {}
 	
 	-- Generate everything that the scorer needs to see.
 	local mainThread = nil
 	local subThreads = {}
-	local terminate = false
-	local lastSec = 1
 	local mainSequence = function()	
-		-- Obstacle chaining
-		task.spawn(function()
-			while not terminate do
-				local res = handler.ObstacleManager.Chain(plr, 1, tracker.IntensityInfo.GroupPercent or 1)
-				while tracker.Running == false and not terminate do
-					task.wait()
-				end
-				task.wait()
-			end
-		end)
+		rStorage.Events.Caption:FireClient(plr,
+			"Shift Supervisor",
+			"Sorry to call you in a time like this.",
+			
+		)
 	end
 	local start = function()
 		-- Starting sequence
 		local char = plr.Character or plr.CharacterAdded:Wait()
+		util.MovementMode(plr, false)
 		repeat
-			char.CharacterHandler:WaitForChild("StateManager").SetState:Fire("Ultimate")
-			char.CharacterHandler:WaitForChild("StateManager").SetLastIdle:Fire("Ultimate")
+			char.CharacterHandler:WaitForChild("StateManager").SetState:Fire("Helpless")
+			char.CharacterHandler:WaitForChild("StateManager").SetLastIdle:Fire("Helpless")
 			task.wait()
-		until char.CharacterState.Value == "Ultimate"
+		until char.CharacterState.Value == "Helpless"
+		
+		char:PivotTo(facility.Nodes.Container.Entrance.CFrame)
 		facility.StatusScreens.MainScreen.SurfaceGui.Popups.Success.Visible = false
 		facility.StatusScreens.MainScreen.SurfaceGui.Popups.Fail.Visible = false
+		rStorage.CutsceneManagement.StartCutscene:FireClient(plr, "TutorialStart")
 
-		local startTime = game.Workspace:GetServerTimeNow() + 2.5
-		events.Gamemodes.Scene:FireClient(plr, "ReadyGo", startTime, tracker.Gamemode)
+		-- Wait for cutscene
+		task.wait(4)
+		local startTime = game.Workspace:GetServerTimeNow() + 1
+		events.Gamemodes.Scene:FireClient(plr, "ReadyGo", startTime)
 		repeat
 			task.wait()
 		until game.Workspace:GetServerTimeNow() >= startTime
+		util.MovementMode(plr, true)
 		tracker:Resume(startTime)
 		
 		-- IGNITE REACTOR
 		handler.ReactorManager.ToggleCore(true)
-
 		repeat
 			char.CharacterHandler:WaitForChild("StateManager").SetState:Fire("Idle")
 			char.CharacterHandler:WaitForChild("StateManager").SetLastIdle:Fire("Idle")
@@ -86,39 +77,6 @@ function module.Initiate(tracker)
 			Power = 1,
 			Integrity = 0
 		}
-		
-		-- Custom to each mode, but under normal ops, gradually ramp up hazards
-		if tracker.Sections[tracker.Section].SectionType == nil then
-			-- From Intensity 1-17, start progressively activating hazards (linear)
-			
-			local progress = math.clamp((tracker.Intensity - 1)/16, 0, 1)
-			local index = math.ceil(hazardCount * progress)
-			if index > currentHazard then
-				for i = currentHazard, index do
-					if hazards[i] then
-						handler.HazardManager.ToggleHazard(hazards[i], true)
-					end
-				end
-				currentHazard = index
-			end
-		elseif hazards then -- TERRIBLE DATA STORAGE PRACTICES!!!!!!!!
-			hazards = nil
-			handler.HazardManager.ToggleGroup("", true)
-		end
-		
-		-- Check for intensity changes
-		if type(tracker.IntensityInfo.Degree) == "number" and type(lastDegree) == "number" then
-			if tracker.IntensityInfo.Degree > lastDegree then
-				if tracker.IntensityInfo.Degree == 2 then
-					handler.Lights.LightsOn(Color3.new(1, 1, 0.5))
-				elseif tracker.IntensityInfo.Degree == 3 then
-					handler.Lights.LightsOn(Color3.new(1, 0.5, 0))
-				elseif tracker.IntensityInfo.Degree == 4 then
-					handler.Lights.LightsOn(Color3.new(1, 0, 0))
-				end
-			end
-		end
-		lastDegree = tracker.IntensityInfo.Degree
 		
 		local obstacleStats = handler.ObstacleManager.Update(dt)
 		for i, v in pairs(obstacleStats) do
@@ -186,69 +144,7 @@ function module.Initiate(tracker)
 	table.insert(connections, facility.Events.EnemyClear.Event:Connect(onKnockout))
 	
 	local function sectionClear()
-		if lastSec == tracker.Section then
-			return -- Alreayd ran
-		end
-		lastSec = tracker.Section
 		
-		-- receives the NEW section
-		if tracker.Section == 11 then
-			tracker.RushVariant = (tracker.RankPoints >= 26 and "PowerlessRush") or "LimitedRush"
-			tracker:Pause()
-			handler.ObstacleManager.CancelChain(plr)
-			handler.EnemyManager.Reset()
-			rStorage.Events.Caption:FireClient(plr,
-				"Shift Supervisor",
-				"Alright, that's quota for today!",
-				2
-			)
-			task.wait(3)
-			rStorage.Events.Caption:FireClient(plr,
-				"Shift Supervisor",
-				"Now head back and shut d-",
-				1.5
-			)
-			task.wait(1.5)
-			handler.Lights.LightsOff()
-			plr:SetAttribute("LightingPreset", tracker.RushVariant)
-			task.wait(1.5)
-			rStorage.Events.Caption:FireClient(plr,
-				"Shift Supervisor",
-				"That is not good.",
-				1.5
-			)
-			task.wait(2)
-			rStorage.Events.Caption:FireClient(plr,
-				"Shift Supervisor",
-				"<b>Keep generating power!</b> I'll reroute it to the panel!",
-				3.5,
-				{Alert = true}
-			)
-			task.wait(3.5)
-			rStorage.Events.Caption:FireClient(plr,
-				"Shift Supervisor",
-				"If it powers on in time, the reactor will shut down correctly!",
-				5,
-				{Alert = true}
-			)
-			task.wait(3)
-			tracker:Resume()
-			-- it begins.
-		elseif tracker.Section == 12 then
-			rStorage.Events.Caption:FireClient(plr,
-				"PA System",
-				"Reactor controls restored. Shutdown is now in progress.",
-				3.5,
-				{Alert = true}
-			)
-			task.wait(3.75)
-			rStorage.Events.Caption:FireClient(plr,
-				"PA System",
-				"<b>Continue repairing hazards</b> until ALL CLEAR.",
-				5,
-				{Alert = true}
-			)
-		end
 	end
 	
 	local function cleanup()
@@ -263,27 +159,15 @@ function module.Initiate(tracker)
 			task.cancel(v)
 		end
 		
-		terminate = true
-		
-		-- AAAAAA
 		handler.ReactorManager.ToggleCore(false)
-		if tracker.Integrity <= 0 then
-			handler.ReactorManager.Explode()
-		end
 		
-		if tracker.Alive then
-			rStorage.Events.Caption:FireClient(plr,
-				"PA System",
-				"<b>The reactor has successfully shut down.</b> All staff, proceed with normal end-of-day operations.",
-				5,
-				{Alert = true}
-			)
-		end
-		
-		facility.StatusScreens.MainScreen.SurfaceGui.Popups.Success.Visible = (tracker.Alive)
-		facility.StatusScreens.MainScreen.SurfaceGui.Popups.Fail.Visible = (not tracker.Alive)
-		facility.Controls.MainPanel.Highlight.Enabled = false
 		facilityPack.Reset(facility, plr)
+		if tracker.Alive == false then
+			task.defer(function()
+				-- Instant restart
+				Scorer.Restart(plr)
+			end)
+		end
 	end
 	local returnSequence = {
 		Start = start,

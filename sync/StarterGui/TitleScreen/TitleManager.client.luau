@@ -193,6 +193,10 @@ end)
 gui.MainMenu.Content.Options.Play.Activated:Connect(function()
 	tween(gui.MainMenu, gui.ModeSelect, UDim2.fromScale(-1, 0))
 end)
+gui.MainMenu.Content.Options.Guide.Activated:Connect(function()
+	rStorage.Events.Gamemodes.StartRequest:FireServer("Tutorial")
+	endTitle()
+end)
 gui.MainMenu.Content.Options.Back.Activated:Connect(function()
 	tween(gui.MainMenu, gui.Title, UDim2.fromScale(1, 0))
 end)
@@ -258,7 +262,7 @@ rStorage.Events.Gamemodes.Scene.OnClientEvent:Connect(endTitle)
 
 function dataUpdate(key, tablekey, val)
 	if key == nil then
-		lamps = tablekey.Lamps
+		lamps = tablekey.Lamps or {}
 	elseif key == "Lamps" and tablekey then
 		lamps[tablekey] = val
 	end
@@ -269,6 +273,10 @@ function dataUpdate(key, tablekey, val)
 		end
 		if not lamps[field.Name] then continue end
 		
-		-- Gray for 
+		-- Stylesheets
+		local stylesheet = lampStyles[lamps[field.Name]] or lampStyles[0]
+		field.Lamp.Value.Text = stylesheet.Text
+		field.Lamp.BackgroundColor3 = stylesheet.Background
 	end
 end
+events.OnUpdateClient.OnClientEvent:Connect(dataUpdate)

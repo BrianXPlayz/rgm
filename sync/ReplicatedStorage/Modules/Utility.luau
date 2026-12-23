@@ -115,4 +115,13 @@ function module.skibidiShuffle(original)
 	return ret
 end
 
+function module.MovementMode(plr, bool)
+	if not game:GetService("RunService"):IsServer() then
+		return
+	end
+	
+	plr.DevComputerMovementMode = bool and Enum.DevComputerMovementMode.UserChoice or Enum.DevComputerMovementMode.Scriptable
+	plr.DevTouchMovementMode = bool and Enum.DevTouchMovementMode.UserChoice or Enum.DevTouchMovementMode.Scriptable
+end
+
 return module
