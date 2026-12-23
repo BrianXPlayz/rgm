@@ -155,6 +155,10 @@ local tweens = {
 			Gamemode = ts:Create(popups.Clear.Gamemode, infoOut, {TextTransparency = 1}),
 			GamemodeS = ts:Create(popups.Clear.Gamemode.UIStroke, infoOut, {Transparency = 1}),
 		}
+	},
+	Hint = {
+		PopIn = ts:Create(popups.Hint.Popup, infoIn, {Position = UDim2.fromScale(0, 0)}),
+		PopOut = ts:Create(popups.Hint.Popup, infoOut, {Position = UDim2.fromScale(-1, 0)}),
 	}
 }
 function playGroup(group)
@@ -168,7 +172,6 @@ function playGroup(group)
 		v:Play()
 	end
 end
-
 function resetTweens(group, pause)
 	group = group or tweens
 	for i, v in pairs(group) do
@@ -183,6 +186,15 @@ function resetTweens(group, pause)
 		end
 	end
 end
+local function moveFrame(fr, pos)
+	local tw = ts:Create(fr, TweenInfo.new(0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.InOut), {
+		Position = pos
+	})
+	tw:Play()
+	tw.Completed:Wait()
+	tw:Destroy()
+end
+
 -- Tagged elements to update
 local cached = {
 	
@@ -193,6 +205,7 @@ const toolTypes = {
 	"Hammer", "Wrench", "Drill", "Saw"
 }
 local keybinds = script.Parent:WaitForChild("ServerSyncer"):WaitForChild("GetBinds"):InvokeServer()
+local kbFrame = frame.Info.Keybinds
 
 local runStats = {}
 local reconstructedTiming = {}
@@ -202,11 +215,23 @@ local latest = 0
 local currentStart = 0
 
 -- Helpers
+local kbFormats = {
+	Dash = "<b>%*</b> Dash",
+	Redash = "<b>%* (2x)</b> Redash",
+	FastFall = "<b>%*</b> Fast Fall",
+	StrideChg = "<b>%* (Hold)</b> Charge Stride",
+	Stride = "<b>%* (Release)</b> Stride",
+}
 function dataUpdate(key, tablekey, val)
 	if key == nil then
 		keybinds = tablekey.Keybinds
 	elseif key == "Keybinds" then
 		keybinds[tablekey] = val
+	end
+	
+	for _, v in ipairs(kbFrame:GetChildren()) do
+		if kbFormats[v.Name] == nil then continue end
+		v.Text = string.format(kbFormats[v.Name], uis:GetStringForKeyCode(Enum.KeyCode:FromName(v), Enum.KeyCodeStringFormat.Abbreviated))
 	end
 end
 rStorage.Events:WaitForChild("Datastore"):WaitForChild("OnUpdateClient").OnClientEvent:Connect(dataUpdate)
@@ -381,30 +406,76 @@ function clear()
 	plr.PlayerGui.Results.Handler.ShowResult:Fire()
 end
 
-local function updatePopup(head, desc, click, binds)
-	popups.Hint.Heading.Text = head
-	popups.Hint.Description.Text = desc
-	popups.Hint.ClickToCont.Visible = click
-	popups.Hint.Keybinds.Visible = (type(binds) == "table")
+local function updatePopup(head, desc, click, repeatCount, binds)
+	popups.Hint.Content.Heading.Text = head
+	popups.Hint.Content.Description.Text = desc
+	popups.Hint.Content.ClickToCont.Visible = click
+	popups.Hint.Content.Keybinds.Visible = (type(binds) == "table")
+	popups.Hint.Content.Repeat.Visible = (type(repeatCount) == "number")
+	if type(repeatCount) == "number" then
+		popups.Hint.Content.Repeat.Text = "Do "..tostring(repeatCount).." more time(s)!"
+	end
 	if type(binds) == "table" then
 		for i = 1, 5 do
-			popups.Hint.Keybinds["Input"..tostring(i)].Visible = (binds[i] ~= nil)
+			popups.Hint.Content.Keybinds["Input"..tostring(i)].Visible = (binds[i] ~= nil)
 			if binds[i] then
-				popups.Hint.Keybinds["Input"..tostring(i)].Text = tostring(binds[i])
+				popups.Hint.Content.Keybinds["Input"..tostring(i)].Text = tostring(binds[i])
 			end
 		end
 	end
 end
-function tutorial(step)
+
+local lastStep = 0
+
+function tutorial(step, substep)
+	if lastStep ~= step and not popups.Hint.Content.ClickToCont.Visible then
+		if step > 1 then
+			tweens.Hint.PopIn:Play()
+			task.wait(1)
+			tweens.Hint.PopOut:Play()
+		else
+			popups.Hint.Position = UDim2.fromScale(-1.5, 0.5)
+			moveFrame(popups.Hint, UDim2.fromScale(0.25, 0.5))
+		end
+	end
+	lastStep = step
+	
 	-- get ready for the worst casework ever
 	if step == 1 then
+		-- Dash tutorial
 		popups.Hint.Visible = true
 		tweens.UI.In.Info:Play()
 		updatePopup(
 			"Dash",
-			"A long step in the direction you're moving. <b>Avoids all damage.</b>",
+			"A quick burst in the direction you're moving. Can <b>briefly avoid all damage</b> at a cost of <b>10% FLOW.</b>",
 			false,
+			substep,
 			{keybinds.Dash}
+		)
+	elseif step == 2 then
+		updatePopup(
+			"Redash",
+			"Dash again <b>right after</b> dashing to go faster and change direction! <b>Costs 25% FLOW.</b>",
+			false,
+			substep,
+			{keybinds.Dash.." (2x)"}
+		)
+	elseif step == 3 then
+		updatePopup(
+			"Fast Fall",
+			"While midair, slam to the ground! Can <b>briefly avoid all damage</b> at a cost of <b>10% FLOW.</b>",
+			false,
+			substep,
+			{keybinds.FastFall}
+		)
+	elseif step == 4 then
+		moveFrame(popups.Hint, UDim2.fromScale(0.75, 0.5))
+		updatePopup(
+			"Stride",
+			"<b>Hold</b> to slide. <b>Let go of movement</b> to charge, and <b>release</b> to boost in the direction you're moving!",
+			false,
+			substep,
+			{keybinds.Stride.." (HOLD)", "  Release WASD", "  Wait for YELLOW ring", keybinds.Stride.." (RELEASE)"}
 		)
 	end
 end
@@ -501,6 +572,9 @@ function reset(gamemode, id)
 	reconstructedTime = 0
 	latest = 0
 	currentStart = id
+	popups.Hint.Visible = false
+	popups.SplitTime.Visible = false
+	popups.Clear.Visible = false
 end
 gEvents:WaitForChild("ModeStarted").OnClientEvent:Connect(reset)
 

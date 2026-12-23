@@ -60,8 +60,41 @@ function module.Initiate(tracker)
 				{Alert = true}
 			)
 		end)
-		events.Gamemodes.Scene:FireClient(plr, "Tutorial", 1)
-		task.wait(30)
+		table.insert(subThreads, currentDialogue)
+		for i = 5, 1, -1 do -- Dash tutorial
+			events.Gamemodes.Scene:FireClient(plr, "Tutorial", 1, i)
+			repeat
+				task.wait()
+			until plr.Character.CharacterState.Value == "Dash"
+			repeat
+				task.wait()
+			until plr.Character.CharacterState.Value ~= "Dash"
+		end
+		
+		local count = 3
+		events.Gamemodes.Scene:FireClient(plr, "Tutorial", 2, count)
+		local tempListener = plr.Character.CharacterHandler.FastFall.Trigger.OnServerEvent:Connect(function(_, _, _, _, redash)
+			if redash then
+				count -= 1
+				events.Gamemodes.Scene:FireClient(plr, "Tutorial", 2, count)
+			end
+		end)
+		repeat
+			task.wait()
+		until count <= 0
+		tempListener:Disconnect()
+		
+		for i = 5, 1, -1 do -- Fast fall tutorial
+			events.Gamemodes.Scene:FireClient(plr, "Tutorial", 3, i)
+			repeat
+				task.wait()
+			until plr.Character.CharacterState.Value == "Fall"
+			repeat
+				task.wait()
+			until plr.Character.CharacterState.Value ~= "Fall"
+		end
+		
+		-- Stride tutorial
 		
 		-- First hazard appears
 		if currentDialogue then
