@@ -221,7 +221,11 @@ local kbFormats = {
 	FastFall = "<b>%*</b> Fast Fall",
 	StrideChg = "<b>%* (Hold)</b> Charge Stride",
 	Stride = "<b>%* (Release)</b> Stride",
+	CameraLock = "<b>%*</b> Lock Camera",
 }
+function keyName(str)
+	return uis:GetStringForKeyCode(Enum.KeyCode:FromName(str))
+end
 function dataUpdate(key, tablekey, val)
 	if key == nil then
 		keybinds = tablekey.Keybinds
@@ -231,7 +235,7 @@ function dataUpdate(key, tablekey, val)
 	
 	for _, v in ipairs(kbFrame:GetChildren()) do
 		if kbFormats[v.Name] == nil then continue end
-		v.Text = string.format(kbFormats[v.Name], uis:GetStringForKeyCode(Enum.KeyCode:FromName(v), Enum.KeyCodeStringFormat.Abbreviated))
+		v.Text = string.format(kbFormats[v.Name], keyName(keybinds[v:GetAttribute("Key")]), Enum.KeyCodeStringFormat.Abbreviated))
 	end
 end
 rStorage.Events:WaitForChild("Datastore"):WaitForChild("OnUpdateClient").OnClientEvent:Connect(dataUpdate)
@@ -427,7 +431,7 @@ end
 
 local lastStep = 0
 
-function tutorial(step, substep)
+function tutorial(step, substep, greens)
 	if lastStep ~= step and not popups.Hint.Content.ClickToCont.Visible then
 		if step > 1 then
 			tweens.Hint.PopIn:Play()
@@ -435,15 +439,23 @@ function tutorial(step, substep)
 			tweens.Hint.PopOut:Play()
 		else
 			popups.Hint.Position = UDim2.fromScale(-1.5, 0.5)
+			popups.Hint.Visible = true
 			moveFrame(popups.Hint, UDim2.fromScale(0.25, 0.5))
 		end
 	end
 	lastStep = step
 	
+	-- For input detection
+	if type(greens) ~= "number" or greens > 5 then
+		greens = 0
+	end
+	for i = 1, 5 do
+		popups.Hint.Content.Keybinds["Input"..tostring(i)].TextColor3 = (i <= greens and Color3.new(0, 1, 0) or Color3.new(1, 1, 1))
+	end
+	
 	-- get ready for the worst casework ever
 	if step == 1 then
 		-- Dash tutorial
-		popups.Hint.Visible = true
 		tweens.UI.In.Info:Play()
 		updatePopup(
 			"Dash",
@@ -472,10 +484,26 @@ function tutorial(step, substep)
 		moveFrame(popups.Hint, UDim2.fromScale(0.75, 0.5))
 		updatePopup(
 			"Stride",
-			"<b>Hold</b> to slide. <b>Let go of movement</b> to charge, and <b>release</b> to boost in the direction you're moving!",
+			"A <b>charge ability</b>. Release to <b>boost forward!</b>",
 			false,
 			substep,
-			{keybinds.Stride.." (HOLD)", "  Release WASD", "  Wait for YELLOW ring", keybinds.Stride.." (RELEASE)"}
+			{keybinds.Stride.." (HOLD)", "  Release WASD", "  Wait for YELLOW ring", keybinds.Stride.." (RELEASE)", "W (HOLD)"}
+		)
+	elseif step == 5 then
+		updatePopup(
+			"Full Stride",
+			"<b>Move BACKWARDS</b> while sliding for a <b>faster Stride!</b> Use it in open spaces to get up to speed faster.",
+			false,
+			substep,
+			{keybinds.Stride.." (HOLD)", "  S (Hold)", "  Wait for BLUE ring", keybinds.Stride.." (RELEASE)", "W (HOLD)"}
+		)
+	elseif step == 6 then
+		updatePopup(
+			"Chained Stride",
+			"Charge a Stride right as the last one ends to <b>break top speed!</b>",
+			false,
+			substep,
+			{keybinds.Stride.." (HOLD)", "  Release WASD", "  Wait for YELLOW ring", keybinds.Stride.." (RELEASE)", "Repeat"}
 		)
 	end
 end

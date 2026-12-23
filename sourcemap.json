@@ -2176,6 +2176,11 @@
                   "guid": "34088"
                 },
                 {
+                  "name": "KicksEvent",
+                  "className": "BindableEvent",
+                  "guid": "17547356"
+                },
+                {
                   "name": "Release",
                   "className": "RemoteEvent",
                   "guid": "34087"
@@ -25464,6 +25469,11 @@
                   "className": "Frame",
                   "guid": "16103696",
                   "children": [
+                    {
+                      "name": "CameraLock",
+                      "className": "TextLabel",
+                      "guid": "17084845"
+                    },
                     {
                       "name": "Dash",
                       "className": "TextLabel",

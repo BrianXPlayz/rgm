@@ -14,6 +14,7 @@ end
 
 local windup = animator:LoadAnimation(script:WaitForChild("Windup"))
 local release = animator:LoadAnimation(script:WaitForChild("Step"))
+local ke = script.KicksEvent
 
 --[[
 STRIDE
@@ -100,6 +101,7 @@ function onHold()
 	end
 	
 	handler.StateManager.SetState:Fire("Kicks")
+	ke:Fire("Activated")
 	
 	held = true
 	boosted = false
@@ -125,15 +127,18 @@ function onHold()
 			if charging == false then
 				particlePart.ChargePart.ChargeSound:Play()
 				particlePart.ChargePart.Normal.Enabled = true
+				ke:Fire("Charging")
 			end
 			charging = true
 			charge += dt
 			if charge >= strideTime then
+				ke:Fire("Ready")
 				emitAll(particlePart.RootPart.Ready, true)
 			end
 		else
 			if charging == true and charge < strideTime then
 				particlePart.ChargePart.ChargeSound:Pause()
+				ke:Fire("Uncharged")
 			end
 			charging = false
 			particlePart.ChargePart.Normal.Enabled = false
@@ -158,15 +163,18 @@ function onHold()
 				particlePart.ChargePart.Supercharge:Play()
 				particlePart.ChargePart.Super.Enabled = true
 				boosted = true -- Full stride!
+				ke:Fire("Boosting")
 			end
 			charge += dt
 			supercharge += dt
 			if supercharge >= strideTime then
+				ke:Fire("SuperReady")
 				emitAll(particlePart.RootPart.ReadySuper, true)
 			end
 		else
 			if boosted == true and supercharge < strideTime then
 				particlePart.ChargePart.Supercharge:Pause()
+				ke:Fire("Unready")
 			end
 			particlePart.ChargePart.Super.Enabled = false
 			boosted = false
@@ -223,8 +231,10 @@ function onRelease()
 			mag += fullStride
 			mag *= addlMult
 			emitAll(particlePart.RootPart.FullStride, true)
+			ke:Fire("FullStride")
 		else
 			mag += strideAdd
+			ke:Fire("Stride")
 		end
 		mag *= addlMult
 		
@@ -246,6 +256,7 @@ function onRelease()
 		until count >= 4 and (char.Humanoid.MoveDirection.Magnitude > 0.01 or count >= 20) -- can stop
 	end
 	
+	ke:Fire("Unready")
 	handler.StateManager.SetState:Fire("Idle")
 	slideVel.Enabled = false
 	

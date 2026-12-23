@@ -37,7 +37,7 @@ function module.Initiate(tracker)
 		currentDialogue = task.spawn(function()
 			rStorage.Events.Caption:FireClient(plr,
 				"Shift Supervisor",
-				"Sorry to call you in a time like this.",
+				"Sorry to call you in at a time like this.",
 				2.5
 			)
 			task.wait(3)
@@ -95,6 +95,57 @@ function module.Initiate(tracker)
 		end
 		
 		-- Stride tutorial
+		if currentDialogue then
+			task.cancel(currentDialogue)
+		end
+		currentDialogue = task.spawn(function()
+			rStorage.Events.Caption:FireClient(plr,
+				"Shift Supervisor",
+				"Alright, we're ready!",
+				2
+			)
+			task.wait(2.25)
+			rStorage.Events.Caption:FireClient(plr,
+				"Shift Supervisor",
+				"Once you've got the Stride down, head on over!",
+				3
+			)
+		end)
+		
+		local function enforceOrder(event, list, step, substep, failCase)
+			for i = 1, #list do
+				while true do
+					local res = event.Event:Wait()
+					if res ~= list[i] then
+						if failCase and res ~= failCase then
+							continue
+						else
+							return false
+						end
+					else
+						break
+					end
+				end
+				events.Gamemodes.Scene:FireClient(plr, "Tutorial", step, substep, i)
+			end
+			return true
+		end
+		for i = 5, 1, -1 do -- Stride tutorial
+			events.Gamemodes.Scene:FireClient(plr, "Tutorial", 4, i)
+			repeat
+				task.wait()
+			until enforceOrder(plr.Character.Stride.KicksEvent, {
+				"Activated", "Charging", "Ready", "Stride"
+			}, 4, i, "Unready") == true
+		end
+		for i = 3, 1, -1 do -- Full Stride tutorial
+			events.Gamemodes.Scene:FireClient(plr, "Tutorial", 5, i)
+			repeat
+				task.wait()
+			until enforceOrder(plr.Character.Stride.KicksEvent, {
+				"Activated", "Boosting", "SuperReady", "FullStride"
+			}, 5, i, "Unready") == true
+		end
 		
 		-- First hazard appears
 		if currentDialogue then
