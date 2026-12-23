@@ -52,11 +52,14 @@ These were later modified, but only to add features and values relevant to this 
 - Settings, Cutscenes, Popups, and Music GUI (scripts only)
 - ReplicatedStorage.CombatItems (for hitboxes and stuff)
 - Buffers, ValueTables, part of Databases.CombatInfo (ReplicatedStorage.Modules)
+- Audio in game.Workspace and the sounds used there (not counting sounds for Stride kicks)
 ## commit time notice
 (For reviewers)
-I didn't know that all code had to be put into GitHub until 20 hours in, and this was my first Hack Club project.
+I didn't know that all code had to be put into GitHub until ~20 hours in, and this was my first Hack Club project.
 See the attached version history for the files for snapshots of the first 20 hours of coding and building. Most of it was building the walls, floors, and ceilings of the facility, as well as the Stride movement ability. It took a LOT of tuning.
-If need be, I can explain everything that happened in those 20 hours.
+The file "whatIDid.md" contains a list of "commit messages" for those first 20 hours.
 ### Irregular Time Distribution
 Furthermore, Hackatime would often not count full minutes during the process of placing all of the hazards and lights around the facility. However, it would often overcount full minutes when designing more detailed models.
 According to my estimations, these two phenomena ended up canceling each other out. I took every step possible to avoid overstating my hours on Hackatime.
+
+Some coding time may also seem inflated. But this project was never meant to be a one-and-done. I made the code such that, months or even years in the future, I won't go back to this project and have a spaghetti codebase to look at. Every safeguard and every redundancy I put in was so I wouldn't do triple the work in three months. This is a habit I've built over three years of serious coding.
