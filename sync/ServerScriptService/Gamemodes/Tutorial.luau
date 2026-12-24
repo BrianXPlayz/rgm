@@ -287,6 +287,7 @@ function module.Initiate(tracker)
 		enemy.CharacterHandler.DeathManager.Died:Fire()
 		
 		-- Final chain!
+		facility.StatusScreens.MainScreen.SurfaceGui.Popups.Idle.Visible = true
 		events.Gamemodes.Scene:FireClient(plr, "Tutorial", 15)
 		handler.ObstacleManager.UpdateOrigin(plr, "MainLobby")
 		chainComplete = false
@@ -305,17 +306,9 @@ function module.Initiate(tracker)
 		local flag = tracker.RustyPlayer
 		
 		local char = plr.Character
+		events.Gamemodes.Scene:FireClient(plr, "Tutorial", 16)
 		rStorage.CutsceneManagement.StartCutscene:FireClient(plr, "TutorialEnd", flag)
-		task.wait(0.5)
-		repeat
-			char.CharacterHandler:WaitForChild("StateManager").SetState:Fire("Helpless")
-			char.CharacterHandler:WaitForChild("StateManager").SetLastIdle:Fire("Helpless")
-			task.wait()
-		until char.CharacterState.Value == "Helpless"
-		util.MovementMode(plr, false)
-		char:PivotTo(facility.Nodes.Container.ReactorControl.CFrame * CFrame.new(0, 0, 50))
-		char:MoveTo(facility.Nodes.Container.ReactorControl.CFrame * Vector3.new(0, 0, -15))
-		task.wait(1.5)
+		task.wait(2)
 		rStorage.Events.Caption:FireClient(plr,
 			"Shift Supervisor",
 			"You <b>ready</b> for your first day on the job?",
@@ -472,6 +465,7 @@ function module.Initiate(tracker)
 		end
 		
 		handler.ReactorManager.ToggleCore(false)
+		util.MovementMode(plr, true)
 		
 		facilityPack.Reset(facility, plr)
 		if tracker.Alive == false then

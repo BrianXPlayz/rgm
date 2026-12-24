@@ -176,7 +176,7 @@ function resetTweens(group, pause)
 	group = group or tweens
 	for i, v in pairs(group) do
 		if typeof(v) == "table" then
-			resetTweens(v)
+			resetTweens(v, pause)
 		else
 			if pause then
 				v:Pause()
@@ -274,7 +274,7 @@ function dataUpdate(key, tablekey, val)
 	end
 end
 rStorage.Events:WaitForChild("Datastore"):WaitForChild("OnUpdateClient").OnClientEvent:Connect(dataUpdate)
-dataUpdate(nil, {Keybinds = keybinds})
+dataUpdate(nil, {Keybinds = keybinds, Settings = pSettings})
 
 -- Scene handling
 -- instead of cutscene handler, everything is inline
@@ -338,9 +338,15 @@ function ready(startTime, gamemode)
 		end
 		
 		local sScreen = facility.StatusScreens.MainScreen:WaitForChild("SurfaceGui")
-		sScreen.Popups.Idle.Visible = true
+		if gamemode then
+			sScreen.Popups.Idle.Visible = true
+		end
+		
 		task.wait(1.5)
-		sScreen.Popups.Idle.Visible = false
+		if gamemode then
+			sScreen.Popups.Idle.Visible = false
+		end
+		
 		game.Workspace.CurrentCamera.CameraType = Enum.CameraType.Custom
 		task.spawn(function()
 			game.Workspace.CurrentCamera.CameraSubject = (plr.Character or plr.CharacterAdded:Wait()):WaitForChild("Humanoid")
@@ -651,6 +657,8 @@ function tutorial(step, substep, greens)
 			"Clear a group of hazards AND enemies!",
 			false
 		)
+	else
+		popups.Hint.Visible = false
 	end
 	
 	db = false

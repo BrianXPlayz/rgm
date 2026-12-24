@@ -5,6 +5,7 @@ local ts = game:GetService("TweenService")
 local rStorage = game:GetService("ReplicatedStorage")
 local uis = game:GetService("UserInputService")
 const runService = game:GetService("RunService")
+local Controller = require(game.Players.LocalPlayer:WaitForChild("PlayerScripts"):WaitForChild("PlayerModule")):GetControls()
 local camera = game.Workspace.CurrentCamera
 local gui = script.Parent.Parent
 
@@ -42,6 +43,7 @@ script.SetParams.Event:Connect(onProps)
 script.Initialized.Value = true
 
 function cleanup()
+	Controller:Enable()
 	fadeOutShort:Play()
 	gui.BottomBar.Visible = false
 	gui.TopBar.Visible = false
@@ -84,6 +86,14 @@ local cr = task.spawn(function()
 	fadeIn:Play()
 	plr.PlayerGui.Main.GamemodeUpdater.TweenOut:Fire()
 	syncWait(0.5)
+	Controller:Disable()
+	plr.Character:PivotTo(facility.Nodes.Container.ReactorControl.CFrame * CFrame.new(0, 0, 50))
+	task.spawn(function()
+		for i = 1, 30 do
+			plr.Character.Humanoid:MoveTo(facility.Nodes.Container.ReactorControl.CFrame * Vector3.new(0, 0, -15))
+			task.wait()
+		end
+	end)
 	gui.BottomBar.Visible = true
 	gui.TopBar.Visible = true
 	camera.CameraType = Enum.CameraType.Scriptable
@@ -99,8 +109,6 @@ local cr = task.spawn(function()
 		{Radius = 40, CamX = 0, CamY = 0, Focus = facility.Nodes.Container.ReactorControl.CFrame
 			* CFrame.new(0, 30, 0)}
 	)
-	barsOut[1]:Play()
-	barsOut[2]:Play()
 	
 	task.wait(1.5)
 	if not flag then
