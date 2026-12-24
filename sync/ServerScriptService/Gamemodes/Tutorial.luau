@@ -147,11 +147,15 @@ function module.Initiate(tracker)
 			}, 5, i, "Release")
 		end
 		
-		-- First hazard appears
+		-- First hazards appears
 		if currentDialogue then
 			task.cancel(currentDialogue)
 		end
 		
+		handler.HazardManager.ToggleGroup("", true)
+		events.Gamemodes.Scene:FireClient(plr, "Tutorial", 6)
+		plr.ChainNext.Value = "MiningOps"
+		waitUntilPoint(facility.Nodes.Container.MiningOps, 200)
 	end
 	local start = function()
 		-- Starting sequence

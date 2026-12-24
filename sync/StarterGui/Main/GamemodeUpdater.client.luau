@@ -500,11 +500,9 @@ function tutorial(step, substep, greens)
 		)
 	elseif step == 6 then
 		updatePopup(
-			"Chained Stride",
-			"Charge a Stride right as the last one ends to <b>break top speed!</b>",
-			false,
-			substep,
-			{keyName(keybinds.Stride).." (HOLD)", "  Release WASD", "  Wait for YELLOW ring", keyName(keybinds.Stride).." (RELEASE)", "W (HOLD), then repeat"}
+			"Navigation",
+			"Use Strides, Fast Fall, and Dash to get to the waypoint!",
+			false
 		)
 	end
 end
