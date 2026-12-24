@@ -39,3 +39,7 @@ function getBinds(p)
 	return DSHandler:GetValue(p, "Keybinds")
 end
 script.GetBinds.OnServerInvoke = getBinds
+function getSet(p)
+	return DSHandler:GetValue(p, "Settings")
+end
+script.GetSettings.OnServerInvoke = getSet

@@ -115,6 +115,7 @@ local templates: {[string]: any} = {
 			MusicSet = "OST", -- OST or Roblox Default
 		},
 		Gameplay = {
+			ShowKeybinds = true,
 			ParryToTarget = false, -- Boolean, if true parried bullets follow mouse instead
 			AudioOffset = 0, -- Float, in milliseconds (delay between system audio and headphones)
 			HitboxOffset = 0, -- Float, in milliseconds (delay between visual hit and actual hitbox timing)
@@ -188,14 +189,6 @@ local settingNames = {
 	GUIScale = "GUI Scale Value",
 	GUI3D = "Enable 3D GUI Elements",
 	HorizontalScale = "Horizontal GUI Scaling Axis",
-	
-	-- Keybinds
-	Ability1 = "Ability 1",
-	Ability2 = "Ability 2",
-	Ability3 = "Ability 3",
-	Ability4 = "Ability 4",
-	EquipRanged1 = "Equip Ranged 1",
-	EquipRanged2 = "Equip Ranged 2",
 }
 local settingDescs = {
 	GUI3D = "(REQUIRE RESTART) Enable 3D elements on player GUIs",
@@ -212,6 +205,7 @@ local settingDescs = {
 	LowDetail = "If true, all materials are plastic and textures are removed.",
 	QuickRetryHoldTime = "How long you need to hold Quick Retry to, well, retry.",
 	ShowDeathTips = "Shows tips when you're Knocked Out by certain mistakes.",
+	ShowKeybinds = "Shows the non-obvious keybinds you have set for gameplay actions."
 }
 
 -- Utility methods

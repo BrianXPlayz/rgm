@@ -211,6 +211,7 @@ const toolTypes = {
 	"Hammer", "Wrench", "Drill", "Saw"
 }
 local keybinds = script.Parent:WaitForChild("ServerSyncer"):WaitForChild("GetBinds"):InvokeServer()
+local pSettings = script.Parent:WaitForChild("ServerSyncer"):WaitForChild("GetSettings"):InvokeServer()
 local kbFrame = frame.Info.Keybinds
 
 local runStats = {}
@@ -222,12 +223,13 @@ local currentStart = 0
 
 -- Helpers
 local kbFormats = {
-	Dash = "<b>%*</b> Dash",
-	Redash = "<b>%* (2x)</b> Redash",
+	Dash = "<b>%*</b> Dash / Redash",
 	FastFall = "<b>%*</b> Fast Fall",
 	StrideChg = "<b>%* (Hold)</b> Charge Stride",
 	Stride = "<b>%* (Release)</b> Stride",
 	CameraLock = "<b>%*</b> Lock Camera",
+	Pause = "<b>%*</b> Pause",
+	QuickRetry = "<b>%* (Hold)</b> Quick Retry",
 }
 function keyName(str)
 	return uis:GetStringForKeyCode(Enum.KeyCode:FromName(str), Enum.KeyCodeStringFormat.Abbreviated)
@@ -235,8 +237,35 @@ end
 function dataUpdate(key, tablekey, val)
 	if key == nil then
 		keybinds = tablekey.Keybinds
+		pSettings = tablekey.Settings
 	elseif key == "Keybinds" then
 		keybinds[tablekey] = val
+	elseif key == "Settings" then
+		if type(tablekey) == "string" then
+			pSettings[tablekey] = val
+		elseif type(tablekey) == "table" then
+			local refs = {pSettings}
+			for num, v in ipairs(tablekey) do
+				refs[num + 1] = refs[num][v]
+				if refs[num + 1] == nil then
+					warn("something went wrong in GamemodeUpdater")
+					warn("original table:")
+					warn(refs)
+					warn("failed at num = "..tostring(num))
+					return -- Cancel operation
+				end
+			end
+			refs[#refs] = val
+			for i = #refs - 1, 1, -1 do
+				refs[i][tablekey[i]] = refs[i + 1]
+			end
+			pSettings = refs[1]
+		end
+	end
+	
+	kbFrame.Visible = pSettings.Gameplay.ShowKeybinds or true
+	if kbFrame.Visible == false then
+		return
 	end
 	
 	for _, v in ipairs(kbFrame:GetChildren()) do

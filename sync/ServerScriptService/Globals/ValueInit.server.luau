@@ -16,6 +16,7 @@ local modules = game:GetService("ServerScriptService"):WaitForChild("Modules")
 local bullet = require(ReplicatedStorage.Modules.Buffers)
 local DSHandler = require(ReplicatedStorage.DataStoreHandler)
 local Scorer = require(modules.Parent.Scorer)
+local util = require(ReplicatedStorage.Modules.Utility)
 -- State
 local initiated = {}
 local initiating = {}
@@ -223,6 +224,11 @@ function onAdded(plr)
 	if not plr then return end
 
 	DSHandler.Initiate(plr)
+	
+	-- Datastore checks
+	if util.ShouldShowTutorial(DSHandler:GetValue(plr, "LastLogin"), DSHandler:GetValue(plr, "LicensedRank")) then
+		DSHandler.SetTableValue(plr, "Settings", {"Gameplay", "ShowKeybinds"}, true)
+	end
 	
 	if not plr or plr.Parent ~= Players then
 		return

@@ -642,6 +642,7 @@ function module.Initiate(facility)
 	
 	function retState.UpdateOrigin(plr, origin)
 		chains[plr] = origin
+		plr.ChainFrom.Value = origin
 	end
 	
 	function retState.Update(dt)

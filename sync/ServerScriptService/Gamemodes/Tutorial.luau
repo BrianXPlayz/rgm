@@ -284,7 +284,7 @@ function module.Initiate(tracker)
 			task.wait()
 		until parriesLeft == 0
 		tempConnect:Disconnect()
-		enemy.CharacterHandler.DeathManager.Died.Event:Fire()
+		enemy.CharacterHandler.DeathManager.Died:Fire()
 		
 		-- Final chain!
 		events.Gamemodes.Scene:FireClient(plr, "Tutorial", 15)
@@ -298,6 +298,8 @@ function module.Initiate(tracker)
 		repeat
 			task.wait()
 		until chainComplete
+		handler.ObstacleManager.Reset(plr)
+		handler.EnemyManager.Reset(plr)
 		
 		-- Ending cutscene
 		local flag = tracker.RustyPlayer
@@ -311,7 +313,7 @@ function module.Initiate(tracker)
 			task.wait()
 		until char.CharacterState.Value == "Helpless"
 		util.MovementMode(plr, false)
-		char:PivotTo(facility.Nodes.Container.ReactorControl.CFrame * Vector3.new(0, 0, 50))
+		char:PivotTo(facility.Nodes.Container.ReactorControl.CFrame * CFrame.new(0, 0, 50))
 		char:MoveTo(facility.Nodes.Container.ReactorControl.CFrame * Vector3.new(0, 0, -15))
 		task.wait(1.5)
 		rStorage.Events.Caption:FireClient(plr,
@@ -351,6 +353,7 @@ function module.Initiate(tracker)
 		char:PivotTo(facility.Nodes.Container.Entrance.CFrame)
 		facility.StatusScreens.MainScreen.SurfaceGui.Popups.Success.Visible = false
 		facility.StatusScreens.MainScreen.SurfaceGui.Popups.Fail.Visible = false
+		facility.StatusScreens.MainScreen.SurfaceGui.Popups.Idle.Visible = true
 		for _, wall in ipairs(facility.InvisWalls.Tutorial:GetChildren()) do
 			toggleWall(wall, true)
 		end
@@ -417,6 +420,8 @@ function module.Initiate(tracker)
 			tracker.Integrity > 50 and 2 - (tracker.Integrity - 50)/50
 			or 2 + (1 - tracker.Integrity/50) * 8
 		)
+		
+		plr.Character.Humanoid.Health = 100
 		
 		return retState
 	end
