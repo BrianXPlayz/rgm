@@ -5,52 +5,22 @@ local rStorage = game:GetService("ReplicatedStorage")
 local allHandles = {}
 
 local instList = collections:GetTagged("Character")
-local hitParams = OverlapParams.new()
-hitParams.FilterType = Enum.RaycastFilterType.Include
 
 collections:GetInstanceAddedSignal("Character"):Connect(function(inst)
 	table.insert(instList, 1, inst)
-	hitParams.FilterDescendantsInstances = instList
 end)
 collections:GetInstanceRemovedSignal("Character"):Connect(function(inst)
 	local index = table.find(instList, inst)
 	if index then
 		table.remove(instList, index)
 	end
-	hitParams.FilterDescendantsInstances = instList
 end)
-
-hitParams.FilterDescendantsInstances = instList
 
 function hasProperty(obj, name)
 	local success, v = pcall(function()
 		obj[name] = obj[name]
 	end)
 	return success
-end
-
-function GetOverlapArea(part1, part2): (Vector3)
-	local part1Position = part1.Position
-	local part1Size = part1.Size
-
-	local part2Position = part2.Position
-	local part2Size = part2.Size
-
-	local overlapMin = Vector3.new(
-		math.max(part1Position.X - part1Size.X/2, part2Position.X - part2Size.X/2),
-		math.max(part1Position.Y - part1Size.Y/2, part2Position.Y - part2Size.Y/2),
-		math.max(part1Position.Z - part1Size.Z/2, part2Position.Z - part2Size.Z/2)
-	)
-
-	local overlapMax = Vector3.new(
-		math.min(part1Position.X + part1Size.X/2, part2Position.X + part2Size.X/2),
-		math.min(part1Position.Y + part1Size.Y/2, part2Position.Y + part2Size.Y/2),
-		math.min(part1Position.Z + part1Size.Z/2, part2Position.Z + part2Size.Z/2)
-	)
-
-	local overlapSize = overlapMax - overlapMin
-	local overlapPosition = overlapMin + (overlapSize / 2)
-	return overlapPosition
 end
 
 function visualizeLine(start, dist, toggle)
@@ -86,6 +56,20 @@ function onWorkaround(part, origin)
 
 		local owner = nil
 		local cutoff = math.huge
+		
+		origin = origin or part.CFrame
+		
+		local rayParams = RaycastParams.new()
+		rayParams.FilterType = Enum.RaycastFilterType.Exclude
+		rayParams.RespectCanCollide = false
+		for i = 1, #allHandles do
+			rayParams:AddToFilter(allHandles[i])
+		end
+		local originalInsts = rayParams.FilterDescendantsInstances
+		local oParams = OverlapParams.new()
+		oParams.FilterType = Enum.RaycastFilterType.Include
+		oParams.RespectCanCollide = false
+		oParams.FilterDescendantsInstances = instList
 
 		local function onTouched(hit, frame)
 			if hit.Parent:FindFirstChild("CharacterHandler") ~= nil and string.find(hit.Name, "Parry") == nil and frame < cutoff then -- Hit an entity
@@ -116,30 +100,21 @@ function onWorkaround(part, origin)
 		local function update(actualPos)
 			if part.CanTouch == true then
 				local lastframe = game.Workspace:GetServerTimeNow()
-				local list
-				if typeof(actualPos) == "CFrame" then -- Usually first frame interpolation
-					if part.Shape == Enum.PartType.Ball then
-						list = game.Workspace:GetPartBoundsInRadius(actualPos.Position, part.Size.X/2, hitParams)
-					elseif part.Shape == Enum.PartType.Block then
-						list = game.Workspace:GetPartBoundsInBox(actualPos, part.Size, hitParams)
-					else
-						local clone = part:Clone()
-						clone.CFrame = actualPos
-						clone.Parent = game.Workspace
-						list = game.Workspace:GetPartsInPart(clone, hitParams)
-						clone:Destroy()
-					end
-				else
-					if part.Shape == Enum.PartType.Ball then
-						list = game.Workspace:GetPartBoundsInRadius(part.Position, part.Size.X/2, hitParams)
-					elseif part.Shape == Enum.PartType.Block then
-						list = game.Workspace:GetPartBoundsInBox(part.CFrame, part.Size, hitParams)
-					else
-						list = game.Workspace:GetPartsInPart(part, hitParams)
-					end
-				end
+				local list = game.Workspace:GetPartsInPart(part, oParams)
 				
 				local parents = {}
+				
+				local raycast = nil
+				rayParams.FilterDescendantsInstances = originalInsts
+				
+				repeat
+					raycast = game.Workspace:Shapecast(part, (origin.Position - part.Position), rayParams)
+					if raycast then
+						rayParams:AddToFilter(raycast.Instance)
+						table.insert(list, raycast.Instance)
+					end
+				until raycast == nil
+				origin = part.CFrame
 				
 				for i = 1, #list do
 					if not collections:HasTag(list[i].Parent, "Character") then
@@ -162,9 +137,6 @@ function onWorkaround(part, origin)
 		local connect3 = part.DisableHitbox.Event:Once(onDestroy)
 		
 		part.Link:FireServer() -- Server stops its own collision checks
-		if origin then
-			update(origin)
-		end
 	end)
 	return true
 end
@@ -215,10 +187,6 @@ function onBullet(part, actualOrigin)
 		rayParams.FilterType = Enum.RaycastFilterType.Exclude
 		rayParams.RespectCanCollide = false
 		rayParams:AddToFilter(part)
-		local oParams = OverlapParams.new()
-		oParams.FilterType = Enum.RaycastFilterType.Exclude
-		oParams.RespectCanCollide = false
-		oParams:AddToFilter(part)
 		for i = 1, #allHandles do
 			rayParams:AddToFilter(allHandles[i])
 		end
@@ -230,6 +198,8 @@ function onBullet(part, actualOrigin)
 				end
 			end
 		end
+		
+		local originalFilters = rayParams.FilterDescendantsInstances
 
 		part.Link:FireServer() -- Server stops its own collision checks
 		repeat
@@ -246,6 +216,7 @@ function onBullet(part, actualOrigin)
 			lastPos = part.Position
 
 			local raycast = nil
+			rayParams.FilterDescendantsInstances = originalFilters
 			repeat
 				raycast = game.Workspace:Shapecast(part, diff * -1, rayParams)
 				if raycast then

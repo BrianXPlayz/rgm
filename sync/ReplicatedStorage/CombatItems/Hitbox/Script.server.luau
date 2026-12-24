@@ -4,9 +4,14 @@ local ahTable = {}
 local box = script.Parent
 local initial = box:GetAttribute("Parryable")
 
-local params = OverlapParams.new()
-params.FilterType = Enum.RaycastFilterType.Include
-params.RespectCanCollide = false
+local rayParams = RaycastParams.new()
+rayParams.FilterType = Enum.RaycastFilterType.Exclude
+rayParams.RespectCanCollide = false
+local oParams = OverlapParams.new()
+oParams.FilterType = Enum.RaycastFilterType.Include
+oParams.RespectCanCollide = false
+
+local origin = box.CFrame
 
 const CollectionService = game:GetService('CollectionService')
 
@@ -207,16 +212,21 @@ function update()
 			return nil
 		end
 		
-		params.FilterDescendantsInstances = CollectionService:GetTagged('Character')
+		rayParams.FilterDescendantsInstances = {}
+		oParams.FilterDescendantsInstances = CollectionService:GetTagged('Character')
 		
-		local list
-		if box.Shape == Enum.PartType.Ball then
-			list = workspace:GetPartBoundsInRadius(box.Position, box.Size.X/2, params)
-		elseif box.Shape == Enum.PartType.Block then
-			list = workspace:GetPartBoundsInBox(box.CFrame, box.Size, params)
-		else
-			list = workspace:GetPartsInPart(box, params)
-		end
+		local list = game.Workspace:GetPartsInPart(box, oParams)
+		local raycast = nil
+
+		repeat
+			raycast = game.Workspace:Shapecast(box, (origin.Position - box.Position), rayParams)
+			if raycast then
+				rayParams:AddToFilter(raycast.Instance)
+				table.insert(list, raycast.Instance)
+			end
+		until raycast == nil
+		origin = box.CFrame
+		
 		local parents = {}
 		for i = 1, #list do
 			if not CollectionService:HasTag(list[i].Parent, "Character") then

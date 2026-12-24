@@ -306,10 +306,8 @@ local rayParams = RaycastParams.new()
 rayParams.FilterType = Enum.RaycastFilterType.Exclude
 rayParams.RespectCanCollide = false
 rayParams:AddToFilter(box)
-local oParams = OverlapParams.new()
-oParams.FilterType = Enum.RaycastFilterType.Exclude
-oParams.RespectCanCollide = false
-oParams:AddToFilter(box)
+
+local initInsts = rayParams.FilterDescendantsInstances
 
 function visualizeLine(start, dist, toggle)
 	local clone = Instance.new("Part")
@@ -347,6 +345,7 @@ function find(amog, delta)
 
 	local list = {}
 	local raycast = nil
+	rayParams.FilterDescendantsInstances = initInsts
 	repeat
 		raycast = game.Workspace:Shapecast(box, diff * -1, rayParams)
 		if raycast then

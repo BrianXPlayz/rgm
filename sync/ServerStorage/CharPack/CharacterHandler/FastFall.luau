@@ -111,6 +111,9 @@ return function()
 				return toTarget.Unit
 			end
 		end
+		if moveDir.Magnitude <= 0.1 then
+			return char.PrimaryPart.CFrame.LookVector
+		end
 		return moveDir
 	end
 
@@ -266,7 +269,7 @@ return function()
 
 			local direction = getDashDirection(owner)
 			if char.CharacterHandler.StateManager.ActionStates.CanMove.Value == false then
-				direction = Vector3.new(0, 0, 0)
+				direction = char.PrimaryPart.CFrame.LookVector
 			end
 
 			local pClone = Instance.new("Part")
@@ -282,7 +285,6 @@ return function()
 			if direction.Magnitude > 0 then
 				pClone.CFrame = CFrame.new(char.PrimaryPart.Position, char.PrimaryPart.Position + direction)
 			else
-				initSpeed = 0
 				pClone.CFrame = char.PrimaryPart.CFrame
 			end
 			pClone.Parent = char
@@ -356,7 +358,10 @@ return function()
 				activeDVel = nil
 				activeDAttach = nil
 			end
-			if rFlag == false then
+			
+			local hits = currentHitbox.GetHits:Invoke()
+			
+			if rFlag == false and #hits == 0 then
 				char.CharacterHandler.MomentumController.ReduceSpeed:Fire(math.max(32, 32 + (rawSpeed - 32) * 0.5), 0.4)
 			end
 			rFlag = false

@@ -280,6 +280,10 @@ function dash(state, override)
 		local direction = char.Humanoid.MoveDirection
 		if char.CharacterHandler.StateManager.ActionStates.CanMove.Value == false then
 			direction = Vector3.new(0, 0, 0)
+		elseif direction.Magnitude <= 0.1 then
+			direction = char.PrimaryPart.CFrame.LookVector
+		else
+			direction = direction.Unit
 		end
 
 		local attach = Instance.new("Attachment")
@@ -298,7 +302,7 @@ function dash(state, override)
 			for i = 1, 30 do
 				local rc = game.Workspace:Raycast(
 					lastPos,
-					char.PrimaryPart.CFrame.LookVector * 5 + (lastPos - char.PrimaryPart.Position),
+					char.PrimaryPart.CFrame.LookVector * 5 + (char.PrimaryPart.Position - lastPos),
 					rParams
 				)
 				lastPos = char.PrimaryPart.Position

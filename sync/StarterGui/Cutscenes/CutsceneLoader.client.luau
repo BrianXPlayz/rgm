@@ -98,6 +98,10 @@ function onDeath()
 		end
 	end
 end
+script.Cleanup.Event:Connect(function()
+	onDeath()
+	dead = false
+end)
 
 local char = plr.Character
 if char then

@@ -23239,6 +23239,11 @@
               ],
               "children": [
                 {
+                  "name": "Cleanup",
+                  "className": "BindableEvent",
+                  "guid": "7602939"
+                },
+                {
                   "name": "TitleLine",
                   "className": "TextLabel",
                   "guid": "36661",
