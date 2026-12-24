@@ -442,9 +442,9 @@ local function mpOfFrame(frame, sizesOffset)
 	local abspos = frame.AbsolutePosition - script.Parent.AbsolutePosition
 	return UDim2.new(
 		0,
-		abspos.X + abspos.X * (0.5 + sizesOffset.X),
+		abspos.X + frame.AbsoluteSize.X * (0.5 + sizesOffset.X),
 		0,
-		abspos.Y + abspos.Y * (0.5 + sizesOffset.Y)
+		abspos.Y + frame.AbsoluteSize.Y * (0.5 + sizesOffset.Y)
 	)
 end
 
@@ -513,13 +513,15 @@ function tutorial(step, substep, greens)
 		)
 	elseif step == 4 then
 		if positiveFlag then
-			moveFrame(popups.Hint, mpOfFrame(frame.Info, Vector2.new(0, -0.5)), Vector2.new(0.5, 1))
+			frame.Info.Keybinds.Visible = false
+			moveFrame(popups.Hint, mpOfFrame(frame.Info, Vector2.new(0, -0.65)), Vector2.new(0.5, 1))
 			updatePopup(
 				"Flow Bar",
 				"A stamina bar. Spent when <b>dashing</b> or <b>fast falling</b> to briefly avoid all damage.",
 				true
 			)
 			popups.Hint.Activated:Wait()
+			frame.Info.Keybinds.Visible = true
 		end
 		moveFrame(popups.Hint, UDim2.fromScale(0.75, 0.5))
 		
@@ -573,7 +575,7 @@ function tutorial(step, substep, greens)
 			false
 		)	
 	elseif step == 10 then
-		moveFrame(popups.Hint, mpOfFrame(frame.Grading, Vector2.new(0, 0.5)), Vector2.new(0.5, 0))
+		moveFrame(popups.Hint, mpOfFrame(frame.Grading, Vector2.new(0, 0.65)), Vector2.new(0.5, 0))
 		updatePopup(
 			"Power",
 			"Your shift ends successfully if you <b>reach the final Power goal.</b>",
@@ -582,7 +584,7 @@ function tutorial(step, substep, greens)
 	elseif step == 11 then
 		tweens.UI.In.Surge:Play()
 		task.wait(0.5)
-		moveFrame(popups.Hint, mpOfFrame(frame.Surge, Vector2.new(-0.5, 0)), Vector2.new(1, 0.5))
+		moveFrame(popups.Hint, mpOfFrame(frame.Surge, Vector2.new(-0.65, 0)), Vector2.new(1, 0.5))
 		updatePopup(
 			"Surge",
 			"Repair hazards and defeat enemies <b>quickly</b> to gain <b>Surge.</b> Surge multiplies most sources of RP.",
@@ -597,6 +599,28 @@ function tutorial(step, substep, greens)
 		updatePopup(
 			"Stress",
 			"A <b>red zone</b> on your Surge bar. If your <b>Surge</b> is in that zone, RP gained <b>sharply decreases</b>.",
+			false
+		)
+	elseif step == 13 then
+		moveFrame(popups.Hint, UDim2.fromScale(0.25, 0.5))
+		updatePopup(
+			"Attack!",
+			"<b>Dash</b> or <b>Fast Fall</b> into enemies to <b>attack!</b>",
+			false
+		)
+	elseif step == 14 then
+		updatePopup(
+			"Defend!",
+			"Dashing also <b>parries</b> incoming attacks with <b>blue indicators.</b> Other attacks will simply be dodged.<br></br><b>Parry the dummy's attacks!</b>",
+			false,
+			substep,
+			{keyName(keybinds.Dash).." (right when enemy attacks)"}
+		)
+	elseif step == 15 then
+		moveFrame(popups.Hint, UDim2.fromScale(0.25, 0.5))
+		updatePopup(
+			"Final Exam",
+			"Clear a group of hazards AND enemies!",
 			false
 		)
 	end

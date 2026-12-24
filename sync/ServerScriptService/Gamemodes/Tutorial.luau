@@ -218,7 +218,7 @@ function module.Initiate(tracker)
 		chainComplete = false
 		
 		events.Gamemodes.Scene:FireClient(plr, "Tutorial", 10)
-		local chainComplete = false
+		chainComplete = false
 		task.spawn(function()
 			handler.ObstacleManager.Chain(plr, 1, 0.5, "ReacOpsHQ", true)
 			events.Gamemodes.Scene:FireClient(plr, "Tutorial", 11)
@@ -229,7 +229,28 @@ function module.Initiate(tracker)
 			task.wait()
 		until chainComplete == true
 		chainComplete = false
-		events.Gamemodes.Scene:FireClient(plr, "Tutorial", 12)
+		events.Gamemodes.Scene:FireClient(plr, "Tutorial", 13)
+		
+		-- YOU!? AN ENEMY???
+		currentDialogue = task.spawn(function()
+			rStorage.Events.Caption:FireClient(plr,
+				"Shift Supervisor",
+				"Right! And if you see anyone here that's not supposed to be here...",
+				5
+			)
+			task.wait(5)
+			rStorage.Events.Caption:FireClient(plr,
+				"Shift Supervisor",
+				"Defend yourself by all means necessary!",
+				3,
+				{Alert = true}
+			)
+		end)
+		local enemy = handler.EnemyManager.Spawn(facility.Nodes.MainToMaint.Spawn1, plr)
+		enemy.CharacterHandler.DeathManager.Died.Event:Wait()
+		events.Gamemodes.Scene:FireClient(plr, "Tutorial", 14)
+		local enemy = handler.EnemyManager.Spawn(facility.Nodes.MainToMaint.Spawn1, plr)
+		
 	end
 	local start = function()
 		-- Starting sequence

@@ -186,6 +186,23 @@ function module.Initiate(tracker)
 			end
 			tracker:Resume()
 			-- it begins.
+		else
+			local lastStats = tracker.Stats[tracker.Section - 1]
+			if lastStats.Cool then
+				rStorage.Events.Caption:FireClient(plr,
+					"Shift Supervisor",
+					"Nice pace! I'm turning up the output!",
+					3.5,
+					{Alert = true}
+				)
+			elseif lastStats.Stale then
+				rStorage.Events.Caption:FireClient(plr,
+					"Shift Supervisor",
+					"Let's pick up the pace a bit, alright?",
+					3.5,
+					{Alert = true}
+				)
+			end
 		end
 	end
 	
