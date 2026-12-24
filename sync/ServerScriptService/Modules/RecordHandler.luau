@@ -62,6 +62,25 @@ function module.CalcLicensedRank(plr)
 	DSHandler.SetValue(plr, "UncappedLicensedRank", actualSum/expectedSum * 32)
 end
 
+function module:GetLamp(info)
+	local modeI = modeInfo[info.Gamemode]
+	if modeI then -- Check lamp
+		local current = 1 -- Failed
+		if modeI.RushGoal and info.Power >= modeI.RushGoal then
+			current = 2 -- Yellowline
+		end
+		if info.Power >= modeI.TrueGoal then
+			current = 3 -- greenline
+		end
+		local rTable = rankModule:GetRankList(info.Gamemode)
+		if info.Rank == rTable[#rTable].Name then
+			current = 4 -- Maxed
+		end
+		return current
+	end
+	return 0
+end
+
 function module.SubmitScore(plr, info, old)
 	-- Checks
 	if typeof(info) ~= "table" then
@@ -108,27 +127,13 @@ function module.SubmitScore(plr, info, old)
 	end
 	
 	-- Set a lamp for the mode (WIP!)
-	local modeI = modeInfo[info.Gamemode]
-	if modeI then -- Check lamp
-		local current = 1 -- Failed
-		if modeI.RushGoal and info.Power >= modeI.RushGoal then
-			current = 2 -- Yellowline
+	local target = module:GetLamp(info)
+	DSHandler.UpdateTableValue(plr, "Lamps", info.Gamemode,
+		function(original: number)
+			-- Never downgrade a lamp
+			return math.max(original, target)
 		end
-		if info.Power >= modeI.TrueGoal then
-			current = 3 -- greenline
-		end
-		local rTable = rankModule:GetRankList(info.Gamemode)
-		if info.Rank == rTable[#rTable].Name then
-			current = 4 -- Maxed
-		end
-		
-		DSHandler.UpdateTableValue(plr, "Lamps", info.Gamemode,
-			function(original: number)
-				-- Never downgrade a lamp
-				return math.max(original, current)
-			end
-		)
-	end
+	)
 	
 	-- Actually submit score.
 	DSHandler.UpdateTableValue(plr, "Records", info.Gamemode, function(original)
@@ -217,6 +222,18 @@ function playerAdded(plr)
 	end)
 	
 	task.spawn(module.CalcLicensedRank, plr)
+	
+	-- Reassign lamps
+	local records = DSHandler:GetValue(plr, "Records")
+	DSHandler.UpdateValue(plr, "Lamps", function(lamps)
+		for mode, info in pairs(records) do
+			if #info > 0 then
+				local target = module:GetLamp(info[1])
+				lamps[mode] = math.max(lamps[mode], target)
+			end
+		end
+		return lamps
+	end)
 end
 
 for i, v in ipairs(Players:GetPlayers()) do

@@ -218,7 +218,7 @@ gui.ModeSelect.Content.Back.Activated:Connect(function()
 end)
 
 -- Populations (mode info, etc)
-local lamps = {}
+local lamps = rStorage.Events.Datastore.DataRequest:InvokeServer("GetValue", "Lamps")
 local lampStyles = {
 	[0] = {
 		Text = "-",
@@ -285,3 +285,5 @@ function dataUpdate(key, tablekey, val)
 	end
 end
 events.OnUpdateClient.OnClientEvent:Connect(dataUpdate)
+
+dataUpdate(nil, {Lamps = lamps})

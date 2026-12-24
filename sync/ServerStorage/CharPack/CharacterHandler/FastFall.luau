@@ -364,15 +364,19 @@ return function()
 			if rFlag == false and #hits == 0 then
 				char.CharacterHandler.MomentumController.ReduceSpeed:Fire(math.max(32, 32 + (rawSpeed - 32) * 0.5), 0.4)
 			end
+			local lastChanceConnect = currentHitbox:GetAttributeChangedSignal("Uses"):Once(function()
+				char.CharacterHandler.MomentumController.CancelSlowdown:Fire()
+			end)
 			rFlag = false
 			anim2:Stop(0.1)
-			
-			currentHitbox.DisableHitbox:Fire()
 
 			particles.Enabled = false
-			task.wait(0.25)
+			task.wait(0.1)
+			currentHitbox.DisableHitbox:Fire()
+			task.wait(0.15)
 			pClone:Destroy()
 			weld:Destroy()
+			lastChanceConnect:Disconnect()
 		end
 	end
 

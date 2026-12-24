@@ -124,7 +124,7 @@ const enemies = {
 				Stats = {
 					Damage = {10, 10, 20},
 					Knockback = {40, 40, 60},
-					Hitstun = {0, 0, 0.5}, -- intentional
+					Hitstun = {0, 0, 0}, -- intentional
 					MercyTime = {0.2, 0.1, 0.1},
 				},
 			}
@@ -163,7 +163,7 @@ const enemies = {
 				Stats = {
 					Damage = {40},
 					Knockback = {60},
-					Hitstun = {0.5}, -- intentional
+					Hitstun = {0}, -- intentional
 					MercyTime = {0.25},
 					Parryable = {false},
 					PenalizeParry = {false},
@@ -240,7 +240,7 @@ const enemies = {
 				Stats = {
 					Damage = {20},
 					Knockback = {30},
-					Hitstun = {0.5}, -- intentional
+					Hitstun = {0}, -- intentional
 					MercyTime = {0.2},
 				},
 			}
