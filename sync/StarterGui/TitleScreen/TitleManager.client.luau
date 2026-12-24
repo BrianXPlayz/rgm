@@ -191,7 +191,12 @@ gui.Title.ClickDetect.Activated:Connect(function()
 end)
 
 gui.MainMenu.Content.Options.Play.Activated:Connect(function()
-	tween(gui.MainMenu, gui.ModeSelect, UDim2.fromScale(-1, 0))
+	if script.Parent.DataUpdate.ShowTutorial:InvokeServer() == true then
+		rStorage.Events.Gamemodes.StartRequest:FireServer("Tutorial")
+		endTitle()
+	else
+		tween(gui.MainMenu, gui.ModeSelect, UDim2.fromScale(-1, 0))
+	end
 end)
 gui.MainMenu.Content.Options.Guide.Activated:Connect(function()
 	rStorage.Events.Gamemodes.StartRequest:FireServer("Tutorial")

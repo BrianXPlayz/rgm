@@ -124,4 +124,14 @@ function module.MovementMode(plr, bool)
 	plr.DevTouchMovementMode = bool and Enum.DevTouchMovementMode.UserChoice or Enum.DevTouchMovementMode.Scriptable
 end
 
+function module.ShouldShowTutorial(lastTime, license)
+	-- Licensed Rank determines interval.
+	local diff = DateTime.now().UnixTimestamp - lastTime
+	if license == 0 then
+		return true
+	end
+	
+	return ((diff / 60 / 60 / 24) > license)
+end
+
 return module

@@ -6,6 +6,7 @@ local events = rStorage:WaitForChild("Events")
 local Scorer = require(game:GetService("ServerScriptService"):WaitForChild("Scorer"))
 local facilityPack = require(game:GetService("ServerScriptService"):WaitForChild("FacilityPack"))
 const util = require(rStorage.Modules.Utility)
+local DSHandler = require(rStorage:WaitForChild("DataStoreHandler"))
 
 local trackers = Scorer:GetLink()
 local sequences = {} -- [plr] = copy
@@ -155,6 +156,7 @@ function module.Initiate(tracker)
 				3
 			)
 		end)
+		table.insert(subThreads, currentDialogue)
 		
 		toggleWall(facility.InvisWalls.Tutorial.Step1, false)
 		
@@ -175,6 +177,7 @@ function module.Initiate(tracker)
 			)
 			task.wait(3)
 		end)
+		table.insert(subThreads, currentDialogue)
 		
 		handler.ObstacleManager.ToggleObstacle(facility.Obstacles.MiningOps.MiningOps, true, plr)
 		events.Gamemodes.Scene:FireClient(plr, "Tutorial", 7)
@@ -206,6 +209,7 @@ function module.Initiate(tracker)
 			)
 			task.wait(3.25)
 		end)
+		table.insert(subThreads, currentDialogue)
 		
 		local chainComplete = false
 		task.spawn(function()
@@ -232,6 +236,7 @@ function module.Initiate(tracker)
 		events.Gamemodes.Scene:FireClient(plr, "Tutorial", 13)
 		
 		-- YOU!? AN ENEMY???
+		plr.ChainTo.Value = "MainLobby"
 		currentDialogue = task.spawn(function()
 			rStorage.Events.Caption:FireClient(plr,
 				"Shift Supervisor",
@@ -246,11 +251,92 @@ function module.Initiate(tracker)
 				{Alert = true}
 			)
 		end)
-		local enemy = handler.EnemyManager.Spawn(facility.Nodes.MainToMaint.Spawn1, plr)
-		enemy.CharacterHandler.DeathManager.Died.Event:Wait()
-		events.Gamemodes.Scene:FireClient(plr, "Tutorial", 14)
-		local enemy = handler.EnemyManager.Spawn(facility.Nodes.MainToMaint.Spawn1, plr)
+		table.insert(subThreads, currentDialogue)
 		
+		local enemy = handler.EnemyManager.Spawn(facility.Obstacles.MainToMaint.Spawn1, plr)
+		enemy.CharacterHandler.DeathManager.Died.Event:Wait()
+		
+		-- Parry tutorial
+		events.Gamemodes.Scene:FireClient(plr, "Tutorial", 14, 3)
+		local enemy = handler.EnemyManager.Spawn(facility.Obstacles.MainToMaint.Spawn1, plr, "Rusher")
+		enemy.Health.Value = math.huge
+		enemy.MaxHealth.Value = math.huge
+		
+		local parriesLeft = 3
+		local tempConnect = plr.Character.ChildAdded:Connect(function(child)
+			task.wait()
+			if child.Name ~= "Parry" then
+				return
+			end
+			
+			local lastState = false
+			local function onParry()
+				if lastState == false and child.Success.Value == true then
+					parriesLeft -= 1
+					events.Gamemodes.Scene:FireClient(plr, "Tutorial", 14, parriesLeft)
+				end
+				lastState = child.Success.Value
+			end
+			child:WaitForChild("Success").Changed:Connect(onParry)
+			onParry()
+		end)
+		repeat
+			task.wait()
+		until parriesLeft == 0
+		tempConnect:Disconnect()
+		enemy.CharacterHandler.DeathManager.Died.Event:Fire()
+		
+		-- Final chain!
+		events.Gamemodes.Scene:FireClient(plr, "Tutorial", 15)
+		handler.ObstacleManager.UpdateOrigin(plr, "MainLobby")
+		chainComplete = false
+		task.spawn(function()
+			handler.ObstacleManager.Chain(plr, 1, 1, "ReactorControl")
+			chainComplete = true
+		end)
+		
+		repeat
+			task.wait()
+		until chainComplete
+		
+		-- Ending cutscene
+		local flag = tracker.RustyPlayer
+		
+		local char = plr.Character
+		rStorage.CutsceneManagement.StartCutscene:FireClient(plr, "TutorialEnd", flag)
+		task.wait(0.5)
+		repeat
+			char.CharacterHandler:WaitForChild("StateManager").SetState:Fire("Helpless")
+			char.CharacterHandler:WaitForChild("StateManager").SetLastIdle:Fire("Helpless")
+			task.wait()
+		until char.CharacterState.Value == "Helpless"
+		util.MovementMode(plr, false)
+		char:PivotTo(facility.Nodes.Container.ReactorControl.CFrame * Vector3.new(0, 0, 50))
+		char:MoveTo(facility.Nodes.Container.ReactorControl.CFrame * Vector3.new(0, 0, -15))
+		task.wait(1.5)
+		rStorage.Events.Caption:FireClient(plr,
+			"Shift Supervisor",
+			"You <b>ready</b> for your first day on the job?",
+			3
+		)
+		task.wait(5)
+		rStorage.Events.Caption:FireClient(plr,
+			"Shift Supervisor",
+			"Alright. Let's <b>go!</b>",
+			3,
+			{Alert = true}
+		)
+		task.wait(3)
+		util.MovementMode(plr, true)
+		task.defer(function()
+			tracker:Finalize({
+				Instant = true,
+				Discard = true
+			})
+			if flag then
+				Scorer.StartRun(plr, "Initiation")
+			end
+		end)
 	end
 	local start = function()
 		-- Starting sequence

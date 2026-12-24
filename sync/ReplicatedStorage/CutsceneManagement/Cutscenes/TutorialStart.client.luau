@@ -44,8 +44,8 @@ function cleanup()
 	for _, tween in pairs(barsOut) do
 		tween:Cancel()
 	end
-	gui.TopBar.AnchorPoint = Vector2.new(0, 1)
-	gui.BottomBar.AnchorPoint = Vector2.new(0, 0)
+	gui.TopBar.AnchorPoint = Vector2.new(0, 0)
+	gui.BottomBar.AnchorPoint = Vector2.new(0, 1)
 	task.wait(0.1)
 	script:Destroy()
 end

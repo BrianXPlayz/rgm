@@ -53,6 +53,8 @@ These were later modified, but only to add features and values relevant to this 
 - ReplicatedStorage.CombatItems (for hitboxes and stuff)
 - Buffers, ValueTables, part of Databases.CombatInfo (ReplicatedStorage.Modules)
 - Audio in game.Workspace and the sounds used there (not counting sounds for Stride kicks)
+## non-first party assets
+This game uses Adonis. It is not shown in the repo for commits after 12/24, 12:05PM.
 ## commit time notice
 (For reviewers)
 I didn't know that all code had to be put into GitHub until ~20 hours in, and this was my first Hack Club project.

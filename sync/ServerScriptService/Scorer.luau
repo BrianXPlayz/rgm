@@ -17,6 +17,7 @@ local ModeInfo = require(rStorage.Modules:WaitForChild("Databases"):WaitForChild
 local IntResolve = require(rStorage.Modules:WaitForChild("IntervalResolve"))
 local RankInfo = require(rStorage.Modules:WaitForChild("RankHandler"))
 local RecordHandler = require(sScriptService.Modules:WaitForChild("RecordHandler"))
+local util = require(rStorage.Modules.Utility)
 
 -- SETUP
 local Tracker = {} -- Discount classes, function exactly the same
@@ -46,7 +47,6 @@ end
 function Tracker.new(plr, gamemode)
 	local self = setmetatable({}, Tracker)
 
-
 	self.Player = plr
 	self.Comment = ""
 
@@ -56,6 +56,11 @@ function Tracker.new(plr, gamemode)
 	self.Alive = true
 	self.Gamemode = gamemode
 	self.Info = ModeInfo:GetMode(self.Gamemode)
+	
+	self.RustyPlayer = util.ShouldShowTutorial(
+		DSHandler:GetValue(plr, "LastLogin"),
+		DSHandler:GetValue(plr, "LicensedRank")
+	)
 
 	self.Preferences = RunSettings:GetValues(self.Player)
 	self.QuitCriteria = self.Preferences.AutoCrash
@@ -718,6 +723,8 @@ function module.StartRun(plr: Instance, gamemode, ...)
 	end
 	
 	trackers[plr] = Tracker.new(plr, gamemode, ...)
+	-- Mark the player as "fresh"
+	DSHandler.SetValue(plr, "LastLogin", DateTime.now().UnixTimestamp)
 end
 
 function module.Restart(plr)

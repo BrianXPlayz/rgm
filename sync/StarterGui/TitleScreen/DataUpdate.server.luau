@@ -7,6 +7,7 @@ local DSHandler = require(rStorage.DataStoreHandler)
 local Modes = require(rStorage.Modules.Databases.ModeInfo):GetModes()
 local Ranks = require(rStorage.Modules.RankHandler):GetOrderedRanks()
 local UnorderedRanks = require(rStorage.Modules.RankHandler):GetRanks()
+local util = require(rStorage.Modules.Utility)
 
 -- Objects/storage
 local plr = script.Parent.Parent.Parent
@@ -71,3 +72,12 @@ function onUpdate(p)
 end
 DataEvent.Event:Connect(onUpdate)
 onUpdate(plr)
+
+function showTut(plr)
+	return util.ShouldShowTutorial(
+		DSHandler:GetValue(plr, "LastLogin"),
+		DSHandler:GetValue(plr, "LicensedRank")
+	)
+end
+
+script.ShowTutorial.OnServerInvoke = showTut

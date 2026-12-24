@@ -617,7 +617,6 @@ function tutorial(step, substep, greens)
 			{keyName(keybinds.Dash).." (right when enemy attacks)"}
 		)
 	elseif step == 15 then
-		moveFrame(popups.Hint, UDim2.fromScale(0.25, 0.5))
 		updatePopup(
 			"Final Exam",
 			"Clear a group of hazards AND enemies!",
@@ -1268,4 +1267,11 @@ end)
 
 game.Workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
 	camera = game.Workspace.CurrentCamera
+end)
+
+script.TweenIn.Event:Connect(function()
+	playGroup(tweens.UI.In)
+end)
+script.TweenOut.Event:Connect(function()
+	playGroup(tweens.UI.Out)
 end)

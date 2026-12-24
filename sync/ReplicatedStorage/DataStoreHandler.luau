@@ -71,7 +71,8 @@ local keys = {
 	"Badges",
 	"PendingRecords",
 	"LicensedRank",
-	"UncappedLicensedRank"
+	"UncappedLicensedRank",
+	"LastLogin"
 }
 
 local tablekeys = {
@@ -100,6 +101,7 @@ local serialized = {
 local templates: {[string]: any} = {
 	LicensedRank = 0,
 	UncappedLicensedRank = 0,
+	LastLogin = 0,
 	Records = {},
 	Lamps = {
 		
