@@ -30,7 +30,7 @@ local gamemodes = {
 
 				-- Genuinely important stuff
 				WarnMultiplier = 2,
-				GraceMultiplier = 1.5,
+				GraceMultiplier = 2,
 				DecayMultiplier = 0.01, -- Integrity damage
 				GroupPercent = 1, -- % (0-1) of hazards spawned per group
 				Stress = function()

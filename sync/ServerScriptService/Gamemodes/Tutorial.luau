@@ -30,6 +30,14 @@ function module.Initiate(tracker)
 	-- Generate everything that the scorer needs to see.
 	local mainThread = nil
 	local subThreads = {}
+	
+	local function toggleWall(wall, state)
+		wall.CanCollide = state
+		wall.CanTouch = state
+		wall.CanQuery = state
+		wall.Transparency = state and 0.5 or 1
+	end
+	
 	local mainSequence = function()	
 		local currentDialogue -- A thread every time you start new idalogue
 		
@@ -117,23 +125,6 @@ function module.Initiate(tracker)
 		end
 		
 		-- Stride tutorial
-		if currentDialogue then
-			task.cancel(currentDialogue)
-		end
-		currentDialogue = task.spawn(function()
-			rStorage.Events.Caption:FireClient(plr,
-				"Shift Supervisor",
-				"Alright, we're ready!",
-				2
-			)
-			task.wait(2.25)
-			rStorage.Events.Caption:FireClient(plr,
-				"Shift Supervisor",
-				"Once you've got the Stride down, head on over!",
-				3
-			)
-		end)
-		
 		for i = 5, 1, -1 do -- Stride tutorial
 			events.Gamemodes.Scene:FireClient(plr, "Tutorial", 4, i)
 			enforceOrder(plr.Character.Stride.KicksEvent, {
@@ -151,11 +142,94 @@ function module.Initiate(tracker)
 		if currentDialogue then
 			task.cancel(currentDialogue)
 		end
+		currentDialogue = task.spawn(function()
+			rStorage.Events.Caption:FireClient(plr,
+				"Shift Supervisor",
+				"Alright, we're ready!",
+				1.25
+			)
+			task.wait(1.5)
+			rStorage.Events.Caption:FireClient(plr,
+				"Shift Supervisor",
+				"The reactor's running itself now, so head on over!",
+				3
+			)
+		end)
+		
+		toggleWall(facility.InvisWalls.Tutorial.Step1, false)
 		
 		handler.HazardManager.ToggleGroup("", true)
 		events.Gamemodes.Scene:FireClient(plr, "Tutorial", 6)
-		plr.ChainNext.Value = "MiningOps"
-		waitUntilPoint(facility.Nodes.Container.MiningOps, 200)
+		plr.ChainTo.Value = "MiningOps"
+		waitUntilPoint(facility.Nodes.Container.MiningOps.Position, 200)
+		
+		if currentDialogue then
+			task.cancel(currentDialogue)
+		end
+		currentDialogue = task.spawn(function()
+			rStorage.Events.Caption:FireClient(plr,
+				"Shift Supervisor",
+				"...on second thought, take care of <b>that</b> first.",
+				5,
+				{Alert = true}
+			)
+			task.wait(3)
+		end)
+		
+		handler.ObstacleManager.ToggleObstacle(facility.Obstacles.MiningOps.MiningOps, true, plr)
+		events.Gamemodes.Scene:FireClient(plr, "Tutorial", 7)
+		task.wait()
+		repeat
+			task.wait()
+		until facility.Obstacles.MiningOps.MiningOps.PrimaryPart:GetAttribute("State") == "Idle"
+		
+		toggleWall(facility.InvisWalls.Tutorial.Step2, false)
+		events.Gamemodes.Scene:FireClient(plr, "Tutorial", 8)
+		handler.ObstacleManager.UpdateOrigin(plr, "MiningOps")
+		
+		-- actual hazards
+		if currentDialogue then
+			task.cancel(currentDialogue)
+		end
+		currentDialogue = task.spawn(function()
+			rStorage.Events.Caption:FireClient(plr,
+				"Shift Supervisor",
+				"You'll be doing a lot of that on your shift.",
+				3
+			)
+			task.wait(3.25)
+			rStorage.Events.Caption:FireClient(plr,
+				"Shift Supervisor",
+				"If you see any more hazards, clear 'em out.",
+				3,
+				{Alert = true}
+			)
+			task.wait(3.25)
+		end)
+		
+		local chainComplete = false
+		task.spawn(function()
+			handler.ObstacleManager.Chain(plr, 1, 0.5, "StorageA", true)
+			chainComplete = true
+		end)
+		repeat
+			task.wait()
+		until chainComplete == true
+		chainComplete = false
+		
+		events.Gamemodes.Scene:FireClient(plr, "Tutorial", 10)
+		local chainComplete = false
+		task.spawn(function()
+			handler.ObstacleManager.Chain(plr, 1, 0.5, "ReacOpsHQ", true)
+			events.Gamemodes.Scene:FireClient(plr, "Tutorial", 11)
+			handler.ObstacleManager.Chain(plr, 1, 0.5, "MaintenanceJunction", true)
+			chainComplete = true
+		end)
+		repeat
+			task.wait()
+		until chainComplete == true
+		chainComplete = false
+		events.Gamemodes.Scene:FireClient(plr, "Tutorial", 12)
 	end
 	local start = function()
 		-- Starting sequence
@@ -170,6 +244,9 @@ function module.Initiate(tracker)
 		char:PivotTo(facility.Nodes.Container.Entrance.CFrame)
 		facility.StatusScreens.MainScreen.SurfaceGui.Popups.Success.Visible = false
 		facility.StatusScreens.MainScreen.SurfaceGui.Popups.Fail.Visible = false
+		for _, wall in ipairs(facility.InvisWalls.Tutorial:GetChildren()) do
+			toggleWall(wall, true)
+		end
 		rStorage.CutsceneManagement.StartCutscene:FireClient(plr, "TutorialStart")
 
 		-- Wait for cutscene
@@ -290,6 +367,10 @@ function module.Initiate(tracker)
 				-- Instant restart
 				Scorer.Restart(plr)
 			end)
+		end
+		
+		for _, wall in ipairs(facility.InvisWalls.Tutorial:GetChildren()) do
+			toggleWall(wall, false)
 		end
 	end
 	local returnSequence = {

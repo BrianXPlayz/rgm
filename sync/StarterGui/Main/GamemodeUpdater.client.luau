@@ -186,13 +186,19 @@ function resetTweens(group, pause)
 		end
 	end
 end
-local function moveFrame(fr, pos)
-	local tw = ts:Create(fr, TweenInfo.new(0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.InOut), {
-		Position = pos
-	})
-	tw:Play()
-	tw.Completed:Wait()
-	tw:Destroy()
+local function moveFrame(fr, pos, ap)
+	if ap == nil then
+		ap = Vector2.new(0.5, 0.5)
+	end
+	task.spawn(function()
+		local tw = ts:Create(fr, TweenInfo.new(0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.InOut), {
+			Position = pos,
+			AnchorPoint = ap
+		})
+		tw:Play()
+		tw.Completed:Wait()
+		tw:Destroy()
+	end)
 end
 
 -- Tagged elements to update
@@ -429,10 +435,34 @@ local function updatePopup(head, desc, click, repeatCount, binds)
 		end
 	end
 end
+local function mpOfFrame(frame, sizesOffset)
+	if typeof(sizesOffset) ~= "Vector2" then
+		sizesOffset = Vector2.zero
+	end
+	local abspos = frame.AbsolutePosition - script.Parent.AbsolutePosition
+	return UDim2.new(
+		0,
+		abspos.X + abspos.X * (0.5 + sizesOffset.X),
+		0,
+		abspos.Y + abspos.Y * (0.5 + sizesOffset.Y)
+	)
+end
 
 local lastStep = 0
+local db = false
 
 function tutorial(step, substep, greens)
+	if db then
+		repeat
+			task.wait()
+		until lastStep > step or db == false
+		if lastStep > step then
+			return
+		end
+	end
+	db = true
+	
+	local positiveFlag = (lastStep ~= step)
 	if lastStep ~= step and not popups.Hint.Content.ClickToCont.Visible then
 		if step > 1 then
 			tweens.Hint.PopIn:Play()
@@ -460,7 +490,7 @@ function tutorial(step, substep, greens)
 		tweens.UI.In.Info:Play()
 		updatePopup(
 			"Dash",
-			"A quick burst in the direction you're moving. Can <b>briefly avoid all damage</b> at a cost of <b>10% FLOW.</b>",
+			"A quick burst in the direction you're moving.",
 			false,
 			substep,
 			{keyName(keybinds.Dash)}
@@ -468,7 +498,7 @@ function tutorial(step, substep, greens)
 	elseif step == 2 then
 		updatePopup(
 			"Redash",
-			"Dash again <b>right after</b> dashing to go faster and change direction! <b>Costs 25% FLOW.</b>",
+			"Dash again <b>right after</b> dashing to go faster and change direction! <b>Costs 35% FLOW (both dashes combined).</b>",
 			false,
 			substep,
 			{keyName(keybinds.Dash).." (2x)"}
@@ -476,13 +506,23 @@ function tutorial(step, substep, greens)
 	elseif step == 3 then
 		updatePopup(
 			"Fast Fall",
-			"While midair, slam to the ground! Can <b>briefly avoid all damage</b> at a cost of <b>10% FLOW.</b>",
+			"While midair, slam to the ground!",
 			false,
 			substep,
 			{keyName(keybinds.FastFall)}
 		)
 	elseif step == 4 then
+		if positiveFlag then
+			moveFrame(popups.Hint, mpOfFrame(frame.Info, Vector2.new(0, -0.5)), Vector2.new(0.5, 1))
+			updatePopup(
+				"Flow Bar",
+				"A stamina bar. Spent when <b>dashing</b> or <b>fast falling</b> to briefly avoid all damage.",
+				true
+			)
+			popups.Hint.Activated:Wait()
+		end
 		moveFrame(popups.Hint, UDim2.fromScale(0.75, 0.5))
+		
 		updatePopup(
 			"Stride",
 			"A <b>charge ability</b>. Release to <b>boost forward!</b>",
@@ -504,7 +544,64 @@ function tutorial(step, substep, greens)
 			"Use Strides, Fast Fall, and Dash to get to the waypoint!",
 			false
 		)
+	elseif step == 7 then
+		tweens.UI.In.Grading:Play()
+		moveFrame(popups.Hint, UDim2.fromScale(0.25, 0.5))
+		updatePopup(
+			"Repairs",
+			"When near a hazard, press the key on the prompt to repair it.",
+			false
+		)
+	elseif step == 8 then
+		tweens.UI.In.Grading:Play()
+		moveFrame(popups.Hint, UDim2.fromScale(0.5, 0.25))
+		updatePopup(
+			"Scoring",
+			"Repairing hazards and defeating enemies gives <b>Rank Points (RP)</b> and generates <b>power.</b>",
+			true
+		)
+		popups.Hint.Activated:Wait()
+		if lastStep == 8 then
+			db = false
+			tutorial(9)
+		end
+	elseif step == 9 then
+		tweens.UI.In.Grading:Play()
+		updatePopup(
+			"Integrity",
+			"But if a hazard is <b>left alone,</b> it'll eventually drain <b>Reactor Integrity.</b> The reactor <b>explodes</b> at 0% Integrity.",
+			false
+		)	
+	elseif step == 10 then
+		moveFrame(popups.Hint, mpOfFrame(frame.Grading, Vector2.new(0, 0.5)), Vector2.new(0.5, 0))
+		updatePopup(
+			"Power",
+			"Your shift ends successfully if you <b>reach the final Power goal.</b>",
+			false
+		)
+	elseif step == 11 then
+		tweens.UI.In.Surge:Play()
+		task.wait(0.5)
+		moveFrame(popups.Hint, mpOfFrame(frame.Surge, Vector2.new(-0.5, 0)), Vector2.new(1, 0.5))
+		updatePopup(
+			"Surge",
+			"Repair hazards and defeat enemies <b>quickly</b> to gain <b>Surge.</b> Surge multiplies most sources of RP.",
+			true
+		)
+		popups.Hint.Activated:Wait()
+		if lastStep == 11 then
+			db = false
+			tutorial(12)
+		end
+	elseif step == 12 then
+		updatePopup(
+			"Stress",
+			"A <b>red zone</b> on your Surge bar. If your <b>Surge</b> is in that zone, RP gained <b>sharply decreases</b>.",
+			false
+		)
 	end
+	
+	db = false
 end
 
 const binds = {
@@ -602,6 +699,9 @@ function reset(gamemode, id)
 	popups.Hint.Visible = false
 	popups.SplitTime.Visible = false
 	popups.Clear.Visible = false
+	
+	db = false
+	lastStep = 0
 end
 gEvents:WaitForChild("ModeStarted").OnClientEvent:Connect(reset)
 
@@ -941,6 +1041,7 @@ function updateToFroms()
 	
 	cInstances.FromInd.Parent = facility.Nodes.Container:FindFirstChild(plr.ChainFrom.Value) or nil
 	cInstances.ToInd.Parent = facility.Nodes.Container:FindFirstChild(plr.ChainTo.Value) or nil
+	cInstances.FromInd.Enabled = (plr.ChainTo.Value ~= plr.ChainFrom.Value)
 end
 
 function updateFacility()

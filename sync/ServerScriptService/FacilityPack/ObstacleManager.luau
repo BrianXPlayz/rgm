@@ -402,7 +402,7 @@ function module.Initiate(facility)
 		end
 	end
 	
-	function retState.Chain(plr, length, percent, override)
+	function retState.Chain(plr, length, percent, override, noEnemies)
 		if chaining[plr] == true then return end -- Chaining in progress
 		
 		if override ~= nil and type(override) ~= "table" then
@@ -524,6 +524,9 @@ function module.Initiate(facility)
 			end
 
 			total = util.skibidiShuffle(total)
+			if noEnemies then
+				enemies = {}
+			end
 			enemies = util.skibidiShuffle(enemies)
 			
 			plr.ChainTo.Value = sequence[#sequence]
@@ -635,6 +638,10 @@ function module.Initiate(facility)
 		if chaining[plr] then
 			cancelRequests[plr] = true
 		end
+	end
+	
+	function retState.UpdateOrigin(plr, origin)
+		chains[plr] = origin
 	end
 	
 	function retState.Update(dt)
