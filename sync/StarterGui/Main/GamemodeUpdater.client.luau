@@ -1023,6 +1023,9 @@ function trackObstacle(inst, key)
 			Rotation = 0
 		})
 	}
+	local dangerSound = frame.Sounds.Danger:Clone()
+	dangerSound.Playing = false
+	dangerSound.Parent = wPart
 	
 	for i, v in ipairs(wPart.Squares:GetChildren()) do
 		if v:FindFirstChild("UIGradient") then
@@ -1054,10 +1057,12 @@ function trackObstacle(inst, key)
 		-- Danger pulse
 		wPart.Squares.DangerOutline.Visible = (state == "Damaging")
 		if state ~= "Damaging" then
+			dangerSound:Stop()
 			resetTweens(pulse)
 			wPart.Squares.DangerOutline.UIStroke.Thickness = 4
 			wPart.Squares.DangerOutline.Size = UDim2.new(2/3, 0, 2/3, 0)
 		else
+			dangerSound:Play()
 			playGroup(pulse)
 		end
 		

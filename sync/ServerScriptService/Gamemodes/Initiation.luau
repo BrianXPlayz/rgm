@@ -7,6 +7,8 @@ local Scorer = require(game:GetService("ServerScriptService"):WaitForChild("Scor
 local facilityPack = require(game:GetService("ServerScriptService"):WaitForChild("FacilityPack"))
 const util = require(rStorage.Modules.Utility)
 
+const modeInfo = require(rStorage.Modules.Databases.ModeInfo):GetMode(script.Name)
+
 local trackers = Scorer:GetLink()
 local sequences = {} -- [plr] = copy
 
@@ -175,7 +177,7 @@ function module.Initiate(tracker)
 	local function sectionClear()
 		-- receives the NEW section
 		if tracker.Section == 6 then
-			tracker.RushVariant = (tracker.RankPoints >= 13 and "PowerlessRush") or "LimitedRush"
+			tracker.RushVariant = (tracker.RankPoints >= 10 and "PowerlessRush") or "LimitedRush"
 			tracker:Pause()
 			handler.ObstacleManager.CancelChain(plr)
 			handler.EnemyManager.Reset()
@@ -189,7 +191,14 @@ function module.Initiate(tracker)
 			-- it begins.
 		else
 			local lastStats = tracker.Stats[tracker.Section - 1]
-			if lastStats.Cool then
+			if modeInfo.Sections[tracker.Section + 1].SectionType == "Rush" and modeInfo.Sections[tracker.Section].SectionType ~= "Rush" and modeInfo.PowerlessThreshold - tracker.RankPoints <= 3 then
+				rStorage.Events.Caption:FireClient(plr,
+					"Shift Supervisor",
+					"The <b>facility grid</b>'s getting overloaded from how well you're doing!",
+					5,
+					{Alert = true}
+				)
+			elseif lastStats.Cool then
 				rStorage.Events.Caption:FireClient(plr,
 					"Shift Supervisor",
 					"Nice pace! I'm turning up the output!",

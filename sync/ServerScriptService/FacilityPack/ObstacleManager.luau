@@ -338,6 +338,10 @@ function module.Initiate(facility)
 		
 		if state == true then -- Set deadlines
 			pPart:SetAttribute("Target", plr and plr.UserId or 0)
+			if plr then
+				inst:AddPersistentPlayer(plr)
+			end
+			
 			pPart:SetAttribute("State", "Warning")
 			pPart:SetAttribute("StartTime", origin)
 			pPart:SetAttribute("ActiveTime", origin + 
@@ -359,6 +363,9 @@ function module.Initiate(facility)
 					return
 				end
 				fPack.HazardManager.ToggleHazard(inst, false, failed)
+			end
+			if pPart:GetAttribute("Target") and pPart:GetAttribute("Target") ~= 0 then
+				inst:RemovePersistentPlayer(Players:GetPlayerByUserId(pPart:GetAttribute("Target")))
 			end
 			pPart:SetAttribute("Target", nil)
 			pPart:SetAttribute("State", "Idle")

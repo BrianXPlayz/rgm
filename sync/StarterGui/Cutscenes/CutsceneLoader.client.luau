@@ -164,11 +164,15 @@ function caption(speaker, text, duration, opts)
 		elseif typeof(opts.Sound) == "string" then
 			soundToPlay = Instance.new("Sound")
 			soundToPlay.SoundId = opts.Sound
+			soundToPlay:AddTag("SoundEffect")
 		end
-		
-		soundToPlay.Parent = script.Parent
-		soundToPlay:Play()
+	else
+		soundToPlay = Instance.new("Sound")
+		soundToPlay.SoundId = "rbxassetid://78552703482239"
+		soundToPlay:AddTag("SoundEffect")
 	end
+	soundToPlay.Parent = script.Parent
+	soundToPlay:Play()
 	
 	local start = os.clock()
 	repeat

@@ -129,6 +129,10 @@ function showRes()
 		if mInfo.Sections[i].SectionType and not mInfo.Sections[i - 1].SectionType then
 			local divider = uiBank.RushDivider:Clone()
 			divider.LayoutOrder = layoutOrder
+			if storedRes.RushPoint and mInfo.PowerlessThreshold and mInfo.PowerlessThreshold - storedRes.RushPoint <= 6 then
+				divider.Line.Notif.Visible = true
+				divider.Line.Notif.Text = "Try reaching this point with <b>"..util.format_int(mInfo.PowerlessThreshold).." RP</b>..."
+			end
 			divider.Parent = frame.Content.Timeline.Content
 			layoutOrder += 1
 		end

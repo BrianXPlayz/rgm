@@ -4515,7 +4515,21 @@
                 {
                   "name": "Line",
                   "className": "Frame",
-                  "guid": "15126"
+                  "guid": "15126",
+                  "children": [
+                    {
+                      "name": "Notif",
+                      "className": "TextLabel",
+                      "guid": "13483936",
+                      "children": [
+                        {
+                          "name": "UIPadding",
+                          "className": "UIPadding",
+                          "guid": "13483980"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             },
@@ -24134,6 +24148,11 @@
                               "name": "Value",
                               "className": "TextLabel",
                               "guid": "10991959"
+                            },
+                            {
+                              "name": "Value",
+                              "className": "TextLabel",
+                              "guid": "11517425"
                             }
                           ]
                         },
@@ -24758,6 +24777,18 @@
                   "name": "Cool",
                   "className": "Sound",
                   "guid": "34849"
+                },
+                {
+                  "name": "Danger",
+                  "className": "Sound",
+                  "guid": "11517679",
+                  "children": [
+                    {
+                      "name": "PitchShiftSoundEffect",
+                      "className": "PitchShiftSoundEffect",
+                      "guid": "11517698"
+                    }
+                  ]
                 },
                 {
                   "name": "Go",

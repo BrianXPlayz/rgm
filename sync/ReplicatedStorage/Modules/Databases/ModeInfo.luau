@@ -53,6 +53,7 @@ local gamemodes = {
 
 		Goal = 5,
 		RankCap = 16,
+		PowerlessThreshold = 9,
 		
 		Sections = {
 			{
@@ -119,7 +120,6 @@ local gamemodes = {
 				WarnMultiplier = 1,
 				GraceMultiplier = 1.5,
 				DecayMultiplier = 0.5, -- Integrity damage
-				DamageMultiplier = 1, -- Player damage
 				GroupPercent = 0.2, -- % (0-1) of hazards spawned per group
 			},
 			{
@@ -131,6 +131,7 @@ local gamemodes = {
 				end,
 				Regen = 0.05, -- Integrity % given back per second IF no sources of loss
 				WarnMultiplier = 0.75,
+				GraceMultiplier = 1.4,
 				DecayMultiplier = 0.5,
 				GroupPercent = 0.3,
 			},
@@ -142,7 +143,8 @@ local gamemodes = {
 					return (original - 2) * 20 + 20 -- 0.2 to 0.6
 				end,
 				Regen = 0.035, -- Integrity % given back per second IF no sources of loss
-				WarnMultiplier = 1,
+				WarnMultiplier = 0.55,
+				GraceMultiplier = 1.3,
 				DecayMultiplier = 0.6,
 				GroupPercent = 0.4,
 			},
@@ -155,6 +157,7 @@ local gamemodes = {
 				end,
 				Regen = 0.03, -- Integrity % given back per second IF no sources of loss
 				WarnMultiplier = 0.4,
+				GraceMultiplier = 1.15,
 				DecayMultiplier = 0.7,
 				GroupPercent = 0.45,
 			},
@@ -171,7 +174,6 @@ local gamemodes = {
 				WarnMultiplier = 0.25,
 				GraceMultiplier = 1,
 				DecayMultiplier = 0.8, -- Integrity damage
-				DamageMultiplier = 1, -- Player damage
 				GroupPercent = 0.5,
 			},
 			{
@@ -187,7 +189,6 @@ local gamemodes = {
 				WarnMultiplier = 0,
 				GraceMultiplier = 1,
 				DecayMultiplier = 0.9, -- Integrity damage
-				DamageMultiplier = 1, -- Player damage
 				GroupPercent = 0.6,
 			},
 			{
@@ -203,7 +204,6 @@ local gamemodes = {
 				WarnMultiplier = 0,
 				GraceMultiplier = 0.8,
 				DecayMultiplier = 1, -- Integrity damage
-				DamageMultiplier = 1, -- Player damage
 				GroupPercent = 0.7,
 			},
 			["LimitedRush"] = {
@@ -215,7 +215,6 @@ local gamemodes = {
 				WarnMultiplier = 1,
 				GraceMultiplier = 999,
 				DecayMultiplier = 0,
-				DamageMultiplier = 1,
 				GroupPercent = 0.5
 			},
 			["PowerlessRush"] = {
@@ -227,7 +226,6 @@ local gamemodes = {
 				WarnMultiplier = 0,
 				GraceMultiplier = 999,
 				DecayMultiplier = 0,
-				DamageMultiplier = 2,
 				GroupPercent = 0.75
 			}
 		}
@@ -245,6 +243,7 @@ local gamemodes = {
 		},
 		
 		Goal = 10,
+		PowerlessThreshold = 26,
 		Sections = {
 			{
 				Goal = 1,
@@ -370,7 +369,6 @@ local gamemodes = {
 				WarnMultiplier = 1,
 				GraceMultiplier = 1,
 				DecayMultiplier = 1, -- Integrity damage
-				DamageMultiplier = 1, -- Player damage
 				GroupPercent = 0.3, -- % (0-1) of hazards spawned per group
 			},
 			{
@@ -419,7 +417,6 @@ local gamemodes = {
 				WarnMultiplier = 0,
 				GraceMultiplier = 0.9,
 				DecayMultiplier = 1.1, -- Integrity damage
-				DamageMultiplier = 1.2, -- Player damage
 				GroupPercent = 0.6,
 			},
 			{
@@ -435,7 +432,6 @@ local gamemodes = {
 				WarnMultiplier = 0,
 				GraceMultiplier = 0.8,
 				DecayMultiplier = 1.1, -- Integrity damage
-				DamageMultiplier = 1.2, -- Player damage
 				GroupPercent = 0.8,
 			},
 			{
@@ -451,7 +447,6 @@ local gamemodes = {
 				WarnMultiplier = 0,
 				GraceMultiplier = 0.75,
 				DecayMultiplier = 1.25, -- Integrity damage
-				DamageMultiplier = 1.5, -- Player damage
 				GroupPercent = 1,
 			},
 			{
@@ -467,7 +462,6 @@ local gamemodes = {
 				WarnMultiplier = 0,
 				GraceMultiplier = 0.7,
 				DecayMultiplier = 1.35, -- Integrity damage
-				DamageMultiplier = 1.75, -- Player damage
 				GroupPercent = 1,
 			},
 			{
@@ -482,7 +476,6 @@ local gamemodes = {
 				WarnMultiplier = 0,
 				GraceMultiplier = 0.55,
 				DecayMultiplier = 1.5, -- Integrity damage
-				DamageMultiplier = 2, -- Player damage
 				GroupPercent = 1,
 			},
 			["LimitedRush"] = {
@@ -494,7 +487,6 @@ local gamemodes = {
 				WarnMultiplier = 0,
 				GraceMultiplier = 999,
 				DecayMultiplier = 0,
-				DamageMultiplier = 2.5,
 				GroupPercent = 1,
 				
 				RPMultiplier = 0.65,
@@ -509,7 +501,6 @@ local gamemodes = {
 				WarnMultiplier = 0,
 				GraceMultiplier = 999,
 				DecayMultiplier = 0,
-				DamageMultiplier = 5,
 				GroupPercent = 1,
 				
 				RPMultiplier = 1,
@@ -593,7 +584,6 @@ local gamemodes = {
 				WarnMultiplier = 1,
 				GraceMultiplier = 1,
 				DecayMultiplier = 1, -- Integrity damage
-				DamageMultiplier = 1, -- Player damage
 				GroupPercent = 1, -- % (0-1) of hazards spawned per group
 			},
 		}

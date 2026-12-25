@@ -156,6 +156,7 @@ function Tracker:NextSection(origin, done) -- Start the next lap, you know, yadd
 			cStats.Cool = true
 			self.RankPoints += 1
 			self.Intensity += 1
+			self.Player.Character.CharacterHandler.SurgeManager.SetSurge:Fire(400)
 			events.Gamemodes.Scene:FireClient(self.Player, "Split", {
 				Time = cStats.Time,
 				Goal = cInfo.Cool,
@@ -182,6 +183,10 @@ function Tracker:NextSection(origin, done) -- Start the next lap, you know, yadd
 				ID = self.StartTime
 			}
 		)
+		
+		if self.Sections[self.Section + 1].SectionType == "Rush" and cInfo.SectionType ~= "Rush" then
+			self.RushPoint = self.RankPoints
+		end
 		
 		if self.Info.Torikans and self.Info.Torikans[self.Section] and self.TotalTime > self.Info.Torikans[self.Section] then
 			-- EXCELLENT
