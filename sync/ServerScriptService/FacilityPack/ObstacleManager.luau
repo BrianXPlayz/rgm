@@ -606,7 +606,7 @@ function module.Initiate(facility)
 					if not v:IsA("Model") then continue end
 					if v.PrimaryPart:GetAttribute("State") and v.PrimaryPart:GetAttribute("State") ~= "Idle" then continue end
 					
-					if retState.ToggleObstacle(v, true) then
+					if retState.ToggleObstacle(v, true, plr) then
 						remaining += 1
 					else
 						continue

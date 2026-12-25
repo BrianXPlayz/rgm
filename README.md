@@ -43,7 +43,7 @@ local tempTweens = {
 ```
 - This was not marked as AI by hackatime, but I am putting it here JUST TO BE SAFE.
 ## asset reuse notice
-The following was reused from an older project. Some AI code (<5%) was mixed in during that older project.
+The following was reused from an older project. Some AI code (<5%) was mixed in during that older project. Collaborators on the older project were contacted for permission to use the assets they worked on, if any.
 These were later modified, but only to add features and values relevant to this game.
 - All of CharacterHandler
 - ReplicatedStorage.DataStoreHandler

@@ -172,7 +172,7 @@ function caption(speaker, text, duration, opts)
 		soundToPlay:AddTag("SoundEffect")
 	end
 	soundToPlay.Parent = script.Parent
-	soundToPlay:Play()
+	soundToPlay.Playing = true
 	
 	local start = os.clock()
 	repeat
