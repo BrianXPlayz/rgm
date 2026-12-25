@@ -26,7 +26,7 @@ local gamemodes = {
 				Min = 0, -- minimum intensity
 				Max = 1, -- maximum intensity
 
-				Regen = 0.1, -- Integrity % given back per second IF no sources of loss
+				Regen = 10, -- Integrity % given back per second IF no sources of loss
 
 				-- Genuinely important stuff
 				WarnMultiplier = 2,
@@ -104,7 +104,7 @@ local gamemodes = {
 				Survival = true,
 				-- When LIMIT is present, survival = true means limit = time until success
 				-- When survival = false, is time limit until failure
-				PowerGen = 0.02, -- By default, w/o extra from you
+				PowerGen = 100/60, -- By default, w/o extra from you
 				Bonus = 1,
 			},
 		},
@@ -114,7 +114,7 @@ local gamemodes = {
 				Min = 0, -- minimum intensity
 				Max = 1, -- maximum intensity
 
-				Regen = 0.05, -- Integrity % given back per second IF no sources of loss
+				Regen = 5, -- Integrity % given back per second IF no sources of loss
 
 				-- Genuinely important stuff
 				WarnMultiplier = 1,
@@ -129,7 +129,7 @@ local gamemodes = {
 				Stress = function(original)
 					return (original - 1) * 20 -- 0 to 0.2
 				end,
-				Regen = 0.05, -- Integrity % given back per second IF no sources of loss
+				Regen = 5, -- Integrity % given back per second IF no sources of loss
 				WarnMultiplier = 0.75,
 				GraceMultiplier = 1.4,
 				DecayMultiplier = 0.5,
@@ -142,7 +142,7 @@ local gamemodes = {
 				Stress = function(original)
 					return (original - 2) * 20 + 20 -- 0.2 to 0.6
 				end,
-				Regen = 0.035, -- Integrity % given back per second IF no sources of loss
+				Regen = 3.5, -- Integrity % given back per second IF no sources of loss
 				WarnMultiplier = 0.55,
 				GraceMultiplier = 1.3,
 				DecayMultiplier = 0.6,
@@ -155,7 +155,7 @@ local gamemodes = {
 				Stress = function(original)
 					return (original - 4) * 20 + 60 -- 0.6 to 0.8
 				end,
-				Regen = 0.03, -- Integrity % given back per second IF no sources of loss
+				Regen = 3, -- Integrity % given back per second IF no sources of loss
 				WarnMultiplier = 0.4,
 				GraceMultiplier = 1.15,
 				DecayMultiplier = 0.7,
@@ -169,7 +169,7 @@ local gamemodes = {
 				Stress = function(original)
 					return (original - 5) * 10 + 80 -- 0.8 to 1
 				end,
-				Regen = 0.02,
+				Regen = 2,
 
 				WarnMultiplier = 0.25,
 				GraceMultiplier = 1,
@@ -181,7 +181,7 @@ local gamemodes = {
 
 				Min = 7,
 				Max = 8,
-				Regen = 0.015,
+				Regen = 1.5,
 				Stress = function(original)
 					return (original - 7) * 25 + 100 -- 1 to 1.25
 				end,
@@ -196,7 +196,7 @@ local gamemodes = {
 
 				Min = 8,
 				Max = 10,
-				Regen = 0.01,
+				Regen = 1,
 				Stress = function(original)
 					return (original - 8) * 15 + 125 -- 1.25 to 1.55
 				end,
@@ -363,7 +363,7 @@ local gamemodes = {
 				Min = 0, -- minimum intensity
 				Max = 1, -- maximum intensity
 
-				Regen = 0.05, -- Integrity % given back per second IF no sources of loss
+				Regen = 5, -- Integrity % given back per second IF no sources of loss
 
 				-- Genuinely important stuff
 				WarnMultiplier = 1,
@@ -378,7 +378,7 @@ local gamemodes = {
 				Stress = function(original)
 					return (original - 1) * 25 -- 0 to 0.25
 				end,
-				Regen = 0.05, -- Integrity % given back per second IF no sources of loss
+				Regen = 5, -- Integrity % given back per second IF no sources of loss
 				WarnMultiplier = 0.75,
 				GroupPercent = 0.35,
 			},
@@ -389,7 +389,7 @@ local gamemodes = {
 				Stress = function(original)
 					return (original - 2) * 25 + 25 -- 0.25 to 0.75
 				end,
-				Regen = 0.035, -- Integrity % given back per second IF no sources of loss
+				Regen = 3.5, -- Integrity % given back per second IF no sources of loss
 				WarnMultiplier = 0.5,
 				GroupPercent = 0.4,
 			},
@@ -400,7 +400,7 @@ local gamemodes = {
 				Stress = function(original)
 					return (original - 4) * 25 + 75 -- 0.75 to 1
 				end,
-				Regen = 0.03, -- Integrity % given back per second IF no sources of loss
+				Regen = 3, -- Integrity % given back per second IF no sources of loss
 				WarnMultiplier = 0.2,
 				GroupPercent = 0.45,
 			},
@@ -412,7 +412,7 @@ local gamemodes = {
 				Stress = function(original)
 					return (original - 5) * 12.5 + 100 -- 1 to 1.25
 				end,
-				Regen = 0.02,
+				Regen = 2,
 				
 				WarnMultiplier = 0,
 				GraceMultiplier = 0.9,
@@ -424,7 +424,7 @@ local gamemodes = {
 
 				Min = 7,
 				Max = 8,
-				Regen = 0.015,
+				Regen = 1.5,
 				Stress = function(original)
 					return (original - 7) * 25 + 125 -- 1.25 to 1.5
 				end,
@@ -439,7 +439,7 @@ local gamemodes = {
 
 				Min = 8,
 				Max = 10,
-				Regen = 0.01,
+				Regen = 1,
 				Stress = function(original)
 					return (original - 8) * 15 + 150 -- 1.5 to 1.8
 				end,
@@ -454,7 +454,7 @@ local gamemodes = {
 
 				Min = 10,
 				Max = 12,
-				Regen = 0.01,
+				Regen = 1,
 				Stress = function(original)
 					return (original - 10) * 10 + 180 -- 1.8 to 2
 				end,
@@ -468,7 +468,7 @@ local gamemodes = {
 				Degree = 4, -- Cosmetic
 
 				Min = 12,
-				Regen = 0.01,
+				Regen = 1,
 				Stress = function(original)
 					return (original - 10) * 5 + 200 -- 2 + 0.05 per intensity
 				end,

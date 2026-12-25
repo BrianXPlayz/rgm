@@ -376,6 +376,9 @@ local enemySteps = {
 			inst.PrimaryPart.Sapping:Stop()
 			return
 		end
+		if inst.Health.Value <= 0 then
+			inst.PrimaryPart.Sapping:Stop()
+		end
 		
 		-- Mark an obstacle and sap
 		if info.Origin == nil then

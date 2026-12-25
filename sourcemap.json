@@ -23963,6 +23963,11 @@
                               "name": "Value",
                               "className": "TextLabel",
                               "guid": "36486"
+                            },
+                            {
+                              "name": "Value",
+                              "className": "TextLabel",
+                              "guid": "6774508"
                             }
                           ]
                         },
@@ -29920,6 +29925,23 @@
           ]
         },
         {
+          "name": "CeilingLights",
+          "className": "Model",
+          "guid": "6774678",
+          "children": [
+            {
+              "name": "Light",
+              "className": "Model",
+              "guid": "6778466"
+            }
+          ]
+        },
+        {
+          "name": "CeilingLights",
+          "className": "Model",
+          "guid": "6775910"
+        },
+        {
           "name": "CeilingStripe",
           "className": "Part",
           "guid": "32310"
@@ -30846,6 +30868,11 @@
           "name": "Floor",
           "className": "Part",
           "guid": "32369"
+        },
+        {
+          "name": "Floor",
+          "className": "Part",
+          "guid": "6772464"
         },
         {
           "name": "Gem",

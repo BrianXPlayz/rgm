@@ -243,6 +243,7 @@ function Tracker:Init()
 		
 		-- Handle passive stuff
 		local tickResults = self.Handler.Update(dt)
+		tickResults.Integrity *= self.IntensityInfo.DecayMultiplier or 1
 		self.Integrity = math.clamp(self.Integrity + (tickResults.Integrity or 0), 0, 100)
 		-- fixing the power desync there used to be when intensity increased regardless of levelstop
 		local realPowerDelta = math.min(

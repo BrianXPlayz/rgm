@@ -399,7 +399,7 @@ function module.Initiate(tracker)
 		
 		if retState.Integrity == 0 then
 			-- Passive regen
-			retState.Integrity = tracker.IntensityInfo.Regen
+			retState.Integrity = tracker.IntensityInfo.Regen * dt
 		end
 		
 		-- SET REACTOR STATS
