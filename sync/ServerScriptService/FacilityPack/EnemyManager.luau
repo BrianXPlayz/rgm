@@ -379,6 +379,9 @@ local enemySteps = {
 		if info.Origin == nil then
 			info.Origin = os.clock()
 		end
+		if info.StoredAnim == nil then
+			info.StoredAnim = inst.Humanoid.Animator:LoadAnimation(rStorage.CombatItems.Animations["Gigaton Punch"])
+		end
 		
 		if os.clock() - info.Origin <= 1.5 then
 			genSequence(inst, info)
@@ -414,9 +417,11 @@ local enemySteps = {
 		pathFind(inst, info, info.SapTarget.Position)
 		
 		local dist = (info.SapTarget.Position - inst.PrimaryPart.Position) * vector.create(1, 0, 1)
-		if dist.Magnitude < 25 then
+		if dist.Magnitude < 25 and inst.CharacterState.Value == "Idle" then
 			if info.SapTime == 0 or info.SapTime == nil then
 				info.SapTime = os.clock() -- One time set on positive edge
+				inst.PrimaryPart.Sapping:Play()
+				info.StoredAnim:Play(0, 2)
 			end
 			-- TODO: VERY CLEAR indiactor that something evil is about to happen
 			if os.clock() - info.SapTime >= 5 then -- Sapped
@@ -426,8 +431,10 @@ local enemySteps = {
 					target.ObstacleManager.BoostObstacle(info.SapTarget.Parent, info.Owner)
 				end
 			end
-		else
+		elseif info.SapTime ~= 0 then
 			info.SapTime = 0
+			inst.PrimaryPart.Sapping:Stop()
+			info.StoredAnim:Stop()
 		end
 	end,
 }

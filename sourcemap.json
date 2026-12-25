@@ -128,108 +128,14 @@
               "guid": "14513",
               "children": [
                 {
-                  "name": "Crouch (FireSeven)",
-                  "className": "Animation",
-                  "guid": "12364"
-                },
-                {
-                  "name": "Eikito",
-                  "className": "Folder",
-                  "guid": "14516",
-                  "children": [
-                    {
-                      "name": "Eikito (Ult Activate)",
-                      "className": "Animation",
-                      "guid": "12371"
-                    },
-                    {
-                      "name": "Eikito (Ult Fail)",
-                      "className": "Animation",
-                      "guid": "12375"
-                    },
-                    {
-                      "name": "Eikito (Ult Windup)",
-                      "className": "Animation",
-                      "guid": "12373"
-                    },
-                    {
-                      "name": "Swing (Decisive Slice End)",
-                      "className": "Animation",
-                      "guid": "12370"
-                    },
-                    {
-                      "name": "Swing (Decisive Slice)",
-                      "className": "Animation",
-                      "guid": "12369"
-                    },
-                    {
-                      "name": "UltB1",
-                      "className": "Animation",
-                      "guid": "12377"
-                    },
-                    {
-                      "name": "UltB2",
-                      "className": "Animation",
-                      "guid": "12374"
-                    },
-                    {
-                      "name": "UltMid",
-                      "className": "Animation",
-                      "guid": "12372"
-                    },
-                    {
-                      "name": "UltStart",
-                      "className": "Animation",
-                      "guid": "12376"
-                    },
-                    {
-                      "name": "Windup (Decisive Slice)",
-                      "className": "Animation",
-                      "guid": "12368"
-                    }
-                  ]
-                },
-                {
-                  "name": "Faker's Gohei",
-                  "className": "Folder",
-                  "guid": "14517",
-                  "children": [
-                    {
-                      "name": "Kick",
-                      "className": "Animation",
-                      "guid": "12383"
-                    },
-                    {
-                      "name": "Kick Windup",
-                      "className": "Animation",
-                      "guid": "12378"
-                    },
-                    {
-                      "name": "Ult Activate",
-                      "className": "Animation",
-                      "guid": "12382"
-                    },
-                    {
-                      "name": "Ult Swing",
-                      "className": "Animation",
-                      "guid": "12379"
-                    },
-                    {
-                      "name": "Ult Swing Charge",
-                      "className": "Animation",
-                      "guid": "12381"
-                    },
-                    {
-                      "name": "Ult Windup",
-                      "className": "Animation",
-                      "guid": "12380"
-                    }
-                  ]
-                },
-                {
                   "name": "Frontflip",
                   "className": "Animation",
                   "guid": "12390"
+                },
+                {
+                  "name": "Gigaton Punch",
+                  "className": "Animation",
+                  "guid": "13982344"
                 },
                 {
                   "name": "Gun Hold (2-Hand)",
@@ -247,43 +153,6 @@
                   "guid": "12352"
                 },
                 {
-                  "name": "Misc",
-                  "className": "Folder",
-                  "guid": "14518",
-                  "children": [
-                    {
-                      "name": "Result (A+)",
-                      "className": "Animation",
-                      "guid": "12389"
-                    },
-                    {
-                      "name": "Result (B-A)",
-                      "className": "Animation",
-                      "guid": "12384"
-                    },
-                    {
-                      "name": "Result (D-C)",
-                      "className": "Animation",
-                      "guid": "12385"
-                    },
-                    {
-                      "name": "Result (F)",
-                      "className": "Animation",
-                      "guid": "12386"
-                    },
-                    {
-                      "name": "Result (S)",
-                      "className": "Animation",
-                      "guid": "12388"
-                    },
-                    {
-                      "name": "Result (Super F)",
-                      "className": "Animation",
-                      "guid": "12387"
-                    }
-                  ]
-                },
-                {
                   "name": "Neutral Dodge",
                   "className": "Animation",
                   "guid": "12356"
@@ -297,18 +166,6 @@
                   "name": "Reload (Light)",
                   "className": "Animation",
                   "guid": "12355"
-                },
-                {
-                  "name": "Rollerblades",
-                  "className": "Folder",
-                  "guid": "14515",
-                  "children": [
-                    {
-                      "name": "Equip",
-                      "className": "Animation",
-                      "guid": "12365"
-                    }
-                  ]
                 },
                 {
                   "name": "Royal Parry",
@@ -344,11 +201,6 @@
                   "name": "Swing 2 (1-Hand) (Moving)",
                   "className": "Animation",
                   "guid": "12363"
-                },
-                {
-                  "name": "TrickKicks",
-                  "className": "Folder",
-                  "guid": "14514"
                 },
                 {
                   "name": "Tumble Recovery",
@@ -13786,6 +13638,11 @@
                               "guid": "37920"
                             }
                           ]
+                        },
+                        {
+                          "name": "Sapping",
+                          "className": "Sound",
+                          "guid": "13977195"
                         }
                       ]
                     },
@@ -132649,7 +132506,7 @@
                 {
                   "name": "Animator",
                   "className": "Animator",
-                  "guid": "12523"
+                  "guid": "13984383"
                 },
                 {
                   "name": "BodyDepthScale",

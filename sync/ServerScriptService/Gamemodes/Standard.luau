@@ -223,6 +223,11 @@ function module.Initiate(tracker)
 				1.5
 			)
 			task.wait(2)
+			
+			tracker:Resume()
+			events.Gamemodes.Scene:FireClient(plr, "Credits")
+			-- it begins.
+			
 			rStorage.Events.Caption:FireClient(plr,
 				"Shift Supervisor",
 				"<b>Keep generating power!</b> I'll reroute it to the panel!",
@@ -237,9 +242,6 @@ function module.Initiate(tracker)
 				{Alert = true}
 			)
 			task.wait(3)
-			tracker:Resume()
-			events.Gamemodes.Scene:FireClient(plr, "Credits")
-			-- it begins.
 		elseif tracker.Section == 12 then
 			rStorage.Events.Caption:FireClient(plr,
 				"PA System",
@@ -301,7 +303,7 @@ function module.Initiate(tracker)
 			handler.ReactorManager.Explode()
 		end
 		
-		if tracker.Alive then
+		if tracker.Alive and tracker.Power >= modeInfo.Goal then
 			rStorage.Events.Caption:FireClient(plr,
 				"PA System",
 				"<b>The reactor has successfully shut down.</b> All staff, proceed with normal end-of-day operations.",

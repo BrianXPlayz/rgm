@@ -236,6 +236,15 @@ function module.Initiate(tracker)
 			handler.ReactorManager.Explode()
 		end
 		
+		if tracker.Alive and tracker.Power >= modeInfo.Goal then
+			rStorage.Events.Caption:FireClient(plr,
+				"PA System",
+				"<b>The reactor has successfully shut down.</b> All staff, proceed with normal end-of-day operations.",
+				5,
+				{Alert = true}
+			)
+		end
+		
 		facility.StatusScreens.MainScreen.SurfaceGui.Popups.Success.Visible = (tracker.Alive)
 		facility.StatusScreens.MainScreen.SurfaceGui.Popups.Fail.Visible = (not tracker.Alive)
 		
