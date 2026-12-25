@@ -70,7 +70,7 @@ function updateRecords(modeChange, scopeChange)
 				"GetTableValue", "Records", recordView.Mode
 			)
 		elseif recordView.Scope == "World" then
-			if os.clock() - lastUpdate[recordView.Mode] < 10 then
+			if os.clock() - (lastUpdate[recordView.Mode] or 0) < 10 then
 				db = false
 				return
 			end -- Ratelimit
@@ -149,6 +149,7 @@ function updateRecData(key, tk, v)
 		for name, value in pairs(allPersonal) do
 			rCache[name] = rCache[name] or {}
 			rCache[name]["Personal"] = value
+			lastUpdate[name] = 0
 		end
 	end
 	

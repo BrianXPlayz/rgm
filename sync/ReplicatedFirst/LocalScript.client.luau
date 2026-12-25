@@ -50,7 +50,7 @@ local total = #assetsToLoad
 if total == 0 then total = 1 end
 
 local music = plr.PlayerGui:WaitForChild("Music"):WaitForChild("MusicManager")
-music.PlaySong:Fire("rbxassetid://9047050075", nil, nil, "Other Song", nil, nil, nil, true)
+-- music.PlaySong:Fire("rbxassetid://9047050075", nil, nil, "Other Song", nil, nil, nil, true)
 
 gui.Frame.Content.Count.Text = "0/"..tostring(total)
 
