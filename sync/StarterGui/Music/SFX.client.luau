@@ -43,10 +43,13 @@ local function OnHover(Button)
 	Button.MouseEnter:Connect(TempFunction)
 end
 
-CollectionService:GetInstanceAddedSignal("ClickSFX"):Connect(OnPressed)
 for _,v in CollectionService:GetTagged("ClickSFX") do
 	OnHover(v)
 	OnPressed(v,v:GetAttribute("SFX"))
 end
+CollectionService:GetInstanceAddedSignal("ClickSFX"):Connect(function(ch)
+	OnHover(ch)
+	OnPressed(ch, ch:GetAttribute("SFX"))
+end)
 
 SFXEvent.Event:Connect(Play)

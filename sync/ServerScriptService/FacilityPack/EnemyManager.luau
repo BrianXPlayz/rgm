@@ -279,6 +279,7 @@ function genSequence(inst, info)
 
 				-- Attack
 				dist = (targetPos - inst.PrimaryPart.Position)
+				dist = vector.create(dist.X, math.max(dist.Y, 0), dist.Z)
 				inst.CharacterHandler.StateManager.SetState:Fire("Attacking")
 				inst:PivotTo(CFrame.new(
 					inst.PrimaryPart.Position,

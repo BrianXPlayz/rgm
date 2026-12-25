@@ -137,10 +137,10 @@ function updateRecords(modeChange, scopeChange)
 end
 
 -- wires
-rStorage.Events.Datastore.OnUpdateClient.OnClientEvent:Connect(function(key, tk, v)
+function updateRecData(key, tk, v)
 	local allPersonal = nil
 	if key == nil then
-		allPersonal = v.Records
+		allPersonal = tk.Records
 	elseif key == "Records" and tk then
 		allPersonal = {[tk] = v}
 	end
@@ -151,7 +151,12 @@ rStorage.Events.Datastore.OnUpdateClient.OnClientEvent:Connect(function(key, tk,
 			rCache[name]["Personal"] = value
 		end
 	end
-end)
+	
+	updateRecords(true, true)
+end
+rStorage.Events.Datastore.OnUpdateClient.OnClientEvent:Connect(updateRecData)
+updateRecData(nil, {Records = rStorage.Events.Datastore.DataRequest:InvokeServer("GetValue", "Records")})
+
 for i, v in pairs(modeInfo:GetModes()) do
 	if v.Unlisted then continue end
 	

@@ -42,16 +42,21 @@ end
 script.SetParams.Event:Connect(onProps)
 script.Initialized.Value = true
 
+local subthreads = {}
 function cleanup()
-	Controller:Enable()
+	Controller:Enable(true)
 	fadeOutShort:Play()
 	gui.BottomBar.Visible = false
 	gui.TopBar.Visible = false
 	for _, tween in pairs(barsOut) do
 		tween:Cancel()
 	end
+	for _, thread in pairs(subthreads) do
+		task.cancel(thread)
+	end
 	gui.TopBar.AnchorPoint = Vector2.new(0, 0)
 	gui.BottomBar.AnchorPoint = Vector2.new(0, 1)
+	plr:Move(vector.zero)
 	task.wait(0.1)
 	script:Destroy()
 end
@@ -88,12 +93,18 @@ local cr = task.spawn(function()
 	syncWait(0.5)
 	Controller:Disable()
 	plr.Character:PivotTo(facility.Nodes.Container.ReactorControl.CFrame * CFrame.new(0, 0, 50))
-	task.spawn(function()
-		for i = 1, 30 do
-			plr.Character.Humanoid:MoveTo(facility.Nodes.Container.ReactorControl.CFrame * Vector3.new(0, 0, -15))
+	table.insert(subthreads, task.spawn(function()
+		repeat
+			task.wait()
+		until plr.DevComputerMovementMode == Enum.DevComputerMovementMode.Scriptable
+		local targetDir = (facility.Nodes.Container.ReactorControl.CFrame * Vector3.new(0, 0, -15)) - plr.Character.PrimaryPart.Position
+		while targetDir.Magnitude > 2 do
+			targetDir = (facility.Nodes.Container.ReactorControl.CFrame * Vector3.new(0, 0, -15)) - plr.Character.PrimaryPart.Position
+			plr:Move(targetDir.Unit, false)
 			task.wait()
 		end
-	end)
+		plr:Move(vector.zero)
+	end))
 	gui.BottomBar.Visible = true
 	gui.TopBar.Visible = true
 	camera.CameraType = Enum.CameraType.Scriptable

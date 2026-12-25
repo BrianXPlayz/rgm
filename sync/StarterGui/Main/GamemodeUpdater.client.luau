@@ -490,6 +490,7 @@ local function mpOfFrame(frame, sizesOffset)
 end
 
 local lastStep = 0
+local lastSubStep = 0
 local db = false
 
 function tutorial(step, substep, greens)
@@ -506,6 +507,7 @@ function tutorial(step, substep, greens)
 	local positiveFlag = (lastStep ~= step)
 	if lastStep ~= step and not popups.Hint.Content.ClickToCont.Visible then
 		if step > 1 then
+			plr.PlayerGui.Music.GlobalSounds.Confirm:Play()
 			tweens.Hint.PopIn:Play()
 			task.wait(1)
 			tweens.Hint.PopOut:Play()
@@ -515,7 +517,11 @@ function tutorial(step, substep, greens)
 			moveFrame(popups.Hint, UDim2.fromScale(0.25, 0.5))
 		end
 	end
+	if lastStep == step and substep < lastSubStep then
+		plr.PlayerGui.Music.GlobalSounds.Click:Play()
+	end
 	lastStep = step
+	lastSubStep = substep
 	
 	-- For input detection
 	if type(greens) ~= "number" or greens > 5 then

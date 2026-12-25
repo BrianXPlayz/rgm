@@ -304,7 +304,7 @@ function module.Initiate(tracker)
 		
 		-- Ending cutscene
 		local flag = tracker.RustyPlayer
-		
+		util.MovementMode(plr, false)
 		local char = plr.Character
 		events.Gamemodes.Scene:FireClient(plr, "Tutorial", 16)
 		rStorage.CutsceneManagement.StartCutscene:FireClient(plr, "TutorialEnd", flag)

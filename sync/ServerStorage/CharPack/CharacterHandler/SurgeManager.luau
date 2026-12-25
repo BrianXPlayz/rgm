@@ -96,8 +96,8 @@ return function()
 						char.PrimaryPart.AssemblyLinearVelocity.Y * 0.5,
 						char.PrimaryPart.AssemblyLinearVelocity.Z).Magnitude
 					local first80 = math.clamp(actualSpeed, 0, 80) -- For normal speed
-					local flowClamp = math.clamp(actualSpeed, 60, 80) -- Used for Flow calculations
-					local overflow = math.max(actualSpeed - 100, 0) -- For overspeed
+					local flowClamp = math.clamp(actualSpeed, 0, 60) -- Used for Flow calculations
+					local overflow = math.max(actualSpeed - 60, 0) -- For overspeed
 
 					if overflow > 0 then
 						current = current + (overflow * overSpeed * diff) -- Overspeed contribution

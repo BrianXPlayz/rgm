@@ -759,6 +759,9 @@ function module.Finalize(plr, opts)
 		opts = {}
 	end
 	if trackers[plr] then
+		if trackers[plr].TotalTime == 0 then
+			return -- Hasn't even started
+		end
 		trackers[plr]:Finalize(opts)
 	end
 end
