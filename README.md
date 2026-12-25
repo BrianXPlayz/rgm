@@ -55,6 +55,17 @@ These were later modified, but only to add features and values relevant to this 
 - Audio in game.Workspace and the sounds used there (not counting sounds for Stride kicks)
 ## non-first party assets
 This game uses Adonis. It is not shown in the repo for commits after 12/24, 12:05PM.
+Sound effects were sourced from the Roblox Creator Store. Sources include, but are not limited to:
+- Team Fortress 2
+- Half-Life 1/2
+- Pro Sound Effects
+- pixabay
+- Bandlab Samples (Free)
+- Metal Gear Rising: Revengeance
+- The Battle Bricks
+- Escape From Tarkov
+Textures for VFX and other things (such as the job application jumpscare) were also sourced from the Roblox Creator Store. Sources here are even more unclear, but include the textures from:
+- Better Particles (Plugin)
 ## commit time notice
 (For reviewers)
 I didn't know that all code had to be put into GitHub until ~20 hours in, and this was my first Hack Club project.

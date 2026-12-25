@@ -44,7 +44,6 @@ script.Initialized.Value = true
 
 local subthreads = {}
 function cleanup()
-	Controller:Enable(true)
 	fadeOutShort:Play()
 	gui.BottomBar.Visible = false
 	gui.TopBar.Visible = false
@@ -91,7 +90,6 @@ local cr = task.spawn(function()
 	fadeIn:Play()
 	plr.PlayerGui.Main.GamemodeUpdater.TweenOut:Fire()
 	syncWait(0.5)
-	Controller:Disable()
 	plr.Character:PivotTo(facility.Nodes.Container.ReactorControl.CFrame * CFrame.new(0, 0, 50))
 	table.insert(subthreads, task.spawn(function()
 		repeat
