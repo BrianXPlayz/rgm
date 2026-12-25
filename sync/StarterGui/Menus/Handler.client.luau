@@ -79,6 +79,7 @@ function updateRecords(modeChange, scopeChange)
 				"GetRecords", recordView.Mode
 			)
 		end
+		lastUpdate[recordView.Mode] = os.clock()
 		
 		-- repopulate list
 		if records.Records:FindFirstChild(recordView.Mode) == nil then

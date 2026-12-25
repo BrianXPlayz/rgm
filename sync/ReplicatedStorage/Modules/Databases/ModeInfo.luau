@@ -104,7 +104,7 @@ local gamemodes = {
 				Survival = true,
 				-- When LIMIT is present, survival = true means limit = time until success
 				-- When survival = false, is time limit until failure
-				PowerGen = 100/60, -- By default, w/o extra from you
+				PowerGen = 1/60, -- By default, w/o extra from you
 				Bonus = 1,
 			},
 		},
