@@ -236,6 +236,7 @@ function module.Initiate(tracker)
 			)
 			task.wait(3)
 			tracker:Resume()
+			events.Gamemodes.Scene:FireClient(plr, "Credits")
 			-- it begins.
 		elseif tracker.Section == 12 then
 			rStorage.Events.Caption:FireClient(plr,

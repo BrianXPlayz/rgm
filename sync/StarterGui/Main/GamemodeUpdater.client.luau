@@ -687,12 +687,13 @@ function credits()
 		if v.SectionType == "Rush" then
 			table.insert(rushSections, {
 				Power = v.Goal,
-				Time = (v.Limit or 0) - (runInfo.Sections[i - 1].Limit or 0),
+				Time = v.Limit,
 				Percent = (v.Goal - rushStart) / (runInfo.TrueGoal - rushStart),
 				Section = i
 			})
 		end
 	end
+	local thisRun = currentStart
 	repeat
 		progress = 1 -- Reset first
 		-- Loop through every rush section
@@ -703,7 +704,7 @@ function credits()
 			-- The first noncontinue means you're in this part
 			progress = math.max(
 				(runStats.Power - rushSections[order - 1].Power)/(info.Power - rushSections[order - 1].Power),
-				info.Time and (reconstructedTiming[info.Section].Total/info.Time) or 0
+				info.Time and reconstructedTiming[info.Section] and (reconstructedTiming[info.Section].Total/info.Time) or 0
 			)
 			progress *= (info.Percent - rushSections[order - 1].Percent) -- Bounds of this part
 			progress += rushSections[order - 1].Percent -- Starting from the end of last part
@@ -712,12 +713,12 @@ function credits()
 		
 		-- Set actual positions
 		popups.Credits.Content.Position = UDim2.fromScale(0, 1)
-		popups.Credits.Content.AnchorPoint = UDim2.fromScale(0, math.min(progress * 1/0.95, 1))
+		popups.Credits.Content.AnchorPoint = Vector2.new(0, math.min(progress * 1/0.95, 1))
 		task.wait()
-	until plr.InRun.Value == false
+	until plr.InRun.Value == false or thisRun ~= currentStart
 	popups.Credits.Visible = false
-	dataUpdate()
 	hideFlags.Keybinds = false
+	dataUpdate()
 end
 
 const binds = {

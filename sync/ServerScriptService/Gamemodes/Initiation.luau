@@ -185,6 +185,7 @@ function module.Initiate(tracker)
 				handler.Lights.LightsOn(Color3.new(0.25, 0.25, 0.25))
 			end
 			tracker:Resume()
+			events.Gamemodes.Scene:FireClient(plr, "Credits")
 			-- it begins.
 		else
 			local lastStats = tracker.Stats[tracker.Section - 1]
