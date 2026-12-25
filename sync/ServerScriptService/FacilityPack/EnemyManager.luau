@@ -373,6 +373,7 @@ local enemySteps = {
 	["Sapper"] = function(inst, info)
 		if info.Sapped then -- my job is done
 			genSequence(inst, info)
+			inst.PrimaryPart.Sapping:Stop()
 			return
 		end
 		

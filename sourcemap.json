@@ -29187,6 +29187,11 @@
         {
           "name": "Ceiling",
           "className": "Part",
+          "guid": "29546"
+        },
+        {
+          "name": "Ceiling",
+          "className": "Part",
           "guid": "29650"
         },
         {
@@ -29811,6 +29816,110 @@
           ]
         },
         {
+          "name": "CeilingLights",
+          "className": "Model",
+          "guid": "6114243",
+          "children": [
+            {
+              "name": "Light",
+              "className": "Model",
+              "guid": "6114244"
+            },
+            {
+              "name": "Light",
+              "className": "Model",
+              "guid": "6114252"
+            },
+            {
+              "name": "Light",
+              "className": "Model",
+              "guid": "6114256",
+              "children": [
+                {
+                  "name": "Base",
+                  "className": "Part",
+                  "guid": "6114257"
+                },
+                {
+                  "name": "Light",
+                  "className": "Part",
+                  "guid": "6114258"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CeilingLights",
+          "className": "Model",
+          "guid": "6146806",
+          "children": [
+            {
+              "name": "Light",
+              "className": "Model",
+              "guid": "6146815",
+              "children": [
+                {
+                  "name": "Light",
+                  "className": "Part",
+                  "guid": "6146816"
+                }
+              ]
+            },
+            {
+              "name": "Light",
+              "className": "Model",
+              "guid": "6150050"
+            },
+            {
+              "name": "Light",
+              "className": "Model",
+              "guid": "6150054",
+              "children": [
+                {
+                  "name": "Base",
+                  "className": "Part",
+                  "guid": "6150057"
+                },
+                {
+                  "name": "Light",
+                  "className": "Part",
+                  "guid": "6150055"
+                }
+              ]
+            },
+            {
+              "name": "Light",
+              "className": "Model",
+              "guid": "6150180",
+              "children": [
+                {
+                  "name": "Light",
+                  "className": "Part",
+                  "guid": "6150182"
+                }
+              ]
+            },
+            {
+              "name": "Light",
+              "className": "Model",
+              "guid": "6150184",
+              "children": [
+                {
+                  "name": "Base",
+                  "className": "Part",
+                  "guid": "6150187"
+                },
+                {
+                  "name": "Light",
+                  "className": "Part",
+                  "guid": "6150185"
+                }
+              ]
+            }
+          ]
+        },
+        {
           "name": "CeilingStripe",
           "className": "Part",
           "guid": "32310"
@@ -29834,6 +29943,21 @@
           "name": "CeilingStripe",
           "className": "Part",
           "guid": "32324"
+        },
+        {
+          "name": "CeilingStripe",
+          "className": "Part",
+          "guid": "6148676"
+        },
+        {
+          "name": "CeilingStripe",
+          "className": "Part",
+          "guid": "6149591"
+        },
+        {
+          "name": "CeilingStripe",
+          "className": "Part",
+          "guid": "6149815"
         },
         {
           "name": "CeilingWedge",
@@ -30577,11 +30701,6 @@
           "name": "Floor",
           "className": "Part",
           "guid": "28462"
-        },
-        {
-          "name": "Floor",
-          "className": "Part",
-          "guid": "29546"
         },
         {
           "name": "Floor",
@@ -132171,6 +132290,163 @@
           "name": "OuterWall",
           "className": "Part",
           "guid": "19136"
+        },
+        {
+          "name": "Pillar",
+          "className": "Model",
+          "guid": "6117825",
+          "children": [
+            {
+              "name": "Support",
+              "className": "Part",
+              "guid": "6127289"
+            }
+          ]
+        },
+        {
+          "name": "Pillar",
+          "className": "Model",
+          "guid": "6136985",
+          "children": [
+            {
+              "name": "Support",
+              "className": "Part",
+              "guid": "6136987"
+            },
+            {
+              "name": "Support",
+              "className": "Part",
+              "guid": "6136988"
+            },
+            {
+              "name": "Support",
+              "className": "Part",
+              "guid": "6136989"
+            },
+            {
+              "name": "Support",
+              "className": "Part",
+              "guid": "6136990"
+            },
+            {
+              "name": "Wall",
+              "className": "Part",
+              "guid": "6136986"
+            }
+          ]
+        },
+        {
+          "name": "Pillar",
+          "className": "Model",
+          "guid": "6137788",
+          "children": [
+            {
+              "name": "Beam",
+              "className": "Part",
+              "guid": "6137794"
+            },
+            {
+              "name": "Beam",
+              "className": "Part",
+              "guid": "6137795"
+            },
+            {
+              "name": "Support",
+              "className": "Part",
+              "guid": "6137790"
+            },
+            {
+              "name": "Support",
+              "className": "Part",
+              "guid": "6137791"
+            },
+            {
+              "name": "Support",
+              "className": "Part",
+              "guid": "6137792"
+            },
+            {
+              "name": "Support",
+              "className": "Part",
+              "guid": "6137793"
+            },
+            {
+              "name": "Wall",
+              "className": "Part",
+              "guid": "6137789"
+            }
+          ]
+        },
+        {
+          "name": "Pillar",
+          "className": "Model",
+          "guid": "6138603"
+        },
+        {
+          "name": "Pillar",
+          "className": "Model",
+          "guid": "6144125",
+          "children": [
+            {
+              "name": "Beam",
+              "className": "Part",
+              "guid": "6144126"
+            },
+            {
+              "name": "Beam",
+              "className": "Part",
+              "guid": "6144127"
+            },
+            {
+              "name": "Wall",
+              "className": "Part",
+              "guid": "6144132"
+            }
+          ]
+        },
+        {
+          "name": "Pillar",
+          "className": "Model",
+          "guid": "6152949",
+          "children": [
+            {
+              "name": "Support",
+              "className": "Part",
+              "guid": "6152952"
+            },
+            {
+              "name": "Wall",
+              "className": "Part",
+              "guid": "6152954"
+            }
+          ]
+        },
+        {
+          "name": "Pillar",
+          "className": "Model",
+          "guid": "6154971",
+          "children": [
+            {
+              "name": "Beam",
+              "className": "Part",
+              "guid": "6154973"
+            },
+            {
+              "name": "Support",
+              "className": "Part",
+              "guid": "6154974"
+            },
+            {
+              "name": "Wall",
+              "className": "Part",
+              "guid": "6154976"
+            }
+          ]
+        },
+        {
+          "name": "Pillar",
+          "className": "Model",
+          "guid": "6156854"
         },
         {
           "name": "Pillar",

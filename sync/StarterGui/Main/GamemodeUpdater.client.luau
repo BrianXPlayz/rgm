@@ -32,7 +32,7 @@ const beepTones = {
 }
 const images = {
 	Hammer = "rbxassetid://10723405360",
-	Wrench = "rbxassetid://10747383470",
+	Wrench = "rbxassetid://10723407092",
 	Drill = "rbxassetid://10734933222",
 	Saw = "rbxassetid://10709754204"
 }

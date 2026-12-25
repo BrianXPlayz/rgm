@@ -31,9 +31,12 @@ for ID, modeInfo in pairs(Modes) do
 	clone.Parent = license.Modes
 end
 
-function onUpdate(p)
+function onUpdate(p, k)
 	if p ~= plr then
 		return -- Wrong player
+	end
+	if k ~= nil and k ~= "Records" and k ~= "LicensedRank" and k ~= "UncappedLicensedRank" then
+		return -- Not the correct key
 	end
 	
 	records = DSHandler:GetValue(plr, "Records")
@@ -54,7 +57,7 @@ function onUpdate(p)
 			continue
 		end
 		
-		license.Modes[ID].Value.Text = UnorderedRanks[list[1].Rank] and UnorderedRanks[list[1].Rank].Symbol or "-"
+		license.Modes[ID].Value.Text = UnorderedRanks[list[1].Rank] and UnorderedRanks[list[1].Rank].Symbol or list[1].Rank
 	end
 	
 	local actualOrder = Ranks[#Ranks]
@@ -65,7 +68,7 @@ function onUpdate(p)
 		end
 	end
 	if actualOrder then
-		license.Rank.Text = actualOrder.Symbol
+		license.Rank.Text = actualOrder.Symbol or actualOrder.Name
 	else
 		license.Rank.Text = "-"
 	end

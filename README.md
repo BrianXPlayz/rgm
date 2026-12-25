@@ -64,8 +64,9 @@ Sound effects were sourced from the Roblox Creator Store. Sources include, but a
 - Metal Gear Rising: Revengeance
 - The Battle Bricks
 - Escape From Tarkov
-Textures for VFX and other things (such as the job application jumpscare) were also sourced from the Roblox Creator Store. Sources here are even more unclear, but include the textures from:
+Textures for VFX, UI, and other things (such as the job application jumpscare) were also sourced from the Roblox Creator Store. Sources here are even more unclear, but include the images from:
 - Better Particles (Plugin)
+- Lucide
 ## commit time notice
 (For reviewers)
 I didn't know that all code had to be put into GitHub until ~20 hours in, and this was my first Hack Club project.
