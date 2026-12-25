@@ -213,6 +213,7 @@ const toolTypes = {
 local keybinds = script.Parent:WaitForChild("ServerSyncer"):WaitForChild("GetBinds"):InvokeServer()
 local pSettings = script.Parent:WaitForChild("ServerSyncer"):WaitForChild("GetSettings"):InvokeServer()
 local kbFrame = frame.Info.Keybinds
+local hideFlags = {} -- UI elements that should be hidden
 
 local runStats = {}
 local reconstructedTiming = {}
@@ -235,7 +236,7 @@ function keyName(str)
 	return uis:GetStringForKeyCode(Enum.KeyCode:FromName(str), Enum.KeyCodeStringFormat.Abbreviated)
 end
 function dataUpdate(key, tablekey, val)
-	if key == nil then
+	if key == nil and tablekey ~= nil then
 		keybinds = tablekey.Keybinds
 		pSettings = tablekey.Settings
 	elseif key == "Keybinds" then
@@ -263,7 +264,12 @@ function dataUpdate(key, tablekey, val)
 		end
 	end
 	
-	kbFrame.Visible = pSettings.Gameplay.ShowKeybinds or true
+	for name, v in pairs(hideFlags) do
+		if frame:FindFirstChild(name) then
+			frame[name].Visible = not v
+		end
+	end
+	kbFrame.Visible = (not hideFlags.Keybinds and pSettings.Gameplay.ShowKeybinds or false)
 	if kbFrame.Visible == false then
 		return
 	end
@@ -664,11 +670,62 @@ function tutorial(step, substep, greens)
 	db = false
 end
 
+function credits()
+	-- Credits dynamically scrolls with remaining length among rush segments.
+	hideFlags.Keybinds = true
+	dataUpdate()
+	popups.Credits.Visible = true
+	local progress = 0
+	local rushSections = {}
+	local rushStart = runStats.Power -- INFINITY WAR guard (if we do it as a Rush)
+	rushSections[0] = {
+		Power = rushStart,
+		Time = 0,
+		Percent = 0
+	}
+	for i, v in ipairs(runInfo.Sections) do
+		if v.SectionType == "Rush" then
+			table.insert(rushSections, {
+				Power = v.Goal,
+				Time = (v.Limit or 0) - (runInfo.Sections[i - 1].Limit or 0),
+				Percent = (v.Goal - rushStart) / (runInfo.TrueGoal - rushStart),
+				Section = i
+			})
+		end
+	end
+	repeat
+		progress = 1 -- Reset first
+		-- Loop through every rush section
+		for order, info in ipairs(rushSections) do
+			if runStats.Power > info.Power then
+				continue
+			end
+			-- The first noncontinue means you're in this part
+			progress = math.max(
+				(runStats.Power - rushSections[order - 1].Power)/(info.Power - rushSections[order - 1].Power),
+				info.Time and (reconstructedTiming[info.Section].Total/info.Time) or 0
+			)
+			progress *= (info.Percent - rushSections[order - 1].Percent) -- Bounds of this part
+			progress += rushSections[order - 1].Percent -- Starting from the end of last part
+			break
+		end
+		
+		-- Set actual positions
+		popups.Credits.Content.Position = UDim2.fromScale(0, 1)
+		popups.Credits.Content.AnchorPoint = UDim2.fromScale(0, math.min(progress * 1/0.95, 1))
+		task.wait()
+	until plr.InRun.Value == false
+	popups.Credits.Visible = false
+	dataUpdate()
+	hideFlags.Keybinds = false
+end
+
 const binds = {
 	ReadyGo = ready,
 	Split = split,
 	Clear = clear,
 	Tutorial = tutorial,
+	Credits = credits,
 }
 
 function startScene(name, ...)
@@ -1299,6 +1356,7 @@ playGroup(tweens.UI.Out)
 plr:WaitForChild("InRun").Changed:Connect(function()
 	if plr.InRun.Value == false then
 		playGroup(tweens.UI.Out)
+		popups.Credits.Visible = false
 	end
 end)
 

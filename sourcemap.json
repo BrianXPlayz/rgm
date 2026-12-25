@@ -23936,6 +23936,320 @@
                   ]
                 },
                 {
+                  "name": "Credits",
+                  "className": "Frame",
+                  "guid": "10990843",
+                  "children": [
+                    {
+                      "name": "Content",
+                      "className": "Frame",
+                      "guid": "10990899",
+                      "children": [
+                        {
+                          "name": "Assets",
+                          "className": "Frame",
+                          "guid": "10992152",
+                          "children": [
+                            {
+                              "name": "UIListLayout",
+                              "className": "UIListLayout",
+                              "guid": "10992154"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "Design",
+                          "className": "Frame",
+                          "guid": "10991689",
+                          "children": [
+                            {
+                              "name": "Heading",
+                              "className": "TextLabel",
+                              "guid": "10991830"
+                            },
+                            {
+                              "name": "Value",
+                              "className": "TextLabel",
+                              "guid": "10991690"
+                            },
+                            {
+                              "name": "Value",
+                              "className": "TextLabel",
+                              "guid": "10991829"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "Divider",
+                          "className": "Frame",
+                          "guid": "10991261"
+                        },
+                        {
+                          "name": "Divider",
+                          "className": "Frame",
+                          "guid": "10991847"
+                        },
+                        {
+                          "name": "Divider",
+                          "className": "Frame",
+                          "guid": "10991936"
+                        },
+                        {
+                          "name": "Divider",
+                          "className": "Frame",
+                          "guid": "10991961"
+                        },
+                        {
+                          "name": "Divider",
+                          "className": "Frame",
+                          "guid": "10992109"
+                        },
+                        {
+                          "name": "Divider",
+                          "className": "Frame",
+                          "guid": "10992168"
+                        },
+                        {
+                          "name": "EngineNote",
+                          "className": "Frame",
+                          "guid": "10991859",
+                          "children": [
+                            {
+                              "name": "UIListLayout",
+                              "className": "UIListLayout",
+                              "guid": "10991862"
+                            },
+                            {
+                              "name": "UIListLayout",
+                              "className": "UIListLayout",
+                              "guid": "10991942"
+                            },
+                            {
+                              "name": "Value",
+                              "className": "TextLabel",
+                              "guid": "10991860"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "GameConcept",
+                          "className": "Frame",
+                          "guid": "10991621",
+                          "children": [
+                            {
+                              "name": "Heading",
+                              "className": "TextLabel",
+                              "guid": "10991309"
+                            },
+                            {
+                              "name": "Heading",
+                              "className": "TextLabel",
+                              "guid": "10991684"
+                            },
+                            {
+                              "name": "Heading",
+                              "className": "TextLabel",
+                              "guid": "10991708"
+                            },
+                            {
+                              "name": "UIListLayout",
+                              "className": "UIListLayout",
+                              "guid": "10991676"
+                            },
+                            {
+                              "name": "Value",
+                              "className": "TextLabel",
+                              "guid": "10991679"
+                            },
+                            {
+                              "name": "Value",
+                              "className": "TextLabel",
+                              "guid": "10991686"
+                            },
+                            {
+                              "name": "Value",
+                              "className": "TextLabel",
+                              "guid": "10991710"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "Heading",
+                          "className": "TextLabel",
+                          "guid": "10991100"
+                        },
+                        {
+                          "name": "Ideas",
+                          "className": "Frame",
+                          "guid": "10991707",
+                          "children": [
+                            {
+                              "name": "UIListLayout",
+                              "className": "UIListLayout",
+                              "guid": "10991709"
+                            },
+                            {
+                              "name": "Value",
+                              "className": "TextLabel",
+                              "guid": "10991717"
+                            },
+                            {
+                              "name": "Value",
+                              "className": "TextLabel",
+                              "guid": "10991719"
+                            },
+                            {
+                              "name": "Value",
+                              "className": "TextLabel",
+                              "guid": "10991741"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "Inspirations",
+                          "className": "Frame",
+                          "guid": "10991940",
+                          "children": [
+                            {
+                              "name": "Heading",
+                              "className": "TextLabel",
+                              "guid": "10991951"
+                            },
+                            {
+                              "name": "Value",
+                              "className": "TextLabel",
+                              "guid": "10991941"
+                            },
+                            {
+                              "name": "Value",
+                              "className": "TextLabel",
+                              "guid": "10991947"
+                            },
+                            {
+                              "name": "Value",
+                              "className": "TextLabel",
+                              "guid": "10991954"
+                            },
+                            {
+                              "name": "Value",
+                              "className": "TextLabel",
+                              "guid": "10991959"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "job",
+                          "className": "ImageLabel",
+                          "guid": "10992058"
+                        },
+                        {
+                          "name": "Modeling",
+                          "className": "Frame",
+                          "guid": "10991828",
+                          "children": [
+                            {
+                              "name": "UIListLayout",
+                              "className": "UIListLayout",
+                              "guid": "10991831"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "OpenSource",
+                          "className": "Frame",
+                          "guid": "10991965",
+                          "children": [
+                            {
+                              "name": "UIListLayout",
+                              "className": "UIListLayout",
+                              "guid": "10991967"
+                            },
+                            {
+                              "name": "Value",
+                              "className": "TextLabel",
+                              "guid": "10991966"
+                            },
+                            {
+                              "name": "Value",
+                              "className": "TextLabel",
+                              "guid": "10992153"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "Programming",
+                          "className": "Frame",
+                          "guid": "10991683",
+                          "children": [
+                            {
+                              "name": "Heading",
+                              "className": "TextLabel",
+                              "guid": "10991691"
+                            },
+                            {
+                              "name": "UIListLayout",
+                              "className": "UIListLayout",
+                              "guid": "10991685"
+                            },
+                            {
+                              "name": "UIListLayout",
+                              "className": "UIListLayout",
+                              "guid": "10991692"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "Subheading",
+                          "className": "TextLabel",
+                          "guid": "10991158"
+                        },
+                        {
+                          "name": "Subheading",
+                          "className": "TextLabel",
+                          "guid": "10991187"
+                        },
+                        {
+                          "name": "UI",
+                          "className": "Frame",
+                          "guid": "10991834",
+                          "children": [
+                            {
+                              "name": "Heading",
+                              "className": "TextLabel",
+                              "guid": "10991836"
+                            },
+                            {
+                              "name": "UIListLayout",
+                              "className": "UIListLayout",
+                              "guid": "10991837"
+                            },
+                            {
+                              "name": "Value",
+                              "className": "TextLabel",
+                              "guid": "10991835"
+                            },
+                            {
+                              "name": "Value",
+                              "className": "TextLabel",
+                              "guid": "10991842"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "UIListLayout",
+                          "className": "UIListLayout",
+                          "guid": "10991003"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "UIScale",
+                      "className": "UIScale",
+                      "guid": "10990844"
+                    }
+                  ]
+                },
+                {
                   "name": "Hint",
                   "className": "TextButton",
                   "guid": "36249",

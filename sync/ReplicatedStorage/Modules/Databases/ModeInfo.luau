@@ -607,7 +607,12 @@ for name, val in pairs(gamemodes) do
 		if #val.Sections > 1 then
 			for i, v in ipairs(val.Sections) do
 				if v.SectionType == "Rush" and val.Sections[i - 1].SectionType ~= "Rush" then
-					val.RushGoal = val.Sections[i - 1].Goal
+					for section = i - 1, 1, -1 do
+						if val.Sections[section].SectionType ~= "Rush" and val.Sections[section].Goal then
+							val.RushGoal = val.Sections[section].Goal
+							break
+						end
+					end
 					break
 				end
 			end
