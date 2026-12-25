@@ -124,14 +124,14 @@ When going through version history, I saw 2 extra times at 5:39PM and 9:11PM. Bo
 Start of day. This commit was at lunch in the school cafeteria.
 Added a very basic title screen with only a start button. It wasn't even used.
 ## 12:05PM
-Entered my Latin class, and we were allowed our devices. I finished work early.
+Entered my Latin class, and I were allowed my devices. I finished work early.
 Scorer can now handle start and restart requests. Run data is now sent to the client, via 2 channels: ReliableUpdateData and UpdateData.
 ## 12:55PM
 Section times are now, instead of just incrementing on dt, a list of start/stop times.
 Add up the space in between to get the full time of a section.
 A utility to resolve a total time from a list of intervals was added.
 Utilities modules removed.
-After this commit, the remaining classes didn't give us our devices.
+After this commit, the remaining classes didn't allow devices.
 ## 3:40PM - 3:45PM
 This was listed in version history, but after further comparison was just me idling. Not counted
 ## 4:46PM
@@ -141,6 +141,6 @@ READY/GO animation continued production, and probably finished.
 SettingVote was fixed, and the IntervalResolve module was expanded to have an ignoreEnds feature
 ## 5:54PM
 TEST mode now had the full start sequence: show "SHIFT START / REACTOR GRANDMASTERS / (MODE NAME)" then READY/GO and then clock starts
-Rank table added as a module iirc
+Rank table added to ModeInfo; this would not stick as the place I put it
 Full Stride now gives 70 speed
 After this point, normal commit history resumed.
