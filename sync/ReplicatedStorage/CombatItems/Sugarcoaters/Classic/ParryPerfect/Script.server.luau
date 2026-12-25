@@ -118,17 +118,17 @@ function onTouch(hit)
 					-- Restart bullet
 					if char:FindFirstChild("SurgeManager", true) then
 						if hit.Revive:Invoke() then -- Revenge Parry
-							char.CharacterHandler.SurgeManager.AddSurge:Fire(hit:GetAttribute("Speed")/10)
+							char.CharacterHandler.SurgeManager.AddSurge:Fire(hit:GetAttribute("Speed")/16)
 							char.CharacterHandler.SurgeManager.Popup:Fire("<b>- REVENGE Parry! (Projectile) [x0.5 SP]</b>", Color3.new(1, 1, 0), true)
 							script.Parent.Revenge:Play()
 						else
-							char.CharacterHandler.SurgeManager.AddSurge:Fire(hit:GetAttribute("Speed")/5)
+							char.CharacterHandler.SurgeManager.AddSurge:Fire(hit:GetAttribute("Speed")/8)
 							char.CharacterHandler.SurgeManager.Popup:Fire("<b>+ PERFECT Parry! (Projectile)</b>", Color3.new(0, 1, 0.7), true)
 						end
 					end
 				else
 					if char:FindFirstChild("SurgeManager", true) then
-						char.CharacterHandler.SurgeManager.AddSurge:Fire(30 + hit:GetAttribute("Damage")/3)
+						char.CharacterHandler.SurgeManager.AddSurge:Fire(hit:GetAttribute("Damage")/1.5)
 						char.CharacterHandler.SurgeManager.Popup:Fire("<b>+ PERFECT Parry! (Melee)</b>", Color3.new(0, 1, 0), true)
 					end
 					hit.DisableHitbox:Fire()
