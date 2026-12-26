@@ -31621,6 +31621,31 @@
         {
           "name": "Floor",
           "className": "Part",
+          "guid": "1443276"
+        },
+        {
+          "name": "Floor",
+          "className": "Part",
+          "guid": "1443942"
+        },
+        {
+          "name": "Floor",
+          "className": "Part",
+          "guid": "1445519"
+        },
+        {
+          "name": "Floor",
+          "className": "Part",
+          "guid": "1446618"
+        },
+        {
+          "name": "Floor",
+          "className": "Part",
+          "guid": "1474870"
+        },
+        {
+          "name": "Floor",
+          "className": "Part",
           "guid": "19200"
         },
         {
@@ -111183,6 +111208,11 @@
               "guid": "37562"
             },
             {
+              "name": "Floor",
+              "className": "Part",
+              "guid": "1477615"
+            },
+            {
               "name": "HeatantCover",
               "className": "UnionOperation",
               "guid": "37563"
@@ -137393,6 +137423,265 @@
               "guid": "32535"
             }
           ]
+        },
+        {
+          "name": "Turbine",
+          "className": "Model",
+          "guid": "1449343",
+          "children": [
+            {
+              "name": "Base",
+              "className": "Part",
+              "guid": "1448339"
+            },
+            {
+              "name": "EnterTube",
+              "className": "Part",
+              "guid": "1464048"
+            },
+            {
+              "name": "EnterTube",
+              "className": "Part",
+              "guid": "1466249"
+            },
+            {
+              "name": "EnterTube",
+              "className": "Part",
+              "guid": "1467841"
+            },
+            {
+              "name": "EnterTube",
+              "className": "Part",
+              "guid": "1467842"
+            },
+            {
+              "name": "EnterTube",
+              "className": "Part",
+              "guid": "1473588"
+            },
+            {
+              "name": "EnterTubeCorner",
+              "className": "Part",
+              "guid": "1469084"
+            },
+            {
+              "name": "EnterTubeCorner",
+              "className": "Part",
+              "guid": "1469445"
+            },
+            {
+              "name": "Main",
+              "className": "Part",
+              "guid": "1458856"
+            },
+            {
+              "name": "Main",
+              "className": "Part",
+              "guid": "1473577"
+            },
+            {
+              "name": "Ring",
+              "className": "Part",
+              "guid": "1461625"
+            },
+            {
+              "name": "Ring",
+              "className": "Part",
+              "guid": "1462133"
+            },
+            {
+              "name": "Ring",
+              "className": "Part",
+              "guid": "1462412"
+            },
+            {
+              "name": "Ring",
+              "className": "Part",
+              "guid": "1462739"
+            },
+            {
+              "name": "Ring",
+              "className": "Part",
+              "guid": "1462955"
+            },
+            {
+              "name": "StopCorner",
+              "className": "Part",
+              "guid": "1470927"
+            },
+            {
+              "name": "StopCorner",
+              "className": "Part",
+              "guid": "1472372"
+            },
+            {
+              "name": "StopCorner",
+              "className": "Part",
+              "guid": "1473594"
+            },
+            {
+              "name": "StopCorner",
+              "className": "Part",
+              "guid": "1473595"
+            },
+            {
+              "name": "Stopper",
+              "className": "Part",
+              "guid": "1470080"
+            },
+            {
+              "name": "StopRing",
+              "className": "Part",
+              "guid": "1470381"
+            },
+            {
+              "name": "Transfer",
+              "className": "Part",
+              "guid": "1452424"
+            },
+            {
+              "name": "TransferTop",
+              "className": "Part",
+              "guid": "1454885"
+            },
+            {
+              "name": "TransferTube",
+              "className": "Part",
+              "guid": "1460023"
+            },
+            {
+              "name": "TransferTubeCover",
+              "className": "Part",
+              "guid": "1466511"
+            },
+            {
+              "name": "TransferTubeCover",
+              "className": "Part",
+              "guid": "1466512"
+            },
+            {
+              "name": "TransferWedge",
+              "className": "Part",
+              "guid": "1455450"
+            },
+            {
+              "name": "TransferWedge",
+              "className": "Part",
+              "guid": "1456371"
+            },
+            {
+              "name": "TransferWedge",
+              "className": "Part",
+              "guid": "1473575"
+            },
+            {
+              "name": "TransferWedge",
+              "className": "Part",
+              "guid": "1473576"
+            }
+          ]
+        },
+        {
+          "name": "Turbine",
+          "className": "Model",
+          "guid": "1473571",
+          "children": [
+            {
+              "name": "Base",
+              "className": "Part",
+              "guid": "1473572"
+            },
+            {
+              "name": "EnterTube",
+              "className": "Part",
+              "guid": "1473584"
+            },
+            {
+              "name": "EnterTube",
+              "className": "Part",
+              "guid": "1473585"
+            },
+            {
+              "name": "EnterTube",
+              "className": "Part",
+              "guid": "1473589"
+            },
+            {
+              "name": "EnterTubeCorner",
+              "className": "Part",
+              "guid": "1473590"
+            },
+            {
+              "name": "EnterTubeCorner",
+              "className": "Part",
+              "guid": "1473591"
+            },
+            {
+              "name": "Ring",
+              "className": "Part",
+              "guid": "1473579"
+            },
+            {
+              "name": "Ring",
+              "className": "Part",
+              "guid": "1473580"
+            },
+            {
+              "name": "Ring",
+              "className": "Part",
+              "guid": "1473581"
+            },
+            {
+              "name": "Ring",
+              "className": "Part",
+              "guid": "1473582"
+            },
+            {
+              "name": "Ring",
+              "className": "Part",
+              "guid": "1473583"
+            },
+            {
+              "name": "Stopper",
+              "className": "Part",
+              "guid": "1473592"
+            },
+            {
+              "name": "StopRing",
+              "className": "Part",
+              "guid": "1473593"
+            },
+            {
+              "name": "Transfer",
+              "className": "Part",
+              "guid": "1473573"
+            },
+            {
+              "name": "TransferTop",
+              "className": "Part",
+              "guid": "1473574"
+            },
+            {
+              "name": "TransferTube",
+              "className": "Part",
+              "guid": "1473578"
+            },
+            {
+              "name": "TransferTubeCover",
+              "className": "Part",
+              "guid": "1473586"
+            },
+            {
+              "name": "TransferTubeCover",
+              "className": "Part",
+              "guid": "1473587"
+            }
+          ]
+        },
+        {
+          "name": "TurbineControl",
+          "className": "Model",
+          "guid": "1479320"
         },
         {
           "name": "Union",
