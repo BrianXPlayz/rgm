@@ -95,6 +95,7 @@ local gamemodes = {
 				LevelStop = true, -- Must gain power thru action to advance
 
 				PowerGen = 0.015, -- By default, w/o extra from you
+				RPMultiplier = 1.25,
 			},
 			-- Credits
 			{
@@ -106,6 +107,7 @@ local gamemodes = {
 				-- When survival = false, is time limit until failure
 				PowerGen = 1/60, -- By default, w/o extra from you
 				Bonus = 1,
+				RPMultiplier = 1.5,
 			},
 		},
 		IntensityCurve = {
@@ -504,6 +506,296 @@ local gamemodes = {
 				GroupPercent = 1,
 				
 				RPMultiplier = 1,
+			}
+		}
+	},
+	Advance = {
+		FullName = "Advance",
+		Shortened = "ADVANCE",
+		Order = 1,
+		Description = "Standard mode too easy? Still want to be tested? Play this.",
+		License = 0, -- 1x weight on Licensed Rank
+
+		Colors = {
+			Gradient = ColorSequence.new(Color3.new(1, 0.890196, 0.333333), Color3.new(1, 0.737255, 0.607843)),
+			Heading = Color3.fromRGB(255, 238, 205)
+		},
+
+		Goal = 10,
+		PowerlessThreshold = 26,
+		Sections = {
+			{
+				Goal = 1,
+				Cool = 45, -- +1 RP if you get it
+				Stale = 60, -- -1 RP if you get it
+				LevelStop = true, -- Must gain power thru action to advance
+
+				PowerGen = 0.01, -- By default, w/o extra from you
+				RPMultiplier = 0.7,
+			},
+			{
+				Goal = 2,
+				Cool = 42.5, -- +1 RP if you get it
+				Stale = 55, -- -1 RP if you get it
+				LevelStop = true, -- Must gain power thru action to advance
+
+				PowerGen = 0.01, -- By default, w/o extra from you
+				RPMultiplier = 0.8,
+			},
+			{
+				Goal = 3,
+				Cool = 37.5, -- +1 RP if you get it
+				Stale = 50, -- -1 RP if you get it
+				LevelStop = true, -- Must gain power thru action to advance
+
+				PowerGen = 0.01, -- By default, w/o extra from you
+				RPMultiplier = 0.875,
+			},
+			{
+				Goal = 4,
+				Cool = 35, -- +1 RP if you get it
+				Stale = 49, -- -1 RP if you get it
+				LevelStop = true, -- Must gain power thru action to advance
+
+				PowerGen = 0.01, -- By default, w/o extra from you
+				RPMultiplier = 0.95,
+			},
+			{
+				Goal = 5,
+				Cool = 34, -- +1 RP if you get it
+				Stale = 48, -- -1 RP if you get it
+				LevelStop = true, -- Must gain power thru action to advance
+
+				PowerGen = 0.01, -- By default, w/o extra from you
+			},
+			-- REAL ####
+			{
+				Goal = 6,
+				Cool = 33, -- +1 RP if you get it
+				Stale = 47, -- -1 RP if you get it
+				LevelStop = true, -- Must gain power thru action to advance
+
+				PowerGen = 0.01, -- By default, w/o extra from you
+				RPMultiplier = 1.1,
+			},
+			{
+				Goal = 7,
+				Cool = 32, -- +1 RP if you get it
+				Stale = 45, -- -1 RP if you get it
+				LevelStop = true, -- Must gain power thru action to advance
+
+				PowerGen = 0.01, -- By default, w/o extra from you
+				RPMultiplier = 1.2,
+			},
+			{
+				Goal = 8,
+				Cool = 32, -- +1 RP if you get it
+				Stale = 43, -- -1 RP if you get it
+				LevelStop = true, -- Must gain power thru action to advance
+
+				PowerGen = 0.01, -- By default, w/o extra from you
+				RPMultiplier = 1.2,
+			},
+			{
+				Goal = 9,
+				Cool = 31, -- +1 RP if you get it
+				Stale = 41, -- -1 RP if you get it
+				LevelStop = true, -- Must gain power thru action to advance
+
+				PowerGen = 0.01, -- By default, w/o extra from you
+				RPMultiplier = 1.3,
+			},
+			{
+				Goal = 10,
+				Cool = 30, -- +1 RP if you get it
+				Stale = 40, -- -1 RP if you get it
+				LevelStop = true, -- Must gain power thru action to advance
+
+				PowerGen = 0.01, -- By default, w/o extra from you
+				RPMultiplier = 1.3,
+			},
+			-- Credits
+			{
+				Goal = 11,
+				Limit = 35, -- Time limit
+				SectionType = "Rush",
+				Survival = false,
+				-- When LIMIT is present, survival = true means limit = time until success
+				-- When survival = false, is time limit until failure
+				PowerGen = 0, -- By default, w/o extra from you
+
+				Bonus = 1,
+			},
+			{
+				Goal = 12.5,
+				SectionType = "Rush",
+				PowerGen = 0.025, -- By default, w/o extra from you
+				LevelStop = false,
+
+				Bonus = 0.8,
+				RPMultiplier = 1.5,
+			},
+		},
+		Torikans = {
+			[5] = 240 -- 4 minutes or... let's go faster next time
+		},
+		-- Ranks = {OVERRIDE}
+		IntensityCurve = {
+			{
+				Degree = 2, -- Cosmetic
+
+				Min = 0,
+				Max = 2,
+				Stress = function(original)
+					return original * 25 + 100 -- 1 to 1.5
+				end,
+				Regen = 2,
+
+				WarnMultiplier = 0.5,
+				GraceMultiplier = 0.9,
+				DecayMultiplier = 1.1, -- Integrity damage
+				GroupPercent = 0.6,
+			},
+			{
+				Degree = 2, -- Cosmetic
+				Min = 2, -- minimum intensity
+				Max = 4, -- maximum intensity
+				Stress = function(original)
+					return (original - 2) * 25 + 150 -- 1.5 to 2
+				end,
+				Regen = 1.75,
+				WarnMultiplier = 0,
+				GraceMultiplier = 0.85,
+				DecayMultiplier = 1.15, -- Integrity damage
+				GroupPercent = 0.8,
+			},
+			{
+				Degree = 2, -- Cosmetic
+				Min = 4, -- minimum intensity
+				Max = 6, -- maximum intensity
+				Stress = function(original)
+					return (original - 4) * 12.5 + 200 -- 2 to 2.25
+				end,
+				Regen = 1.5, -- Integrity % given back per second IF no sources of loss
+				WarnMultiplier = 0,
+				GraceMultiplier = 0.8,
+				DecayMultiplier = 1.2, -- Integrity damage
+				GroupPercent = 0.8,
+			},
+			{
+				Degree = 3, -- Cosmetic
+				Min = 6, -- minimum intensity
+				Max = 7, -- maximum intensity
+				Stress = function(original)
+					return (original - 6) * 12.5 + 225 -- 2.25 to 2.375
+				end,
+				Regen = 1,
+				WarnMultiplier = 0,
+				GraceMultiplier = 0.75,
+				DecayMultiplier = 1.2, -- Integrity damage
+				GroupPercent = 0.8,
+			},
+			{
+				Degree = 3, -- Cosmetic
+
+				Min = 7,
+				Max = 8,
+				Stress = function(original)
+					return (original - 7) * 12.5 + 237.5 -- 2.375 to 2.5
+				end,
+				Regen = 1,
+
+				WarnMultiplier = 0,
+				GraceMultiplier = 0.7,
+				DecayMultiplier = 1.1, -- Integrity damage
+				GroupPercent = 0.8,
+			},
+			{
+				Degree = 3, -- Cosmetic
+
+				Min = 8,
+				Max = 10,
+				Regen = 1,
+				Stress = function(original)
+					return (original - 8) * 10 + 250 -- 2.5 to 2.7
+				end,
+
+				WarnMultiplier = 0,
+				GraceMultiplier = 0.65,
+				DecayMultiplier = 1.2, -- Integrity damage
+				GroupPercent = 0.8,
+			},
+			{
+				Degree = 4, -- Cosmetic
+
+				Min = 10,
+				Max = 12,
+				Regen = 0.75,
+				Stress = function(original)
+					return (original - 10) * 5 + 270 -- 2.7 to 2.8
+				end,
+
+				WarnMultiplier = 0,
+				GraceMultiplier = 0.6,
+				DecayMultiplier = 1.35, -- Integrity damage
+				GroupPercent = 1,
+			},
+			{
+				Degree = 4, -- Cosmetic
+
+				Min = 12,
+				Max = 14,
+				Regen = 0.75,
+				Stress = function(original)
+					return (original - 12) * 5 + 280 -- 2.8 + 0.05 per intensity
+				end,
+
+				WarnMultiplier = 0,
+				GraceMultiplier = 0.55,
+				DecayMultiplier = 1.5, -- Integrity damage
+				GroupPercent = 1,
+			},
+			{
+				Degree = 4, -- Cosmetic
+
+				Min = 14,
+				Regen = 0.75,
+				Stress = function(original)
+					return (original - 14) * 5 + 290 -- 2.8 + 0.05 per intensity
+				end,
+
+				WarnMultiplier = 0,
+				GraceMultiplier = 0.5,
+				DecayMultiplier = 1.25, -- Integrity damage
+				GroupPercent = 1,
+			},
+			["LimitedRush"] = {
+				Degree = "LimitedRush",
+
+				Regen = 0,
+				Stress = 0,
+
+				WarnMultiplier = 0,
+				GraceMultiplier = 0.6,
+				DecayMultiplier = 1,
+				GroupPercent = 1,
+
+				RPMultiplier = 0.65,
+				PowerMultiplier = 1.5,
+			},
+			["PowerlessRush"] = {
+				Degree = "PowerlessRush",
+
+				Regen = 0,
+				Stress = 0,
+
+				WarnMultiplier = 0,
+				GraceMultiplier = 0.6,
+				DecayMultiplier = 1,
+				GroupPercent = 1,
+
+				RPMultiplier = 1,
+				PowerMultiplier = 1.1,
 			}
 		}
 	},
